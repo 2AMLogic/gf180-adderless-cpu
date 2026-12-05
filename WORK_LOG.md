@@ -8,6 +8,12 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Archives
 
+## Entries
+
+### 2026-12-04
+
+- **PR #46**: Install Repo Skills 0.27.8
+
 ### 2026-11-24
 
 - **PR #39**: test: consolidate smoke write-guard suite into tools/test_smoke_exits.py
