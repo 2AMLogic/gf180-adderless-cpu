@@ -10,6 +10,10 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-17
+
+- **PR #49**: Bump Repo Skills 0.27.8 -> 0.29.20
+
 ### 2026-12-04
 
 - **PR #46**: Install Repo Skills 0.27.8
