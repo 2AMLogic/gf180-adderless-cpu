@@ -131,14 +131,31 @@ Maps to target-table row 9.
    | CALL | 1 | 0x7FF | 0xF3 | empty |
    | CALL | 2 | 0x000 | 0xE3 | empty |
    | CALL | 3 | 0x001 | none | empty |
-   | CALL | next fetch | 0x3E3 | 0xE0 | entry 0 = 0x001 |
+   | RET | 1 (CALL's next fetch) | 0x3E3 | 0xE0 | entry 0 = 0x001 |
+   | RET | 2 | 0x3E4 | none | entry 0 = 0x001 |
+   | LDA | 1 (RET's next fetch) | 0x001 | 0xC0 | empty |
 
-   After the two-cycle RET, check that the resumed fetch is the LDA opcode
-   (0xC0) at 0x001 and the stack is empty. Check both traces exactly,
+   At the closing edge of RET cycle 2, check that entry 0 becomes
+   invalid and PC becomes 0x001 together. Check both traces exactly,
    then repeat for each conditional branch with its taken and not-taken
-   flag values, JMP and CALL with valid stack entries already present.
-   A redirect, byte consumption or stack
-   push one cycle early must fail agreement.
+   flag values, JMP and CALL with valid stack entries already present,
+   and RET with multiple valid entries or an empty stack.
+   A redirect, byte consumption, stack push or pop one cycle early must
+   fail agreement.
+
+   For REI, boot a ROM with `F0 10 E3` (CALL 0x010, NOP) at 0x000
+   and `E1` (REI) at 0x010, with unused bytes filled by NOP and IRQ low.
+   The first CALL retires with entry 0 containing 0x002. Check this return:
+
+   | Instruction | Cycle | PC and ROM address | Byte consumed at closing edge | Valid stack entries |
+   |---|---|---|---|---|
+   | REI | 1 | 0x010 | 0xE1 | entry 0 = 0x002 |
+   | REI | 2 | 0x011 | none | entry 0 = 0x002 |
+   | REI | 3 | 0x011 | none | empty |
+   | NOP | 1 (REI's next fetch) | 0x002 | 0xE3 | empty |
+
+   IE remains 0 throughout the three REI cycles and becomes 1 at the
+   closing edge of cycle 3. Saved Z/C are restored on that same edge.
 2. **Assembler negative tests** (shared with DR-0001's verification):
    reserved encodings and `ADD`/`SUB` rejected; listings carry cycle
    counts matching DR-0001. Inject raw reserved bytes into the ROM for the

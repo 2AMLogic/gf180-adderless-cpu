@@ -217,6 +217,23 @@ continuation PC (including the overflow behavior in DR-0002) and
 redirect PC to the captured target together. This edge retires CALL
 and is its interrupt acceptance boundary.
 
+RET consumes its opcode and advances PC modulo 2,048 at the edge ending
+cycle 1. The return stack, including entry validity, is unchanged on
+that edge. During cycle 2, hold PC and `prog_addr` at the sequential
+continuation and consume no ROM byte. At the closing edge of cycle 2,
+pop the return stack, invalidate the consumed entry and redirect PC to
+its return address together (0x000 on underflow, per DR-0002). This edge
+retires RET and is its interrupt acceptance boundary. Z, C and IE are
+unchanged by RET.
+
+REI uses the same opcode-fetch edge. Its two remaining cycles consume
+no ROM bytes and hold PC and `prog_addr` at the sequential continuation.
+At the edge ending cycle 2, pop the return stack and capture the return
+address (including underflow), invalidating the consumed entry. At the
+edge ending cycle 3, redirect PC to the captured address, restore Z/C
+and set IE. This edge retires REI and is its interrupt acceptance
+boundary (DR-0004).
+
 ## Full ISA summary
 
 24 defined mnemonics: `MOV`, `LDA`, `INC`, `DEC`, `AND`, `OR`, `XOR`, `CMP`,

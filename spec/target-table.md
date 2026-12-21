@@ -3,8 +3,11 @@
 One row per parameter: the target the project engineers to, the fallback it
 retreats to if the target proves costly, the stretch it reaches for if the
 target lands cheaply, and the verification method — the test, tool or
-measurement that will show the row met. No claim is made about any row until
-its verification method has run and its result is recorded as evidence.
+measurement that will show the row met. Ratification commits to these
+engineering targets and verification methods. Claiming that a CPU
+implementation meets a target requires running its verification method and
+recording the result as evidence. See the
+[specification scope](README.md#scope-of-the-initial-ratification).
 
 **Status: proposed** — ratification is this file's own PR merging after two
 independent reviews (see [README.md](README.md) § Change policy). The

@@ -66,12 +66,15 @@ completion and vector sampling all consume its budget.
 
 ### Return (target ≤ 4 cycles)
 
-REI takes three cycles: fetch/decode the REI opcode, pop the return PC,
-then commit PC, restore the saved Z/C and set IE. Measure from the start
-of the REI fetch to the start of the resumed fetch (or immediate interrupt
-entry for a still-asserted request). The resumed opcode costs its own
-cycles. A plain RET takes two cycles and only pops the PC. In a handler it
-leaves IE clear and leaves the handler's flags in place. Firmware preserves
+REI takes three cycles, with the opcode consumed at the closing edge of
+cycle 1, the return PC popped at the closing edge of cycle 2, and PC,
+saved Z/C and IE committed at the closing edge of cycle 3 (DR-0001).
+Measure from the start of the REI fetch to the start of the resumed fetch
+(or immediate interrupt entry for a still-asserted request). The resumed
+opcode costs its own cycles. A plain RET takes two cycles and pops the
+return PC and redirects together at the closing edge of cycle 2. In a
+handler it leaves IE clear and leaves the handler's flags in place.
+Firmware preserves
 any live A or GPR values it uses. A single saved flag pair suffices because
 hardware masks nested entry. A future two-cycle REI would have to combine
 pop and restore; it has no bearing on the target.

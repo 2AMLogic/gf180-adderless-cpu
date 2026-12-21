@@ -10,6 +10,24 @@ merged after two independent reviews (engineering and market) by sessions
 that did not author the PR or the design. The `Status:` flip happens inside
 that PR, never as a follow-up commit.
 
+## Scope of the initial ratification
+
+[Issue #1](https://github.com/2AMLogic/gf180-adderless-cpu/issues/1)
+establishes the specification before CPU implementation. The independent
+engineering review assesses the consistency and feasibility of the proposed
+targets, the evidence supporting the choices, and whether the verification
+methods define reproducible pass/fail criteria. The independent market
+review assesses the proposed controller's suitability for its intended uses.
+
+The verification methods in the table and records govern acceptance of the
+subsequent implementation. CPU RTL, assembler and simulator, paired run
+traces, mapped netlist checks, extracted timing, supply connectivity and
+DRC/LVS-matched layout measurements are deliverables of that later work.
+[Issue #3](https://github.com/2AMLogic/gf180-adderless-cpu/issues/3)
+tracks the T1 implementation evidence and depends on this ratification.
+The existing smoke-register results demonstrate the harness and flow.
+Each CPU achievement claim requires its own recorded verification evidence.
+
 ## Documents
 
 | Document | Contents |
