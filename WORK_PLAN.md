@@ -7,12 +7,12 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-21T19:14:29Z (snapshot; compare against live labels)_
+_Generated: 2026-12-21T21:14:33Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-- **#6**: spec: add target table and six decision records, drop README DRAFT *(held: operator decision pending)*
+- **#6**: spec: add target table and six decision records, drop README DRAFT *(held: owner sign-off required to ratify the spec)*
 
 ## Very Important
 
@@ -30,7 +30,7 @@ _None._
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-_None._
+- **#52**: Run CI’s three fast checks through their existing Make targets
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -54,7 +54,7 @@ _None._
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-- **#6**: spec: add target table and six decision records, drop README DRAFT — closes #1 *(held: operator decision pending)*
+- **#6**: spec: add target table and six decision records, drop README DRAFT — closes #1 *(held: owner sign-off required to ratify the spec)*
 
 ## Proposed
 
@@ -64,7 +64,7 @@ Issues carrying `loom:curated`.
 
 ## Proposed (Architect / Hermit)
 
-- **#52**: Run CI’s three fast checks through their existing Make targets *(hermit)*
+_None._
 
 ## Epics
 
@@ -77,12 +77,12 @@ _None._
 | Operator merge-risk holds | 1 |
 | Very important | 0 |
 | Important | 0 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
 | In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 2 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 1 |
 | Curated | 1 |
-| Architect / Hermit proposals | 1 |
+| Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
