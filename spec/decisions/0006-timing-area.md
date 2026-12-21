@@ -1,6 +1,6 @@
 # DR-0006 — Timing and area
 
-- **Status:** proposed
+- **Status:** RATIFIED
 - **Decides:** the cell library and voltage, the clock target and corners,
   the core area bound, and the with-adder comparison plan (name, method,
   metrics — not the measurement itself).

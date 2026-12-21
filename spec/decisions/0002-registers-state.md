@@ -1,6 +1,6 @@
 # DR-0002 — Registers and state
 
-- **Status:** proposed
+- **Status:** RATIFIED
 - **Decides:** the architecturally visible state — accumulator, general
   registers, program counter, flags, subroutine return stack — and the
   reset state.

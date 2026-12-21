@@ -1,6 +1,6 @@
 # DR-0005 — Tooling
 
-- **Status:** proposed
+- **Status:** RATIFIED
 - **Decides:** the software tooling this repo carries — assembler,
   instruction-level simulator — the RTL verification stack, and the
   agreement rule that binds the three.

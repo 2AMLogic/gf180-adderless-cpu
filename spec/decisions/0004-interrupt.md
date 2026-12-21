@@ -1,6 +1,6 @@
 # DR-0004 — Interrupt model
 
-- **Status:** proposed
+- **Status:** RATIFIED
 - **Decides:** the interrupt structure — level count, vectoring, masking —
   and the entry/return sequences with their cycle budgets.
 - **Owns table rows:** target-table row 6 (interrupt).

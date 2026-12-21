@@ -1,6 +1,6 @@
 # DR-0001 — Instruction set
 
-- **Status:** proposed
+- **Status:** RATIFIED
 - **Decides:** the opcode map, addressing modes, instruction semantics, the
   set of arithmetic capabilities, and the no-adder rule.
 - **Owns table rows:** target-table rows 1 (data width), 2 (program

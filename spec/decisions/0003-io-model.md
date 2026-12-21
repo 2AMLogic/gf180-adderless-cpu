@@ -1,6 +1,6 @@
 # DR-0003 — I/O model
 
-- **Status:** proposed
+- **Status:** RATIFIED
 - **Decides:** the port model — output strobes, input selects, the shared
   data bus — and the cycle-level timing of port access.
 - **Owns table rows:** target-table row 5 (I/O).

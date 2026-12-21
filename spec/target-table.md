@@ -9,7 +9,7 @@ implementation meets a target requires running its verification method and
 recording the result as evidence. See the
 [specification scope](README.md#scope-of-the-initial-ratification).
 
-**Status: proposed** — ratification is this file's own PR merging after two
+**Status: RATIFIED** — ratification is this file's own PR merging after two
 independent reviews (see [README.md](README.md) § Change policy). The
 `Status:` line is flipped to RATIFIED inside that PR.
 

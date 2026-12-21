@@ -38,7 +38,9 @@ The CPU starter [`request-par.json`](request-par.json) selects the
 the `GF018hv5v_mcu_sc7` site. Its `power` block carries the default PDN
 strap geometry. Fill in the `<!-- FILL: ... -->` markers for the netlist,
 top-level module, floorplan, IO layers and clock port once synthesis is
-wired up. Gate 1 and DRC for the CPU starter are pending CPU implementation.
+wired up. The starter retains the `ongrid`, `split_cuts` and default
+100 µm tap pitch settings implicated in the smoke DRC failure below.
+Gate 1 and DRC for the CPU starter are pending CPU implementation.
 Gates 2 and 3 require a routed CPU layout with a `klt lvs` request using
 `reference.form: "gate-level-verilog"` and `options.power_connectivity`,
 and a `klt erc` supply spec.
