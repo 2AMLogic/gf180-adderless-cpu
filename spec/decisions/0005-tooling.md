@@ -25,7 +25,8 @@ This repo carries, and only this repo maintains:
 
 > For every test program in the suite, the assembler, the simulator and the
 > RTL must agree — **cycle-for-cycle** — on the architectural state (A,
-> R0–R6, PC, Z, C, IE, strobe/select/bus windows) at every cycle.
+> initialized GPRs, PC, Z, C, IE, valid return entries), fetch address,
+> halt, ACK, and strobe/select/bus ownership at every cycle.
 
 - Cycle-accurate is the target; the fallback (row 9) is instruction-accurate
   agreement, meaning the state match is checked at instruction boundaries
@@ -33,7 +34,15 @@ This repo carries, and only this repo maintains:
 - The rule is enforced by the agreement suite: each test program runs in
   the simulator and on the RTL (cocotb) and the two traces are compared
   cycle-by-cycle (fallback: instruction-boundary-by-instruction-boundary).
-  Any divergence fails CI.
+  Sample both models at the same clock edges with the same ROM image,
+  reset, IRQ waveform and external bus drivers. Check ownership and
+  capture at the edges in DR-0003. A missing, extra or shifted cycle fails
+  even when the final architectural state matches.
+- On reset, clear a scoreboard of seven GPR validity bits. Mask only the
+  contents of unwritten slots in comparisons. An architectural read from
+  an invalid slot fails the test. A first write makes the slot comparable
+  at that edge. An unknown bit in any defined value fails. For the stack,
+  compare validity from reset and compare the PCs in valid entries.
 - The suite covers, at minimum: every defined opcode (DR-0001 conformance
   set), every boundary flag case (DR-0002), all I/O timing windows
   (DR-0003), the interrupt entry/return paths (DR-0004), and the reserved-
@@ -86,10 +95,15 @@ This repo carries, and only this repo maintains:
 Maps to target-table row 9.
 
 1. **Agreement suite in CI:** every test program runs twice (sim, RTL);
-   traces compared at cycle resolution; the build fails on any mismatch.
+   commit a cold-start invocation, program sources, input schedules and
+   paired traces. A one-cycle shift in an otherwise correct trace must
+   make the comparator fail. Compare the first write after reset, a
+   two-byte fetch across wrap, interrupt between CMP and branch, WAI,
+   reserved-opcode halt and back-to-back port transfers.
 2. **Assembler negative tests** (shared with DR-0001's verification):
    reserved encodings and `ADD`/`SUB` rejected; listings carry cycle
-   counts matching DR-0001.
+   counts matching DR-0001. Inject raw reserved bytes into the ROM for the
+   halt tests, independently of the assembler's refusal to emit them.
 3. **Stage extension:** the same suites re-run against post-synthesis and
    post-layout netlists; agreement must hold at every stage before any
    result is recorded in `measurements/`.

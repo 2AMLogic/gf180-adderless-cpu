@@ -11,15 +11,17 @@
 
 The processor talks to the outside world through **eight output strobes**,
 **eight input selects**, and **one shared 8-bit bidirectional data bus**.
-There is no address bus, no wait states, no DMA, no bus arbitration: every
-transfer is one instruction (`OUT #p` or `IN #p`, DR-0001) and the port
+Peripheral transfers have no address bus, wait states, DMA or arbitration.
+Each transfer is one instruction (`OUT #p` or `IN #p`, DR-0001) and the port
 index is in the opcode.
 
 | Signal group | Width | Direction | Driven by | Defined by |
 |---|---|---|---|---|
+| `prog_addr[10:0]` | 11 | output | CPU, byte address for the separate program ROM | DR-0001 |
+| `prog_data[7:0]` | 8 | input | program ROM, combinational read in the fetch cycle | DR-0001, DR-0006 |
 | `strobe[7:0]` | 8 | output | CPU, during `OUT` | this record |
 | `select[7:0]` | 8 | output | CPU, during `IN` | this record |
-| `data[7:0]` | 8 | bidirectional, tri-state | CPU during `OUT` cycle 2; external world during `IN` cycle 2 and the interrupt acknowledge cycle (DR-0004); high-Z at all other times | this record |
+| `data[7:0]` | 8 | bidirectional, tri-state | CPU in `OUT` cycle 2, selected peripheral in `IN` cycle 2, interrupt controller during `ack` (drive and release windows below) | this record |
 | `irq` | 1 | input | interrupting controller | DR-0004 |
 | `ack` | 1 | output | CPU, during the interrupt acknowledge cycle | DR-0004 |
 | `halt` | 1 | output | CPU, on a reserved encoding (stop fetching; DR-0005) | DR-0005 |
@@ -39,38 +41,46 @@ Ports are **index-addressed, not memory-mapped**: `OUT #3` pulses
 
 | Cycle | strobe[p] | data bus | Notes |
 |---|---|---|---|
-| 1 | 0 | high-Z | opcode byte fetched |
+| 1 | 0 | turnaround | opcode byte fetched |
 | 2 | **1** | **A** | external world samples `data` on the rising edge ending cycle 2 |
-| 3 (next instr) | 0 | high-Z | strobe is a one-cycle pulse |
 
 Rules: exactly one strobe bit is high, for exactly one cycle, always cycle 2
 of the instruction. Two `OUT`s to the same port back-to-back are two
-distinguishable pulses. The value on the bus during the pulse is A at the
-*start* of cycle 2 (an `OUT` cannot observe its own transfer).
+distinguishable pulses. Sample the value of A from the start of cycle 2
+during the data-valid window below.
 
 ### `IN #p` — 2 cycles
 
 | Cycle | select[p] | data bus | Notes |
 |---|---|---|---|
-| 1 | **1** | high-Z | opcode byte fetched; external world sees the select early |
+| 1 | **1** after decode | turnaround | opcode fetched; peripheral observes select at the closing edge |
 | 2 | 1 | **driven by external world** | CPU samples `data` on the rising edge ending cycle 2 |
-| 3 (next instr) | 0 | high-Z | |
 
-Rules: the select asserts a full cycle **before** the capture edge, so
-slow external multiplexers have one cycle of settle time; the select stays
-asserted through the capture cycle and drops with the next opcode fetch.
-`Z` is set from the captured value (DR-0001). The CPU never drives the bus
-during `IN`.
+The selected peripheral drives in cycle 2. The closing rising edge loads A
+and sets Z. For consecutive INs to the same port the select stays
+asserted at each rising edge across both instructions. The peripheral
+counts two cycles per transfer, releases the bus after each capture and
+drives again in the next cycle 2. When the next instruction selects
+another port, the new select is valid by the end of its cycle 1.
 
-### Bus ownership
+### Bus ownership and timing
 
-- The bus is high-Z unless an `OUT` is in its cycle 2. No idle drive, no
-  pull state specified at the chip level (that is the integrator's job, via
-  the PDK's IO cells — outside this spec's scope except that the core
-  presents tri-state `data_io[7:0]`).
-- Interrupt vector capture (DR-0004) is the one hardware-driven bus read:
-  during the acknowledge cycle the interrupting controller drives the bus;
-  rules are in DR-0004, this record owns the "who drives" split.
+`data[7:0]` is the resolved bus. The CPU output enable is active only for
+OUT data. A selected input peripheral or the interrupt controller is the
+sole external driver in its assigned read window. While nobody drives, the
+resolved bus is high-Z. Model each driver's enable separately so even two
+drivers presenting the same value fail the ownership check.
+
+Let T be the configured clock period. For OUT, IN and ACK the receiver
+samples on the rising edge ending the transfer cycle. At the core boundary
+the sender must provide stable data from T/4 before this edge through
+1 ns after it. A departing driver releases within 5 ns after the edge.
+An incoming driver may begin driving at the falling edge of its assigned
+cycle (the interface uses a 50% duty clock). These are proposed
+interface budgets; the integrator must include routing and pad delays when
+connecting a peripheral. The one-cycle output strobe has a nominal width
+of 100 ns at 10 MHz and 40 ns at the 25 MHz stretch. Check both assertion
+and deassertion with the actual clock and delays.
 
 ## Options considered
 
@@ -82,24 +92,14 @@ during `IN`.
   3-bit field, which is why the fallback is 4/4 rather than 16/16. More
   strobes without widening the field means external decoding — the
   integrator's choice, not the ISA's.
-- **One-cycle vs two-cycle transfers (chosen: two):** a one-cycle `OUT`
-  would leave external logic no setup margin, and a one-cycle `IN` would
-  allow no settle time; both would couple the core's cycle-exact timing to
-  the slowest peripheral. Two cycles keep the core's promise clean and
-  testable: pulse width = exactly 1 cycle, select lead = exactly 1 cycle.
+- **Two-cycle transfers:** fetching and decoding the port index in the
+  first cycle leaves the second cycle for the peripheral data transfer.
 
 ## Evidence
 
-- This record's timing is self-contained (a spec choice, not a fact to
-  cite), but its feasibility constraints come from the verified corner
-  context in DR-0006: at ≥ 10 MHz (100 ns period) a one-cycle pulse is
-  ≥ 100 ns wide at target — ample for the peripheral fabrics this part is
-  chartered for, and the cocotb tests assert the pulse at cycle resolution,
-  not wall-clock.
 - PDK IO cells exist outside the core library (`libraries/gf180mcu_fd_io`
-  in `efabless/gf180mcu-pdk`, `main` @ `ff2a6056a2e6`, fetched 2026-11-19);
-  the core-to-pad boundary is a flow-stage concern and is not specified
-  here.
+  in `efabless/gf180mcu-pdk`, `main` @ `ff2a6056a2e6`, fetched 2026-11-19).
+  The integrator owns the pads. [PDK libraries](https://github.com/efabless/gf180mcu-pdk/tree/ff2a6056a2e6/libraries)
 
 ## Verification method
 
@@ -107,13 +107,15 @@ Maps to target-table row 5.
 
 1. **cocotb strobe test:** run `OUT #p` for all 8 ports; assert `strobe[p]`
    high exactly in cycle 2, exactly one bit high, `data` == A during the
-   pulse, high-Z after.
+   capture edge, then CPU drive released by the deadline.
 2. **cocotb select test:** run `IN #p` for all 8 ports; assert
    `select[p]` high in cycles 1–2, bus sampled at the cycle-2 edge, Z flag
    per captured value.
-3. **Back-to-back test:** two `OUT`s to one port → two distinct pulses;
-   `OUT` followed by `IN` → no overlap of drive windows.
-4. **Gate-level repeat:** the same two tests on the post-synthesis netlist
-   (DR-0005), so tri-state behavior survives synthesis.
+3. **Turnaround tests:** consecutive INs to the same port with different
+   data, INs to different ports, repeated OUTs and OUT/IN/ACK transitions.
+   Assert one-hot-or-zero selects and strobes and exactly the required
+   driver throughout the sampling aperture, with no overlapping enables.
+4. **Gate-level repeat:** run the same tests with external drivers at the
+   declared setup/hold and turnaround limits at the fastest claimed clock.
 5. **Simulator agreement:** the cycle-accurate simulator models the same
    windows; per DR-0005 it must agree with RTL on every test program.

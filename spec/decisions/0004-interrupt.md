@@ -10,68 +10,62 @@
 
 ## Decision
 
-**One interrupt level, vectored, edge-requested, masked by `IE`.**
+**One level-sensitive request, one handler level, 256 vector addresses.**
+The interrupt controller holds `irq` high until acknowledgement. Two
+rising-edge flip-flops in the CPU synchronize this input. At an instruction
+boundary the CPU accepts if the second stage is high and IE is set. Entry
+uses the retiring instruction's resulting PC, Z, C and IE, then clears IE.
+This order also applies if the retiring instruction is REI. There is no
+pending-event latch. A pulse that has passed through
+both stages and disappeared while masked is lost. A level still visible
+when REI unmasks is eligible, including a request held high through a
+previous acknowledgement. To request just one service, the controller
+withdraws the level on ACK and lets the low level propagate before REI.
 
-- A single request input `irq`. One level: no priority encoder, no nesting
-  — while inside a handler, interrupts are masked until `REI`.
-- **Vectored without arithmetic.** The vector comes from the requesting
-  controller over the data bus during the acknowledge cycle, and the new PC
-  is a **concatenation, not a sum**: `PC ← {3'b111, vector[7:0]}`. Vectors
-  therefore live in the top program page, 0x700–0x7FF (256 bytes), and the
-  hardware performs no address arithmetic — consistent with the no-adder
-  rule (DR-0001).
-- **Masking:** `IE` (DR-0002) gates recognition. `IE` is 0 at reset, set to
-  1 by `REI`, set to 0 by the entry sequence. There is no `EI`/`DI`
-  instruction: critical sections are the automatic entry mask; a program
-  that wants interrupts off simply never executes `REI` on that path — it
-  returns with plain `RET` (the ISA supports it, DR-0001; see Return
-  sequence below).
-- **`WAI`** (`DR-0001`) halts the core at the instruction boundary until an
-  unmasked request arrives, then runs the entry sequence. `WAI` is the
-  intended idle state for event-driven control code.
+IE resets to zero. Firmware can bootstrap with `CALL init`, putting the
+continuation PC on the ordinary return stack. The initialization routine
+finishes with `REI`, which pops that PC and enables interrupts. The saved
+Z and C bits reset to zero, so this first REI returns with both flags clear.
+`WAI` advances PC past itself and waits at an instruction boundary.
+With IE clear it waits until reset. The reserved-opcode halt
+(DR-0005) is distinct from WAI and requires reset.
 
-## Entry sequence (target ≤ 8 cycles from `irq` assertion to first handler cycle)
+### Entry (target ≤ 8 cycles)
 
-| Step | Cycles | Action |
-|---|---|---|
-| Recognize | 0–3 | `irq` sampled high with `IE`=1; the current instruction is allowed to finish (≤ 3 cycles by DR-0001 cycle targets — its longest instructions are the taken conditional branch, `CALL` and `REI`) |
-| Acknowledge | 1 | `ack` strobe to the controller; controller drives `vector[7:0]` on `data` (bus ownership per DR-0003) |
-| Capture + push | 1 | `vector` captured; interrupted PC pushed to the return stack (DR-0002) |
-| Redirect | 1 | `PC ← {3'b111, vector}`; `IE ← 0`; first handler opcode fetch begins |
+| Interval | Action at its closing rising edge |
+|---|---|
+| Synchronize and finish instruction | At the first eligible boundary, retire the current instruction, save its resulting Z/C in two dedicated bits, clear IE and start the ACK cycle. In WAI use the PC following WAI. |
+| ACK (one cycle) | The controller drives the vector on the shared bus under the DR-0003 setup/hold contract. On the **edge ending ACK**, capture the vector and push the next unexecuted PC. |
+| Redirect (one cycle) | Load PC from `{3'b111, captured_vector}`. The first handler fetch starts immediately after this edge at 0x700–0x7FF; the live bus is no longer used. |
 
-Counting from the cycle after the request is sampled: ≤ 3 (finish current
-instruction) + 1 (ack) + 1 (capture/push) + 1 (redirect) = **≤ 6 core
-cycles**, comfortably inside the ≤ 8-cycle target; the 8-cycle figure is
-the budget that holds this worst case with margin. Fallback (row 6): a
-fixed-vector build that skips the acknowledge cycle. Stretch: ≤ 4 cycles —
-tighter than the ≤ 6 worst case the sequence above yields, so it is **not
-met by construction**; it is reached only if the target verifies with
-room.
+Measure entry for an enabled, running or waiting CPU, with the controller
+holding a valid request through ACK. Let E0 be the first rising edge that
+samples the asserted pin in stage one. Stage two samples it at E1. The
+core can use stage two at E2; the next boundary is at most two edges later
+(longest instruction, three cycles). ACK and redirect take two more edges.
+Thus the first handler fetch starts by E6 in the cycle model. From pin
+assertion, allow up to one additional period to the first qualifying
+sample. The ≤8-cycle target includes synchronization and instruction
+completion. Time spent masked or in reset is outside that bound. A
+controller that misses the ACK sampling edge cannot extend the cycle.
+An asynchronous transition within the synchronizer aperture has no
+deterministic sampling edge; use E0 for reproducible cycle counts.
 
-Latency caveat recorded in the table's verification method: the ≤ 8-cycle
-budget covers the core's own entry cost from `irq` to the first handler
-cycle. It does **not** include external controller response time to `ack`
-or `WAI`-state wakeup for masked requests.
+The fixed-vector fallback omits the peripheral vector read. The former
+four-cycle entry stretch is withdrawn: synchronization, instruction
+completion and vector sampling all consume its budget.
 
-## Return sequence (`REI`, target ≤ 4 cycles)
+### Return (target ≤ 4 cycles)
 
-| Step | Cycles | Action |
-|---|---|---|
-| Pop | 1 | return address popped from the stack |
-| Restore | 1 | `PC ← popped`; `IE ← 1`; first original-flow opcode fetch begins |
-
-Pop + restore is the 2-cycle critical path; with the following opcode fetch
-the instruction's total cost is the 3-cycle target DR-0001 assigns `REI`,
-inside row 6's ≤ 4-cycle return budget. Stretch ≤ 2 would collapse the
-fetch overlap.
-
-- **`RET` vs `REI`**: `REI` is required to leave an interrupt handler — it
-  pops **and** unmasks. A handler that returns with plain `RET` leaves
-  `IE`=0: interrupts stay masked. That is a defined behavior (it is how a
-  program keeps interrupts off), and the assembler will not diagnose it.
-- A request asserted while masked is **latched**: it stays pending and is
-  serviced as soon as `IE` returns to 1 (at `REI`). A request de-asserted
-  before service is forgotten (edge-requested, not queued).
+REI takes three cycles: fetch/decode the REI opcode, pop the return PC,
+then commit PC, restore the saved Z/C and set IE. Measure from the start
+of the REI fetch to the start of the resumed fetch (or immediate interrupt
+entry for a still-asserted request). The resumed opcode costs its own
+cycles. A plain RET takes two cycles and only pops the PC. In a handler it
+leaves IE clear and leaves the handler's flags in place. Firmware preserves
+any live A or GPR values it uses. A single saved flag pair suffices because
+hardware masks nested entry. A future two-cycle REI would have to combine
+pop and restore; it has no bearing on the target.
 
 ## Options considered
 
@@ -107,17 +101,16 @@ fetch overlap.
 
 Maps to target-table row 6.
 
-1. **cocotb latency test:** assert `irq` before, during, and after each
-   opcode class's execution; count cycles from assertion to the first
-   handler cycle; assert ≤ 8 (target) and record the measured number.
-2. **Vector capture test:** for a sweep of all 256 vector values, assert
-   `PC == {3'b111, vector}` at handler entry and that the bus is driven by
-   the controller during `ack` (per DR-0003 ownership).
-3. **Masking tests:** request while `IE`=0 → latched pending; `REI` →
-   serviced; de-assert before service → forgotten. Handler-returning-with-
-   `RET` → stays masked.
-4. **`WAI` test:** `WAI` with masked request → stall; unmasked pending
-   request → entry sequence begins; `WAI` inside handler not reachable
-   (masked).
-5. **Return cost test:** `REI` measured at ≤ 4 cycles (target); sim and
-   RTL agree (DR-0005).
+1. From reset execute CALL/init/REI and confirm the continuation PC, IE
+   and both flags. Interrupt between CMP and its dependent branch; change
+   Z/C in the handler and verify REI restores the original branch decision.
+2. Sweep request phase through each instruction class, including a taken
+   three-cycle branch. Record the pin assertion, first qualifying sample,
+   boundary, ACK closing edge and first handler fetch. Check the entry and
+   return bounds in RTL and in the cycle simulator.
+3. Sweep all 256 vectors. Release the data driver just after the required
+   hold time at the edge ending ACK. Check the captured page-7 address,
+   pushed PC and exclusive bus ownership.
+4. Exercise a pulse fully withdrawn while masked, a level spanning REI,
+   a request held through a second service, enabled and masked WAI, and a
+   handler returning with RET. Check service count and return PCs.

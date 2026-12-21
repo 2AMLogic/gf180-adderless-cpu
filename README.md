@@ -57,15 +57,16 @@ verification method per row.
 | Parameter | Target | Fallback | Stretch |
 |---|---|---|---|
 | Data width | 8 bits | — | — |
-| Program address | 11 bits (2 KB of program) | 10 bits (1 KB) | 12 bits (4 KB) |
+| Program address | 11-bit PC, 2 KiB external program ROM | 10 bits (1 KiB) | 12 bits (4 KiB, new addressing decision) |
 | Registers | 7 general registers plus an accumulator (eight 3-bit-addressable register slots); 8-entry return stack | — | 16 registers via a banked extension (future decision record) |
-| Arithmetic | increment, decrement, compare, shift, logic; no add or subtract instruction, and no carry-propagate adder in the netlist | compare restricted to equality | — |
+| Arithmetic | increment, decrement, compare, shift, logic; no add or subtract instruction, and no two-word carry/borrow adder in any CPU logic | compare restricted to equality | — |
 | I/O | 8 output strobes, 8 input selects, one 8-bit data bus | 4 strobes, 4 selects | — |
-| Interrupt | one level, vectored; entry ≤ 8 cycles, return ≤ 4 cycles | fixed vector, entry ≤ 12 cycles | entry ≤ 4 cycles, return ≤ 2 cycles |
+| Interrupt | one level, vectored; entry ≤ 8 cycles, return ≤ 4 cycles | fixed vector, entry ≤ 12 cycles | return ≤ 2 cycles |
 | Supply | 5 V on `gf180mcu_fd_sc_mcu7t5v0` | — | analysis-only closure at the library's 3.30 V corners |
 | Clock | ≥ 10 MHz at 5 V | ≥ 6 MHz | ≥ 25 MHz |
 | Tooling | assembler and cycle-accurate simulator in this repo, agreeing with the RTL on every test program | instruction-accurate agreement | — |
-| AREA | ≤ 0.05 mm² core | ≤ 0.08 mm² | ≤ 0.03 mm² |
+| AREA | ≤ 0.05 mm² CPU placement core, excluding program ROM and pads | ≤ 0.08 mm² | ≤ 0.03 mm² |
+| With-adder comparison | named baseline, common flow and defined deltas | — | make and record the measurement |
 
 ## Repo layout
 

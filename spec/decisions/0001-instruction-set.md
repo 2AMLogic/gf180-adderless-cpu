@@ -31,8 +31,7 @@ Concretely, what this means for reviewers and future contributors:
 
 ## The no-adder rule
 
-This processor contains **no adder**. The rule has three parts, and all
-three are verified:
+The CPU must meet all three parts of the **no-adder** rule:
 
 1. **ISA level:** there is no ADD, SUB, ADC, SBC, or any other instruction
    whose semantics are `a + b` or `a − b` over two arbitrary operands. The
@@ -46,17 +45,19 @@ three are verified:
    cell names are excluded from the synthesis view and a post-synthesis
    check fails the build if either appears — including inside an
    incrementer, decrementer, or comparator.
-3. **Structure level:** increment, decrement and compare are implemented
-   without carry propagation. The incrementer's carry-out is an AND tree
-   (`c[i] = AND(x[0..i−1])`, pure AND/NOR gates), not a chain of
-   half-adders; the comparator is a bitwise XNOR/AND tree (equality) plus a
-   priority structure (magnitude), neither of which propagates a carry.
+3. **Gate structure:** forbid any network that combines two independently
+   variable words into sum or difference bits through inter-bit carry or
+   borrow, including ripple and lookahead implementations built from ordinary
+   gates. The rule applies throughout the CPU, including control and address
+   generation. For a fixed +1 step, bit i toggles when all lower input bits
+   are one. For −1 it toggles when all lower bits are zero. Use unary prefix
+   reductions for INC/DEC, sequential PC advance (one step per byte), and
+   stack index updates. CMP reduces equal bits for Z and selects the ordering
+   of the highest differing bit for C. It produces no difference word.
 
-What remains, and why it is not an adder: INC/DEC change a register by one
-step; CMP produces equality and less-than flags from gate logic. Neither
-performs addition of two independent operands, and neither needs or uses a
-carry-propagate structure. This is the line the spec draws, and the netlist
-check in (2) is what enforces it mechanically.
+The ISA tests, cell inventory and mapped-cone inspection below are separate
+acceptance checks. A comparator flag alone cannot distinguish a priority
+comparator from a subtractor with discarded result bits.
 
 ## Registers named by the ISA
 
@@ -88,8 +89,20 @@ own decision record, never by promoting reserved encodings ad hoc.
 
 There is no indirect, indexed, stack-relative or PC-relative addressing.
 Control code addresses memory-like resources only through ports and
-registers; the ISA has no data memory space. (Program memory is internal
-and not programmatically readable except by executing it.)
+registers; the ISA has no data memory space.
+
+### Instruction fetch
+
+The 11-bit PC addresses a separate **2,048 × 8 read-only program store**
+supplied by the integrator, outside the CPU placement core. The assembler
+image initializes a combinational-read ROM in the testbench. In a chip the
+integrator supplies an image-programmed ROM or equivalent zero-wait read
+port. The CPU has no program-load instruction. Its dedicated output
+`prog_addr[10:0]` selects a byte and input `prog_data[7:0]` returns it in
+the same cycle, independently of the peripheral bus (DR-0003). Each fetch
+consumes one byte at the closing rising edge. The next sequential address
+wraps modulo 2,048, including between the two bytes of an instruction.
+The environment must meet the DR-0006 fetch timing budget.
 
 ## Opcode map
 
@@ -130,8 +143,8 @@ emits `000`.
 
 Note on `CMP`: the magnitude result comes from the gate-level comparator of
 the no-adder rule (equality from an XNOR tree, less-than from a priority
-structure) — no subtraction is performed, no carry propagates. `INC`/`DEC`
-carry/borrow come from the AND-tree rule above.
+structure). `INC`/`DEC`
+carry/borrow flags detect all ones/all zeros respectively.
 
 ### Class `10` — branches (two bytes: absolute 11-bit target)
 
@@ -174,11 +187,11 @@ carry/borrow come from the AND-tree rule above.
 | Mnemonic | Semantics | Flags | Cycles (target) |
 |---|---|---|---|
 | `MOV r,#imm8` | r ← imm8 (rrr=000: `LDA A,#imm8`) | Z ← result==0 | 2 |
-| `OUT #p` | cycle 1: nothing observable; cycle 2: data bus ← A, strobe[p] asserted (see DR-0003) | none | 2 |
+| `OUT #p` | fetch in cycle 1, present A and assert strobe[p] in cycle 2 (DR-0003) | none | 2 |
 | `IN #p` | cycle 1: select[p] asserted; cycle 2: A ← data bus (see DR-0003) | Z ← result==0 | 2 |
 | `RET` | PC ← pop() from return stack | none | 2 |
-| `REI` | PC ← pop(); IE ← 1 (unmask) | IE | 3 |
-| `WAI` | halt at end of this instruction until an unmasked interrupt arrives, then run the DR-0004 entry sequence | — | (stall + entry cost) |
+| `REI` | PC ← pop(); IE ← 1, restore saved Z/C (DR-0004) | IE, Z, C | 3 |
+| `WAI` | advance PC once, then wait at the boundary for enabled interrupt entry (DR-0004) | — | 1 + wait + entry |
 | `NOP` | nothing | none | 1 |
 | `CLC` | C ← 0 | C | 1 |
 | `STC` | C ← 1 | C | 1 |
@@ -225,7 +238,18 @@ Maps to target-table rows 1, 2, 4.
    exactly the semantics and cycle counts of this record; a table-driven
    conformance suite exercises every defined opcode, every boundary value
    (0x00, 0xFF wraps, shift bit capture, flag outcomes).
-3. **Netlist check:** post-synthesis, a script asserts the netlist
-   instantiates zero `addf`/`addh` cells (rule 2 of the no-adder rule).
+3. **Structural check:** forbid word add/subtract or ALU cells in the
+   elaborated CPU before technology mapping. After mapping, flatten the
+   CPU, expand library cell functions, and inventory all combinational cones
+   between state elements, inputs and outputs. For each arithmetic or
+   address-update cone, trace operand sources through muxes for each control
+   selection. Require the fixed-step masks and CMP structure above. Reject
+   cross-bit two-word sum/difference networks, unclassified cones and any
+   `addf`/`addh` drive strength. Archive the cone inventory and verdict
+   with the netlist. Run the checker against a mapped unary incrementer
+   (must pass) and an explicit XOR/AND/OR two-word ripple adder (must fail
+   the mapped check even with zero named adder cells).
 4. **RTL agreement:** cocotb runs the same conformance programs against the
    RTL; per DR-0005, sim and RTL must agree cycle-for-cycle on every one.
+   INC 0xFF must produce 0x00 with C=1, Z=1. DEC 0x00 must produce
+   0xFF with C=1, Z=0.

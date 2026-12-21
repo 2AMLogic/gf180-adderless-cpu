@@ -20,8 +20,7 @@ The Curator flagged this as unverified; it is now verified against the PDK:
   `gf180mcu_fd_sc_mcu9t5v0` (9-track, 5 V nominal). There is no 3.3 V
   library and no 3.3 V track variant.
 - **This design uses `gf180mcu_fd_sc_mcu7t5v0`** — the smaller track height
-  fits the area bound; the 9-track library buys speed this clock target
-  does not need.
+  is the proposed area trade. Timing and area require the checks below.
 - Site: `GF018hv5v_mcu_sc7`; cell height 3.92 µm (7 tracks). Process:
   GlobalFoundries 180 nm MCU (0.18 µm), high-voltage 5 V option.
 
@@ -39,53 +38,64 @@ The 7t5v0 library's `liberty/` directory publishes, per corner family
 The three voltage families are the same cell set characterized at 1.8 V,
 3.3 V and 5.0 V corners; 5.0 V is the family this design signs off in.
 
-- **Nominal/timing-sign-off corner: `tt_025C_5v00`; STA worst-case corner:
-  `ss_n40C_4v50`** (the slowest published point of the 5 V family — note
-  there is no `ss` file *at* 5.00 V; 4.50 V is the family's worst voltage).
-- **Supply row (row 7) decision:** target 5.0 V on `gf180mcu_fd_sc_mcu7t5v0`.
-  **Fallback: none** (no second library exists). **Stretch (narrowed from
-  the draft):** timing *also* closed at the library's 3.30 V corner files
-  (`ss_n40C_3v00`, `tt_025C_3v30`, `ff_*_3v60`) — analysis only, as a
-  portability check. This is deliberately weaker than the draft's "3.3 V
-  and 5 V": the library publishes 3.3 V corners, but no 3.3 V *product*
-  configuration, so this spec claims at most analysis closure and makes no
-  silicon claim at 3.3 V.
+The nominal implementation view is `tt_025C_5v00`. Sign-off uses all
+five published 5 V family views:
+
+| Process and voltage | Liberty suffixes |
+|---|---|
+| SS, 4.50 V | `ss_n40C_4v50`, `ss_125C_4v50` |
+| TT, 5.00 V | `tt_025C_5v00` |
+| FF, 5.50 V | `ff_n40C_5v50`, `ff_125C_5v50` |
+
+Row 7 targets nominal 5 V supply on this library. The optional 3.30 V
+analysis repeats the same checks at SS (−40/125 °C, 3.00 V), TT (25 °C,
+3.30 V) and FF (−40/125 °C, 3.60 V). This is a portability analysis;
+silicon operation at 3.3 V is outside the target.
 
 ## Clock (row 8)
 
-- **Target: ≥ 10 MHz at 5 V.** Verification: post-layout STA at
-  `ss_n40C_4v50` meets a 100 ns period (10 MHz), with the number recorded
-  from this repo's own run — never quoted from a tool default.
-- **Fallback: ≥ 6 MHz** (166.7 ns period) — adopted by decision record if
-  the target misses on routing-dominated paths.
-- **Stretch: ≥ 25 MHz** (40 ns period), pursued only after the target
-  verifies.
-- Method detail: STA is post-layout (parasitics included); the constraint
-  file and the STA report are committed with the measurement, and
-  gate-level simulation re-proves a full test-program pass at the target
-  period (DR-0005's agreement rule extends here).
+The target is at least 10 MHz (100 ns), with a 6 MHz fallback and 25 MHz stretch
+(40 ns). For each claimed rate, run both setup and hold STA on the routed
+CPU across **every** view in the matrix. Use extracted interconnect,
+propagated clocks, clock uncertainty and constrained input/output timing.
+Archive SDC, extraction conditions, Liberty files/revisions, exceptions,
+endpoint coverage, worst slack, path and corner separately for setup and
+hold. Require nonnegative slack in both analyses at every applicable
+view, with no unexplained unconstrained paths. Constrain the IRQ
+synchronizer as a CDC crossing at its first stage; time its second stage.
+Gate-level simulation must also pass the DR-0005 programs at the claimed
+period.
+
+The 2 KiB program ROM is external to the placement boundary, but its
+round trip is on the instruction path. Allocate at most T/4 from the
+launch edge to valid `prog_addr` at the core pins and T/2 from there
+through the ROM and interconnect to valid `prog_data`. This leaves T/4
+for decode and capture before the closing edge. Require at least 1 ns data
+hold after that edge. Model both maximum and minimum external delays and
+check the full round trip, including decode to the IN select in cycle 1.
+For peripheral pins use the DR-0003 drive, capture and release budgets.
+A memory or peripheral missing these budgets needs a lower validated
+clock or a different interface decision.
 
 ## Area (row 10)
 
-- **Target: ≤ 0.05 mm² core** (placement core area, standard cells only,
-  excluding pads — pad frame and IO cells are the integrator's).
-- **Fallback: ≤ 0.08 mm².** **Stretch: ≤ 0.03 mm².**
-- **Verification:** measurement taken with klayout-tools on the DRC-clean,
-  LVS-matched layout and committed under `measurements/` as append-only
-  evidence. Estimates never satisfy this row.
+Measure the **routed CPU placement core outline** (width × height). Include
+CPU cells, register and stack muxes, control, CTS and timing repairs,
+physical-only cells and whitespace within that outline. Exclude pads and
+the integrator's program ROM. The fetch interface and its CPU-side logic
+are inside. Report the memory boundary with every measurement. At
+16,384 bits, even the storage flops alone for a flop-based program memory
+would be about 1.04 mm² at the cited DFF size. The bound cannot describe
+a complete chip with unspecified program storage.
 
-Sanity check that the target is engineering-reachable, not aspiration — a
-bottom-up flop+gate budget from the library's LEF sizes (`main`
-@ `43beb45e4d32`): DR-0002's 166 state bits ≈ 10.6 kµm² of flops
-(`dffq_1` ≈ 63.7 µm²); decoder, ALU-lite (the no-adder logic of DR-0001),
-control and I/O machinery ≈ 1.5–3 k equivalent `nand2_1` (≈ 11 µm² each)
-≈ 17–33 kµm²; total cell area ≈ 27–44 kµm². At a conventional 70%
-placement utilization the core lands ≈ **0.039–0.063 mm²** — the
-0.05 mm² target sits inside that band, the 0.08 mm² fallback
-clearly covers its loose end, and the 0.03 mm² stretch demands the
-high end of gate-count efficiency. These are budget numbers from LEF
-arithmetic, not a result; the row's verification method is the only thing
-that can claim area.
+Target ≤0.05 mm², fallback ≤0.08 mm², stretch ≤0.03 mm². At 70%
+utilization the target allows 35,000 µm² of cells. DR-0002 accounts for
+181 state bits before sequencing, about 11,523 µm² in plain DFF
+equivalents. The remaining ~23,477 µm² must cover reset and enable costs,
+muxes, decode, I/O, clock buffers, timing fixes and physical cells.
+This arithmetic sets a design budget. Only a klt measurement of the
+DRC-clean, LVS-matched CPU layout, archived with its core dimensions in
+`measurements/`, can establish the achieved area.
 
 ## With-adder comparison (row 11) — the plan, not the measurement
 
@@ -96,7 +106,7 @@ column).
 
 - **Baseline (`adder-ref`):** a variant of this CPU differing in exactly
   one ISA feature — it adds `ADD A,r` (semantics: `A ← A + r` mod 256,
-  C ← carry-out). **Encoding source, stated exactly:** DR-0001's class
+  C ← carry-out, Z ← result==0, one cycle). **Encoding source, stated exactly:** DR-0001's class
   `01` has **no** reserved encodings — all eight `ooo` values are defined
   (INC, DEC, AND, OR, XOR, CMP, SHL, SHR) — so the baseline cannot take an
   encoding from reserved space. It takes the class-`01` encodings whose
@@ -112,21 +122,32 @@ column).
   incrementer/decrementer/comparator may collapse onto the
   adder where the synthesis tool chooses; the `addf`/`addh` netlist
   exclusion of DR-0001 **does not apply** to the baseline.
-- **Method:** both designs go through the identical flow — same RTL style,
-  same Yosys scripts (minus the baseline's cell exclusion), same OpenROAD
-  constraints, same `ss_n40C_4v50` timing closure target, same placement
-  density and utilization, same corner set. No parameter is tuned
-  independently; if one design needs a constraint change, both get it.
-- **Metrics (all Δ = adderless − adder-ref):** core area (mm², klt
-  measurement, row 10 method); standard-cell count; achieved Fmax at
-  4.50 V worst corner (STA); and netlist cell-type histogram (to show
-  *where* the difference lives, not just how big).
+- **Admission:** require both builds to pass the shared functional tests.
+  Apply all row-4 checks to the adderless build. For `adder-ref` replace
+  only incompatible row-4 checks and the
+  associated assembler, simulator, RTL and netlist expectations. Allow
+  ADD and its two-word adder; continue to reject SUB and reserved opcodes.
+  For all seven raw aliases verify SHL on the adderless CPU and ADD with
+  the encoded R0–R6 on the reference. Check 0xFF + 0x01 → 0x00
+  (C=1, Z=1) and 0x01 + 0x02 → 0x03 (C=0, Z=0).
+  Canonical SHL remains SHL on both. Use canonical encodings in common
+  programs and run each variant against its own cycle reference.
+- **Method:** use the same external ROM timing and image for shared
+  workloads, same library revision, tool versions, floorplanning policy,
+  utilization, seed, constraints, extraction and five-view sign-off
+  matrix. Record any physical target missed by either variant. A miss
+  remains evidence and must not be tuned away for just one build.
+- **Metrics (adderless minus adder-ref):** report row-10 core outline
+  area, standard-cell count and cell-type histogram. Report each build's
+  maximum clock meeting setup and hold across the entire matrix under
+  the same interface budgets, and identify its limiting view and path.
 - **Falsification:** if Δarea ≈ 0, the charter's premise ("leaving the
   adder out buys") is not supported for this design point, and the result
   is recorded as such. A null result is a result; `measurements/` is
   append-only evidence, so it gets recorded, not buried.
-- **When:** after both designs individually pass rows 1–10. The
-  comparison is a difference of two verified designs, not of two sketches.
+- **When:** after the functional suites and physical checks have run on
+  both builds with the above variant-specific admission rules. Preserve
+  measured deltas and distinguish them from a claim of target closure.
 
 ## Evidence
 
@@ -134,7 +155,7 @@ column).
   `google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0` — `liberty/`
   directory listing (corner files named above), `cells/<cell>/…_1.lef`
   (sizes), fetched 2026-11-19 from `main` @ `43beb45e4d32` —
-  <https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0>
+  <https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0/tree/43beb45e4d32/liberty>
 - Two-library fact (7t5v0 and 9t5v0 only, both 5 V): `efabless/gf180mcu-pdk`,
   `libraries/` listing, fetched 2026-11-19 from `main` @ `ff2a6056a2e6` —
   <https://github.com/efabless/gf180mcu-pdk>
@@ -146,15 +167,13 @@ column).
 
 Maps to target-table rows 7, 8, 10, 11.
 
-1. **Library check:** the flow scripts name `gf180mcu_fd_sc_mcu7t5v0`
-   explicitly; a check fails the build on any other library name.
-2. **Clock:** post-layout STA at `ss_n40C_4v50` at the target period,
-   report committed; gate-level sim pass at the target period.
-3. **Area:** klt measurement on the DRC-clean layout, committed under
-   `measurements/`; compared against row 10's bound in the record itself.
-4. **Comparison:** when run, both designs' metrics recorded side-by-side
-   in `measurements/` with the flow's commit hashes, so the deltas are
-   reproducible.
-5. **Supply stretch (if pursued):** STA closure at the three 3.30 V corner
-   files, recorded as analysis only — the record and the measurement
-   explicitly disclaim a 3.3 V silicon claim.
+1. Record the CPU flow's resolved PDK revision, cell library, site, LEF
+   and Liberty inputs. Verify mapped masters and rows use the specified
+   7-track library/site. Verify VDD/VSS connectivity using the power,
+   LVS and ERC gates in `flow/README.md`.
+2. Archive the extracted setup/hold reports and coverage for all five
+   5 V views, and the gate-level agreement results.
+3. Archive the measured DRC-clean, LVS-matched core outline under
+   `measurements/` and compare against row 10 on the stated boundary.
+4. Record both variants' metrics and flow commit hashes side by side.
+5. If pursued, archive the separate five-view 3.30 V analysis.

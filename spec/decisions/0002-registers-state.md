@@ -21,9 +21,11 @@
 | Flags | 1 bit each | 3 | `Z` (result zero), `C` (carry/borrow/shift-out capture), `IE` (interrupt enable). |
 | Return stack | 11 bits × entries | 8 entries | Holds return addresses for `CALL`/`RET` and interrupt return (DR-0004). Hardware, not memory. |
 
-Total register state: A + 7×8 + PC + 3 flags + 8×11 stack = 166 flip-flop
-bits of architecturally visible state (plus control latching: interrupt
-mask/vectored-capture bookkeeping, see DR-0004).
+The data registers, PC, three flags and eight return addresses total 166
+bits. Add eight stack valid bits, a 3-bit circular index, the two interrupt
+flag-save bits and the two IRQ synchronizer stages (DR-0004): 181 bits
+before instruction, bus and sequencing state. The physical area accounting
+is in DR-0006.
 
 ## Options considered
 
@@ -49,29 +51,31 @@ mask/vectored-capture bookkeeping, see DR-0004).
   rounded-to-zero one. A 16-register banked extension remains available to
   a future decision record (DR-0001 § Registers named by the ISA).
 - **8-entry hardware return stack (chosen) vs 4 or 16:** 4 entries is the
-  floor for `CALL` nesting plus one interrupt (which needs 2: current PC and
-  a safe margin, DR-0004); typical control hierarchies nest deeper than 4.
+  smaller option for nested calls. Interrupt entry consumes one return slot.
   16 entries doubles stack area for a depth most control programs never
   touch. 8 covers interrupt + 7 nesting levels.
 - **Separate interrupt stack vs shared (chosen: shared):** one stack
-  removes a second 11-bit pointer/index; the interrupt model (DR-0004) is
+  lets the interrupt reuse the call stack; the interrupt model (DR-0004) is
   one level, so interleaving depth is bounded.
 - **PC width 11 (chosen):** 2 KB is the draft value and matches the class
   structure: branch targets are 11-bit absolutes `{aaa, byte1}` (DR-0001).
-  10-bit fallback would shrink branch encodings to 2 KB→1 KB but the
-  encodings do not shrink — only the reachable space does; 12-bit stretch
-  would add a PC bit and page-7→page-15 vector space, reserved if ever
-  needed.
+  A 10-bit fallback would use the top 256-byte page (page 3); branch and
+  CALL targets above 0x3FF must be rejected. A 12-bit stretch needs a new
+  encoding or bank rule for the fourth high address bit as well as a vector
+  page decision. Either width change requires its own decision record before
+  the toolchain, fetch pins or test bounds change.
 
 ## Flags semantics
 
 - **Z** — set by result-producing operations when the 8-bit result is zero
   (logic ops, shifts, `IN`, immediates, `INC`/`DEC`); by `CMP` on equality.
-  Not touched by `MOV` register-to-register, `RET`, `REI`, `NOP`, `CLC`,
+  Restored by `REI` from the interrupt snapshot. Not touched by
+  `MOV` register-to-register, `RET`, `NOP`, `CLC`,
   `STC`, `CALL`, branches.
 - **C** — captures, in order of producer: `INC` carry-out (operand was
   0xFF), `DEC` borrow-out (operand was 0x00), `SHL` old bit 7, `SHR` old
-  bit 0, `CMP` magnitude (A < R → 1), `STC` 1, `CLC` 0. C is the loop and
+  bit 0, `CMP` magnitude (A < R → 1), `STC` 1, `CLC` 0.
+  `REI` restores C from the interrupt snapshot. C is the loop and
   serial-shift working bit; there is no chain of arithmetic flags (no
   overflow/negative/auxiliary — the ISA has no signed arithmetic to serve).
 - **IE** — the interrupt mask. **IE = 0 (masked) at reset**, and set to 1
@@ -87,6 +91,7 @@ mask/vectored-capture bookkeeping, see DR-0004).
 | A | 0x00 |
 | Z, C | 0 |
 | IE | 0 (interrupts masked) |
+| Saved Z, C and IRQ synchronizer stages | 0 |
 | R0–R6 | **Indeterminate** (no reset flops — area; software initializes before use) |
 | Return stack | All 8 entries invalid; a pop from an all-invalid stack returns 0x000 (defined, testable) |
 
@@ -111,7 +116,8 @@ hide.
 - **Underflow** (pop when no valid entry): PC ← 0x000. Defined and
   testable, same reasoning.
 - Validity: each entry has a valid bit; entry 0 is valid after the first
-  push, entries never valid at reset.
+  push. Pop invalidates the entry it consumes. An empty pop leaves the
+  stack empty.
 
 ## Evidence
 
@@ -137,10 +143,12 @@ Maps to target-table row 3 (and row 2 jointly with DR-0001).
    between registers.
 2. **Flag semantics test:** every producer/consumer pair from § Flags
    semantics, asserted against the DR-0001 table.
-3. **Stack tests:** depth-8 nesting, deliberate overflow (oldest lost),
-   deliberate underflow (PC ← 0x000), `CALL`/interrupt interleaving.
+3. **Stack tests:** push nine distinct return PCs. Pop the newest eight in
+   reverse order, then assert the ninth pop gives 0x000. Repeat with
+   interrupt entry interleaved with `CALL`.
 4. **Reset test:** post-reset PC/A/flags/IE/stack-validity asserted;
    GPR-indeterminacy enforced by the read-before-write rule in the
    simulator and testbench.
 5. **PC width:** branch to every extreme target (0x000, 0x7FF) in sim and
-   RTL; assembler rejects 12-bit targets.
+   RTL. Place a two-byte CALL at 0x7FF with its operand at 0x000;
+   verify both fetch addresses and return to 0x001. Reject target 0x800.
