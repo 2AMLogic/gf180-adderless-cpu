@@ -38,9 +38,14 @@ Done and evidenced on `main`, all of it on a 1-bit smoke register
   structural-power gates are met and DRC is clean with zero violations; that
   clean record supersedes an earlier one with 1,489 violations
   ([flow/README.md](flow/README.md), [layout/README.md](layout/README.md)).
-- **CI** runs the hermetic parts only: the smoke evidence check, the exit-code
-  contract tests and the pin-consistency check. The live flow lane needs
-  Yosys, OpenROAD and an installed PDK and is run on a host that has them
+- **CI** re-simulates the smoke test on every pull request and every push to
+  `main`. It builds the pinned Icarus Verilog 13.0 and runs both `make smoke`
+  and `make smoke-control`, so the committed testbench and its mutant run
+  live, alongside the hermetic exit-code contract tests for the smoke and
+  flow runners and the pin-consistency check
+  ([ci.yml](.github/workflows/ci.yml)). Only the physical flow is left out:
+  the live `make flow-smoke` lane needs Yosys, OpenROAD and an installed PDK
+  and is run on a host that has them
   ([flow/README.md](flow/README.md#where-it-runs-and-why-not-in-ci)).
 
 Not done on `main`:
@@ -63,9 +68,17 @@ Not done on `main`:
   after two independent reviews, engineering and market, by sessions that
   authored neither the PR nor the design, with each record's `Status:` line
   flipped from `proposed` to `RATIFIED` inside the PR
-  ([CLAUDE.md](CLAUDE.md), ruling on #9). As read on 2026-12-21, PR #6 is at
-  head `1355b15`, awaiting those two reviews at the new head and the
-  operator's sign-off.
+  ([CLAUDE.md](CLAUDE.md), ruling on #9). Both reviews have to be recorded
+  at the PR's current head, and merging also needs the owner's sign-off. The
+  operator's ruling of 2026-12-21 keeps #1 specification-first: the
+  engineering review judges the spec only, meaning feasibility and whether
+  each test can detect a failure, and the CPU implementation evidence that
+  review asked for, F1 to F7, becomes #3's acceptance criteria, collected
+  after the spec is ratified
+  ([ruling](https://github.com/2AMLogic/gf180-adderless-cpu/pull/6#issuecomment-7917133880)).
+  The verdicts, and the head they apply to, change with every push and every
+  review, so this file does not restate them: the live status is on
+  [PR #6](https://github.com/2AMLogic/gf180-adderless-cpu/pull/6).
 
 Nothing else is in progress. Per #1, design work does not land before the spec.
 
@@ -84,6 +97,12 @@ target table. No implementation issue has been filed for any of it yet.
 - **Adder exclusion shown structurally** on the mapped CPU, including the
   program counter and stack logic (#3 F2).
 
+The README's `Design stage` follows its own ladder: one token for what this
+repo has produced and recorded evidence for. Recorded CPU simulation evidence
+is enough for it to move from `spec` to `schematic-sim`. That step does not
+wait for a layout, and `Area (measured, post-layout)` stays `not yet measured`
+through it ([README](README.md#status)).
+
 ## Later
 
 - **CPU implementation flow**: fill in the starter place-and-route request and
@@ -94,9 +113,11 @@ target table. No implementation issue has been filed for any of it yet.
 - **Peripheral bus timing and extracted clock closure** on the routed CPU
   (#3 F3, F5).
 - **Routed CPU area**: a DRC-clean, LVS-matched placement core, measured
-  against the area target (#3 F7). Only then do the README's
-  `Area (measured, post-layout)` and `Design stage` fields move, and only to
-  what has recorded evidence ([README](README.md#status)).
+  against the area target (#3 F7). Only then does the README's
+  `Area (measured, post-layout)` field take a number, and only this repo's
+  own committed measurement. `Design stage` is not tied to that measurement:
+  it moves along the README ladder as the evidence for each rung is recorded
+  ([README](README.md#status)).
 - **The with-adder comparison**: #1 has the spec name the baseline and the
   metric; the measurement itself is later work.
 - **Request the T1 tier award** on #3 once its items are evidenced.
@@ -107,9 +128,12 @@ target table. No implementation issue has been filed for any of it yet.
   every item that grades against a ratified spec, and the tracker stays
   blocked until the tier award itself is requested on it.
 - **All CPU implementation work** waits on PR #6 merging.
-- **PR #6** waits on the independent engineering and market reviews at its
-  current head and on the operator's sign-off. A code-review verdict does not
-  stand in for the engineering review (ruling on #9).
+- **PR #6** merges only with the independent engineering and market reviews
+  recorded at its current head and with the owner's sign-off. A code-review
+  verdict does not stand in for the engineering review (ruling on #9). Which
+  of those it is waiting on at a given moment is on
+  [PR #6](https://github.com/2AMLogic/gf180-adderless-cpu/pull/6), not in
+  this file.
 
 ## Not planned
 
