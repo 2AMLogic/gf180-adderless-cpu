@@ -7,18 +7,18 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-07T05:48:15Z (snapshot; compare against live labels)_
+_Generated: 2026-12-21T19:14:29Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-_None._
+- **#6**: spec: add target table and six decision records, drop README DRAFT *(held: operator decision pending)*
 
 ## Very Important
 
 `loom:very-important` (one counts per workspace); every stage takes these first.
 
-- **#9**: Ratification of PR #6: which sessions are the two independent reviews, and when does the Status flip land? *(held)*
+_None._
 
 ## Important
 
@@ -48,13 +48,13 @@ Issues currently being built (`loom:building`).
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#6**: spec: add target table and six decision records, drop README DRAFT *(held)*
+_None._
 
 ## Approved (Awaiting Merge)
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-_None._
+- **#6**: spec: add target table and six decision records, drop README DRAFT — closes #1 *(held: operator decision pending)*
 
 ## Proposed
 
@@ -64,7 +64,7 @@ Issues carrying `loom:curated`.
 
 ## Proposed (Architect / Hermit)
 
-_None._
+- **#52**: Run CI’s three fast checks through their existing Make targets *(hermit)*
 
 ## Epics
 
@@ -74,15 +74,15 @@ _None._
 
 | Bucket | Count |
 |------|-------|
-| Operator merge-risk holds | 0 |
-| Very important | 1 |
+| Operator merge-risk holds | 1 |
+| Very important | 0 |
 | Important | 0 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 2 |
-| PRs awaiting review | 1 |
-| Approved PRs awaiting merge | 0 |
+| PRs awaiting review | 0 |
+| Approved PRs awaiting merge | 1 |
 | Curated | 1 |
-| Architect / Hermit proposals | 0 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

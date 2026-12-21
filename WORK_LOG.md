@@ -10,6 +10,11 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-21
+
+- **PR #51**: docs: write the roadmap
+- **Issue #9** (closed): Ratification of PR #6: which sessions are the two independent reviews, and when does the Status flip land?
+
 ### 2026-12-17
 
 - **PR #49**: Bump Repo Skills 0.27.8 -> 0.29.20
