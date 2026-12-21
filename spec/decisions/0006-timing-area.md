@@ -109,8 +109,19 @@ maximum and minimum external ROM delays and constrain the select outputs
 for T/8 setup and 1 ns hold relative to the closing edge of cycle 1.
 Check the full round trip and the select hold requirement through the
 closing edge of cycle 2, including the transition to a different port
-on consecutive INs. For peripheral pins use the DR-0003 drive, capture
-and release budgets.
+on consecutive INs.
+
+Constrain all eight OUT strobes and the driven data for T/4 setup and
+1 ns hold at the external write edge. Check earliest deassertion as well
+as latest assertion. For vectored ACK, constrain the routed clock-to-ACK
+pin path to T/8 and include the controller's 5T/8 maximum response from
+that pin back to the CPU data pins. Use T/2 as the earliest controller
+drive and 3T/4 as the latest valid input relative to the ACK launch edge.
+Time the vector input through its capture register at the next rising
+edge, including the 1 ns external hold. Report the ACK output path and
+vector capture path at every claimed clock and view, with uncertainty
+inside the budgets. Exercise these limits and bus release in the DR-0003
+routed tests.
 A memory or peripheral missing these budgets needs a lower validated
 clock or a different interface decision.
 

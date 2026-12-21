@@ -60,10 +60,10 @@ verification method per row.
 | Program address | 11-bit PC, 2 KiB external program ROM | 10 bits (1 KiB) | 12 bits (4 KiB, new addressing decision) |
 | Registers | 7 general registers plus an accumulator (eight 3-bit-addressable register slots); 8-entry return stack | — | 16 registers via a banked extension (future decision record) |
 | Arithmetic | increment, decrement, compare, shift, logic; no add or subtract instruction, and no two-word carry/borrow adder in any CPU logic | compare restricted to equality | — |
-| I/O | 8 output strobes, 8 input selects, one 8-bit data bus | 4 strobes, 4 selects | — |
+| I/O | 8 output strobes, 8 input selects, one shared 8-bit bus. DR-0003 specifies write-enable, select and data timing. | 4 strobes, 4 selects | — |
 | Interrupt | one level, vectored; entry ≤ 8 cycles from qualifying first-stage IRQ sample E0 to first handler fetch (≤ 9 periods from pin assertion under the DR-0004 sampling assumptions) unless a reserved opcode halts the CPU before acceptance or on the would-be acceptance edge; return ≤ 4 cycles | fixed vector, entry ≤ 12 cycles from E0 with the same halt exception | return ≤ 2 cycles |
 | Supply | 5 V on `gf180mcu_fd_sc_mcu7t5v0` | — | analysis-only closure at the library's 3.30 V corners |
-| Clock | ≥ 10 MHz at 5 V | ≥ 6 MHz | ≥ 25 MHz |
+| Clock | ≥ 10 MHz at 5 V, with external ROM and interconnect delay ≤ half a clock period from valid address to valid data (50 ns at 10 MHz) | ≥ 6 MHz | ≥ 25 MHz |
 | Tooling | assembler and cycle-accurate simulator in this repo, agreeing with the RTL on every test program | instruction-accurate agreement | — |
 | AREA | ≤ 0.05 mm² CPU placement core, excluding program ROM and pads | ≤ 0.08 mm² | ≤ 0.03 mm² |
 | With-adder comparison | named baseline, common flow and defined deltas | — | make and record the measurement |

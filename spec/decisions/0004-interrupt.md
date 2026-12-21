@@ -33,10 +33,12 @@ pending IRQ cannot resume a halted CPU (DR-0001); reset is required.
 
 ### Entry (target ≤ 8 cycles from E0 to first handler fetch)
 
+T is the CPU clock period.
+
 | Interval | Action at its closing rising edge |
 |---|---|
 | Synchronize and finish instruction | At the first eligible boundary, retire the current instruction, save its resulting Z/C in two dedicated bits, clear IE and start the ACK cycle. In WAI use the PC following WAI. |
-| ACK (one cycle) | The controller drives the vector on the shared bus under the DR-0003 setup/hold contract. On the **edge ending ACK**, capture the vector and push the next unexecuted PC. |
+| ACK (one cycle) | Assert the ACK pin by T/8 after the opening edge. The controller responds to that pin within 5T/8 under the DR-0003 bus contract. On the **edge ending ACK**, capture the vector and push the next unexecuted PC. |
 | Redirect (one cycle) | Load PC from `{3'b111, captured_vector}`. The first handler fetch starts immediately after this edge at 0x700–0x7FF; the live bus is no longer used. |
 
 Measure entry for an enabled, running or waiting CPU, with the controller
@@ -80,12 +82,20 @@ saved Z/C and IE committed at the closing edge of cycle 3 (DR-0001).
 Measure from the start of the REI fetch to the start of the resumed fetch
 (or immediate interrupt entry for a still-asserted request). The resumed
 opcode costs its own cycles. A plain RET takes two cycles and pops the
-return PC and redirects together at the closing edge of cycle 2. In a
-handler it leaves IE clear and leaves the handler's flags in place.
-Firmware preserves
-any live A or GPR values it uses. A single saved flag pair suffices because
-hardware masks nested entry. A future two-cycle REI would have to combine
-pop and restore; it has no bearing on the target.
+return PC and redirects together at the closing edge of cycle 2. RET
+leaves IE and the current flags unchanged. Firmware preserves any live
+A or GPR values it uses.
+
+There is one saved Z/C pair. Every subroutine called by a handler must
+return with RET to keep the interrupted context intact. The handler uses
+REI when the interrupted PC is on top of the stack and it is ready
+to restore flags and unmask. The stack holds untagged PCs. An early REI
+in a helper pops the helper's return PC, restores the saved pair and sets
+IE even though the foreground return PC is still on the stack. Any IRQ
+accepted from that boundary onward replaces the saved pair with the
+then-current flags. The outer REI will restore that replacement pair.
+
+A future two-cycle REI would have to combine pop and restore.
 
 ## Options considered
 
@@ -142,9 +152,12 @@ Maps to target-table row 6.
    and until reset. Apply the halt exception only for the specified fault
    before acceptance. Require the legal counterpart to meet both deadlines
    under the stated sampling assumptions.
-3. Sweep all 256 vectors. Release the data driver just after the required
+3. Sweep all 256 vectors with the ACK-pin-driven controller and timing
+   checks in DR-0003. Release the data driver just after the required
    hold time at the edge ending ACK. Check the captured page-7 address,
    pushed PC and exclusive bus ownership.
 4. Exercise a pulse fully withdrawn while masked, a level spanning REI,
    a request held through a second service, enabled and masked WAI, and a
-   handler returning with RET. Check service count and return PCs.
+   handler returning with RET. Check service count and return PCs. Run
+   DR-0005's paired helper-return programs to check the foreground flags
+   and branch direction across a second request.

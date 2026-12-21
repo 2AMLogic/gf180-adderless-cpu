@@ -55,9 +55,10 @@ physical area accounting is in DR-0006.
   smaller option for nested calls. Interrupt entry consumes one return slot.
   16 entries doubles stack area for a depth most control programs never
   touch. 8 covers interrupt + 7 nesting levels.
-- **Separate interrupt stack vs shared (chosen: shared):** one stack
-  lets the interrupt reuse the call stack; the interrupt model (DR-0004) is
-  one level, so interleaving depth is bounded.
+- **Separate interrupt stack vs shared (chosen: shared):** interrupt and
+  subroutine returns share eight untagged PC entries. The single saved
+  flag pair supports one interrupted context under DR-0004's RET/REI
+  firmware rule.
 - **PC width 11 (chosen):** 2 KB is the draft value and matches the class
   structure: branch targets are 11-bit absolutes `{aaa, byte1}` (DR-0001).
   A 10-bit fallback would use the top 256-byte page (page 3); branch and
@@ -80,9 +81,8 @@ physical area accounting is in DR-0006.
   serial-shift working bit; there is no chain of arithmetic flags (no
   overflow/negative/auxiliary — the ISA has no signed arithmetic to serve).
 - **IE** — the interrupt mask. **IE = 0 (masked) at reset**, and set to 1
-  only by `REI` (DR-0004). There is no `EI`/`DI` instruction: the
-  ISA keeps interrupt control to entry/return hardware, and control code
-  gets its critical sections from the automatic mask-at-entry behavior.
+  only by `REI` (DR-0004). Entry clears IE. A handler and its helpers
+  remain masked until the first REI, whichever return PC it pops.
 
 ## Reset state
 

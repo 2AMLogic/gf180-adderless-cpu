@@ -158,6 +158,35 @@ Maps to target-table row 9.
    IE remains 0 throughout the three REI cycles and becomes 1 at the
    closing edge of cycle 3. Saved Z/C are restored on that same edge.
 
+   **Handler helper returning with RET or early REI.** Boot each image
+   from reset with IRQ low. Assemble the same program for both runs,
+   changing only the helper's return opcode. Fill unused ROM with NOP.
+
+   | Address | Instructions |
+   |---|---|
+   | 0x000 | `CALL 0x010`, `NOP`, `STC`, `JC 0x020` |
+   | 0x010 | `REI` (bootstrap) |
+   | 0x710 | `CALL 0x730`, `CLC`, `REI` (outer handler) |
+   | 0x720 | `REI` (second handler) |
+   | 0x730 | `RET` in the first image, `REI` in the second |
+
+   Set the first request's qualifying sample E0 at bootstrap REI
+   retirement. STC retires at E2 with C=1. Entry saves that carry and
+   ACK pushes the foreground JC address (0x004). Supply vector 0x10.
+   For the second request set E0 at the closing edge of the helper's
+   cycle 2 in both images. Hold each IRQ until its ACK pin rises, then
+   withdraw it. For each ACK the controller drives the vector under
+   DR-0003's pin timing, using 0x20 on the second ACK.
+
+   | Helper | Second IRQ acceptance | Second ACK pushes | Foreground JC at 0x004 |
+   |---|---|---|---|
+   | RET | Helper returns to CLC at 0x712 with IE=0. The level waits until outer REI restores C=1 and sets IE. Entry saves C=1. | 0x004 | Second REI restores C=1. JC takes 3 cycles and fetches 0x020. |
+   | Early REI | Helper returns to 0x712 with IE=1. At E2 CLC retires with C=0. Entry overwrites saved C while the foreground PC is still stacked. | 0x713 | Second REI resumes the outer REI at 0x713. Outer REI reaches JC with C=0. JC takes 2 cycles and fetches 0x006. |
+
+   Check both traces at every edge, including the return entries, saved
+   flags, IE, ACK and fetch address. Both runs must service exactly two
+   requests and reach JC with an empty stack.
+
    For consecutive OUT and IN, boot with `C0 A5 D3 DD E3` at 0x000
    (LDA A,#0xA5, OUT #3, IN #5, NOP), IRQ low, unused ROM filled with
    NOP. Drive 0x00 from port 5 in IN cycle 2 under the DR-0003 contract.
@@ -205,7 +234,8 @@ Maps to target-table row 9.
    exception to the DR-0004 entry deadlines.
 
    Repeat at the same IRQ phase with the byte at 0x003 replaced by E3
-   (NOP) and vector 0x42 supplied during ACK. At E2 the NOP retires, PC
+   (NOP) and vector 0x42 supplied in response to the ACK pin under
+   DR-0003. At E2 the NOP retires, PC
    advances to 0x004, IE clears and ACK starts. At E3 ACK ends, the CPU
    captures 0x42 and pushes 0x004. At E4 PC becomes 0x742 and the first
    handler fetch starts. Require four elapsed periods from E0 to fetch
@@ -220,3 +250,7 @@ Maps to target-table row 9.
 3. **Stage extension:** the same suites re-run against post-synthesis and
    post-layout netlists; agreement must hold at every stage before any
    result is recorded in `measurements/`.
+4. For a representative I/O control loop, publish occupied ROM bytes,
+   peak live data registers (including A), and maximum return-stack
+   occupancy including interrupt service. Report cycles per iteration
+   and elapsed time at the stated clock.

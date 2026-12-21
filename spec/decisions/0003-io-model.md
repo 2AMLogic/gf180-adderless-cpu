@@ -53,10 +53,17 @@ boundary (DR-0001, DR-0004).
 | 1 | 0 | turnaround | opcode byte fetched |
 | 2 | **1** | **A** | external world samples `data` on the rising edge ending cycle 2 |
 
-Rules: exactly one strobe bit is high, for exactly one cycle, always cycle 2
-of the instruction. Two `OUT`s to the same port back-to-back are two
-distinguishable pulses. Sample the value of A from the start of cycle 2
-during the data-valid window below.
+Let T be the configured clock period. The addressed strobe is a one-cycle
+pulse in cycle 2 (nominally 100 ns at 10 MHz or 40 ns at 25 MHz). The
+peripheral samples its write enable and data together at the rising edge
+ending cycle 2. At the core pins, the entire `strobe[7:0]` vector must
+be stable from T/4 before
+that edge through 1 ns after it. Only the addressed bit is high. The
+bus holds the value of A sampled at the start of cycle 2 throughout
+the write aperture.
+At every other rising edge the strobes must be zero over the same
+aperture. Two consecutive OUTs to the same port therefore produce two
+writes with an inactive sampling edge between them.
 
 ### `IN #p` — 2 cycles
 
@@ -65,7 +72,7 @@ during the data-valid window below.
 | 1 | **1** after decode | turnaround | opcode fetched; peripheral samples select at the closing edge |
 | 2 | 1 | **driven by external world** | CPU samples `data` on the rising edge ending cycle 2 |
 
-Let T be the configured clock period. At the CPU core pins the entire
+At the CPU core pins the entire
 `select[7:0]` vector must be stable and one-hot for the addressed port
 from T/8 before the rising edge ending cycle 1 through 1 ns after the edge
 ending cycle 2. This gives the peripheral T/8 setup (12.5 ns at 10 MHz,
@@ -94,11 +101,23 @@ transfer cycle. At the core boundary the sender must provide stable data
 from T/4 before this edge through
 1 ns after it. A departing driver releases within 5 ns after the edge.
 An incoming driver may begin driving at the falling edge of its assigned
-cycle (the interface uses a 50% duty clock). These are proposed
-interface budgets; the integrator must include routing and pad delays when
-connecting a peripheral. The one-cycle output strobe has a nominal width
-of 100 ns at 10 MHz and 40 ns at the 25 MHz stretch. Check both assertion
-and deassertion with the actual clock and delays.
+cycle (the interface uses a 50% duty clock). The integrator must include
+routing and pad delays in these interface budgets.
+
+For a vectored interrupt, time the round trip at the CPU pins. The rising
+clock edge that starts the ACK cycle is time zero. The CPU must raise
+`ack` once between that edge and T/8 and keep it high through capture.
+From the observed rising `ack` pin the controller has
+at most 5T/8 to present a stable vector at `data[7:0]`, including
+interconnect and output-enable delay. It may prepare the vector as soon
+as it sees ACK, but must keep its driver off until at least T/2. Even at
+both maximum delays the byte is valid by 3T/4, leaving T/4 for setup at
+the capture edge T. The 1 ns data hold and 5 ns release limits apply.
+
+| Clock | Latest ACK assertion | Maximum ACK-pin to valid vector | Earliest drive | Latest valid vector | Capture |
+|---|---|---|---|---|---|
+| 10 MHz | 12.5 ns | 62.5 ns | 50 ns | 75 ns | 100 ns |
+| 25 MHz | 5 ns | 25 ns | 20 ns | 30 ns | 40 ns |
 
 ## Options considered
 
@@ -123,9 +142,10 @@ and deassertion with the actual clock and delays.
 
 Maps to target-table row 5.
 
-1. **cocotb strobe test:** run `OUT #p` for all 8 ports; assert `strobe[p]`
-   high exactly in cycle 2, exactly one bit high, `data` == A during the
-   capture edge, then CPU drive released by the deadline.
+1. **cocotb strobe test:** run `OUT #p` for all eight ports, including
+   consecutive writes. Monitor the full strobe vector and A's bus value
+   throughout each write aperture. Have each receiver count its writes
+   and record the sampled bytes. Check inactive edges and CPU release.
 2. **cocotb select test:** run `IN #p` for all 8 ports. Check the
    full select vector throughout the declared setup/hold window, including
    both closing edges. Have the peripheral sample select at the cycle-1
@@ -136,18 +156,19 @@ Maps to target-table row 5.
    Assert one-hot-or-zero selects and strobes and exactly the required
    driver throughout the sampling aperture, with no overlapping enables.
 4. **Routed timing check:** run the same tests with external drivers at the
-   declared setup/hold and turnaround limits at the fastest claimed clock.
+   declared setup/hold and turnaround limits at each claimed clock.
    Include every ordered pair of adjacent IN ports, using distinct bytes
    for the two transfers. Check the old select's hold, the new select's
    setup/hold and both captures with the DR-0006 ROM delay bounds.
 
    Use timing-capable cell models with extracted cell and interconnect
    delays annotated from SDF (Standard Delay Format). Verify annotation
-   coverage on the select and output-enable paths. At each DR-0006 sign-off
-   view, compare the latest release of the old select or driver with the
-   earliest assertion of the next. Use the applicable min/max path delays
-   and measure both times from the same clock edge. Require release at or
-   before assertion for every handoff. Include the CPU output enable and
+   coverage on the strobe, select, ACK, data and output-enable paths.
+   At each DR-0006 sign-off view, compare the latest release of the old
+   select or driver with the earliest assertion of the next. Use the
+   applicable min/max path delays and measure both times from the same
+   clock edge. Require release at or before assertion for every handoff.
+   Include the CPU output enable and
    the external enable and release delays for each port and the ACK controller.
 
    Monitor every transition at the select pins and at the effective driver
@@ -157,5 +178,18 @@ Maps to target-table row 5.
    overlap between selects, then between equal-data drivers, wholly between
    sampling edges. Each must fail its respective monitor. Archive the delay
    view, annotation report and timestamped transitions with the result.
-5. **Simulator agreement:** the cycle-accurate simulator models the same
-   windows; per DR-0005 it must agree with RTL on every test program.
+
+   Trigger the reference controller on the rising `ack` **pin**. Exercise
+   earliest legal drive and worst-case response by driving at the falling
+   edge and by settling the vector 5T/8 after observed ACK, respectively.
+   Timestamp the launch edge, ACK pin, enables, settled byte and capture.
+   Check the CPU deadline, pin-to-pin response, data aperture and captured
+   byte independently. Delay ACK 1 ns past T/8 with a fast controller.
+   With an early ACK, exceed the 5T/8 response limit by 1 ns while still
+   meeting data setup. With ACK at its deadline, settle the byte 1 ns
+   past 3T/4. Each case must fail its timing check. Shorten the OUT strobe
+   setup or hold by 0.5 ns with correct data at capture and require the
+   write-enable check to fail.
+5. **Simulator agreement:** compare the selected port, bus owner, sampled
+   data and ACK cycle with RTL per DR-0005. Use the routed pin waveforms
+   in step 4 to establish physical setup, hold and propagation delays.
