@@ -61,13 +61,16 @@ comparator from a subtractor with discarded result bits.
 
 ## Registers named by the ISA
 
-`A` (accumulator) and `R0`–`R6` (general registers). In every encoding, the
-3-bit register field value `000` designates **A**, so `MOV r,A` and
-`MOV A,r` cover register↔accumulator moves with no separate opcode. The
-field has exactly eight values: one names A, seven name general registers —
-A + R0–R6 is every name the encoding can address, and the spec deliberately
-names no more. See DR-0002 for the full state model and for why the target
-is 8 register slots (one of them A) rather than the draft's 16.
+Every 3-bit field that names a register uses this mapping, including both
+operands of register-to-register `MOV`.
+
+| Field | `000` | `001` | `010` | `011` | `100` | `101` | `110` | `111` |
+|---|---|---|---|---|---|---|---|---|
+| Register | `A` | `R0` | `R1` | `R2` | `R3` | `R4` | `R5` | `R6` |
+
+`MOV r,A` and `MOV A,r` cover register↔accumulator moves with no separate
+opcode. See DR-0002 for the full state model and the rationale for eight
+register slots.
 
 Encoding consequence, stated so it cannot be "fixed" casually: **every
 register field in this ISA is 3 bits.** A 16-register file does not fit the
@@ -115,7 +118,7 @@ to a defined one — that takes a new decision record.
 ### Class `00` — MOV (register to register)
 
 ```
-00 rrr sss   MOV R(rrr), R(sss)     ; field 000 means A; covers A + R0–R6
+00 rrr sss   MOV dst,src   ; rrr selects dst, sss selects src
 ```
 
 64 encodings, all defined. `MOV X,X` is legal and defined as a no-op (it
@@ -208,7 +211,7 @@ what replaces it:
 |---|---|
 | ADD / ADC | `INC` in a loop; counting is event-driven, not arithmetic |
 | SUB / SBC / negative operands | `DEC` in a loop; `CMP` for threshold tests |
-| Bit-addressable memory | `AND`/`OR`/`XOR` with immediate masks on A and registers |
+| Bit-addressable memory | Load the mask with `MOV r,#imm8`, then apply it to A with `AND A,r`, `OR A,r` or `XOR A,r`. |
 | Multi-level, prioritized interrupts | one level (DR-0004) |
 | Multiply / divide | out of scope by charter: this is a control processor |
 | Data memory (load/store) | registers hold all working state; I/O through ports |
@@ -238,6 +241,16 @@ Maps to target-table rows 1, 2, 4.
    exactly the semantics and cycle counts of this record; a table-driven
    conformance suite exercises every defined opcode, every boundary value
    (0x00, 0xFF wraps, shift bit capture, flag outcomes).
+   For each mask case, start with `A=0xA5`, then execute `MOV R0,#0x0F`
+   (bytes `0xC2 0x0F`) followed by one of the operations below. Check the
+   assembler bytes and the final A and Z in both the simulator and RTL.
+
+   | Operation | Opcode byte | Final A | Final Z |
+   |---|---|---|---|
+   | `AND A,R0` | `0x51` | `0x05` | `0` |
+   | `OR A,R0` | `0x59` | `0xAF` | `0` |
+   | `XOR A,R0` | `0x61` | `0xAA` | `0` |
+
 3. **Structural check:** forbid word add/subtract or ALU cells in the
    elaborated CPU before technology mapping. After mapping, flatten the
    CPU, expand library cell functions, and inventory all combinational cones
