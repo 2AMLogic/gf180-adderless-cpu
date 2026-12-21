@@ -35,8 +35,10 @@ The three gates, and where each is read:
 
 The CPU starter [`request-par.json`](request-par.json) selects the
 7-track `gf180mcu_fd_sc_mcu7t5v0` library, the `tt_025C_5v00` corner and
-the `GF018hv5v_mcu_sc7` site. Its `power` block carries the default PDN
-strap geometry. Fill in the `<!-- FILL: ... -->` markers for the netlist,
+the `GF018hv5v_mcu_sc7` site. Its `power` block uses the 7-track PDN
+strap geometry. The Metal1 followpins rail is 0.60 µm wide on the
+3.92 µm row pitch, matching the library's LEF abutment rails and site
+height. Fill in the `<!-- FILL: ... -->` markers for the netlist,
 top-level module, floorplan, IO layers and clock port once synthesis is
 wired up. The starter retains the `ongrid`, `split_cuts` and default
 100 µm tap pitch settings implicated in the smoke DRC failure below.
@@ -62,9 +64,11 @@ Those stay spec decisions (#6).
 | `lvs` | `request-lvs-smoke.json` | `klt lvs`, `reference.form: "gate-level-verilog"`, `options.power_connectivity` | `evidence/lvs.json` | gate 2: `status` and `power_connectivity.status` both `"match"` |
 | `erc` | `request-erc-smoke.json` | `klt erc` supply read | `evidence/erc.json` | gate 3: one island per supply, zero `missing_tie`, tie check run |
 
-`request-par-smoke.json` uses the starter's strap geometry with the
-9-track `gf180mcu_fd_sc_mcu9t5v0` library, `tt_025C_1v80` corner and
-`GF018hv5v_green_sc9` site. At `bc49d80`, the smoke request used `ongrid`
+`request-par-smoke.json` uses the 9-track
+`gf180mcu_fd_sc_mcu9t5v0` library, `tt_025C_1v80` corner and
+`GF018hv5v_green_sc9` site. Its Metal1 followpins rail is 0.90 µm wide
+on the 5.04 µm row pitch, with the same Metal4 and Metal5 strap geometry
+as the CPU starter. At `bc49d80`, the smoke request used `ongrid`
 and `split_cuts` for Metal1-to-Metal4 and the default 100 µm tap pitch.
 That run's `evidence/drc.json` recorded 1,489 violations across nine rules.
 The clean smoke rerun kept the five-column limit, dropped `ongrid` and

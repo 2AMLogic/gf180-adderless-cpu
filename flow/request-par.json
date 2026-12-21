@@ -19,7 +19,7 @@
     "power_net": "VDD",
     "ground_net": "VSS",
     "straps": [
-      { "layer": "Metal1", "width_um": 0.9, "pitch_um": 5.04, "offset_um": 0, "followpins": true },
+      { "layer": "Metal1", "width_um": 0.6, "pitch_um": 3.92, "offset_um": 0, "followpins": true },
       { "layer": "Metal4", "width_um": 4.48, "pitch_um": 44.8, "offset_um": 22.4, "spacing_um": 0.56 },
       { "layer": "Metal5", "width_um": 4.48, "pitch_um": 89.6, "offset_um": 44.8 }
     ],
