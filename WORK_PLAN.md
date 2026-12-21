@@ -12,7 +12,7 @@ _Generated: 2026-12-21T21:14:33Z (snapshot; compare against live labels)_
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-- **#6**: spec: add target table and six decision records, drop README DRAFT *(held: blocked by #9)*
+- **#6**: spec: add target table and six decision records, drop README DRAFT *(held: owner sign-off required to ratify the spec)*
 
 ## Very Important
 
@@ -54,7 +54,7 @@ _None._
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-- **#6**: spec: add target table and six decision records, drop README DRAFT — closes #1 *(held: blocked by #9)*
+- **#6**: spec: add target table and six decision records, drop README DRAFT — closes #1 *(held: owner sign-off required to ratify the spec)*
 
 ## Proposed
 
