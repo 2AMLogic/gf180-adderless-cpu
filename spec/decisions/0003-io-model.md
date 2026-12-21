@@ -164,20 +164,31 @@ Maps to target-table row 5.
    Use timing-capable cell models with extracted cell and interconnect
    delays annotated from SDF (Standard Delay Format). Verify annotation
    coverage on the strobe, select, ACK, data and output-enable paths.
-   At each DR-0006 sign-off view, compare the latest release of the old
-   select or driver with the earliest assertion of the next. Use the
-   applicable min/max path delays and measure both times from the same
-   clock edge. Require release at or before assertion for every handoff.
-   Include the CPU output enable and
-   the external enable and release delays for each port and the ACK controller.
+   At each DR-0006 sign-off view, use the applicable min/max path delays
+   and measure release and assertion from the same clock edge. When the
+   port changes, require the latest old-select release at or before the
+   earliest new-select assertion. All selects may be low between ports.
+   For every data-driver handoff, require the latest release at or before
+   the earliest next drive. Include the CPU output enable and the external
+   enable and release delays for each port and the ACK controller.
+
+   For each same-port pair, require the addressed select pin to stay high
+   from the start of the first read's select setup window through the end
+   of the second capture's 1 ns hold. Reject any falling edge in that
+   interval. The peripheral must still release its data driver within
+   5 ns of the first capture and keep it off until at least the falling
+   edge of the second read's data cycle. As a negative control at 10 MHz,
+   drop only the addressed select from +20 ns to +21 ns relative to the
+   first capture. Keep both captured bytes correct and require the
+   select continuity check to fail.
 
    Monitor every transition at the select pins and at the effective driver
    enables throughout each handoff, including between clock edges. Fail if
    two selects or two drivers are active at once, even for equal bus data.
-   Allow all zero during turnaround. As negative controls, inject a 1 ns
-   overlap between selects, then between equal-data drivers, wholly between
-   sampling edges. Each must fail its respective monitor. Archive the delay
-   view, annotation report and timestamped transitions with the result.
+   As negative controls, inject a 1 ns overlap between selects, then between
+   equal-data drivers, wholly between sampling edges. Each must fail its
+   respective monitor. Archive the delay view, annotation report and
+   timestamped transitions with the result.
 
    Trigger the reference controller on the rising `ack` **pin**. Exercise
    earliest legal drive and worst-case response by driving at the falling
