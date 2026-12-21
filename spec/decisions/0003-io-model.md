@@ -126,11 +126,27 @@ Maps to target-table row 5.
    data, INs to different ports, repeated OUTs and OUT/IN/ACK transitions.
    Assert one-hot-or-zero selects and strobes and exactly the required
    driver throughout the sampling aperture, with no overlapping enables.
-4. **Gate-level repeat:** run the same tests with external drivers at the
+4. **Routed timing check:** run the same tests with external drivers at the
    declared setup/hold and turnaround limits at the fastest claimed clock.
-   For consecutive INs that change port, use distinct data for the two
-   ports and the maximum/minimum ROM delays from DR-0006. Check the old
-   selection's hold window, the new selection's setup/hold window and
-   both captured bytes.
+   Include every ordered pair of adjacent IN ports, using distinct bytes
+   for the two transfers. Check the old select's hold, the new select's
+   setup/hold and both captures with the DR-0006 ROM delay bounds.
+
+   Use timing-capable cell models with extracted cell and interconnect
+   delays annotated from SDF (Standard Delay Format). Verify annotation
+   coverage on the select and output-enable paths. At each DR-0006 sign-off
+   view, compare the latest release of the old select or driver with the
+   earliest assertion of the next. Use the applicable min/max path delays
+   and measure both times from the same clock edge. Require release at or
+   before assertion for every handoff. Include the CPU output enable and
+   the external enable and release delays for each port and the ACK controller.
+
+   Monitor every transition at the select pins and at the effective driver
+   enables throughout each handoff, including between clock edges. Fail if
+   two selects or two drivers are active at once, even for equal bus data.
+   Allow all zero during turnaround. As negative controls, inject a 1 ns
+   overlap between selects, then between equal-data drivers, wholly between
+   sampling edges. Each must fail its respective monitor. Archive the delay
+   view, annotation report and timestamped transitions with the result.
 5. **Simulator agreement:** the cycle-accurate simulator models the same
    windows; per DR-0005 it must agree with RTL on every test program.

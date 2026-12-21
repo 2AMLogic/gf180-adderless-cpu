@@ -65,9 +65,9 @@ This repo carries, and only this repo maintains:
   exists (it is original), and none may be adopted without a decision
   record.
 - Post-synthesis and post-layout simulation re-run the same cocotb suites
-  against the gate-level netlist (Icarus with the library's functional
-  Verilog) — the agreement rule extends to the netlist, so DRC/LVS-clean
-  layout is not the only gate: behavior is re-proven at every stage.
+  with Icarus and the library's functional Verilog. The separate
+  DR-0003 overlap check uses routed cell and interconnect delays to test
+  select and bus ownership between clock edges.
 
 ## Options considered
 
@@ -105,13 +105,22 @@ Maps to target-table row 9.
    two-byte fetch across wrap, interrupt between CMP and branch, WAI,
    reserved-opcode halt and back-to-back port transfers.
 
-   Use the following literal trace cases for control-flow conformance.
-   Start with Z=1, IE=0, no IRQ and an empty return stack for each case.
-   Assemble `JZ 0x345` at 0x010 (bytes 0x8B 0x45) and, separately,
-   `CALL 0x345` at 0x7FF (bytes 0xF3 0x45, the operand at 0x000).
-   Place NOP (0xE3) at 0x345 in both programs.
-   PC and `prog_addr` coincide once settled in each listed cycle.
-   The stack column gives valid entries at the start of that cycle.
+   Boot each control-flow case from reset at 0x000 with IRQ low. Assemble
+   a separate 2 KiB ROM for each column (bytes in hex, in address order).
+   Fill unused addresses with NOP (0xE3).
+
+   | Start address | Taken JZ image | Wrapping CALL image |
+   |---|---|---|
+   | 0x000 | `C0 00 80 10` (LDA A,#0 then JMP 0x010) | `E3 C0 00 87 FF` (NOP, LDA A,#0, JMP 0x7FF) |
+   | 0x010 | `8B 45` (JZ 0x345) | — |
+   | 0x345 | `E3` (NOP) | — |
+   | 0x3E3 | — | `E0` (RET) |
+   | 0x7FF | — | `F3` (CALL 0x3E3, operand wraps to 0x000) |
+
+   In the CALL image the byte 0xE3 at 0x000 serves as both the reset NOP
+   and the target's low byte. Both setup sequences establish Z=1 with IE=0
+   and an empty stack. PC and `prog_addr` coincide once settled in each
+   listed cycle. The stack column gives valid entries at the cycle's start.
 
    | Instruction | Cycle | PC and ROM address | Byte consumed at closing edge | Valid stack entries |
    |---|---|---|---|---|
@@ -120,13 +129,15 @@ Maps to target-table row 9.
    | JZ | 3 | 0x012 | none | empty |
    | JZ | next fetch | 0x345 | 0xE3 | empty |
    | CALL | 1 | 0x7FF | 0xF3 | empty |
-   | CALL | 2 | 0x000 | 0x45 | empty |
+   | CALL | 2 | 0x000 | 0xE3 | empty |
    | CALL | 3 | 0x001 | none | empty |
-   | CALL | next fetch | 0x345 | 0xE3 | entry 0 = 0x001 |
+   | CALL | next fetch | 0x3E3 | 0xE0 | entry 0 = 0x001 |
 
-   Check both traces exactly, then repeat for each conditional branch
-   with its taken and not-taken flag values, JMP and CALL with valid
-   stack entries already present. A redirect, byte consumption or stack
+   After the two-cycle RET, check that the resumed fetch is the LDA opcode
+   (0xC0) at 0x001 and the stack is empty. Check both traces exactly,
+   then repeat for each conditional branch with its taken and not-taken
+   flag values, JMP and CALL with valid stack entries already present.
+   A redirect, byte consumption or stack
    push one cycle early must fail agreement.
 2. **Assembler negative tests** (shared with DR-0001's verification):
    reserved encodings and `ADD`/`SUB` rejected; listings carry cycle
