@@ -312,6 +312,39 @@ class FlowExitCodeTests(unittest.TestCase):
         self.assertIn("`klt nosuchcommand` is missing", p.stdout)
         self.assertEqual(self.calls(), [], "a step ran despite the pin failure")
 
+    def test_unusable_pin_blocks_before_any_step(self):
+        """The pin's shape rules are layout/toolchain_pin.py's, shared with
+        tools/check_pins.py (issue #56): an unusable pin is BLOCKED before
+        any step runs, whatever is wrong with it."""
+        pin_path = self.tmp / "layout" / "toolchain.json"
+        pin = json.loads(pin_path.read_text(encoding="utf-8"))
+        without_floor = {k: v for k, v in pin.items()
+                         if k != "klayout_package_min"}
+        cases = [
+            ("empty_command_list",
+             json.dumps(dict(pin, klt_required_commands=[])),
+             "klt_required_commands must be a non-empty list"),
+            ("fill_marker", json.dumps(dict(pin, klt_install="FILL")),
+             "klt_install still carries a FILL marker"),
+            ("missing_field", json.dumps(without_floor),
+             "klayout_package_min is missing or not a string"),
+            ("invalid_json", "{", "cannot read layout/toolchain.json"),
+            ("non_object_json", "[]", "is not a JSON object"),
+            ("missing_file", None, "cannot read layout/toolchain.json"),
+        ]
+        for label, text, expected in cases:
+            with self.subTest(label):
+                if text is None:
+                    pin_path.unlink()
+                else:
+                    pin_path.write_text(text, encoding="utf-8")
+                p = self.run_flow("clean", "--write")
+                self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+                self.assertIn("BLOCKED: toolchain pin", p.stdout)
+                self.assertIn(expected, p.stdout)
+                self.assertEqual(self.calls(), [],
+                                 "a step ran despite the pin failure")
+
     def test_missing_host_engine_is_blocked(self):
         p = self.run_flow("clean", "--write", engines=False)
         self.assertEqual(p.returncode, 2, p.stdout + p.stderr)

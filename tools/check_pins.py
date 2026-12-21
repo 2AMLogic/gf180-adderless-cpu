@@ -23,7 +23,11 @@ provenance.klt_version (a bare version there); its records carry no cocotb.
 layout/toolchain.json is the pin's layout-side statement, so it is checked
 too: no FILL marker left, klt_install naming the FV_PINS version, and
 klt_last_verified_commit equal to the commit every flow record's
-provenance.klt_git_commit names.
+provenance.klt_git_commit names.  The pin's shape rules (the required
+fields, the FILL rejection, the non-empty command list) and its JSON
+reader are layout/toolchain_pin.py's, the one check flow/flow_smoke.py
+runs before any step; this module reports that check's findings next to
+its own two comparisons instead of re-deriving them.
 
 Adapted from 2AMLogic/gf180-dx7 @
 69f0464147172f3d4a5506fc2a0c555008d3f36e (tools/check_fv_pins.py).
@@ -32,6 +36,7 @@ Exit codes: 0 pass, 1 check failure, 2 could-not-run.  Stdlib only.
 """
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -45,8 +50,7 @@ EVIDENCE_DIRS = {
     os.path.join("flow", "evidence"): ("klayout-tools",),
 }
 TOOLCHAIN_FILE = os.path.join("layout", "toolchain.json")
-TOOLCHAIN_FILLED = ("klt_install", "klt_last_verified_commit",
-                    "klayout_package_min")
+PIN_MODULE = os.path.join("layout", "toolchain_pin.py")
 
 # FV_PINS pin -> the report field that must name the same version. A pin
 # outside this table is a checker gap (could-not-run, never a silent
@@ -193,31 +197,32 @@ def check_report(label, report, pins, rules):
     return reasons
 
 
+def load_pin_module():
+    """-> layout/toolchain_pin.py, the one shared check of the pin's
+    shape, loaded by path: the fast lane runs before any venv exists, so
+    it cannot rely on an importable package."""
+    spec = importlib.util.spec_from_file_location(
+        "toolchain_pin", os.path.join(REPO_ROOT, PIN_MODULE))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def check_toolchain(repo_root, pins, flow_reports):
-    """-> [reasons] for layout/toolchain.json against FV_PINS and the
-    flow evidence's recorded klt commit."""
-    path = os.path.join(repo_root, TOOLCHAIN_FILE)
+    """-> [reasons] for layout/toolchain.json: the shared check's findings
+    on the pin's shape, then klt_install against FV_PINS and
+    klt_last_verified_commit against the flow evidence's recorded klt
+    commit.  A pin the shared check cannot read at all is CouldNotRun."""
     try:
-        with open(path, "r", encoding="utf-8") as fh:
-            pin = json.load(fh)
-    except (OSError, json.JSONDecodeError) as exc:
-        raise CouldNotRun(f"cannot read {TOOLCHAIN_FILE}: {exc}")
-    if not isinstance(pin, dict):
-        raise CouldNotRun(f"{TOOLCHAIN_FILE} is not a JSON object")
-    reasons = []
-    for field in TOOLCHAIN_FILLED:
-        value = pin.get(field)
-        if not isinstance(value, str) or not value.strip():
-            reasons.append(f"{TOOLCHAIN_FILE}: {field} is missing or not "
-                           "a string")
-        elif "FILL" in value:
-            reasons.append(f"{TOOLCHAIN_FILE}: {field} still carries a "
-                           "FILL marker")
-    commands = pin.get("klt_required_commands")
-    if (not isinstance(commands, list) or not commands
-            or not all(isinstance(c, str) and c for c in commands)):
-        reasons.append(f"{TOOLCHAIN_FILE}: klt_required_commands must be a "
-                       "non-empty list of command names")
+        pin_mod = load_pin_module()
+    except (OSError, ImportError, SyntaxError) as exc:
+        raise CouldNotRun(f"cannot load {PIN_MODULE}: {exc}") from exc
+    try:
+        pin = pin_mod.read_pin(repo_root)
+    except pin_mod.PinError as exc:
+        raise CouldNotRun(str(exc)) from exc
+    reasons = [f"{TOOLCHAIN_FILE}: {problem}"
+               for problem in pin_mod.pin_problems(pin)]
     pinned = pins.get("klayout-tools")
     if pinned is not None:
         expected = f"klayout-tools=={pinned}"
