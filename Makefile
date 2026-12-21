@@ -43,7 +43,7 @@ flow-smoke-write: $(FV_VENV)/bin/klt
 # Hermetic exit-code contract tests for flow/flow_smoke.py: a fake klt,
 # no engine, PDK or network.
 flow-tests:
-	python3 tools/test_flow_exits.py
+	python3 -I tools/test_flow_exits.py
 
 # Fast lane: the committed evidence must name the pinned toolchain.
 check-pins:
