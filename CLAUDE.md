@@ -30,6 +30,12 @@ designed and verified by AI agents — a **digital** block.
 
 [gf180-dx7](https://github.com/2AMLogic/gf180-dx7) supplies the cocotb harness for a self-contained digital block on gf180mcu; this repo has no analog half.
 
+## Direction
+
+Where this project is going, and what is next, is in [`ROADMAP.md`](ROADMAP.md).
+Read it before proposing or planning work. `WORK_PLAN.md` is a generated
+snapshot of the tracker, not direction.
+
 <!-- BEGIN LOOM ORCHESTRATION -->
 This repository uses [Loom](https://github.com/rjwalters/loom) for AI-powered development orchestration — see the Loom repository for the full guide (roles, labels, worktrees, configuration). When installed, Loom also writes a locally-substituted copy of that guide to `.loom/CLAUDE.md`.
 
