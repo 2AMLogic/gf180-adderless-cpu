@@ -60,8 +60,15 @@ and the target allows at most 9. An asynchronous transition within the
 sampling aperture has no deterministic sampling edge or pin-to-fetch
 deadline. Use the observed qualifying E0 for the cycle-count verdict.
 
+Both entry deadlines apply unless a reserved opcode asserts halt before
+interrupt acceptance, including on an otherwise eligible acceptance edge.
+In that case the CPU halts as specified in DR-0001 and the request cannot
+start entry until reset. A missed deadline without the specified fault
+is a failure. A later halt cannot excuse an earlier missed deadline.
+
 The fixed-vector fallback omits the peripheral vector read and has a
-12-cycle limit measured from the same E0. The former
+12-cycle limit measured from the same E0, subject to the same halt
+exception. The former
 four-cycle entry stretch is withdrawn: synchronization, instruction
 completion and vector sampling all consume its budget.
 
@@ -122,10 +129,19 @@ Maps to target-table row 6.
    stage one and its capture by stage two at E1), acceptance boundary,
    ACK closing edge and the edge starting the first handler fetch.
    Report both E0-to-fetch elapsed cycles and pin-to-fetch elapsed time
-   for each phase. Check the E0 bound in RTL and the cycle simulator.
+   for each legal-path phase. Check the E0 bound in RTL and the cycle
+   simulator, starting at E0 even if the CPU never accepts the request.
    Check the pin-to-fetch budget for phases meeting the stated sampling
    assumptions. Exercise REI and immediate re-entry and check the return
    bound.
+   Separately exercise the reserved-opcode halt-priority fixture in
+   DR-0005, with the same qualifying sample phase as its legal NOP
+   counterpart. For the fault case, compare the consumed opcode, exact
+   halt edge and held continuation PC and `prog_addr`. Require no ACK,
+   interrupt push or further byte consumption through both entry deadlines
+   and until reset. Apply the halt exception only for the specified fault
+   before acceptance. Require the legal counterpart to meet both deadlines
+   under the stated sampling assumptions.
 3. Sweep all 256 vectors. Release the data driver just after the required
    hold time at the edge ending ACK. Check the captured page-7 address,
    pushed PC and exclusive bus ownership.

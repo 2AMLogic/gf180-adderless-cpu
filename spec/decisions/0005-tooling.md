@@ -199,9 +199,20 @@ Maps to target-table row 9.
    qualifying IRQ sample E0 on the REI retirement edge, so E1 is the
    NOP retirement edge and E2 is the illegal fetch edge (DR-0004).
    IE is 1 and the request is eligible at E2. Hold IRQ high and verify
-   that halt wins, PC holds at 0x004 and no interrupt stack push or
-   ACK occurs until reset. A late halt or extra consumption of 0xE3 fails.
-   Verify that reset clears halt and a legal reset ROM resumes fetching.
+   that halt wins at E2, PC and `prog_addr` hold at 0x004 and no interrupt
+   stack push or ACK occurs through both entry deadlines and until reset.
+   A late halt or extra consumption of 0xE3 fails. This is the halt
+   exception to the DR-0004 entry deadlines.
+
+   Repeat at the same IRQ phase with the byte at 0x003 replaced by E3
+   (NOP) and vector 0x42 supplied during ACK. At E2 the NOP retires, PC
+   advances to 0x004, IE clears and ACK starts. At E3 ACK ends, the CPU
+   captures 0x42 and pushes 0x004. At E4 PC becomes 0x742 and the first
+   handler fetch starts. Require four elapsed periods from E0 to fetch
+   on this trace and check the pin-to-fetch bound under the DR-0004
+   sampling assumptions. A missing or delayed entry fails the legal
+   trace. Verify that reset clears halt and a legal reset ROM resumes
+   fetching.
 2. **Assembler negative tests** (shared with DR-0001's verification):
    reserved encodings and `ADD`/`SUB` rejected; listings carry cycle
    counts matching DR-0001. Inject raw reserved bytes into the ROM for the
