@@ -18,6 +18,12 @@ What is checked, in order:
 A failed check names the missing piece and the install command that fixes
 it.  It is never a silently-skipped check.
 
+Rule 1 is implemented here only.  load_pin() is strict: flow/flow_smoke.py
+and this file's main() get a PinError for any unusable pin.  The CI fast
+lane, tools/check_pins.py, reads the pin with read_pin() and reports
+pin_problems() alongside its own Makefile and evidence comparisons, so
+the two cannot drift apart on what a usable pin is.
+
 klt_install is a PyPI `klayout-tools==<version>` pin, the same pin the
 Makefile's FV_PINS line installs into the throwaway venv.
 
@@ -53,8 +59,10 @@ class PinError(Exception):
     """The check itself could not run (unreadable pin, unusable klt)."""
 
 
-def load_pin(repo_root: str) -> dict:
-    """-> the parsed layout/toolchain.json, with its shape validated."""
+def read_pin(repo_root: str) -> dict:
+    """-> layout/toolchain.json parsed and known to be a JSON object; its
+    fields are not validated.  Unreadable, not JSON or not an object ->
+    PinError."""
     path = os.path.join(repo_root, PIN_FILE)
     try:
         with open(path, "r", encoding="utf-8") as fh:
@@ -63,6 +71,13 @@ def load_pin(repo_root: str) -> dict:
         raise PinError(f"cannot read {PIN_FILE}: {exc}") from exc
     if not isinstance(pin, dict):
         raise PinError(f"{PIN_FILE} is not a JSON object")
+    return pin
+
+
+def pin_problems(pin: dict) -> list:
+    """-> [problems] with the fields of a parsed pin (rule 1); empty means
+    every required field is filled.  Each unfilled field is its own
+    finding, none is dropped."""
     problems = []
     for field in SCALAR_FIELDS:
         value = pin.get(field)
@@ -75,6 +90,15 @@ def load_pin(repo_root: str) -> dict:
             or not all(isinstance(c, str) and c for c in commands)):
         problems.append(f"{COMMANDS_FIELD} must be a non-empty list of "
                         "command names")
+    return problems
+
+
+def load_pin(repo_root: str) -> dict:
+    """-> the parsed layout/toolchain.json, with its shape validated: any
+    pin_problems() finding is a PinError, so a runner never sees a partial
+    pin."""
+    pin = read_pin(repo_root)
+    problems = pin_problems(pin)
     if problems:
         raise PinError(f"{PIN_FILE} is not a usable pin: " + "; ".join(problems))
     return pin

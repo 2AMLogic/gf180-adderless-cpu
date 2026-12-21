@@ -19,8 +19,9 @@ jobs:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v7
       # Hermetic exit-code contract and evidence-write-guard tests for
-      # tools/smoke.py: no simulator, venv or cache needed, so they run
-      # first and fail before the iverilog build.
+      # tools/smoke.py, and the pin checker's exit-code contract: no
+      # simulator, venv or cache needed, so they run first and fail
+      # before the iverilog build.
       - name: Smoke exit-code and write-guard tests (fast lane)
         run: make harness-tests
       # Same hermetic shape for the implementation-flow runner (issue #18):

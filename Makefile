@@ -21,12 +21,14 @@ smoke: $(FV_VENV)/bin/klt
 smoke-control: $(FV_VENV)/bin/klt
 	python3 tools/smoke.py --venv $(FV_VENV) --control
 
-# Harness regression tests (issues #7 and #11): the smoke runner's
-# exit-code contract, and its evidence-write guards (a record is only
-# overwritten with a valid one).  Hermetic: fake venvs and a throwaway
-# tree copy; no simulator, cocotb or network needed.
+# Harness regression tests (issues #7, #11 and #56): the smoke runner's
+# exit-code contract, its evidence-write guards (a record is only
+# overwritten with a valid one), and the pin checker's exit-code
+# contract.  Hermetic: fake venvs, a scratch fixture tree and a
+# throwaway tree copy; no simulator, cocotb or network needed.
 harness-tests:
 	python3 -I tools/test_smoke_exits.py
+	python3 -I tools/test_check_pins.py
 
 # Implementation-flow smoke (issue #18): synthesis, place-and-route, DRC,
 # gate-level LVS and the supply ERC read on rtl/smoke_reg.v, from the
