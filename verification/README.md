@@ -52,12 +52,13 @@ to build `.venv-fv`.
 | --- | --- | --- |
 | PASS | 0 | re-run matches the committed report; every test passed |
 | FAIL | 1 | a verdict, count, or recorded environment differs, or a test failed |
-| NOT_RUN / BLOCKED | 2 | `klt`, `cocotb`, `iverilog` or the committed report is missing; never reported as a pass |
+| NOT_RUN / BLOCKED | 2 | `klt`, `cocotb`, `iverilog` or the committed report is missing, klt emitted no JSON report, or a `--control` run executed no tests; never reported as a pass |
 | STALE | 3 | the committed report names RTL hashes different from the tree |
 
 `--write` (a flag of `tools/smoke.py`, not of the make targets)
 regenerates `verification/evidence/smoke.json`; `--control --write`
-regenerates `verification/evidence/smoke-control.json`.
+regenerates `verification/evidence/smoke-control.json`, but only when
+the control verdict is OK (see below).
 
 ## Negative control
 
@@ -67,7 +68,12 @@ compiles an inverted capture into `rtl/smoke_reg.v` — and requires the
 same smoke test to FAIL there. Without it, a vacuous pass would be
 indistinguishable from a working harness. The recorded mutant run is
 `verification/evidence/smoke-control.json` (`CONTROL_OK` on the live
-run).
+run). `--control --write` records only a passing control: a run that
+executed no tests (`CONTROL_BLOCKED`) or whose mutant did not fail
+(`CONTROL_DEFECT`) is not a control record, so it leaves the committed
+`smoke-control.json` byte-identical, prints a `... evidence not written`
+line, and still exits nonzero. Recorded results are append-only
+evidence; a non-OK control run produces no verdict to record.
 
 ## What is committed (`verification/evidence/`)
 
