@@ -166,7 +166,17 @@ carry/borrow flags detect all ones/all zeros respectively.
 | 110 | reserved | — | — | — |
 | 111 | reserved | — | — | — |
 
-`JMP` is 2 cycles (it is always taken).
+`JMP` is 2 cycles (it is always taken). The edge ending cycle 1
+consumes the opcode and advances PC to the operand address. The edge
+ending cycle 2 consumes the operand and commits the next PC for JMP or
+a not-taken conditional branch (target or sequential continuation,
+respectively). For a taken JZ, JNZ, JC or JNC, cycle 2 instead advances
+PC to the sequential continuation and captures the target. Cycle 3
+holds PC and `prog_addr` at that continuation, consumes no ROM byte,
+and redirects PC to the captured target at its closing edge.
+All sequential advances wrap modulo 2,048. Interrupt acceptance is at
+the retiring instruction's boundary (DR-0004): cycle 2 for JMP or a
+not-taken branch, cycle 3 for a taken conditional branch.
 
 ### Class `11` — immediate, port, stack and control operations
 
@@ -199,6 +209,13 @@ carry/borrow flags detect all ones/all zeros respectively.
 | `CLC` | C ← 0 | C | 1 |
 | `STC` | C ← 1 | C | 1 |
 | `CALL addr` | push PC (already advanced past both bytes); PC ← target | none | 3 |
+
+CALL uses the same two byte-fetch edges and cycle-3 PC/address hold as
+a taken conditional branch. The stack is untouched on the first two
+closing edges. At the edge ending cycle 3, push the held sequential
+continuation PC (including the overflow behavior in DR-0002) and
+redirect PC to the captured target together. This edge retires CALL
+and is its interrupt acceptance boundary.
 
 ## Full ISA summary
 

@@ -36,8 +36,12 @@ This repo carries, and only this repo maintains:
   cycle-by-cycle (fallback: instruction-boundary-by-instruction-boundary).
   Sample both models at the same clock edges with the same ROM image,
   reset, IRQ waveform and external bus drivers. Check ownership and
-  capture at the edges in DR-0003. A missing, extra or shifted cycle fails
-  even when the final architectural state matches.
+  capture at the edges in DR-0003. For the architectural trace, sample
+  the state after each rising edge's updates and the corresponding settled
+  `prog_addr` for the ensuing cycle. Record whether that cycle consumes a
+  ROM byte at its closing edge, including cycles with a held ROM address
+  (DR-0001). A missing, extra or shifted cycle fails even when the final
+  architectural state matches.
 - On reset, clear a scoreboard of seven GPR validity bits. Mask only the
   contents of unwritten slots in comparisons. An architectural read from
   an invalid slot fails the test. A first write makes the slot comparable
@@ -100,6 +104,30 @@ Maps to target-table row 9.
    make the comparator fail. Compare the first write after reset, a
    two-byte fetch across wrap, interrupt between CMP and branch, WAI,
    reserved-opcode halt and back-to-back port transfers.
+
+   Use the following literal trace cases for control-flow conformance.
+   Start with Z=1, IE=0, no IRQ and an empty return stack for each case.
+   Assemble `JZ 0x345` at 0x010 (bytes 0x8B 0x45) and, separately,
+   `CALL 0x345` at 0x7FF (bytes 0xF3 0x45, the operand at 0x000).
+   Place NOP (0xE3) at 0x345 in both programs.
+   PC and `prog_addr` coincide once settled in each listed cycle.
+   The stack column gives valid entries at the start of that cycle.
+
+   | Instruction | Cycle | PC and ROM address | Byte consumed at closing edge | Valid stack entries |
+   |---|---|---|---|---|
+   | JZ | 1 | 0x010 | 0x8B | empty |
+   | JZ | 2 | 0x011 | 0x45 | empty |
+   | JZ | 3 | 0x012 | none | empty |
+   | JZ | next fetch | 0x345 | 0xE3 | empty |
+   | CALL | 1 | 0x7FF | 0xF3 | empty |
+   | CALL | 2 | 0x000 | 0x45 | empty |
+   | CALL | 3 | 0x001 | none | empty |
+   | CALL | next fetch | 0x345 | 0xE3 | entry 0 = 0x001 |
+
+   Check both traces exactly, then repeat for each conditional branch
+   with its taken and not-taken flag values, JMP and CALL with valid
+   stack entries already present. A redirect, byte consumption or stack
+   push one cycle early must fail agreement.
 2. **Assembler negative tests** (shared with DR-0001's verification):
    reserved encodings and `ADD`/`SUB` rejected; listings carry cycle
    counts matching DR-0001. Inject raw reserved bytes into the ROM for the

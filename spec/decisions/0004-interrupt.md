@@ -30,7 +30,7 @@ Z and C bits reset to zero, so this first REI returns with both flags clear.
 With IE clear it waits until reset. The reserved-opcode halt
 (DR-0005) is distinct from WAI and requires reset.
 
-### Entry (target ≤ 8 cycles)
+### Entry (target ≤ 8 cycles from E0 to first handler fetch)
 
 | Interval | Action at its closing rising edge |
 |---|---|
@@ -39,19 +39,28 @@ With IE clear it waits until reset. The reserved-opcode halt
 | Redirect (one cycle) | Load PC from `{3'b111, captured_vector}`. The first handler fetch starts immediately after this edge at 0x700–0x7FF; the live bus is no longer used. |
 
 Measure entry for an enabled, running or waiting CPU, with the controller
-holding a valid request through ACK. Let E0 be the first rising edge that
-samples the asserted pin in stage one. Stage two samples it at E1. The
-core can use stage two at E2; the next boundary is at most two edges later
-(longest instruction, three cycles). ACK and redirect take two more edges.
-Thus the first handler fetch starts by E6 in the cycle model. From pin
-assertion, allow up to one additional period to the first qualifying
-sample. The ≤8-cycle target includes synchronization and instruction
-completion. Time spent masked or in reset is outside that bound. A
-controller that misses the ACK sampling edge cannot extend the cycle.
-An asynchronous transition within the synchronizer aperture has no
-deterministic sampling edge; use E0 for reproducible cycle counts.
+holding a valid request through ACK. Let E0 be the first rising edge
+that captures the asserted pin in stage one with a stable result in time
+for stage two to sample it at E1. The core can use stage two at E2. The
+next instruction boundary is at most two edges later (longest
+instruction, three cycles). ACK and redirect take two more edges.
+Thus the first handler fetch starts by E6 in the cycle model. The target
+is at most 8 elapsed clock periods from E0 to the rising edge that starts
+the first handler fetch. This includes synchronization and instruction
+completion and leaves two cycles of margin over the derived bound.
+Time spent masked or in reset is outside that bound. A controller that
+misses the ACK sampling edge cannot extend the cycle.
 
-The fixed-vector fallback omits the peripheral vector read. The former
+If the pin asserts outside the first-stage sampling aperture, meets its
+setup and hold requirements at the next rising edge, and stays asserted,
+that next edge is E0, at most one period after assertion. Under those
+phase assumptions the modeled pin-to-fetch latency is at most 7 periods
+and the target allows at most 9. An asynchronous transition within the
+sampling aperture has no deterministic sampling edge or pin-to-fetch
+deadline. Use the observed qualifying E0 for the cycle-count verdict.
+
+The fixed-vector fallback omits the peripheral vector read and has a
+12-cycle limit measured from the same E0. The former
 four-cycle entry stretch is withdrawn: synchronization, instruction
 completion and vector sampling all consume its budget.
 
@@ -105,9 +114,14 @@ Maps to target-table row 6.
    and both flags. Interrupt between CMP and its dependent branch; change
    Z/C in the handler and verify REI restores the original branch decision.
 2. Sweep request phase through each instruction class, including a taken
-   three-cycle branch. Record the pin assertion, first qualifying sample,
-   boundary, ACK closing edge and first handler fetch. Check the entry and
-   return bounds in RTL and in the cycle simulator.
+   three-cycle branch. Record pin assertion time, qualifying E0 (observe
+   stage one and its capture by stage two at E1), acceptance boundary,
+   ACK closing edge and the edge starting the first handler fetch.
+   Report both E0-to-fetch elapsed cycles and pin-to-fetch elapsed time
+   for each phase. Check the E0 bound in RTL and the cycle simulator.
+   Check the pin-to-fetch budget for phases meeting the stated sampling
+   assumptions. Exercise REI and immediate re-entry and check the return
+   bound.
 3. Sweep all 256 vectors. Release the data driver just after the required
    hold time at the edge ending ACK. Check the captured page-7 address,
    pushed PC and exclusive bus ownership.

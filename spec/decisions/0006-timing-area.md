@@ -71,9 +71,19 @@ round trip is on the instruction path. Allocate at most T/4 from the
 launch edge to valid `prog_addr` at the core pins and T/2 from there
 through the ROM and interconnect to valid `prog_data`. This leaves T/4
 for decode and capture before the closing edge. Require at least 1 ns data
-hold after that edge. Model both maximum and minimum external delays and
-check the full round trip, including decode to the IN select in cycle 1.
-For peripheral pins use the DR-0003 drive, capture and release budgets.
+hold after that edge.
+
+For the IN cycle-1 path, divide that remaining T/4 into at most T/8
+from valid `prog_data` to the settled one-hot `select[7:0]` at the core
+pins and T/8 for the select setup required by DR-0003. At 25 MHz the
+successive budgets are 10 ns (address), 20 ns (ROM and interconnect),
+5 ns (decode and select output), and 5 ns (select setup). Model the
+maximum and minimum external ROM delays and constrain the select outputs
+for T/8 setup and 1 ns hold relative to the closing edge of cycle 1.
+Check the full round trip and the select hold requirement through the
+closing edge of cycle 2, including the transition to a different port
+on consecutive INs. For peripheral pins use the DR-0003 drive, capture
+and release budgets.
 A memory or peripheral missing these budgets needs a lower validated
 clock or a different interface decision.
 

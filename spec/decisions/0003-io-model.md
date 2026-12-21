@@ -53,15 +53,24 @@ during the data-valid window below.
 
 | Cycle | select[p] | data bus | Notes |
 |---|---|---|---|
-| 1 | **1** after decode | turnaround | opcode fetched; peripheral observes select at the closing edge |
+| 1 | **1** after decode | turnaround | opcode fetched; peripheral samples select at the closing edge |
 | 2 | 1 | **driven by external world** | CPU samples `data` on the rising edge ending cycle 2 |
 
+Let T be the configured clock period. At the CPU core pins the entire
+`select[7:0]` vector must be stable and one-hot for the addressed port
+from T/8 before the rising edge ending cycle 1 through 1 ns after the edge
+ending cycle 2. This gives the peripheral T/8 setup (12.5 ns at 10 MHz,
+5 ns at 25 MHz) and at least 1 ns hold at its select sampling edge.
+DR-0006 budgets the complete ROM-to-decode-to-select path accordingly.
+
 The selected peripheral drives in cycle 2. The closing rising edge loads A
-and sets Z. For consecutive INs to the same port the select stays
-asserted at each rising edge across both instructions. The peripheral
-counts two cycles per transfer, releases the bus after each capture and
-drives again in the next cycle 2. When the next instruction selects
-another port, the new select is valid by the end of its cycle 1.
+and sets Z. For consecutive INs to the same port the select stays asserted
+across both instructions. The peripheral counts two cycles per transfer,
+releases the bus after each capture and drives again in the next cycle 2.
+When the next instruction selects another port, the old selection is held
+through the previous cycle-2 hold window. The new one-hot selection must
+meet the next cycle-1 setup and hold window. During the change, the select
+vector may be zero and must never select two ports.
 
 ### Bus ownership and timing
 
@@ -71,9 +80,9 @@ sole external driver in its assigned read window. While nobody drives, the
 resolved bus is high-Z. Model each driver's enable separately so even two
 drivers presenting the same value fail the ownership check.
 
-Let T be the configured clock period. For OUT, IN and ACK the receiver
-samples on the rising edge ending the transfer cycle. At the core boundary
-the sender must provide stable data from T/4 before this edge through
+For OUT, IN and ACK the receiver samples on the rising edge ending the
+transfer cycle. At the core boundary the sender must provide stable data
+from T/4 before this edge through
 1 ns after it. A departing driver releases within 5 ns after the edge.
 An incoming driver may begin driving at the falling edge of its assigned
 cycle (the interface uses a 50% duty clock). These are proposed
@@ -108,14 +117,20 @@ Maps to target-table row 5.
 1. **cocotb strobe test:** run `OUT #p` for all 8 ports; assert `strobe[p]`
    high exactly in cycle 2, exactly one bit high, `data` == A during the
    capture edge, then CPU drive released by the deadline.
-2. **cocotb select test:** run `IN #p` for all 8 ports; assert
-   `select[p]` high in cycles 1–2, bus sampled at the cycle-2 edge, Z flag
-   per captured value.
+2. **cocotb select test:** run `IN #p` for all 8 ports. Check the
+   full select vector throughout the declared setup/hold window, including
+   both closing edges. Have the peripheral sample select at the cycle-1
+   edge and drive its port-specific value in cycle 2. Check A and Z at the
+   cycle-2 edge.
 3. **Turnaround tests:** consecutive INs to the same port with different
    data, INs to different ports, repeated OUTs and OUT/IN/ACK transitions.
    Assert one-hot-or-zero selects and strobes and exactly the required
    driver throughout the sampling aperture, with no overlapping enables.
 4. **Gate-level repeat:** run the same tests with external drivers at the
    declared setup/hold and turnaround limits at the fastest claimed clock.
+   For consecutive INs that change port, use distinct data for the two
+   ports and the maximum/minimum ROM delays from DR-0006. Check the old
+   selection's hold window, the new selection's setup/hold window and
+   both captured bytes.
 5. **Simulator agreement:** the cycle-accurate simulator models the same
    windows; per DR-0005 it must agree with RTL on every test program.

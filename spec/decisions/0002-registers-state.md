@@ -33,9 +33,10 @@ is in DR-0006.
   16 + accumulator; the encoding analysis leaves seven general slots,
   because every register field in DR-0001 is 3 bits (`00 rrr sss` MOV,
   `01 ooo rrr` group ops) and one of its eight values, `000`, is spent on A
-  (DR-0001 § Registers named by the ISA). Every register operation stays a
-  single 8-bit byte; 16 registers need 4-bit fields, and 4+4 or 4+3 bit
-  layouts do not fit an 8-bit word with an opcode. Keeping 16 would cost
+  (DR-0001 § Registers named by the ISA). Register-to-register MOV and the
+  register-only ALU operations fit in a single 8-bit byte; 16 registers
+  need 4-bit fields, and 4+4 or 4+3 bit layouts do not fit an 8-bit word
+  with an opcode. Keeping 16 would cost
   one of: two-byte register operations (cycles and code size in a 2 KB
   program), an A-only register access scheme, or register banking (more
   state, more decode). The flop cost of the draft's register count is
@@ -43,9 +44,9 @@ is in DR-0006.
   decision's 64, i.e. 72 extra bits ≈ 72 `dffq_1` cells ≈ 0.0046 mm² of
   cell area (see Evidence), ≈ 0.0065 mm² of core at the 70 % utilization
   DR-0006 budgets at — roughly 13 % of the row-10 area target. The deciding
-  currency is still uniformity, not that area: 8 register slots keep every
-  instruction single-byte and the decoder trivial, and no affordable flop
-  count buys back a clean 3-bit encoding. But the trade is recorded at its
+  currency is still uniformity, not that area: 8 register slots keep
+  register-only operations single-byte and the decoder simple, and no
+  affordable flop count buys back a clean 3-bit encoding. But the trade is recorded at its
   real size: it is a visible fraction of the target, and a future record
   that wants those registers back should say so against this number, not a
   rounded-to-zero one. A 16-register banked extension remains available to
