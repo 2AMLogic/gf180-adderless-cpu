@@ -24,7 +24,7 @@ index is in the opcode.
 | `data[7:0]` | 8 | bidirectional, tri-state | CPU in `OUT` cycle 2, selected peripheral in `IN` cycle 2, interrupt controller during `ack` (drive and release windows below) | this record |
 | `irq` | 1 | input | interrupting controller | DR-0004 |
 | `ack` | 1 | output | CPU, during the interrupt acknowledge cycle | DR-0004 |
-| `halt` | 1 | output | CPU, on a reserved encoding (stop fetching; DR-0005) | DR-0005 |
+| `halt` | 1 | output | CPU, on a reserved encoding (stop fetching) | DR-0001, DR-0005 |
 
 This table is the complete top-level interface the RTL must present: every
 core signal is listed here, and each control signal is defined by the
@@ -36,6 +36,15 @@ Ports are **index-addressed, not memory-mapped**: `OUT #3` pulses
 8 each (fallback would halve to 4 — row 5 — with the same timing).
 
 ## Cycle-level timing (targets, verified by DR-0005)
+
+For both OUT and IN, cycle 1 starts with PC and `prog_addr` at the
+opcode address. Its closing edge consumes the opcode, latches the
+port and advances PC once (wrapping at 0x7FF). Cycle 2 holds PC and
+`prog_addr` at that next address, with no instruction byte consumed.
+Use the latched port throughout transfer; the ROM value at the held
+address becomes an opcode only in a subsequent fetch cycle. The closing
+edge of cycle 2 retires the instruction and is the interrupt acceptance
+boundary (DR-0001, DR-0004).
 
 ### `OUT #p` — 2 cycles
 

@@ -24,8 +24,8 @@
 The data registers, PC, three flags and eight return addresses total 166
 bits. Add eight stack valid bits, a 3-bit circular index, the two interrupt
 flag-save bits and the two IRQ synchronizer stages (DR-0004): 181 bits
-before instruction, bus and sequencing state. The physical area accounting
-is in DR-0006.
+before instruction, bus and sequencing state (including halt). The
+physical area accounting is in DR-0006.
 
 ## Options considered
 
@@ -92,6 +92,7 @@ is in DR-0006.
 | A | 0x00 |
 | Z, C | 0 |
 | IE | 0 (interrupts masked) |
+| halt | 0 (fetch enabled after reset) |
 | Saved Z, C and IRQ synchronizer stages | 0 |
 | R0–R6 | **Indeterminate** (no reset flops — area; software initializes before use) |
 | Return stack | All 8 entries invalid; a pop from an all-invalid stack returns 0x000 (defined, testable) |

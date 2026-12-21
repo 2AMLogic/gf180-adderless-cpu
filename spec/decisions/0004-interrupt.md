@@ -27,8 +27,9 @@ continuation PC on the ordinary return stack. The initialization routine
 finishes with `REI`, which pops that PC and enables interrupts. The saved
 Z and C bits reset to zero, so this first REI returns with both flags clear.
 `WAI` advances PC past itself and waits at an instruction boundary.
-With IE clear it waits until reset. The reserved-opcode halt
-(DR-0005) is distinct from WAI and requires reset.
+With IE clear it waits until reset. A reserved opcode asserts halt
+instead of accepting an interrupt on its fetch edge. Even an enabled,
+pending IRQ cannot resume a halted CPU (DR-0001); reset is required.
 
 ### Entry (target ≤ 8 cycles from E0 to first handler fetch)
 

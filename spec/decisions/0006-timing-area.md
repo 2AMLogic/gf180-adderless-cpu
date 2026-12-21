@@ -66,12 +66,39 @@ synchronizer as a CDC crossing at its first stage; time its second stage.
 Gate-level simulation must also pass the DR-0005 programs at the claimed
 period.
 
+For a reproducible core-boundary reference, use the following electrical
+budgets at every claimed frequency and voltage view. These are chosen
+integration constraints for the CPU sign-off experiment.
+
+| Quantity | Minimum | Maximum |
+|---|---|---|
+| External capacitive load per output pin (`prog_addr`, `select`, `strobe`, `ack`, `halt`, and each `data` bit in drive mode) | 10 fF | 50 fF |
+| Rise and fall transition time at each input pin (including `prog_data`, externally driven `data`, IRQ, clock and reset) | 0.10 ns | 1.00 ns |
+| External ROM plus interconnect delay | 1 ns (first address change to earliest data change) | T/2 (valid address to settled data) |
+
+Use a 50% duty clock and 0.5 ns clock uncertainty for setup and hold,
+with timing referenced to the rising edges at the CPU clock pin. Model
+the external load in addition to extracted on-core parasitics. Run setup
+and hold with both load endpoints and both slew endpoints at each view
+(four electrical combinations). Use min/max extracted delays for the
+applicable checks. Convert the table's units to the resolved Liberty/SDC
+units and archive the actual load, transition, uncertainty and delay
+constraints with each report. Physical integration must meet these
+assumptions or be analyzed with its own boundary conditions.
+
 The 2 KiB program ROM is external to the placement boundary, but its
 round trip is on the instruction path. Allocate at most T/4 from the
 launch edge to valid `prog_addr` at the core pins and T/2 from there
 through the ROM and interconnect to valid `prog_data`. This leaves T/4
 for decode and capture before the closing edge. Require at least 1 ns data
-hold after that edge.
+hold after that edge. For STA use an external ROM round-trip envelope
+at `prog_data` of 1 ns minimum and 3T/4 maximum after the launch edge,
+including the allocated CPU address-launch time in the maximum. The
+1 ns lower bound assumes zero minimum CPU address-launch delay and
+requires the ROM/interconnect to preserve old data for at least 1 ns
+from the first address change. Check address-output delay separately
+against its T/4 budget. Account for clock uncertainty within the
+allocated capture budgets.
 
 For the IN cycle-1 path, divide that remaining T/4 into at most T/8
 from valid `prog_data` to the settled one-hot `select[7:0]` at the core
@@ -151,10 +178,13 @@ column).
   area, standard-cell count and cell-type histogram. Report each build's
   maximum clock meeting setup and hold across the entire matrix under
   the same interface budgets, and identify its limiting view and path.
-- **Falsification:** if Δarea ≈ 0, the charter's premise ("leaving the
-  adder out buys") is not supported for this design point, and the result
-  is recorded as such. A null result is a result; `measurements/` is
-  append-only evidence, so it gets recorded, not buried.
+- **Interpretation:** report the signed area delta in µm² and as a
+  percentage of the reference core outline area. Negative Δarea means
+  the adderless outline is smaller, zero means equal, and positive
+  means larger for the recorded builds. Report the signed timing and
+  cell-count deltas alongside it. The quantitative deltas and their
+  recorded build conditions are the conclusion of the experiment.
+  Preserve all results in the append-only `measurements/` records.
 - **When:** after the functional suites and physical checks have run on
   both builds with the above variant-specific admission rules. Preserve
   measured deltas and distinguish them from a claim of target closure.

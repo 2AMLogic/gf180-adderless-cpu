@@ -111,9 +111,26 @@ The environment must meet the DR-0006 fetch timing budget.
 
 Every instruction word is 8 bits; two-byte instructions fetch one following
 byte. All reserved encodings are illegal: the assembler rejects them, the
-simulator and the RTL treat them as halt-and-flag (documented in DR-0005),
+simulator and the RTL halt as specified below and tested in DR-0005,
 and no future revision will silently promote a reserved encoding
 to a defined one — that takes a new decision record.
+
+### Reserved opcode behavior
+
+On the closing rising edge of the opcode fetch, consume the illegal byte,
+advance PC once modulo 2,048 and assert `halt` together. This rule covers
+all 50 reserved opcode bytes, including the branch and immediate/CALL
+families that would otherwise have a following operand. The illegal
+opcode has no operand fetch. A reserved byte used as the operand of a
+defined two-byte instruction is ordinary data.
+
+From the edge asserting `halt` until reset, hold PC and `prog_addr` at the
+sequential continuation and consume no further ROM bytes. A, the GPRs,
+Z, C, IE and the return stack retain their pre-fault values. Halt takes
+priority over interrupt acceptance at the fault edge and prevents entry
+even if an enabled IRQ is pending. There are no peripheral transfers
+while halted: strobe, select and ACK are low and the CPU bus driver is
+disabled. Reset clears halt and restores the reset state in DR-0002.
 
 ### Class `00` — MOV (register to register)
 
@@ -149,10 +166,11 @@ the no-adder rule (equality from an XNOR tree, less-than from a priority
 structure). `INC`/`DEC`
 carry/borrow flags detect all ones/all zeros respectively.
 
-### Class `10` — branches (two bytes: absolute 11-bit target)
+### Class `10` — branches (defined instructions use an absolute 11-bit target)
 
 ```
-10 ccc aaa   + [7:0]     ; target = {aaa, byte1}, 11 bits
+10 ccc aaa   + [7:0]     ; ccc = 000..100: target = {aaa, byte1}, 11 bits
+10 ccc aaa               ; ccc = 101..111: reserved, no operand
 ```
 
 | `ccc` | Mnemonic | Taken when | Not-taken cycles | Taken cycles |
@@ -181,8 +199,8 @@ not-taken branch, cycle 3 for a taken conditional branch.
 ### Class `11` — immediate, port, stack and control operations
 
 ```
-1100 rrrx  + imm8      MOV r,#imm8   (x = 0; rrr = 000 is LDA A,#imm8;
-                       x = 1 encodings reserved)
+1100 rrr0  + imm8      MOV r,#imm8   (rrr = 000 is LDA A,#imm8)
+1100 rrr1             reserved (no operand)
 1101 0ppp              OUT #p   (p = 0..7)
 1101 1ppp              IN #p    (p = 0..7)
 1110 0000             RET
@@ -194,7 +212,7 @@ not-taken branch, cycle 3 for a taken conditional branch.
 1110 0110..1110 1111  reserved
 1111 0aaa  + [7:0]    CALL addr   ; 11-bit absolute target = {aaa, byte1},
                       ; encoded exactly like a class 10 branch target
-1111 1aaa  + [7:0]    reserved
+1111 1aaa             reserved (no operand)
 ```
 
 | Mnemonic | Semantics | Flags | Cycles (target) |
@@ -209,6 +227,15 @@ not-taken branch, cycle 3 for a taken conditional branch.
 | `CLC` | C ← 0 | C | 1 |
 | `STC` | C ← 1 | C | 1 |
 | `CALL addr` | push PC (already advanced past both bytes); PC ← target | none | 3 |
+
+IN and OUT consume their one-byte opcode and advance PC once modulo
+2,048 at the closing edge of cycle 1, capturing the port index. Cycle 2
+holds PC and `prog_addr` at the sequential continuation and consumes no
+ROM byte. At the closing edge of cycle 2, OUT completes its external
+transfer or IN loads A and updates Z, under the DR-0003 timing contract.
+Both retire on that edge, their interrupt acceptance boundary. The
+following instruction fetch starts at the held PC unless interrupt
+entry intervenes.
 
 CALL uses the same two byte-fetch edges and cycle-3 PC/address hold as
 a taken conditional branch. The stack is untouched on the first two

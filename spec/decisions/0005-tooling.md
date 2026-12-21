@@ -51,9 +51,10 @@ This repo carries, and only this repo maintains:
   set), every boundary flag case (DR-0002), all I/O timing windows
   (DR-0003), the interrupt entry/return paths (DR-0004), and the reserved-
   encoding halt-and-flag behavior.
-- **Reserved encodings halt and flag**: the simulator and the RTL treat an
-  undefined opcode identically — stop fetching, assert a `halt` output.
-  Agreement includes this path.
+- **Reserved encodings halt and flag:** consume the reserved opcode,
+  advance PC once and assert `halt` on the same closing fetch edge
+  (DR-0001). Hold PC and `prog_addr` at the continuation, with no further
+  byte consumption until reset. Agreement includes this path.
 
 ### Tool roles and what is *not* built here
 
@@ -156,6 +157,51 @@ Maps to target-table row 9.
 
    IE remains 0 throughout the three REI cycles and becomes 1 at the
    closing edge of cycle 3. Saved Z/C are restored on that same edge.
+
+   For consecutive OUT and IN, boot with `C0 A5 D3 DD E3` at 0x000
+   (LDA A,#0xA5, OUT #3, IN #5, NOP), IRQ low, unused ROM filled with
+   NOP. Drive 0x00 from port 5 in IN cycle 2 under the DR-0003 contract.
+   Use the settled select/strobe values and bus owner in the transfer
+   window after any previous driver's release.
+
+   | Instruction | Cycle | PC and ROM address | Byte consumed at closing edge | strobe | select | Bus in transfer window | A, Z at cycle start |
+   |---|---|---|---|---|---|---|---|
+   | OUT #3 | 1 | 0x002 | 0xD3 | 0x00 | 0x00 | high-Z | 0xA5, 0 |
+   | OUT #3 | 2 | 0x003 | none | 0x08 | 0x00 | CPU, 0xA5 | 0xA5, 0 |
+   | IN #5 | 1 | 0x003 | 0xDD | 0x00 | 0x20 | high-Z | 0xA5, 0 |
+   | IN #5 | 2 | 0x004 | none | 0x00 | 0x20 | port 5, 0x00 | 0xA5, 0 |
+   | NOP | 1 (IN's next fetch) | 0x004 | 0xE3 | 0x00 | 0x00 | high-Z | 0x00, 1 |
+
+   The OUT receiver samples 0xA5 at the OUT cycle-2 closing edge.
+   A and Z change only at the IN cycle-2 closing edge. ACK stays low
+   and C, IE and stack validity retain their reset values throughout.
+   Check the trace and the subcycle windows in DR-0003. A one-cycle
+   late PC advance or a second byte consumed in either transfer fails.
+
+   For illegal-opcode agreement, inject the raw ROM bytes `F8 E3`
+   at 0x000 with IRQ low and fill unused addresses with NOP. From reset
+   the expected trace is:
+
+   | Cycle | PC and ROM address | halt at cycle start | Byte consumed at closing edge |
+   |---|---|---|---|
+   | 1 (illegal fetch) | 0x000 | 0 | 0xF8 |
+   | 2 | 0x001 | 1 | none |
+   | 3 and subsequent cycles until reset | 0x001 | 1 | none |
+
+   A, Z, C, IE and stack validity stay at their reset values; strobe,
+   select and ACK stay low and the data bus stays high-Z. Repeat with
+   each of the 50 reserved opcode bytes. To test wrapping, boot with
+   `87 FF` (JMP 0x7FF) at 0x000 and the reserved byte at 0x7FF.
+   The held continuation is then 0x000. Check that a reserved value in a
+   legal immediate or address operand executes as data. To test the
+   IRQ priority, boot `F0 10 E3 F8 E3` at 0x000 and `E1` at 0x010
+   (CALL init, NOP, illegal byte, NOP, with REI at init). Schedule the
+   qualifying IRQ sample E0 on the REI retirement edge, so E1 is the
+   NOP retirement edge and E2 is the illegal fetch edge (DR-0004).
+   IE is 1 and the request is eligible at E2. Hold IRQ high and verify
+   that halt wins, PC holds at 0x004 and no interrupt stack push or
+   ACK occurs until reset. A late halt or extra consumption of 0xE3 fails.
+   Verify that reset clears halt and a legal reset ROM resumes fetching.
 2. **Assembler negative tests** (shared with DR-0001's verification):
    reserved encodings and `ADD`/`SUB` rejected; listings carry cycle
    counts matching DR-0001. Inject raw reserved bytes into the ROM for the

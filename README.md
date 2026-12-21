@@ -73,7 +73,7 @@ verification method per row.
 ```
 flow/          synthesis + place-and-route (Yosys, OpenROAD)
 layout/        GDS + DRC/LVS reports (klayout-tools driven)
-measurements/  silicon characterization (empty until tape-out)
+measurements/  verified design measurements + silicon characterization
 rtl/           Verilog sources
 spec/          ratified spec + decision records
 verification/  cocotb testbenches
