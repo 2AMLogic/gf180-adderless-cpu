@@ -12,6 +12,10 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ### 2026-12-21
 
+- **PR #58**: refactor: share layout pin validation between CI and flow preflight
+- **Issue #56** (closed): Share layout toolchain pin validation between CI and flow preflight
+- **PR #55**: chore: run CI fast checks through Make targets, isolate flow tests
+- **Issue #52** (closed): Run CI’s three fast checks through their existing Make targets
 - **PR #51**: docs: write the roadmap
 - **Issue #9** (closed): Ratification of PR #6: which sessions are the two independent reviews, and when does the Status flip land?
 
