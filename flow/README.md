@@ -33,25 +33,19 @@ The three gates, and where each is read:
    `"kind": "supply"` over every strap layer, reporting one electrical
    island per supply and zero `missing_tie`.
 
-`request-par.json` in this directory is a starter request carrying this
-PDK's default PDN strap geometry in its `power` block (`power_net`/
-`ground_net` plus `straps[]`, layers listed bottom-to-top) — gate 1
-above. Fill in the `<!-- FILL: ... -->` markers (netlist path, top-level
-module, floorplan utilization, IO layers, clock constraints) once synthesis
-is wired up; the `straps[]` geometry needs no per-block edits — gate 1
-holds as shipped — but the `connects` tuning (`ongrid`, `split_cuts`)
-and the default 100 µm tap pitch (the starter carries no
-`power.tapcell` entry) are not DRC-clean under `klt drc --deck gf180mcu`
-as shipped: that exact configuration is what `evidence/drc.json`
-recorded at `bc49d80` — `status: "violations"`, 1489 hits across nine
-rules — before the smoke's clean rerun superseded that record. The clean
-settings (`ongrid` and `split_cuts` dropped,
-`power.tapcell.distance_um: 10`) are the smoke's, per the #23 ruling;
-see the `request-par-smoke.json` paragraph below — changing the starter
-to match is a decision about the real block's PDN, not a doc fix.
-Gates 2 and 3 still need their own requests — a `klt lvs` request with
+The CPU starter [`request-par.json`](request-par.json) selects the
+7-track `gf180mcu_fd_sc_mcu7t5v0` library, the `tt_025C_5v00` corner and
+the `GF018hv5v_mcu_sc7` site. Its `power` block uses the 7-track PDN
+strap geometry. The Metal1 followpins rail is 0.60 µm wide on the
+3.92 µm row pitch, matching the library's LEF abutment rails and site
+height. Fill in the `<!-- FILL: ... -->` markers for the netlist,
+top-level module, floorplan, IO layers and clock port once synthesis is
+wired up. The starter retains the `ongrid`, `split_cuts` and default
+100 µm tap pitch settings implicated in the smoke DRC failure below.
+Gate 1 and DRC for the CPU starter are pending CPU implementation.
+Gates 2 and 3 require a routed CPU layout with a `klt lvs` request using
 `reference.form: "gate-level-verilog"` and `options.power_connectivity`,
-and a `klt erc` supply spec — once there is a routed layout to check.
+and a `klt erc` supply spec.
 
 ## Smoke flow (issue #18)
 
@@ -70,12 +64,17 @@ Those stay spec decisions (#6).
 | `lvs` | `request-lvs-smoke.json` | `klt lvs`, `reference.form: "gate-level-verilog"`, `options.power_connectivity` | `evidence/lvs.json` | gate 2: `status` and `power_connectivity.status` both `"match"` |
 | `erc` | `request-erc-smoke.json` | `klt erc` supply read | `evidence/erc.json` | gate 3: one island per supply, zero `missing_tie`, tie check run |
 
-`request-par-smoke.json` uses the starter's strap geometry. For the
-Metal1-to-Metal4 connection it keeps the five-column limit and omits
-`ongrid` and `split_cuts`, which produced off-grid and wrong-width vias.
-It sets `power.tapcell.distance_um` to 10 µm because the library's
-100 µm default left diffusion too far from a tap. This smoke-specific
-change supersedes #18's choice to copy the starter's power settings.
+`request-par-smoke.json` uses the 9-track
+`gf180mcu_fd_sc_mcu9t5v0` library, `tt_025C_1v80` corner and
+`GF018hv5v_green_sc9` site. Its Metal1 followpins rail is 0.90 µm wide
+on the 5.04 µm row pitch, with the same Metal4 and Metal5 strap geometry
+as the CPU starter. At `bc49d80`, the smoke request used `ongrid`
+and `split_cuts` for Metal1-to-Metal4 and the default 100 µm tap pitch.
+That run's `evidence/drc.json` recorded 1,489 violations across nine rules.
+The clean smoke rerun kept the five-column limit, dropped `ongrid` and
+`split_cuts` to address off-grid and wrong-width vias, and set
+`power.tapcell.distance_um` to 10 µm to meet the tap spacing rule. The
+gate results below are for this 9-track smoke setup.
 [Operator ruling in #23](https://github.com/2AMLogic/gf180-adderless-cpu/issues/23)
 
 The smoke also fills in the starter's design and output settings.
