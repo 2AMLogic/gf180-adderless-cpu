@@ -10,6 +10,11 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-24
+
+- **PR #6**: spec: add target table and six decision records, drop README DRAFT
+- **Issue #1** (closed): Draft and ratify the target spec
+
 ### 2026-12-21
 
 - **PR #58**: refactor: share layout pin validation between CI and flow preflight
