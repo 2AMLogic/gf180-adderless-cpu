@@ -30,6 +30,9 @@ jobs:
       # does not provision -- flow/README.md says where it runs and why.
       - name: Flow exit-code contract tests (fast lane)
         run: make flow-tests
+      # The simulator is standard-library Python (DR-0005): no venv needed.
+      - name: Simulator tests (fast lane)
+        run: make sim-tests
       - name: Pin-consistency check (fast lane)
         run: make check-pins
       # The committed evidence records the simulator it was produced with,
