@@ -278,6 +278,7 @@ class Cpu:
     def _read(self, field):
         if field == 0:
             return self.a
+        # MOV X,X is a read like any other (DR-0007).
         value = self.r[field - 1]
         if value is None:
             raise UnwrittenRead(f"cycle {self.cycle}: read of unwritten R{field - 1}")
@@ -329,7 +330,7 @@ class Cpu:
         top = (self.sp - 1) % STACK_DEPTH
         value = self.stack[top]
         if value is None:
-            return 0x000  # underflow; the index stays (see README)
+            return 0x000  # underflow; the index stays (DR-0007)
         self.stack[top] = None
         self.sp = top
         return value

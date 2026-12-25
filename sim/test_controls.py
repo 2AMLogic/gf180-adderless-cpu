@@ -20,6 +20,19 @@ MUTANTS = {
         '        if op == 0xE0:\n            self.early = self._pop()\n'
         '            self.phase = "ret2"\n',
     ),
+    # DR-0007 broken: MOV X,X of an unwritten register is let through
+    "exempt_self_move": (
+        "            value = self._read(op & 7)\n",
+        "            if (op >> 3) & 7 == op & 7:\n"
+        "                return True\n"
+        "            value = self._read(op & 7)\n",
+    ),
+    # DR-0007 broken: an empty pop steps the index back
+    "empty_pop_moves_index": (
+        "        if value is None:\n            return 0x000",
+        "        if value is None:\n            self.sp = top\n"
+        "            return 0x000",
+    ),
 }
 EXTRA = {
     "early_ret_pop": ("        self.pc = self._pop()\n",
@@ -64,6 +77,13 @@ class Controls(unittest.TestCase):
 
     def test_early_ret_pop_fails(self):
         self.check("early_ret_pop", "test_wrapping_call_and_ret", "test_helper_ret")
+
+    def test_exempt_self_move_fails(self):
+        self.check("exempt_self_move", "test_mov_r0_r0_before_any_write")
+
+    def test_empty_pop_moving_the_index_fails(self):
+        self.check("empty_pop_moves_index",
+                   "test_push_after_empty_pop_fills_the_same_entry")
 
 
 if __name__ == "__main__":

@@ -198,7 +198,8 @@ class Bench:
     # -- one clock period ---------------------------------------------------
 
     def _scoreboard(self, state, byte):
-        """No program may read a GPR before writing it (DR-0002)."""
+        """No program may read a GPR before writing it (DR-0002).  MOV X,X
+        is a read like any other (DR-0007)."""
         if state == OPND and self._last_fetch >> 4 == 0xC:
             self.written.add(self._last_fetch >> 1 & 7)
         if state != FETCH:

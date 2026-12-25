@@ -1,7 +1,7 @@
 # sim: cycle-accurate instruction-level simulator
 
 The reference the RTL is judged against (DR-0005). It is written from
-[DR-0001 to DR-0005](../spec/decisions/), not from any RTL, in
+[DR-0001 to DR-0005 and DR-0007](../spec/decisions/), not from any RTL, in
 standard-library Python.
 
 | File | Contents |
@@ -86,12 +86,12 @@ The row for the failing cycle is in `Cpu.trace` only if the bus check passed.
 * Metastability: the IRQ pin is sampled cleanly on every edge.
 * The assembler, the RTL and the comparison of the two traces.
 
-## Choices where the records are silent
+## Cases settled by DR-0007
 
-These are provisional until the records say otherwise (see issue #72).
+[DR-0007](../spec/decisions/0007-unwritten-self-move-empty-pop.md) decides two
+cases the earlier records left open:
 
-* `MOV X,X` on a never-written register is treated as a read, so it raises
-  `UnwrittenRead`. DR-0001 calls it a no-op.
-* A pop of an empty return stack leaves the stack index where it was. DR-0002
-  says only that the stack stays empty, but the index decides which physical
-  entry the next push fills.
+* `MOV X,X` on a never-written register reads it, so it raises
+  `UnwrittenRead`.
+* A pop of an empty return stack (`RET` or `REI`) leaves the stack index where
+  it was, so the next push fills the same physical entry it would have.

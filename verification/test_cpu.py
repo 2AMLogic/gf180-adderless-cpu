@@ -11,6 +11,7 @@ simulator or assembler yet, so this is not the DR-0005 agreement suite.
 import random
 
 import cocotb
+from cocotb.triggers import Timer
 
 from cpu_bench import (ACK, FETCH, HALT, NOP, WAIT, Bench)
 
@@ -540,6 +541,29 @@ async def register_file_independence(dut):
         assert b.reg(0) == values[field]
 
 
+@cocotb.test()
+async def mov_r0_r0_before_any_write(dut):
+    """DR-0007: MOV X,X reads X, so the scoreboard fails an unwritten one."""
+    b = Bench(dut)
+    await b.reset({0x000: [0x09]})                       # MOV R0,R0
+    try:
+        await b.cycle()
+    except AssertionError as error:
+        assert "reads R0 before writing it" in str(error), error
+    else:
+        raise AssertionError("MOV R0,R0 of an unwritten R0 was accepted")
+    assert 1 not in b.written
+
+    await Timer(1, unit="ns")                            # leave ReadOnly
+    await b.reset({0x000: [0xC2, 0x37, 0x09]})           # MOV R0,#0x37 first
+    await b.run(2)
+    await b.settle()
+    b.poke(z=1, c=1)
+    await b.run(1)
+    await b.settle()
+    assert b.reg(1) == 0x37 and b.flags() == (1, 1, 0)
+
+
 # -- return stack -------------------------------------------------------------
 
 async def call_chain(dut, depth):
@@ -576,6 +600,35 @@ async def stack_overflow_and_underflow(dut):
     await b.run(3)
     await b.settle()
     assert list(b.valid_stack().values()) == [0x002]
+
+
+async def underflow_then_push(dut, pop_opcode):
+    """DR-0007: nine pushes and eight pops leave the index at entry 1; pop
+    once more with `pop_opcode`, then CALL."""
+    image = {0x000: [0xF0, 0x10]}                        # CALL 0x010
+    for level in range(1, 9):
+        image[level * 0x10] = [0xF0, (level + 1) * 0x10, 0xE0]   # CALL; RET
+    image[0x010] = [0xF0, 0x20, pop_opcode]              # ninth pop
+    image[0x090] = [0xE0]
+    b = Bench(dut)
+    await b.reset(image)
+    await b.run(9 * 3 + 8 * 2)
+    await b.settle()
+    assert (int(dut.prog_addr.value), b.valid_stack()) == (0x012, E)
+    await b.run_instruction()
+    assert (int(dut.prog_addr.value), b.valid_stack()) == (0x000, E)
+    await b.run_instruction()                            # CALL again
+    assert b.valid_stack() == {1: 0x002}, b.valid_stack()
+
+
+@cocotb.test()
+async def ret_underflow_keeps_index(dut):
+    await underflow_then_push(dut, 0xE0)
+
+
+@cocotb.test()
+async def rei_underflow_keeps_index(dut):
+    await underflow_then_push(dut, 0xE1)
 
 
 @cocotb.test()
