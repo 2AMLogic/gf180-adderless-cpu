@@ -1,5 +1,5 @@
 .PHONY: smoke smoke-control harness-tests check-pins flow-smoke \
-	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests clean
+	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -69,6 +69,12 @@ flow-tests:
 # library only.  See sim/README.md.
 sim-tests:
 	python3 -I -B -m unittest discover -s sim -t sim
+
+# Assembler (issue #64): every opcode byte and cycle count of DR-0001, the
+# DR-0005 images and the rejection cases.  Standard library only.  See
+# asm/README.md.
+asm-tests:
+	python3 -I -B -m unittest discover -s asm -t asm
 
 # Fast lane: the committed evidence must name the pinned toolchain.
 check-pins:
