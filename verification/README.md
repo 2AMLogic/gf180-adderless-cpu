@@ -105,3 +105,29 @@ When it fails:
    the same with `--control` for the mutant record;
 3. the CI workflow's pinned iverilog build (13.0, cached) must move with
    the evidence's `engine_version` — bump both together.
+
+## CPU suite (issue #66)
+
+```
+make cpu            # re-run and require evidence/cpu.json to reproduce
+make cpu-control    # the mutant core must fail the same suite
+make check-rtl      # no-adder source gate and top-level port check
+```
+
+`test_cpu.py` holds the directed tests, `cpu_bench.py` the bench (clock,
+peripheral, interrupt controller, bus monitor, and the only code that reads
+CPU state), and `tb_cpu.v` the ROM and external bus drivers.
+`tools/cpu.py` is `tools/smoke.py` pointed at these files, so modes,
+statuses, exit codes and write guards are the ones in the table above;
+`python3 tools/cpu.py --venv .venv-fv --write` (and `--control --write`)
+records the evidence.
+
+The mutant (`ADDERLESS_MUTATE`) makes a taken conditional branch one cycle
+short. Its control verdict is OK when the two branch-table tests fail; unlike
+the smoke control it does not require every test to fail.
+
+What the record does **not** show: there is no assembler or simulator yet, so
+this is not DR-0005's agreement suite; it is zero-delay RTL simulation, so it
+says nothing about DR-0003's routed setup, hold and release limits; the
+source gate is not DR-0001's mapped-netlist adder check; and DR-0004's sweeps
+over all 256 vectors and every request phase are still to be done.

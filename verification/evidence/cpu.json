@@ -1,0 +1,229 @@
+{
+ "coverage": null,
+ "engine": "icarus",
+ "environment": {
+  "cocotb_version": "2.1.0",
+  "engine": "icarus",
+  "engine_version": "13.0",
+  "env": {},
+  "initial_state": null,
+  "random_seed": 1,
+  "sdf": null,
+  "source_defines": {},
+  "tools": []
+ },
+ "failed_count": 0,
+ "hdl_toplevel": "tb_cpu",
+ "passed_count": 32,
+ "provenance": {
+  "claim": "the CPU RTL passes the directed tests of verification/test_cpu.py under Icarus: zero-delay RTL only; no simulator agreement, no routed timing, no synthesis or mapped-netlist adder check",
+  "copied_from": "2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e",
+  "defines": {},
+  "klt_version": "klt 0.9.2",
+  "request_sha256": "9536443a4ad630cc511196dc82f7257db5641737b2868d307049aebe861bae6a",
+  "rtl_sha256": {
+   "rtl/adderless_core.v": "83f3319bafca82498ff1c2cb7b8bb702a5b315b614cb89c7d87a629aabc5b636",
+   "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+  }
+ },
+ "schema_version": 2,
+ "skipped_count": 0,
+ "status": "pass",
+ "test_count": 32,
+ "testbench": "test_cpu",
+ "tests": [
+  {
+   "name": "reset_state",
+   "real_time_s": 0.021,
+   "sim_time_ns": 122.003,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_taken_jz_table",
+   "real_time_s": 0.004,
+   "sim_time_ns": 861.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_wrapping_call_ret_table",
+   "real_time_s": 0.004,
+   "sim_time_ns": 1161.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_rei_table",
+   "real_time_s": 0.004,
+   "sim_time_ns": 761.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_handler_helper_ret",
+   "real_time_s": 0.008,
+   "sim_time_ns": 2860.9999999999995,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_handler_helper_early_rei",
+   "real_time_s": 0.01,
+   "sim_time_ns": 2861.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_out_in_table",
+   "real_time_s": 0.006,
+   "sim_time_ns": 761.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_reserved_f8_table",
+   "real_time_s": 0.008,
+   "sim_time_ns": 1222.0,
+   "status": "passed"
+  },
+  {
+   "name": "all_reserved_bytes_halt",
+   "real_time_s": 0.059,
+   "sim_time_ns": 33050.0,
+   "status": "passed"
+  },
+  {
+   "name": "reserved_byte_at_top_of_rom_wraps",
+   "real_time_s": 0.007,
+   "sim_time_ns": 3044.0,
+   "status": "passed"
+  },
+  {
+   "name": "reserved_values_are_data_as_operands",
+   "real_time_s": 0.081,
+   "sim_time_ns": 40150.049999999996,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_halt_beats_eligible_irq",
+   "real_time_s": 0.011,
+   "sim_time_ns": 2861.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_legal_nop_counterpart_enters_handler",
+   "real_time_s": 0.008,
+   "sim_time_ns": 1161.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_conditional_branch_tables",
+   "real_time_s": 0.013,
+   "sim_time_ns": 3288.0,
+   "status": "passed"
+  },
+  {
+   "name": "dr0005_jmp_call_ret_tables",
+   "real_time_s": 0.01,
+   "sim_time_ns": 2144.0,
+   "status": "passed"
+  },
+  {
+   "name": "every_defined_opcode",
+   "real_time_s": 0.33,
+   "sim_time_ns": 86133.022,
+   "status": "passed"
+  },
+  {
+   "name": "boundary_values",
+   "real_time_s": 0.236,
+   "sim_time_ns": 57750.71400000001,
+   "status": "passed"
+  },
+  {
+   "name": "inc_dec_exhaustive",
+   "real_time_s": 0.093,
+   "sim_time_ns": 51322.51200000002,
+   "status": "passed"
+  },
+  {
+   "name": "cmp_random_pairs",
+   "real_time_s": 0.401,
+   "sim_time_ns": 200063.0,
+   "status": "passed"
+  },
+  {
+   "name": "pc_visits_every_address",
+   "real_time_s": 0.322,
+   "sim_time_ns": 205060.99999999994,
+   "status": "passed"
+  },
+  {
+   "name": "dr0001_mask_cases",
+   "real_time_s": 0.006,
+   "sim_time_ns": 1683.003000000026,
+   "status": "passed"
+  },
+  {
+   "name": "register_file_independence",
+   "real_time_s": 0.01,
+   "sim_time_ns": 2361.0080000000307,
+   "status": "passed"
+  },
+  {
+   "name": "stack_overflow_and_underflow",
+   "real_time_s": 0.015,
+   "sim_time_ns": 4861.01099999994,
+   "status": "passed"
+  },
+  {
+   "name": "rei_underflow",
+   "real_time_s": 0.007,
+   "sim_time_ns": 661.0,
+   "status": "passed"
+  },
+  {
+   "name": "interrupt_interleaved_with_calls",
+   "real_time_s": 0.017,
+   "sim_time_ns": 5561.011000000057,
+   "status": "passed"
+  },
+  {
+   "name": "wai_enabled_and_masked",
+   "real_time_s": 0.017,
+   "sim_time_ns": 3922.0,
+   "status": "passed"
+  },
+  {
+   "name": "cmp_branch_survives_interrupt",
+   "real_time_s": 0.012,
+   "sim_time_ns": 3861.0,
+   "status": "passed"
+  },
+  {
+   "name": "entry_bound_across_request_phases",
+   "real_time_s": 0.415,
+   "sim_time_ns": 59264.0,
+   "status": "passed"
+  },
+  {
+   "name": "pulse_masked_is_lost_and_level_reenters",
+   "real_time_s": 0.016,
+   "sim_time_ns": 5322.0,
+   "status": "passed"
+  },
+  {
+   "name": "every_out_port_and_repeats",
+   "real_time_s": 0.013,
+   "sim_time_ns": 4861.0,
+   "status": "passed"
+  },
+  {
+   "name": "every_in_port_and_turnarounds",
+   "real_time_s": 0.026,
+   "sim_time_ns": 4861.021000000066,
+   "status": "passed"
+  },
+  {
+   "name": "bus_monitor_reports_equal_value_second_driver",
+   "real_time_s": 0.004,
+   "sim_time_ns": 461.0,
+   "status": "passed"
+  }
+ ],
+ "trace": null
+}
