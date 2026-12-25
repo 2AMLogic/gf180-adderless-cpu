@@ -1,5 +1,7 @@
 .PHONY: smoke smoke-control harness-tests check-pins flow-smoke \
-	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests no-adder-tests no-adder-netlists clean
+	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
+	agreement agreement-control agreement-tests no-adder-tests \
+	no-adder-netlists clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -75,6 +77,27 @@ sim-tests:
 # asm/README.md.
 asm-tests:
 	python3 -I -B -m unittest discover -s asm -t asm
+
+# Agreement suite (issue #68): the assembler, the simulator and the RTL on
+# every program of verification/agreement/suite.json, through the same
+# pinned venv.  Check mode: the traces must agree and the committed
+# evidence (verification/evidence/agreement.json and
+# verification/agreement/traces/) must reproduce.  The control requires
+# the mutant core (taken branch one cycle short) to fail every program
+# that takes a conditional branch, each on a comparator report.
+agreement: $(FV_VENV)/bin/klt
+	python3 tools/agreement.py --venv $(FV_VENV)
+
+agreement-control: $(FV_VENV)/bin/klt
+	python3 tools/agreement.py --venv $(FV_VENV) --control
+
+# Hermetic tests of the agreement suite's own tools (issue #68): the
+# comparator's negative controls on the committed traces, the manifest
+# (every opcode byte fetched), the committed traces against the records,
+# and the runner's exit-code contract.  Standard library only.
+agreement-tests:
+	python3 -I -B -m unittest discover -s verification -p "test_agreement_*.py" -t verification
+	python3 -I tools/test_agreement_exits.py
 
 # Fast lane: the committed evidence must name the pinned toolchain.
 check-pins:

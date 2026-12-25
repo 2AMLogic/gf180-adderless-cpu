@@ -1,0 +1,6 @@
+{
+ "program": "unwritten_read_alu", "runs": [
+  {"case": "", "image_sha256": "0e62364be4f82ebb742dc92235b02443f04bb42f8f8743cb8232ac9d50508783", "outcome": "unwritten_read", "refused": 1, "error": "program reads R6 before writing it (opcode 0x6f)", "rows": [
+  ]}
+ ]
+}

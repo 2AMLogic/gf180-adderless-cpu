@@ -1,0 +1,6 @@
+{
+ "program": "unwritten_read", "runs": [
+  {"case": "", "image_sha256": "082494dbc502b49b3d8342090edd8729299b34aa6f5884c83b2420124f2542e8", "outcome": "unwritten_read", "refused": 1, "error": "program reads R0 before writing it (opcode 0x09)", "rows": [
+  ]}
+ ]
+}

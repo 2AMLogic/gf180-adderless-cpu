@@ -84,7 +84,8 @@ The row for the failing cycle is in `Cpu.trace` only if the bus check passed.
   pin-to-fetch time for asynchronous IRQ. Those DR-0003/0004 checks need the
   routed netlist. A bus row describes the transfer window only.
 * Metastability: the IRQ pin is sampled cleanly on every edge.
-* The assembler, the RTL and the comparison of the two traces.
+* The assembler, the RTL and the comparison of the two traces: those are
+  the agreement suite's ([verification/agreement](../verification/agreement/README.md)).
 
 ## Cases settled by DR-0007
 

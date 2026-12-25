@@ -1,0 +1,193 @@
+{
+ "coverage": null,
+ "engine": "icarus",
+ "environment": {
+  "cocotb_version": "2.1.0",
+  "engine": "icarus",
+  "engine_version": "13.0",
+  "env": {},
+  "initial_state": null,
+  "random_seed": 1,
+  "sdf": null,
+  "source_defines": {},
+  "tools": []
+ },
+ "failed_count": 0,
+ "hdl_toplevel": "tb_cpu",
+ "passed_count": 26,
+ "provenance": {
+  "claim": "the assembler, the simulator and the CPU RTL agree cycle for cycle on every program of verification/agreement/suite.json under Icarus, and the committed traces reproduce; zero-delay RTL only: no routed timing, no synthesis or mapped-netlist adder check",
+  "copied_from": "2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e",
+  "defines": {},
+  "klt_version": "klt 0.9.2",
+  "request_sha256": "62b6c1d5302473ffac40470c229e7443ec41cbe8e574465c5bfd39dc30332935",
+  "rtl_sha256": {
+   "rtl/adderless_core.v": "83f3319bafca82498ff1c2cb7b8bb702a5b315b614cb89c7d87a629aabc5b636",
+   "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+  }
+ },
+ "schema_version": 2,
+ "skipped_count": 0,
+ "status": "pass",
+ "test_count": 26,
+ "testbench": "test_agreement",
+ "tests": [
+  {
+   "name": "agree_taken_jz",
+   "real_time_s": 0.033,
+   "sim_time_ns": 861.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wrapping_call_ret",
+   "real_time_s": 0.012,
+   "sim_time_ns": 1161.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_rei",
+   "real_time_s": 0.009,
+   "sim_time_ns": 761.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_helper_ret",
+   "real_time_s": 0.022,
+   "sim_time_ns": 2960.9999999999995,
+   "status": "passed"
+  },
+  {
+   "name": "agree_helper_early_rei",
+   "real_time_s": 0.019,
+   "sim_time_ns": 2961.000000000001,
+   "status": "passed"
+  },
+  {
+   "name": "agree_out_in",
+   "real_time_s": 0.016,
+   "sim_time_ns": 761.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_f8",
+   "real_time_s": 0.009,
+   "sim_time_ns": 661.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_halt",
+   "real_time_s": 0.205,
+   "sim_time_ns": 33050.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_wrap",
+   "real_time_s": 0.351,
+   "sim_time_ns": 38050.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_shift_alias",
+   "real_time_s": 0.083,
+   "sim_time_ns": 10654.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_halt_vs_irq",
+   "real_time_s": 0.037,
+   "sim_time_ns": 4522.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_legal_nop_counterpart",
+   "real_time_s": 0.018,
+   "sim_time_ns": 1161.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_unwritten_read",
+   "real_time_s": 0.011,
+   "sim_time_ns": 160.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_unwritten_read_alu",
+   "real_time_s": 0.011,
+   "sim_time_ns": 160.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_first_write",
+   "real_time_s": 0.017,
+   "sim_time_ns": 1261.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_opcodes",
+   "real_time_s": 0.191,
+   "sim_time_ns": 35661.000000000015,
+   "status": "passed"
+  },
+  {
+   "name": "agree_control_flow",
+   "real_time_s": 0.033,
+   "sim_time_ns": 6161.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_stack",
+   "real_time_s": 0.05,
+   "sim_time_ns": 10522.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wrap_fetch",
+   "real_time_s": 0.15,
+   "sim_time_ns": 34027.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_ports",
+   "real_time_s": 0.036,
+   "sim_time_ns": 5361.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_operand",
+   "real_time_s": 0.074,
+   "sim_time_ns": 13061.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_cmp_branch_irq",
+   "real_time_s": 0.022,
+   "sim_time_ns": 3161.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wai",
+   "real_time_s": 0.027,
+   "sim_time_ns": 4661.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wai_masked",
+   "real_time_s": 0.02,
+   "sim_time_ns": 2522.0,
+   "status": "passed"
+  },
+  {
+   "name": "comparator_rejects_altered_traces",
+   "real_time_s": 0.124,
+   "sim_time_ns": 8044.0,
+   "status": "passed"
+  },
+  {
+   "name": "suite_covers_every_opcode",
+   "real_time_s": 0.01,
+   "sim_time_ns": 0.0,
+   "status": "passed"
+  }
+ ],
+ "trace": null
+}
