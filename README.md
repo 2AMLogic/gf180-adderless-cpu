@@ -71,6 +71,7 @@ verification method per row.
 ## Repo layout
 
 ```
+asm/           assembler for the instruction set (stdlib Python)
 flow/          synthesis + place-and-route (Yosys, OpenROAD)
 layout/        GDS + DRC/LVS reports (klayout-tools driven)
 measurements/  verified design measurements + silicon characterization

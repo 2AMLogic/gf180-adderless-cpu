@@ -33,6 +33,8 @@ jobs:
       # The simulator is standard-library Python (DR-0005): no venv needed.
       - name: Simulator tests (fast lane)
         run: make sim-tests
+      - name: Assembler tests (fast lane)
+        run: make asm-tests
       - name: Pin-consistency check (fast lane)
         run: make check-pins
       # No-adder source gate and top-level port check for the CPU RTL,
