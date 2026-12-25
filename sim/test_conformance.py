@@ -206,6 +206,25 @@ class BranchesCallsReturns(unittest.TestCase):
         self.assertEqual(popped, returns[:0:-1] + [0x000])
         self.assertEqual(dut.stack, stack())
 
+    def test_push_after_empty_pop_fills_the_same_entry(self):
+        """DR-0007: nine pushes and eight pops leave the index at entry 1."""
+        for name, pop in (("RET", RET), ("REI", REI)):
+            chunks = {0x000: call(0x010)}
+            for level in range(1, 9):
+                chunks[level * 0x10] = call((level + 1) * 0x10)
+                chunks[level * 0x10 + 2] = [RET]
+            chunks[0x012] = [pop]  # runs ninth, on the empty stack
+            chunks[0x090] = [RET]
+            dut = cpu(chunks)
+            for _ in range(9 + 8):
+                step_instruction(dut)
+            self.assertEqual((dut.pc, dut.stack), (0x012, stack()))
+            step_instruction(dut)
+            with self.subTest(pop=name):
+                self.assertEqual((dut.pc, dut.stack), (0x000, stack()))
+                step_instruction(dut)  # CALL at 0x000 again
+                self.assertEqual(dut.stack, stack(None, 0x002))
+
 
 class Refusals(unittest.TestCase):
     """Negative controls: the simulator must refuse, not carry on."""
@@ -217,6 +236,16 @@ class Refusals(unittest.TestCase):
             for op in readers:
                 with self.subTest(op=hex(op)), self.assertRaises(UnwrittenRead):
                     step_instruction(cpu({0x000: [op]}))
+
+    def test_mov_r0_r0_before_any_write(self):
+        """DR-0007: MOV X,X reads X; once written it changes nothing."""
+        with self.assertRaises(UnwrittenRead):
+            step_instruction(cpu({0x000: [0x09]}))
+        dut = cpu({0x000: ldi(1, 0x37) + [0x09]})
+        step_instruction(dut)
+        dut.z, dut.c = 1, 1
+        self.assertEqual(len(step_instruction(dut)), 1)
+        self.assertEqual((dut.r[0], dut.z, dut.c), (0x37, 1, 1))
 
     def test_written_register_reads_and_reset_forgets(self):
         dut = cpu({0x000: ldi(3, 7) + [3]})  # MOV A,R2

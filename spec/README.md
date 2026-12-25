@@ -39,13 +39,15 @@ Each CPU achievement claim requires its own recorded verification evidence.
 | [decisions/0004-interrupt.md](decisions/0004-interrupt.md) | The interrupt model: one vectored level, masking, entry and return sequences and their cycle budgets. |
 | [decisions/0005-tooling.md](decisions/0005-tooling.md) | Tooling: the in-repo assembler and cycle-accurate simulator, the RTL verification stack, and the agreement rule that binds them. |
 | [decisions/0006-timing-area.md](decisions/0006-timing-area.md) | Timing and area: clock target and corners on the 7-track 5 V library, the core area bound, and the with-adder comparison plan. |
+| [decisions/0007-unwritten-self-move-empty-pop.md](decisions/0007-unwritten-self-move-empty-pop.md) | Clarifications: `MOV X,X` of an unwritten register fails a test; an empty pop does not move the return-stack index. |
 
 ## Reading order
 
 `target-table.md` first (it is the summary and points at the records), then
 DR-0001 and DR-0002 together (the ISA is only meaningful with its state
 model), then DR-0003/0004 (machinery around the core), then DR-0005/0006
-(how every claim gets verified).
+(how every claim gets verified). DR-0007 clarifies two cases the earlier
+records left open.
 
 ## Change policy
 
