@@ -35,6 +35,10 @@ jobs:
         run: make sim-tests
       - name: Assembler tests (fast lane)
         run: make asm-tests
+      # Mapped-netlist no-adder checker and its negative controls (issue
+      # #67), on committed netlists and cell functions: no PDK or Yosys.
+      - name: No-adder checker tests (fast lane)
+        run: make no-adder-tests
       - name: Pin-consistency check (fast lane)
         run: make check-pins
       # No-adder source gate and top-level port check for the CPU RTL,
