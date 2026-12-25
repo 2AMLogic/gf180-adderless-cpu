@@ -130,7 +130,11 @@ module adderless_core (
     // ------------------------------------------------------------------
     wire [2:0] sp_up   = sp ^ {&sp[1:0],  sp[0], 1'b1};
     wire [2:0] sp_down = sp ^ {~|sp[1:0], ~sp[0], 1'b1};
-    wire       top_valid = valid[sp_down];
+    // The valid bits are updated through one-hot masks: a variable-index
+    // bit write makes synthesis build the bit offset arithmetically.
+    wire [7:0] push_mask = 8'h01 << sp;
+    wire [7:0] top_mask  = 8'h01 << sp_down;
+    wire       top_valid = |(valid & top_mask);
     wire [10:0] pop_addr = top_valid ? stack[sp_down] : 11'h000;
 
     // ------------------------------------------------------------------
@@ -408,11 +412,11 @@ module adderless_core (
             target  <= target_d;
             if (we && waddr == 3'd0) a <= wdata;
             if (push) begin
-                valid[sp] <= 1'b1;
-                sp        <= sp_up;
+                valid <= valid | push_mask;
+                sp    <= sp_up;
             end else if (pop && top_valid) begin
-                valid[sp_down] <= 1'b0;
-                sp             <= sp_down;
+                valid <= valid & ~top_mask;
+                sp    <= sp_down;
             end
         end
     end
