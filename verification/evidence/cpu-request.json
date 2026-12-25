@@ -1,0 +1,16 @@
+{
+  "sources": [
+    "../../rtl/adderless_core.v",
+    "../../rtl/adderless_cpu.v",
+    "../tb_cpu.v"
+  ],
+  "hdl_toplevel": "tb_cpu",
+  "engine": "icarus",
+  "testbench": {
+    "module": "test_cpu",
+    "search_path": ".."
+  },
+  "options": {
+    "random_seed": 1
+  }
+}

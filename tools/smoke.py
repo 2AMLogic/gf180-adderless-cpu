@@ -64,6 +64,15 @@ RTL_ALL = ["rtl/smoke_reg.v"]
 MUTANT_SOURCE_SUFFIX = "rtl/smoke_reg.v"
 MUTANT_DEFINE = {"SMOKE_MUTATE": None}
 
+# What the recorded evidence claims.  tools/cpu.py replaces these (and the
+# paths above) to run another suite through the same statuses and guards.
+CLAIM = ("smoke design resets to 0 and follows d on each "
+         "rising edge under Icarus; not the CPU, the ISA, or "
+         "any spec content")
+CONTROL_CLAIM = ("negative control: the SMOKE_MUTATE build (inverted "
+                 "capture) fails the same smoke test the committed "
+                 "report passes")
+
 COPIED_FROM = ("2AMLogic/gf180-dx7 @ "
                "69f0464147172f3d4a5506fc2a0c555008d3f36e")
 
@@ -244,7 +253,7 @@ def main() -> int:
                               if s.endswith(MUTANT_SOURCE_SUFFIX)]
             if not mutant_sources:
                 print(f"BLOCKED: no source ending {MUTANT_SOURCE_SUFFIX} "
-                      "in smoke-request.json sources")
+                      f"in {REQUEST.name} sources")
                 return EXIT["BLOCKED"]
 
             def rebase(rel: str) -> str:
@@ -259,15 +268,11 @@ def main() -> int:
             rq.write_text(json.dumps(req, indent=2) + "\n", encoding="utf-8")
             # recorded in the request's own (machine-independent) naming
             defines = {s: dict(MUTANT_DEFINE) for s in mutant_sources}
-            claim = ("negative control: the SMOKE_MUTATE build (inverted "
-                     "capture) fails the same smoke test the committed "
-                     "report passes")
+            claim = CONTROL_CLAIM
         else:
             rq = REQUEST
             defines = {}
-            claim = ("smoke design resets to 0 and follows d on each "
-                     "rising edge under Icarus; not the CPU, the ISA, or "
-                     "any spec content")
+            claim = CLAIM
 
         fresh = run_klt(klt, rq, outdir / "run", env)
         if fresh is None:

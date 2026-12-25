@@ -1,5 +1,5 @@
 .PHONY: smoke smoke-control harness-tests check-pins flow-smoke \
-	flow-smoke-write flow-tests clean
+	flow-smoke-write flow-tests check-rtl cpu cpu-control clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -20,6 +20,23 @@ smoke: $(FV_VENV)/bin/klt
 # Negative control: the SMOKE_MUTATE build must fail the same smoke test.
 smoke-control: $(FV_VENV)/bin/klt
 	python3 tools/smoke.py --venv $(FV_VENV) --control
+
+# CPU suite (issue #66): the directed tests from the ratified records, run
+# from the committed request and required to reproduce
+# verification/evidence/cpu.json; the control requires the mutant core
+# (taken branch one cycle short) to fail the same suite.
+cpu: $(FV_VENV)/bin/klt
+	python3 tools/cpu.py --venv $(FV_VENV)
+
+cpu-control: $(FV_VENV)/bin/klt
+	python3 tools/cpu.py --venv $(FV_VENV) --control
+
+# No word-level arithmetic or magnitude operator in the CPU RTL, and the
+# top module's ports are DR-0003's; then the checker's own negative
+# controls.  Source text only, stdlib only.
+check-rtl:
+	python3 -I tools/check_rtl.py
+	python3 -I tools/test_check_rtl.py
 
 # Harness regression tests (issues #7, #11 and #56): the smoke runner's
 # exit-code contract, its evidence-write guards (a record is only
