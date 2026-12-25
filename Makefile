@@ -1,5 +1,5 @@
 .PHONY: smoke smoke-control harness-tests check-pins flow-smoke \
-	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests clean
+	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests no-adder-tests no-adder-netlists clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -83,3 +83,12 @@ check-pins:
 clean:
 	rm -rf .venv-fv build .klt flow/build flow/.klt
 	find . -name __pycache__ -type d -exec rm -rf {} +
+
+# Mapped-netlist no-adder checker (issue #67): hermetic tests on committed
+# netlists and cell functions.  Standard library only.
+no-adder-tests:
+	python3 -I -B tools/test_check_no_adder.py
+
+# Regenerate the test netlists (needs yosys and an installed gf180mcu PDK).
+no-adder-netlists: $(FV_VENV)/bin/klt
+	python3 -I -B tools/no_adder/generate.py $(FV_VENV)/bin/klt

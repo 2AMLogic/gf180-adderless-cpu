@@ -1,0 +1,9 @@
+{
+ "command": "make no-adder-netlists",
+ "netlist": "klt synthesize (request written by generate.py)",
+ "elaborated": "yosys: read_verilog; hierarchy -top; proc; write_json",
+ "cell_library": "gf180mcu_fd_sc_mcu7t5v0",
+ "corner": "tt_025C_5v00",
+ "klt": "klt 0.9.2",
+ "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
+}

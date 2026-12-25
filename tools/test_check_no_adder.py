@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Tests for tools/check_no_adder.py (issue #67).
+
+Hermetic: committed netlists, elaborated designs and cell functions under
+tools/no_adder/.  No PDK, Yosys or klt.  Stdlib only.
+"""
+
+import importlib.util
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent
+DATA = TOOLS / "no_adder"
+CHECKER = TOOLS / "check_no_adder.py"
+
+spec = importlib.util.spec_from_file_location("check_no_adder", CHECKER)
+na = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(na)
+
+CELLS = json.loads((DATA / "cells.json").read_text())["cells"]
+LIB = "gf180mcu_fd_sc_mcu7t5v0__"
+PASSING = ["incrementer", "decrementer", "comparator", "muxed_ops"]
+TWO_WORD = ["ripple_adder", "subtractor", "cla_adder", "borrow_only",
+            "mux_adder"]
+
+
+def netlist(name):
+    return (DATA / "netlists" / f"{name}.v").read_text()
+
+
+def elaborated(name):
+    return json.loads((DATA / "elaborated" / f"{name}.json").read_text())
+
+
+def check(text, cells=CELLS):
+    return na.check_mapped(text, cells)
+
+
+def small(body, inputs="a, b, c", outputs="y"):
+    """A netlist around hand-written instances."""
+    names = f"{inputs}, {outputs}"
+    return (f"module t({names});\n input {inputs};\n output {outputs};\n"
+            f"{body}\nendmodule\n")
+
+
+def rename(text):
+    """Give every net, instance, port and module a meaningless name."""
+    keywords = {"module", "endmodule", "input", "output", "wire", "assign"}
+    table, out, previous = {}, [], None
+    for match in na.TOKEN_RE.finditer(text):
+        tok = match.group("tok")
+        if tok is None:
+            out.append(" ")
+            continue
+        is_name = tok[0] == "\\" or tok[0].isalpha() or tok[0] == "_"
+        if is_name and tok not in keywords and previous != "." \
+                and not tok.startswith("gf180mcu_"):
+            out.append(table.setdefault(tok, f"zz{len(table)}q"))
+        else:
+            out.append(tok)
+        previous = tok
+    return "".join(out), table
+
+
+def shape(result):
+    failures, inventory = result
+    return (bool(failures), len(failures),
+            Counter(c["class"] for c in inventory["cones"]),
+            sorted((w["step"], len(w["bits_lsb_first"]))
+                   for w in inventory["step_words"]))
+
+
+class Passing(unittest.TestCase):
+    def test_permitted_circuits_pass_both_checks(self):
+        for name in PASSING:
+            with self.subTest(name):
+                self.assertEqual(check(netlist(name))[0], [])
+                self.assertEqual(
+                    na.check_elaborated(elaborated(name))[0], [])
+
+    def test_incrementer_inventory_names_the_step(self):
+        inventory = check(netlist("incrementer"))[1]
+        self.assertEqual(inventory["step_words"], [
+            {"step": "+1",
+             "bits_lsb_first": [f"q[{i}]" for i in range(8)]}])
+        self.assertIn("step(+1)", {c["class"] for c in inventory["cones"]})
+
+    def test_decrementer_inventory_names_the_step(self):
+        inventory = check(netlist("decrementer"))[1]
+        self.assertEqual(inventory["step_words"], [
+            {"step": "-1",
+             "bits_lsb_first": [f"a[{i}]" for i in range(8)]}])
+
+    def test_bit_order_comes_from_the_functions_not_the_suffixes(self):
+        order = [5, 2, 7, 0, 3, 6, 1, 4]
+        text = re.sub(r"\ba\[(\d)\](?!:)",
+                      lambda m: f"a[{order[int(m.group(1))]}]",
+                      netlist("decrementer"))
+        text = text.replace(f"input [{order[7]}]", "input [7:0]")
+        words = check(text)[1]["step_words"]
+        self.assertEqual(words[0]["bits_lsb_first"],
+                         [f"a[{i}]" for i in order])
+
+    def test_comparator_words_and_order(self):
+        cones = {c["output"]: c
+                 for c in check(netlist("comparator"))[1]["cones"]}
+        lt = cones["output lt"]
+        self.assertEqual(lt["class"], "comparator")
+        # lt = a < b: the pairs run msb first, the word that wins is b.
+        self.assertEqual(lt["pairs_msb_first"],
+                         [[f"b[{i}]", f"a[{i}]"] for i in range(7, -1, -1)])
+        self.assertEqual(cones["output eq"]["pair_kinds"], ["equality"] * 8)
+
+
+class NegativeControls(unittest.TestCase):
+    def test_two_word_networks_fail_without_adder_cells(self):
+        for name in TWO_WORD:
+            with self.subTest(name):
+                failures, inventory = check(netlist(name))
+                self.assertFalse(
+                    [c for c in inventory["cells"]
+                     if na.ADDER_CELL_RE.search(c)])
+                self.assertTrue(
+                    [f for f in failures if f.startswith("two-word carry")])
+                self.assertTrue(
+                    [f for f in failures if f.startswith("unclassified")])
+
+    def test_every_adder_cell_drive_strength_fails(self):
+        clean = netlist("comparator")
+        names = [f"{lib}__{kind}_{size}"
+                 for lib in ("gf180mcu_fd_sc_mcu7t5v0",
+                             "gf180mcu_fd_sc_mcu9t5v0")
+                 for kind in ("addf", "addh") for size in (1, 2, 4)]
+        for cell in names:
+            with self.subTest(cell):
+                pins = ".A(a[0]), .B(b[0]), .S(), .CO()"
+                if "addf" in cell:
+                    pins += ", .CI(a[1])"
+                text = clean.replace("endmodule",
+                                     f"  {cell} extra ({pins});\nendmodule")
+                failures = check(text)[0]
+                self.assertIn(f"adder cell {cell} (instance extra)", failures)
+
+    def test_unknown_cell_fails(self):
+        failures = check(small(
+            "  mystery u (.A(a), .Z(y));"))[0]
+        self.assertIn("cell with no known function: mystery (instance u)",
+                      failures)
+
+    def test_library_cell_without_a_function_fails(self):
+        cells = dict(CELLS)
+        del cells[LIB + "xor2_1"]
+        text = small(f"  {LIB}xor2_1 u (.A1(a), .A2(b), .Z(y));")
+        self.assertTrue(check(text, cells)[0])
+
+    def test_latch_has_no_function(self):
+        self.assertFalse([c for c in CELLS if "__lat" in c])
+
+    def test_parity_and_majority_are_unclassified(self):
+        xor3 = small(f"  {LIB}xor3_1 u (.A1(a), .A2(b), .A3(c), .Z(y));")
+        majority = small(
+            "  wire n;\n"
+            f"  {LIB}aoi222_1 u (.A1(a), .A2(b), .B1(b), .B2(c), "
+            ".C1(a), .C2(c), .ZN(n));\n"
+            f"  {LIB}inv_1 v (.I(n), .ZN(y));")
+        for text in (xor3, majority):
+            self.assertEqual(check(text)[0],
+                             ["unclassified cone: output y"])
+
+    def test_broken_netlists_fail(self):
+        inv = f"  {LIB}inv_1 "
+        for body, word in (
+                ("", "undriven"),
+                (f"{inv}u (.I(a), .ZN(y));\n{inv}v (.I(b), .ZN(y));",
+                 "multiply driven"),
+                (f"  wire n;\n{inv}u (.I(y), .ZN(n));\n"
+                 f"{inv}v (.I(n), .ZN(y));", "loop"),
+                (f"{inv}u (.ZN(y));", "bad pin")):
+            with self.subTest(word):
+                self.assertTrue(
+                    [f for f in check(small(body))[0] if word in f])
+
+    def test_search_budget_exhaustion_fails(self):
+        saved, na.MUX_BUDGET = na.MUX_BUDGET, 1
+        try:
+            self.assertTrue(check(netlist("muxed_ops"))[0])
+        finally:
+            na.MUX_BUDGET = saved
+
+    def test_documented_limit_pruned_borrow_is_the_comparator(self):
+        # A subtractor keeping only its borrow, with the difference logic
+        # optimised away, computes a < b and nothing else.  The mapped
+        # check cannot tell it from CMP; this records that it does not.
+        failures, inventory = check(netlist("borrow_only_pruned"))
+        self.assertEqual(failures, [])
+        cones = {c["output"]: c["class"] for c in inventory["cones"]}
+        self.assertEqual(cones["output borrow"], "comparator")
+
+
+class Flattening(unittest.TestCase):
+    def test_adder_spread_over_submodules_is_found(self):
+        half = (
+            "module bit_(a, b, ci, s, co);\n input a, b, ci;\n"
+            " output s, co;\n wire p, g, h;\n"
+            f"  {LIB}xor2_1 x (.A1(a), .A2(b), .Z(p));\n"
+            f"  {LIB}xor2_1 y (.A1(p), .A2(ci), .Z(s));\n"
+            f"  {LIB}and2_1 u (.A1(a), .A2(b), .Z(g));\n"
+            f"  {LIB}and2_1 v (.A1(p), .A2(ci), .Z(h));\n"
+            f"  {LIB}or2_1 w (.A1(g), .A2(h), .Z(co));\nendmodule\n")
+        top = (
+            "module t(a, b, s);\n input [1:0] a;\n input [1:0] b;\n"
+            " output [1:0] s;\n wire c;\n"
+            "  bit_ lo (.a(a[0]), .b(b[0]), .ci(1'h0), .s(s[0]), .co(c));\n"
+            "  bit_ hi (.a(a[1]), .b(b[1]), .ci(c), .s(s[1]), .co());\n"
+            "endmodule\n")
+        failures = check(half + top)[0]
+        self.assertIn("unclassified cone: output s[1]", failures)
+        self.assertTrue([f for f in failures if "two-word carry" in f])
+
+    def test_unused_logic_behind_an_alias_is_inventoried(self):
+        text = small(
+            "  wire n;\n  wire dead;\n  assign dead = n;\n"
+            f"  {LIB}xor3_1 u (.A1(a), .A2(b), .A3(c), .Z(n));\n"
+            "  assign y = a;")
+        self.assertEqual(check(text)[0],
+                         ["unclassified cone: unused gate output n"])
+
+
+class Renaming(unittest.TestCase):
+    def test_renaming_everything_changes_no_verdict(self):
+        for path in sorted((DATA / "netlists").glob("*.v")):
+            with self.subTest(path.stem):
+                text = path.read_text()
+                renamed, table = rename(text)
+                self.assertGreater(len(table), 2)
+                self.assertEqual(shape(check(renamed)), shape(check(text)))
+
+
+class PreMapping(unittest.TestCase):
+    def test_word_arithmetic_fails(self):
+        for name, cell in (("word_add", "$add"), ("word_sub", "$sub")):
+            failures = na.check_elaborated(elaborated(name))[0]
+            self.assertIn(f"elaborated cell {cell} ", failures[0])
+
+    def test_other_arithmetic_and_unknown_cells_fail(self):
+        for cell in ("$alu", "$fa", "$lcu", "$macc_v2", "$mul", "$neg",
+                     "$lt", "$something_new", "blackbox"):
+            design = {"modules": {"t": {"cells": {"u": {"type": cell}}}}}
+            with self.subTest(cell):
+                self.assertTrue(na.check_elaborated(design)[0])
+
+
+class CommandLine(unittest.TestCase):
+    def run_cli(self, net, *extra):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "inventory.json"
+            done = subprocess.run(
+                [sys.executable, "-I", str(CHECKER), "--netlist", str(net),
+                 "--out", str(out), *extra], capture_output=True, text=True)
+            report = json.loads(out.read_text()) if out.exists() else None
+        return done.returncode, report
+
+    def paths(self, name):
+        return (DATA / "netlists" / f"{name}.v",
+                "--elaborated", str(DATA / "elaborated" / f"{name}.json"))
+
+    def test_pass_writes_inventory_and_verdict(self):
+        status, report = self.run_cli(*self.paths("incrementer"))
+        self.assertEqual((status, report["verdict"]), (0, "pass"))
+        self.assertTrue(report["cones"])
+        self.assertEqual(set(report["inputs"]),
+                         {"netlist", "elaborated", "cells"})
+
+    def test_fail_writes_inventory_and_verdict(self):
+        status, report = self.run_cli(*self.paths("ripple_adder"))
+        self.assertEqual((status, report["verdict"]), (1, "fail"))
+        self.assertTrue(report["cones"])
+
+    def test_mapped_only_is_recorded(self):
+        status, report = self.run_cli(
+            DATA / "netlists" / "comparator.v", "--mapped-only")
+        self.assertEqual((status, report["premapping"]), (0, "not run"))
+
+    def test_unreadable_input_is_not_a_pass(self):
+        status, report = self.run_cli(DATA / "absent.v", "--mapped-only")
+        self.assertEqual((status, report["verdict"]), (2, "fail"))
+
+
+if __name__ == "__main__":
+    unittest.main()
