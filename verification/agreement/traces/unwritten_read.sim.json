@@ -1,0 +1,7 @@
+{
+ "program": "unwritten_read", "runs": [
+  {"case": "", "image_sha256": "082494dbc502b49b3d8342090edd8729299b34aa6f5884c83b2420124f2542e8", "outcome": "unwritten_read", "refused": 1, "error": "cycle 1: read of unwritten R0", "rows": [
+   {"cycle":1,"a":0,"r":[null,null,null,null,null,null,null],"pc":0,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":0,"consume":1,"byte":9,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null}
+  ]}
+ ]
+}

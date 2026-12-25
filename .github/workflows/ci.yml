@@ -39,6 +39,12 @@ jobs:
       # #67), on committed netlists and cell functions: no PDK or Yosys.
       - name: No-adder checker tests (fast lane)
         run: make no-adder-tests
+      # The agreement suite's own tools (issue #68): the comparator's
+      # negative controls, the manifest's opcode coverage, the committed
+      # traces against the records, and the runner's exit-code contract.
+      # Standard library only.
+      - name: Agreement-suite tool tests (fast lane)
+        run: make agreement-tests
       - name: Pin-consistency check (fast lane)
         run: make check-pins
       # No-adder source gate and top-level port check for the CPU RTL,
@@ -78,3 +84,9 @@ jobs:
         run: make cpu
       - name: CPU negative control (mutant core must fail)
         run: make cpu-control
+      # DR-0005 agreement suite (issue #68): assembler, simulator and RTL
+      # agree cycle for cycle; the committed traces must reproduce.
+      - name: Agreement suite (committed evidence must reproduce)
+        run: make agreement
+      - name: Agreement negative control (mutant core must fail on a trace mismatch)
+        run: make agreement-control

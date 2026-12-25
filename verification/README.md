@@ -126,8 +126,25 @@ The mutant (`ADDERLESS_MUTATE`) makes a taken conditional branch one cycle
 short. Its control verdict is OK when the two branch-table tests fail; unlike
 the smoke control it does not require every test to fail.
 
-What the record does **not** show: there is no assembler or simulator yet, so
-this is not DR-0005's agreement suite; it is zero-delay RTL simulation, so it
+What the record does **not** show: this suite alone is not DR-0005's agreement suite (that is `make agreement`, next section); it is zero-delay RTL simulation, so it
 says nothing about DR-0003's routed setup, hold and release limits; the
 source gate is not DR-0001's mapped-netlist adder check; and DR-0004's sweeps
 over all 256 vectors and every request phase are still to be done.
+
+## Agreement suite (issue #68)
+
+```
+make agreement          # assembler, simulator and RTL on every program; the
+                        # committed traces and report must reproduce (exit 0)
+make agreement-control  # the mutant core must fail on a comparator report
+make agreement-tests    # hermetic: the comparator's controls, the manifest,
+                        # the committed traces, the runner's contract
+```
+
+The DR-0005 agreement rule is enforced here;
+[agreement/README.md](agreement/README.md) says what runs, what is compared
+and what is committed. `tools/agreement.py` is `tools/smoke.py` pointed at
+the agreement request, so modes, statuses and exit codes are the ones in
+the table above, with one addition: a run that compared no trace row is
+BLOCKED, never a pass. `python3 tools/agreement.py --venv .venv-fv --write`
+(and `--control --write`) records the evidence.

@@ -1,0 +1,18 @@
+{
+ "program": "first_write", "runs": [
+  {"case": "", "image_sha256": "414e93948b8285a95ec86cb97a48e5e5d753284c348e380dd0b439dc88db17cf", "outcome": "agree", "rows": [
+   {"cycle":1,"a":0,"r":[null,null,null,null,null,null,null],"pc":0,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":0,"consume":1,"byte":194,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":2,"a":0,"r":[null,null,null,null,null,null,null],"pc":1,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":1,"consume":1,"byte":90,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":3,"a":0,"r":[90,null,null,null,null,null,null],"pc":2,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":2,"consume":1,"byte":17,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":4,"a":0,"r":[90,90,null,null,null,null,null],"pc":3,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":3,"consume":1,"byte":2,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":5,"a":90,"r":[90,90,null,null,null,null,null],"pc":4,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":4,"consume":1,"byte":9,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":6,"a":90,"r":[90,90,null,null,null,null,null],"pc":5,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":5,"consume":1,"byte":204,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":7,"a":90,"r":[90,90,null,null,null,null,null],"pc":6,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":6,"consume":1,"byte":255,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":8,"a":90,"r":[90,90,null,null,null,255,null],"pc":7,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":7,"consume":1,"byte":70,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":9,"a":90,"r":[90,90,null,null,null,0,null],"pc":8,"z":1,"c":1,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":8,"consume":1,"byte":78,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":10,"a":90,"r":[90,90,null,null,null,255,null],"pc":9,"z":0,"c":1,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":9,"consume":1,"byte":56,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":11,"a":90,"r":[90,90,null,null,null,255,90],"pc":10,"z":0,"c":1,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":10,"consume":1,"byte":111,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":12,"a":90,"r":[90,90,null,null,null,255,90],"pc":11,"z":1,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":11,"consume":1,"byte":227,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null}
+  ]}
+ ]
+}

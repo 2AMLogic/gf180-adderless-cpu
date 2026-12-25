@@ -1,0 +1,13 @@
+{
+ "program": "rei", "runs": [
+  {"case": "", "image_sha256": "85b707942fb65b6174ec71e323a713957d8f7e22327d0a159e3381b05210d98c", "outcome": "agree", "rows": [
+   {"cycle":1,"a":0,"r":[null,null,null,null,null,null,null],"pc":0,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":0,"consume":1,"byte":240,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":2,"a":0,"r":[null,null,null,null,null,null,null],"pc":1,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":1,"consume":1,"byte":16,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":3,"a":0,"r":[null,null,null,null,null,null,null],"pc":2,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":2,"consume":0,"byte":null,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":4,"a":0,"r":[null,null,null,null,null,null,null],"pc":16,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[2,null,null,null,null,null,null,null],"addr":16,"consume":1,"byte":225,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":5,"a":0,"r":[null,null,null,null,null,null,null],"pc":17,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[2,null,null,null,null,null,null,null],"addr":17,"consume":0,"byte":null,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":6,"a":0,"r":[null,null,null,null,null,null,null],"pc":17,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":17,"consume":0,"byte":null,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":7,"a":0,"r":[null,null,null,null,null,null,null],"pc":2,"z":0,"c":0,"ie":1,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":2,"consume":1,"byte":227,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null}
+  ]}
+ ]
+}

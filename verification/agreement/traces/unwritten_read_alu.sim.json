@@ -1,0 +1,7 @@
+{
+ "program": "unwritten_read_alu", "runs": [
+  {"case": "", "image_sha256": "0e62364be4f82ebb742dc92235b02443f04bb42f8f8743cb8232ac9d50508783", "outcome": "unwritten_read", "refused": 1, "error": "cycle 1: read of unwritten R6", "rows": [
+   {"cycle":1,"a":0,"r":[null,null,null,null,null,null,null],"pc":0,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":0,"consume":1,"byte":111,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null}
+  ]}
+ ]
+}

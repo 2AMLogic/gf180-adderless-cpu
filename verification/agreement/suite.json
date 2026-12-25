@@ -1,0 +1,3097 @@
+{
+ "programs": [
+  {
+   "name": "taken_jz",
+   "source": "programs/taken_jz.asm",
+   "cycles": 8,
+   "schedule": {},
+   "rows": [
+    [
+     5,
+     {
+      "pc": "0x010",
+      "addr": "0x010",
+      "byte": "0x8B",
+      "consume": 1,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     6,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": "0x45",
+      "consume": 1,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     7,
+     {
+      "pc": "0x012",
+      "addr": "0x012",
+      "byte": null,
+      "consume": 0,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     8,
+     {
+      "pc": "0x345",
+      "addr": "0x345",
+      "byte": "0xE3",
+      "consume": 1,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ]
+   ]
+  },
+  {
+   "name": "wrapping_call_ret",
+   "source": "programs/wrapping_call_ret.asm",
+   "cycles": 11,
+   "schedule": {},
+   "rows": [
+    [
+     6,
+     {
+      "pc": "0x7FF",
+      "addr": "0x7FF",
+      "byte": "0xF3",
+      "consume": 1,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     7,
+     {
+      "pc": "0x000",
+      "addr": "0x000",
+      "byte": "0xE3",
+      "consume": 1,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     8,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "byte": null,
+      "consume": 0,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     9,
+     {
+      "pc": "0x3E3",
+      "addr": "0x3E3",
+      "byte": "0xE0",
+      "consume": 1,
+      "stack": [
+       "0x001"
+      ],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     10,
+     {
+      "pc": "0x3E4",
+      "addr": "0x3E4",
+      "byte": null,
+      "consume": 0,
+      "stack": [
+       "0x001"
+      ],
+      "z": 1,
+      "ie": 0
+     }
+    ],
+    [
+     11,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "byte": "0xC0",
+      "consume": 1,
+      "stack": [],
+      "z": 1,
+      "ie": 0
+     }
+    ]
+   ]
+  },
+  {
+   "name": "rei",
+   "source": "programs/rei.asm",
+   "cycles": 7,
+   "schedule": {},
+   "rows": [
+    [
+     4,
+     {
+      "pc": "0x010",
+      "addr": "0x010",
+      "byte": "0xE1",
+      "consume": 1,
+      "stack": [
+       "0x002"
+      ],
+      "ie": 0
+     }
+    ],
+    [
+     5,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": null,
+      "consume": 0,
+      "stack": [
+       "0x002"
+      ],
+      "ie": 0
+     }
+    ],
+    [
+     6,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": null,
+      "consume": 0,
+      "stack": [],
+      "ie": 0
+     }
+    ],
+    [
+     7,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": "0xE3",
+      "consume": 1,
+      "stack": [],
+      "ie": 1
+     }
+    ]
+   ]
+  },
+  {
+   "name": "helper_ret",
+   "source": "programs/helper_ret.asm",
+   "cycles": 29,
+   "schedule": {
+    "requests": [
+     [
+      6,
+      "0x10"
+     ],
+     [
+      15,
+      "0x20"
+     ]
+    ]
+   },
+   "rows": [
+    [
+     1,
+     {
+      "pc": "0x000",
+      "addr": "0x000",
+      "byte": "0xF0",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     2,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "byte": "0x10",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     3,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     4,
+     {
+      "pc": "0x010",
+      "addr": "0x010",
+      "byte": "0xE1",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x002"
+      ]
+     }
+    ],
+    [
+     5,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x002"
+      ]
+     }
+    ],
+    [
+     6,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     7,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": "0xE3",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     8,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": "0xE5",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     9,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 1,
+      "stack": []
+     }
+    ],
+    [
+     10,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     11,
+     {
+      "pc": "0x710",
+      "addr": "0x710",
+      "byte": "0xF7",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     12,
+     {
+      "pc": "0x711",
+      "addr": "0x711",
+      "byte": "0x30",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     13,
+     {
+      "pc": "0x712",
+      "addr": "0x712",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     14,
+     {
+      "pc": "0x730",
+      "addr": "0x730",
+      "byte": "0xE0",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004",
+       "0x712"
+      ]
+     }
+    ],
+    [
+     15,
+     {
+      "pc": "0x731",
+      "addr": "0x731",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004",
+       "0x712"
+      ]
+     }
+    ],
+    [
+     16,
+     {
+      "pc": "0x712",
+      "addr": "0x712",
+      "byte": "0xE4",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     17,
+     {
+      "pc": "0x713",
+      "addr": "0x713",
+      "byte": "0xE1",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     18,
+     {
+      "pc": "0x714",
+      "addr": "0x714",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     19,
+     {
+      "pc": "0x714",
+      "addr": "0x714",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     20,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 1,
+      "stack": []
+     }
+    ],
+    [
+     21,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     22,
+     {
+      "pc": "0x720",
+      "addr": "0x720",
+      "byte": "0xE1",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     23,
+     {
+      "pc": "0x721",
+      "addr": "0x721",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     24,
+     {
+      "pc": "0x721",
+      "addr": "0x721",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     25,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": "0x98",
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     26,
+     {
+      "pc": "0x005",
+      "addr": "0x005",
+      "byte": "0x20",
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     27,
+     {
+      "pc": "0x006",
+      "addr": "0x006",
+      "byte": null,
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     28,
+     {
+      "pc": "0x020",
+      "addr": "0x020",
+      "byte": "0xE3",
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     29,
+     {
+      "pc": "0x021",
+      "addr": "0x021",
+      "byte": "0xE3",
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": []
+     }
+    ]
+   ]
+  },
+  {
+   "name": "helper_early_rei",
+   "source": "programs/helper_early_rei.asm",
+   "cycles": 29,
+   "schedule": {
+    "requests": [
+     [
+      6,
+      "0x10"
+     ],
+     [
+      15,
+      "0x20"
+     ]
+    ]
+   },
+   "rows": [
+    [
+     1,
+     {
+      "pc": "0x000",
+      "addr": "0x000",
+      "byte": "0xF0",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     2,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "byte": "0x10",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     3,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     4,
+     {
+      "pc": "0x010",
+      "addr": "0x010",
+      "byte": "0xE1",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x002"
+      ]
+     }
+    ],
+    [
+     5,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x002"
+      ]
+     }
+    ],
+    [
+     6,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     7,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": "0xE3",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     8,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": "0xE5",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     9,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 1,
+      "stack": []
+     }
+    ],
+    [
+     10,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     11,
+     {
+      "pc": "0x710",
+      "addr": "0x710",
+      "byte": "0xF7",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     12,
+     {
+      "pc": "0x711",
+      "addr": "0x711",
+      "byte": "0x30",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     13,
+     {
+      "pc": "0x712",
+      "addr": "0x712",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     14,
+     {
+      "pc": "0x730",
+      "addr": "0x730",
+      "byte": "0xE1",
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004",
+       "0x712"
+      ]
+     }
+    ],
+    [
+     15,
+     {
+      "pc": "0x731",
+      "addr": "0x731",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004",
+       "0x712"
+      ]
+     }
+    ],
+    [
+     16,
+     {
+      "pc": "0x731",
+      "addr": "0x731",
+      "byte": null,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     17,
+     {
+      "pc": "0x712",
+      "addr": "0x712",
+      "byte": "0xE4",
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     18,
+     {
+      "pc": "0x713",
+      "addr": "0x713",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 1,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     19,
+     {
+      "pc": "0x713",
+      "addr": "0x713",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x004",
+       "0x713"
+      ]
+     }
+    ],
+    [
+     20,
+     {
+      "pc": "0x720",
+      "addr": "0x720",
+      "byte": "0xE1",
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x004",
+       "0x713"
+      ]
+     }
+    ],
+    [
+     21,
+     {
+      "pc": "0x721",
+      "addr": "0x721",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x004",
+       "0x713"
+      ]
+     }
+    ],
+    [
+     22,
+     {
+      "pc": "0x721",
+      "addr": "0x721",
+      "byte": null,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     23,
+     {
+      "pc": "0x713",
+      "addr": "0x713",
+      "byte": "0xE1",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     24,
+     {
+      "pc": "0x714",
+      "addr": "0x714",
+      "byte": null,
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ]
+     }
+    ],
+    [
+     25,
+     {
+      "pc": "0x714",
+      "addr": "0x714",
+      "byte": null,
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     26,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": "0x98",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     27,
+     {
+      "pc": "0x005",
+      "addr": "0x005",
+      "byte": "0x20",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     28,
+     {
+      "pc": "0x006",
+      "addr": "0x006",
+      "byte": "0xE3",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ],
+    [
+     29,
+     {
+      "pc": "0x007",
+      "addr": "0x007",
+      "byte": "0xE3",
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": []
+     }
+    ]
+   ]
+  },
+  {
+   "name": "out_in",
+   "source": "programs/out_in.asm",
+   "cycles": 7,
+   "schedule": {
+    "ports": {
+     "5": [
+      "0x00"
+     ]
+    }
+   },
+   "rows": [
+    [
+     3,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": "0xD3",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0xA5",
+      "z": 0,
+      "ack": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": []
+     }
+    ],
+    [
+     4,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x08",
+      "select": "0x00",
+      "bus_owner": "cpu",
+      "bus": "0xA5",
+      "a": "0xA5",
+      "z": 0,
+      "ack": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": []
+     }
+    ],
+    [
+     5,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": "0xDD",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x20",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0xA5",
+      "z": 0,
+      "ack": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": []
+     }
+    ],
+    [
+     6,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x00",
+      "select": "0x20",
+      "bus_owner": "port5",
+      "bus": "0x00",
+      "a": "0xA5",
+      "z": 0,
+      "ack": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": []
+     }
+    ],
+    [
+     7,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "byte": "0xE3",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "z": 1,
+      "ack": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": []
+     }
+    ]
+   ]
+  },
+  {
+   "name": "reserved_f8",
+   "source": "programs/reserved_f8.asm",
+   "cycles": 6,
+   "schedule": {},
+   "patch": [
+    [
+     0,
+     "0xF8"
+    ]
+   ],
+   "rows": [
+    [
+     1,
+     {
+      "pc": "0x000",
+      "addr": "0x000",
+      "halt": 0,
+      "byte": "0xF8",
+      "consume": 1,
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": [],
+      "strobe": "0x00",
+      "select": "0x00",
+      "ack": 0,
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     2,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "halt": 1,
+      "byte": null,
+      "consume": 0,
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": [],
+      "strobe": "0x00",
+      "select": "0x00",
+      "ack": 0,
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     3,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "halt": 1,
+      "byte": null,
+      "consume": 0,
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": [],
+      "strobe": "0x00",
+      "select": "0x00",
+      "ack": 0,
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     6,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "halt": 1,
+      "byte": null,
+      "consume": 0,
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "ie": 0,
+      "stack": [],
+      "strobe": "0x00",
+      "select": "0x00",
+      "ack": 0,
+      "bus_owner": null,
+      "bus": null
+     }
+    ]
+   ]
+  },
+  {
+   "name": "reserved_halt",
+   "source": "programs/reserved_halt.asm",
+   "cycles": 6,
+   "schedule": {},
+   "each": {
+    "address": 0,
+    "bytes": [
+     "0xA8",
+     "0xA9",
+     "0xAA",
+     "0xAB",
+     "0xAC",
+     "0xAD",
+     "0xAE",
+     "0xAF",
+     "0xB0",
+     "0xB1",
+     "0xB2",
+     "0xB3",
+     "0xB4",
+     "0xB5",
+     "0xB6",
+     "0xB7",
+     "0xB8",
+     "0xB9",
+     "0xBA",
+     "0xBB",
+     "0xBC",
+     "0xBD",
+     "0xBE",
+     "0xBF",
+     "0xC1",
+     "0xC3",
+     "0xC5",
+     "0xC7",
+     "0xC9",
+     "0xCB",
+     "0xCD",
+     "0xCF",
+     "0xE6",
+     "0xE7",
+     "0xE8",
+     "0xE9",
+     "0xEA",
+     "0xEB",
+     "0xEC",
+     "0xED",
+     "0xEE",
+     "0xEF",
+     "0xF8",
+     "0xF9",
+     "0xFA",
+     "0xFB",
+     "0xFC",
+     "0xFD",
+     "0xFE",
+     "0xFF"
+    ]
+   }
+  },
+  {
+   "name": "reserved_wrap",
+   "source": "programs/reserved_wrap.asm",
+   "cycles": 7,
+   "schedule": {},
+   "each": {
+    "address": 2047,
+    "bytes": [
+     "0xA8",
+     "0xA9",
+     "0xAA",
+     "0xAB",
+     "0xAC",
+     "0xAD",
+     "0xAE",
+     "0xAF",
+     "0xB0",
+     "0xB1",
+     "0xB2",
+     "0xB3",
+     "0xB4",
+     "0xB5",
+     "0xB6",
+     "0xB7",
+     "0xB8",
+     "0xB9",
+     "0xBA",
+     "0xBB",
+     "0xBC",
+     "0xBD",
+     "0xBE",
+     "0xBF",
+     "0xC1",
+     "0xC3",
+     "0xC5",
+     "0xC7",
+     "0xC9",
+     "0xCB",
+     "0xCD",
+     "0xCF",
+     "0xE6",
+     "0xE7",
+     "0xE8",
+     "0xE9",
+     "0xEA",
+     "0xEB",
+     "0xEC",
+     "0xED",
+     "0xEE",
+     "0xEF",
+     "0xF8",
+     "0xF9",
+     "0xFA",
+     "0xFB",
+     "0xFC",
+     "0xFD",
+     "0xFE",
+     "0xFF"
+    ]
+   }
+  },
+  {
+   "name": "shift_alias",
+   "source": "programs/shift_alias.asm",
+   "cycles": 7,
+   "schedule": {},
+   "each": {
+    "address": 2,
+    "bytes": [
+     "0x71",
+     "0x72",
+     "0x73",
+     "0x74",
+     "0x75",
+     "0x76",
+     "0x77",
+     "0x79",
+     "0x7A",
+     "0x7B",
+     "0x7C",
+     "0x7D",
+     "0x7E",
+     "0x7F"
+    ]
+   }
+  },
+  {
+   "name": "halt_vs_irq",
+   "source": "programs/halt_vs_irq.asm",
+   "schedule": {
+    "irq_high": [
+     [
+      6,
+      null
+     ]
+    ]
+   },
+   "runs": [
+    {
+     "cycles": 40,
+     "patch": [
+      [
+       3,
+       "0xF8"
+      ]
+     ],
+     "case": "F8 at 0x003, IRQ held from E0",
+     "rows": [
+      [
+       8,
+       {
+        "pc": "0x003",
+        "addr": "0x003",
+        "halt": 0,
+        "byte": "0xF8",
+        "consume": 1,
+        "ie": 1,
+        "ack": 0,
+        "stack": [],
+        "strobe": "0x00",
+        "select": "0x00",
+        "bus_owner": null,
+        "bus": null
+       }
+      ],
+      [
+       9,
+       {
+        "pc": "0x004",
+        "addr": "0x004",
+        "halt": 1,
+        "byte": null,
+        "consume": 0,
+        "ie": 1,
+        "ack": 0,
+        "stack": [],
+        "strobe": "0x00",
+        "select": "0x00",
+        "bus_owner": null,
+        "bus": null
+       }
+      ],
+      [
+       10,
+       {
+        "pc": "0x004",
+        "addr": "0x004",
+        "halt": 1,
+        "byte": null,
+        "consume": 0,
+        "ie": 1,
+        "ack": 0,
+        "stack": [],
+        "strobe": "0x00",
+        "select": "0x00",
+        "bus_owner": null,
+        "bus": null
+       }
+      ],
+      [
+       14,
+       {
+        "pc": "0x004",
+        "addr": "0x004",
+        "halt": 1,
+        "byte": null,
+        "consume": 0,
+        "ie": 1,
+        "ack": 0,
+        "stack": [],
+        "strobe": "0x00",
+        "select": "0x00",
+        "bus_owner": null,
+        "bus": null
+       }
+      ],
+      [
+       18,
+       {
+        "pc": "0x004",
+        "addr": "0x004",
+        "halt": 1,
+        "byte": null,
+        "consume": 0,
+        "ie": 1,
+        "ack": 0,
+        "stack": [],
+        "strobe": "0x00",
+        "select": "0x00",
+        "bus_owner": null,
+        "bus": null
+       }
+      ],
+      [
+       40,
+       {
+        "pc": "0x004",
+        "addr": "0x004",
+        "halt": 1,
+        "byte": null,
+        "consume": 0,
+        "ie": 1,
+        "ack": 0,
+        "stack": [],
+        "strobe": "0x00",
+        "select": "0x00",
+        "bus_owner": null,
+        "bus": null
+       }
+      ]
+     ]
+    },
+    {
+     "image": "taken_jz",
+     "cycles": 4,
+     "schedule": {},
+     "case": "reset: a legal ROM resumes fetching",
+     "rows": [
+      [
+       1,
+       {
+        "pc": "0x000",
+        "byte": "0xC0",
+        "halt": 0,
+        "consume": 1,
+        "ie": 0
+       }
+      ],
+      [
+       2,
+       {
+        "pc": "0x001",
+        "byte": "0x00",
+        "halt": 0,
+        "consume": 1
+       }
+      ],
+      [
+       3,
+       {
+        "pc": "0x002",
+        "byte": "0x80",
+        "halt": 0,
+        "consume": 1
+       }
+      ],
+      [
+       4,
+       {
+        "pc": "0x003",
+        "byte": "0x10",
+        "halt": 0,
+        "consume": 1
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "legal_nop_counterpart",
+   "source": "programs/legal_nop_counterpart.asm",
+   "cycles": 11,
+   "schedule": {
+    "requests": [
+     [
+      6,
+      "0x42"
+     ]
+    ]
+   },
+   "rows": [
+    [
+     7,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "halt": 0,
+      "byte": "0xE3",
+      "consume": 1,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "saved_z": 0,
+      "saved_c": 0
+     }
+    ],
+    [
+     8,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "halt": 0,
+      "byte": "0xE3",
+      "consume": 1,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "saved_z": 0,
+      "saved_c": 0
+     }
+    ],
+    [
+     9,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "halt": 0,
+      "byte": null,
+      "consume": 0,
+      "ie": 0,
+      "ack": 1,
+      "stack": [],
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": "irqc",
+      "bus": "0x42",
+      "saved_z": 0,
+      "saved_c": 0
+     }
+    ],
+    [
+     10,
+     {
+      "pc": "0x004",
+      "addr": "0x004",
+      "halt": 0,
+      "byte": null,
+      "consume": 0,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ],
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "saved_z": 0,
+      "saved_c": 0
+     }
+    ],
+    [
+     11,
+     {
+      "pc": "0x742",
+      "addr": "0x742",
+      "halt": 0,
+      "byte": "0xE3",
+      "consume": 1,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x004"
+      ],
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "saved_z": 0,
+      "saved_c": 0
+     }
+    ]
+   ]
+  },
+  {
+   "name": "unwritten_read",
+   "source": "programs/unwritten_read.asm",
+   "cycles": 3,
+   "schedule": {},
+   "expect": "unwritten_read"
+  },
+  {
+   "name": "unwritten_read_alu",
+   "source": "programs/unwritten_read_alu.asm",
+   "cycles": 3,
+   "schedule": {},
+   "expect": "unwritten_read"
+  },
+  {
+   "name": "first_write",
+   "source": "programs/first_write.asm",
+   "cycles": 12,
+   "schedule": {},
+   "rows": [
+    [
+     1,
+     {
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "byte": "0xC2",
+      "consume": 1
+     }
+    ],
+    [
+     2,
+     {
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "byte": "0x5A",
+      "consume": 1
+     }
+    ],
+    [
+     3,
+     {
+      "r": [
+       "0x5A",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "byte": "0x11",
+      "consume": 1
+     }
+    ],
+    [
+     4,
+     {
+      "r": [
+       "0x5A",
+       "0x5A",
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "a": "0x00",
+      "z": 0,
+      "c": 0,
+      "byte": "0x02",
+      "consume": 1
+     }
+    ]
+   ]
+  },
+  {
+   "name": "opcodes",
+   "source": "programs/opcodes.asm",
+   "cycles": 356,
+   "schedule": {
+    "ports": {
+     "7": [
+      "0x5A"
+     ]
+    }
+   }
+  },
+  {
+   "name": "control_flow",
+   "source": "programs/control_flow.asm",
+   "cycles": 61,
+   "schedule": {}
+  },
+  {
+   "name": "stack",
+   "source": "programs/stack.asm",
+   "cycles": 52,
+   "runs": [
+    {
+     "cycles": 52,
+     "schedule": {},
+     "case": "the ninth pop is a RET",
+     "rows": [
+      [
+       44,
+       {
+        "pc": "0x012",
+        "addr": "0x012",
+        "byte": "0xE0",
+        "stack": []
+       }
+      ],
+      [
+       45,
+       {
+        "pc": "0x013",
+        "addr": "0x013",
+        "byte": null,
+        "stack": []
+       }
+      ],
+      [
+       46,
+       {
+        "pc": "0x000",
+        "addr": "0x000",
+        "stack": []
+       }
+      ],
+      [
+       49,
+       {
+        "pc": "0x010",
+        "addr": "0x010",
+        "byte": "0xF0",
+        "stack": {
+         "full": [
+          null,
+          "0x002",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+         ]
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "cycles": 52,
+     "schedule": {},
+     "patch": [
+      [
+       18,
+       "0xE1"
+      ]
+     ],
+     "case": "the ninth pop is a REI",
+     "rows": [
+      [
+       44,
+       {
+        "pc": "0x012",
+        "addr": "0x012",
+        "byte": "0xE1",
+        "stack": []
+       }
+      ],
+      [
+       45,
+       {
+        "pc": "0x013",
+        "addr": "0x013",
+        "byte": null,
+        "stack": []
+       }
+      ],
+      [
+       46,
+       {
+        "pc": "0x013",
+        "addr": "0x013",
+        "byte": null,
+        "stack": []
+       }
+      ],
+      [
+       47,
+       {
+        "pc": "0x000",
+        "addr": "0x000",
+        "stack": [],
+        "ie": 1
+       }
+      ],
+      [
+       50,
+       {
+        "pc": "0x010",
+        "addr": "0x010",
+        "byte": "0xF0",
+        "stack": {
+         "full": [
+          null,
+          "0x002",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+         ]
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "wrap_fetch",
+   "source": "programs/wrap_fetch.asm",
+   "cycles": 48,
+   "schedule": {},
+   "each": {
+    "address": 2047,
+    "bytes": [
+     "0xC0",
+     "0xC2",
+     "0xF7",
+     "0x8B",
+     "0x93",
+     "0x98",
+     "0xA3"
+    ]
+   }
+  },
+  {
+   "name": "ports",
+   "source": "programs/ports.asm",
+   "cycles": 53,
+   "schedule": {
+    "ports": {
+     "5": [
+      "0x00",
+      "0x55"
+     ],
+     "3": [
+      "0x33"
+     ],
+     "4": [
+      "0x44",
+      "0x44",
+      "0x44"
+     ],
+     "6": [
+      "0x66"
+     ],
+     "0": [
+      "0x00"
+     ],
+     "1": [
+      "0x11"
+     ],
+     "2": [
+      "0x22"
+     ]
+    }
+   },
+   "rows": [
+    [
+     3,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": "0xD0",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x10",
+      "z": 0
+     }
+    ],
+    [
+     4,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x01",
+      "select": "0x00",
+      "bus_owner": "cpu",
+      "bus": "0x10",
+      "a": "0x10",
+      "z": 0
+     }
+    ],
+    [
+     5,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": "0xD1",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x10",
+      "z": 0
+     }
+    ],
+    [
+     21,
+     {
+      "pc": "0x00C",
+      "addr": "0x00C",
+      "byte": "0xD7",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x20",
+      "z": 0
+     }
+    ],
+    [
+     22,
+     {
+      "pc": "0x00D",
+      "addr": "0x00D",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x80",
+      "select": "0x00",
+      "bus_owner": "cpu",
+      "bus": "0x20",
+      "a": "0x20",
+      "z": 0
+     }
+    ],
+    [
+     25,
+     {
+      "pc": "0x00E",
+      "addr": "0x00E",
+      "byte": "0xDD",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x20",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x20",
+      "z": 0
+     }
+    ],
+    [
+     26,
+     {
+      "pc": "0x00F",
+      "addr": "0x00F",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x00",
+      "select": "0x20",
+      "bus_owner": "port5",
+      "bus": "0x00",
+      "a": "0x20",
+      "z": 0
+     }
+    ],
+    [
+     27,
+     {
+      "pc": "0x00F",
+      "addr": "0x00F",
+      "byte": "0xDD",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x20",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "z": 1
+     }
+    ],
+    [
+     28,
+     {
+      "pc": "0x010",
+      "addr": "0x010",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x00",
+      "select": "0x20",
+      "bus_owner": "port5",
+      "bus": "0x55",
+      "a": "0x00",
+      "z": 1
+     }
+    ],
+    [
+     29,
+     {
+      "pc": "0x010",
+      "addr": "0x010",
+      "byte": "0xDB",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x08",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x55",
+      "z": 0
+     }
+    ],
+    [
+     30,
+     {
+      "pc": "0x011",
+      "addr": "0x011",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x00",
+      "select": "0x08",
+      "bus_owner": "port3",
+      "bus": "0x33",
+      "a": "0x55",
+      "z": 0
+     }
+    ],
+    [
+     35,
+     {
+      "pc": "0x013",
+      "addr": "0x013",
+      "byte": "0xD4",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     36,
+     {
+      "pc": "0x014",
+      "addr": "0x014",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x10",
+      "select": "0x00",
+      "bus_owner": "cpu",
+      "bus": "0x44",
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     37,
+     {
+      "pc": "0x014",
+      "addr": "0x014",
+      "byte": "0xDC",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x10",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     38,
+     {
+      "pc": "0x015",
+      "addr": "0x015",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x00",
+      "select": "0x10",
+      "bus_owner": "port4",
+      "bus": "0x44",
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     39,
+     {
+      "pc": "0x015",
+      "addr": "0x015",
+      "byte": "0xD6",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x00",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     40,
+     {
+      "pc": "0x016",
+      "addr": "0x016",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x40",
+      "select": "0x00",
+      "bus_owner": "cpu",
+      "bus": "0x44",
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     41,
+     {
+      "pc": "0x016",
+      "addr": "0x016",
+      "byte": "0xDE",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x40",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     42,
+     {
+      "pc": "0x017",
+      "addr": "0x017",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x00",
+      "select": "0x40",
+      "bus_owner": "port6",
+      "bus": "0x66",
+      "a": "0x44",
+      "z": 0
+     }
+    ],
+    [
+     43,
+     {
+      "pc": "0x017",
+      "addr": "0x017",
+      "byte": "0xD8",
+      "consume": 1,
+      "strobe": "0x00",
+      "select": "0x01",
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x66",
+      "z": 0
+     }
+    ],
+    [
+     44,
+     {
+      "pc": "0x018",
+      "addr": "0x018",
+      "byte": null,
+      "consume": 0,
+      "strobe": "0x00",
+      "select": "0x01",
+      "bus_owner": "port0",
+      "bus": "0x00",
+      "a": "0x66",
+      "z": 0
+     }
+    ]
+   ]
+  },
+  {
+   "name": "reserved_operand",
+   "source": "programs/reserved_operand.asm",
+   "cycles": 130,
+   "schedule": {}
+  },
+  {
+   "name": "cmp_branch_irq",
+   "source": "programs/cmp_branch_irq.asm",
+   "cycles": 31,
+   "schedule": {
+    "requests": [
+     [
+      9,
+      "0x00"
+     ]
+    ]
+   },
+   "rows": [
+    [
+     11,
+     {
+      "pc": "0x006",
+      "addr": "0x006",
+      "byte": "0x69",
+      "consume": 1,
+      "z": 0,
+      "c": 0,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 0,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     12,
+     {
+      "pc": "0x007",
+      "addr": "0x007",
+      "byte": null,
+      "consume": 0,
+      "z": 0,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 1,
+      "stack": [],
+      "bus_owner": "irqc",
+      "bus": "0x00"
+     }
+    ],
+    [
+     13,
+     {
+      "pc": "0x007",
+      "addr": "0x007",
+      "byte": null,
+      "consume": 0,
+      "z": 0,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x007"
+      ],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     14,
+     {
+      "pc": "0x700",
+      "addr": "0x700",
+      "byte": "0xC0",
+      "consume": 1,
+      "z": 0,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x007"
+      ],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     16,
+     {
+      "pc": "0x702",
+      "addr": "0x702",
+      "byte": "0xE4",
+      "consume": 1,
+      "z": 1,
+      "c": 1,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x007"
+      ],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     17,
+     {
+      "pc": "0x703",
+      "addr": "0x703",
+      "byte": "0xE1",
+      "consume": 1,
+      "z": 1,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [
+       "0x007"
+      ],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     19,
+     {
+      "pc": "0x704",
+      "addr": "0x704",
+      "byte": null,
+      "consume": 0,
+      "z": 1,
+      "c": 0,
+      "ie": 0,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     20,
+     {
+      "pc": "0x007",
+      "addr": "0x007",
+      "byte": "0x98",
+      "consume": 1,
+      "z": 0,
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     21,
+     {
+      "pc": "0x008",
+      "addr": "0x008",
+      "byte": "0x30",
+      "consume": 1,
+      "z": 0,
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     22,
+     {
+      "pc": "0x009",
+      "addr": "0x009",
+      "byte": null,
+      "consume": 0,
+      "z": 0,
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     23,
+     {
+      "pc": "0x030",
+      "addr": "0x030",
+      "byte": "0x88",
+      "consume": 1,
+      "z": 0,
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     24,
+     {
+      "pc": "0x031",
+      "addr": "0x031",
+      "byte": "0x40",
+      "consume": 1,
+      "z": 0,
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ],
+    [
+     25,
+     {
+      "pc": "0x032",
+      "addr": "0x032",
+      "byte": "0xC0",
+      "consume": 1,
+      "z": 0,
+      "c": 1,
+      "ie": 1,
+      "saved_z": 0,
+      "saved_c": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null
+     }
+    ]
+   ]
+  },
+  {
+   "name": "wai",
+   "source": "programs/wai.asm",
+   "cycles": 46,
+   "schedule": {
+    "irq_high": [
+     [
+      2,
+      3
+     ]
+    ],
+    "requests": [
+     [
+      30,
+      "0x01"
+     ]
+    ]
+   },
+   "rows": [
+    [
+     2,
+     {
+      "pc": "0x001",
+      "addr": "0x001",
+      "byte": "0x20",
+      "consume": 1,
+      "ie": 0,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     3,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": null,
+      "consume": 0,
+      "ie": 0,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     4,
+     {
+      "pc": "0x020",
+      "addr": "0x020",
+      "byte": "0xE1",
+      "consume": 1,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x002"
+      ],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     7,
+     {
+      "pc": "0x002",
+      "addr": "0x002",
+      "byte": "0xE2",
+      "consume": 1,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     8,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     9,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     30,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     31,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     32,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     33,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "ie": 0,
+      "ack": 1,
+      "stack": [],
+      "bus_owner": "irqc",
+      "bus": "0x01",
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     34,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": null,
+      "consume": 0,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x003"
+      ],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     35,
+     {
+      "pc": "0x701",
+      "addr": "0x701",
+      "byte": "0xC6",
+      "consume": 1,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x003"
+      ],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     36,
+     {
+      "pc": "0x702",
+      "addr": "0x702",
+      "byte": "0x77",
+      "consume": 1,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x003"
+      ],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     37,
+     {
+      "pc": "0x703",
+      "addr": "0x703",
+      "byte": "0xE1",
+      "consume": 1,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x003"
+      ],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       "0x77",
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     38,
+     {
+      "pc": "0x704",
+      "addr": "0x704",
+      "byte": null,
+      "consume": 0,
+      "ie": 0,
+      "ack": 0,
+      "stack": [
+       "0x003"
+      ],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       "0x77",
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     39,
+     {
+      "pc": "0x704",
+      "addr": "0x704",
+      "byte": null,
+      "consume": 0,
+      "ie": 0,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       "0x77",
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ],
+    [
+     40,
+     {
+      "pc": "0x003",
+      "addr": "0x003",
+      "byte": "0xC0",
+      "consume": 1,
+      "ie": 1,
+      "ack": 0,
+      "stack": [],
+      "bus_owner": null,
+      "bus": null,
+      "a": "0x00",
+      "r": [
+       null,
+       null,
+       "0x77",
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "wai_masked",
+   "source": "programs/wai_masked.asm",
+   "runs": [
+    {
+     "cycles": 20,
+     "schedule": {
+      "irq_high": [
+       [
+        1,
+        null
+       ]
+      ]
+     },
+     "case": "IE=0: the level is held, WAI waits"
+    },
+    {
+     "image": "taken_jz",
+     "cycles": 4,
+     "schedule": {},
+     "case": "reset: a legal ROM resumes fetching"
+    }
+   ]
+  }
+ ]
+}
