@@ -10,6 +10,20 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-25
+
+- **PR #77**: spec: DR-0007 — unwritten MOV X,X and the stack index after an empty pop
+- **PR #76**: Add the assembler for the ratified instruction set, with cycle-count listings
+- **PR #75**: chore: remove the placeholder package.json whose scripts pass vacuously
+- **PR #74**: Add CPU core RTL and directed cocotb testbench from the ratified records
+- **PR #73**: feat(sim): add the cycle-accurate instruction-level simulator
+- **Issue #72** (closed): Spec is silent on MOV X,X of an unwritten register and on the stack index after an empty pop
+- **Issue #64** (closed): Write the assembler for the ratified instruction set, with cycle-count listings
+- **Issue #70** (closed): Remove the placeholder package.json whose test and check:ci scripts pass without running anything
+- **Issue #57** (closed): PR #6 park record still names closed #9, so WORK_PLAN regeneration can report the wrong hold
+- **Issue #66** (closed): Write the CPU core RTL and a directed cocotb testbench from the ratified records
+- **Issue #65** (closed): Write the cycle-accurate instruction-level simulator from the ratified records
+
 ### 2026-12-24
 
 - **PR #6**: spec: add target table and six decision records, drop README DRAFT
