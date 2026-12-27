@@ -12,11 +12,15 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ### 2026-12-25
 
+- **PR #80**: Add the agreement suite: compare simulator and RTL traces cycle by cycle
+- **PR #78**: Add the mapped-netlist no-adder checker and prove it on small circuits
 - **PR #77**: spec: DR-0007 — unwritten MOV X,X and the stack index after an empty pop
 - **PR #76**: Add the assembler for the ratified instruction set, with cycle-count listings
 - **PR #75**: chore: remove the placeholder package.json whose scripts pass vacuously
 - **PR #74**: Add CPU core RTL and directed cocotb testbench from the ratified records
 - **PR #73**: feat(sim): add the cycle-accurate instruction-level simulator
+- **Issue #68** (closed): Add the agreement suite: compare simulator and RTL traces cycle by cycle
+- **Issue #67** (closed): Build the mapped-netlist no-adder checker and prove it on small test circuits
 - **Issue #72** (closed): Spec is silent on MOV X,X of an unwritten register and on the stack index after an empty pop
 - **Issue #64** (closed): Write the assembler for the ratified instruction set, with cycle-count listings
 - **Issue #70** (closed): Remove the placeholder package.json whose test and check:ci scripts pass without running anything

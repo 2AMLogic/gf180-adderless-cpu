@@ -13,12 +13,10 @@ It is a deliberately minimal 8-bit control processor with no adder: it can incre
 
 ```
 Area (measured, post-layout): not yet measured
-Design stage: spec
+Design stage: schematic-sim
 ```
 
-<!-- The two fields above are correct as they stand for a repo where nothing is
-     built yet, so there is nothing to fill in here — only to keep current. They
-     are a fixed-location summary a chip-level integrator reads without parsing
+<!-- The two fields above are a fixed-location summary a chip-level integrator reads without parsing
      the prose below, so the keys, their spelling, and their order do not change.
 
      Area (measured, post-layout): the as-built area of a DRC-clean,
@@ -32,10 +30,14 @@ Design stage: spec
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Just opened, specification phase.** Nothing is designed yet, nothing has been
-taped out, and nothing has been measured.
+The CPU RTL passed all 35 directed tests in zero-delay simulation.
+The assembler, simulator and RTL agreed cycle by cycle on all 24 programs
+in the agreement suite. Two additional tests verified opcode coverage and
+rejection of altered traces. [CPU test results](verification/evidence/cpu.json)
+· [Agreement results](verification/evidence/agreement.json)
 
-Not being built here: an adder, a multiplier, or compatibility with any historical part. The instruction set is original to this repo; no existing processor's encoding, masks or documentation are copied. No RTL, layout or silicon exists yet.
+The instruction set is original to this repo. The design excludes adders
+and multipliers and makes no compatibility claim with any historical part.
 
 ## Built agent-native
 
@@ -76,7 +78,9 @@ flow/          synthesis + place-and-route (Yosys, OpenROAD)
 layout/        GDS + DRC/LVS reports (klayout-tools driven)
 measurements/  verified design measurements + silicon characterization
 rtl/           Verilog sources
+sim/           cycle-accurate instruction-level simulator
 spec/          ratified spec + decision records
+tools/         verification runners and structural checks
 verification/  cocotb testbenches
 WORK_LOG.md    chronological record of merged PRs and closed issues (Guide)
 WORK_PLAN.md   backlog snapshot from GitHub label state (Guide)
