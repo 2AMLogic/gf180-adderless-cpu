@@ -193,6 +193,51 @@ class NegativeControls(unittest.TestCase):
         finally:
             na.MUX_BUDGET = saved
 
+    def test_wide_cone_search_that_split_a_witness_is_not_a_pass(self):
+        # sum = x ^ y ^ AND(z[22:0]) is a sum bit under z[22:2] high; x
+        # fans out most, so the restriction search splits it first.
+        body, level = [], [f"z[{i}]" for i in range(23)]
+        wire, bx = 0, "x"
+        for i in range(8):
+            body.append(f"  wire b{i};\n  {LIB}buf_1 b{i}_u "
+                        f"(.I({bx}), .Z(b{i}));")
+            bx = f"b{i}"
+        while len(level) > 1:
+            above = []
+            for i in range(0, len(level) - 1, 2):
+                body.append(f"  wire a{wire};\n  {LIB}and2_1 a{wire}_u "
+                            f"(.A1({level[i]}), .A2({level[i + 1]}), "
+                            f".Z(a{wire}));")
+                above.append(f"a{wire}")
+                wire += 1
+            level = above + level[len(level) & ~1:]
+        body += [f"  wire s;\n  {LIB}xor3_1 s_u (.A1({bx}), .A2(y), "
+                 f".A3({level[0]}), .Z(s));",
+                 f"  {LIB}xor2_1 o_u (.A1(s), .A2(x), .Z(out));"]
+        text = ("module t(x, y, z, out);\n input x, y;\n input [22:0] z;\n"
+                " output out;\n" + "\n".join(body) + "\nendmodule\n")
+        failures, inventory = check(text)
+        self.assertTrue(failures)
+        self.assertIn("s", [i.get("net") for i in inventory["incomplete"]]
+                      + [c["net"] for c in inventory["carry_signatures"]])
+
+    def test_isolated_feedback_loop_fails(self):
+        inv = f"  {LIB}inv_1 "
+        failures = check(small(
+            f"  wire m, n;\n{inv}u (.I(m), .ZN(n));\n{inv}v (.I(n), .ZN(m));"
+            "\n  assign y = a;"))[0]
+        self.assertTrue([f for f in failures if "loop" in f], failures)
+
+    def test_cone_build_budget_exhaustion_is_reported(self):
+        saved, na.NODE_BUDGET = na.NODE_BUDGET, 3
+        try:
+            failures, inventory = check(netlist("ripple_adder"))
+        finally:
+            na.NODE_BUDGET = saved
+        self.assertTrue(failures)
+        self.assertIn("cone build",
+                      [i["check"] for i in inventory["incomplete"]])
+
     def test_documented_limit_pruned_borrow_is_the_comparator(self):
         # A subtractor keeping only its borrow, with the difference logic
         # optimised away, computes a < b and nothing else.  The mapped

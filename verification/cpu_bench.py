@@ -16,11 +16,24 @@ Timing inside a cycle, from the rising edge that opens it:
 
 These are RTL (zero delay) checks of ownership and capture.  They say
 nothing about routed setup, hold or release (DR-0003 step 4).
+
+Mapped view (issue #81).  With ADDERLESS_STATE_MAP set, u_cpu.u_core is
+the synthesized core and this module is the adaptation layer: the
+architectural registers are groups of library flip-flops named in the
+state map, a register write is a load (every flop's D forced to its own
+Q, the written ones to the new bit, one clock edge, then released: the
+cell models' state cannot be written through VPI), and the one-hot
+state register is decoded through the map.  Every bench await flushes a
+pending load before anything else happens.  test_cpu.py is the same
+file for both views.
 """
 
+import json
+import os
 from dataclasses import dataclass
 
 import cocotb
+from cocotb.handle import Force, Release
 from cocotb.triggers import First, ReadOnly, Timer, ValueChange
 from cocotb.types import LogicArray
 
@@ -94,13 +107,107 @@ class Monitor:
                 self.select_changes.append((now, select))
 
 
+class Reg:
+    """One architectural register of the mapped core: `bits` flop
+    handles, LSB first.  A write is queued for the next load."""
+
+    def __init__(self, bench, flops):
+        self.bench = bench
+        self.flops = flops
+
+    @property
+    def value(self):
+        if self.bench.pending:
+            bits = [self.bench.pending.get(i, None) for i in self.flops]
+            if any(b is not None for b in bits):
+                known = [str(self.bench.flops[i][self.bench.q_pin[i]].value)
+                         for i in self.flops]
+                return LogicArray("".join(
+                    b if b is not None else k
+                    for b, k in zip(bits, known))[::-1])
+        return LogicArray("".join(
+            str(self.bench.flops[i][self.bench.q_pin[i]].value)
+            for i in self.flops)[::-1])
+
+    @value.setter
+    def value(self, value):
+        if isinstance(value, LogicArray):
+            text = str(value)
+        elif isinstance(value, int):
+            text = format(value, f"0{len(self.flops)}b")
+        else:
+            text = str(value)
+        for i, flop in enumerate(self.flops):
+            self.bench.pending[flop] = text[len(text) - 1 - i]
+
+
+class Stack:
+    def __init__(self, bench, entries):
+        self.entries = entries
+
+    def __getitem__(self, index):
+        return self.entries[index]
+
+
 class Bench:
     def __init__(self, dut):
         self.dut = dut
         self.core = dut.u_cpu.u_core
+        self.pending = {}
+        state_map = os.environ.get("ADDERLESS_STATE_MAP")
+        if state_map:
+            self._map_registers(json.load(open(state_map)))
         self._rom = None
         self.monitor = Monitor(dut)
         cocotb.start_soon(self.monitor.run())
+
+    def _map_registers(self, state_map):
+        core = self.core
+        self.flops = [core[f["inst"]] for f in state_map["flops"]]
+        self.q_pin = {i: f["q_pin"] for i, f in enumerate(state_map["flops"])}
+        self.d_pin = {i: f["d_pin"] for i, f in enumerate(state_map["flops"])}
+        for name, bits in state_map["registers"].items():
+            setattr(self, "_" + name, Reg(self, bits))
+        self._stack = Stack(self, [Reg(self, bits)
+                                   for bits in state_map["stack"]])
+        bits = state_map["state"]["bits"]
+        self.state_bits = [bits[k] for k in sorted(bits, key=int)]             if isinstance(bits, dict) else list(bits)     # rtl state -> flop
+        self.state_one_hot = state_map["state"]["one_hot"]
+        self.state_decode = {flop: n for n, flop in
+                             enumerate(self.state_bits)}
+        self.core = self
+
+    def __getattr__(self, name):
+        if name.startswith("_"):
+            raise AttributeError(name)
+        return getattr(self, "_" + name)
+
+    def __getitem__(self, name):
+        return self._stack if name == "stack" else getattr(self, "_" + name)
+
+    async def _flush(self):
+        """Apply pending register writes with one load edge, holding
+        every other flop (RTL view: nothing to do)."""
+        if not self.pending:
+            return
+        d = self.dut
+        clk_was = int(d.clk.value)
+        for i, flop in enumerate(self.flops):
+            bit = self.pending.get(i)
+            value = Force(bit if bit is not None else
+                          flop[self.q_pin[i]].value)
+            flop[self.d_pin[i]].value = value
+        await Timer(1, unit="ns")
+        d.clk.value = 0
+        await Timer(1, unit="ns")
+        d.clk.value = 1
+        await Timer(1, unit="ns")
+        for i, flop in enumerate(self.flops):
+            flop[self.d_pin[i]].value = Release()
+        self.pending = {}
+        if not clk_was:
+            d.clk.value = 0
+        await Timer(1, unit="ns")
 
     # -- setup -------------------------------------------------------------
 
@@ -139,6 +246,7 @@ class Bench:
         if scrub:
             for i in range(7):
                 getattr(self.core, f"r{i}").value = LogicArray("X" * 8)
+            await self._flush()
         d.clk.value = 1
         await Timer(20, unit="ns")
         d.clk.value = 0
@@ -189,6 +297,15 @@ class Bench:
                 for i in range(8) if valid >> i & 1}
 
     def state(self):
+        if hasattr(self, "state_bits"):
+            if not self.state_one_hot:      # binary register, LSB first
+                return int("".join(
+                    str(self.flops[i][self.q_pin[i]].value)
+                    for i in reversed(self.state_bits)), 2)
+            hot = [self.state_decode[i] for i in self.state_bits
+                   if str(self.flops[i][self.q_pin[i]].value) == "1"]
+            assert len(hot) == 1, f"state register is not one-hot: {hot}"
+            return hot[0]
         return int(self.core.state.value)
 
     def flags(self):
@@ -216,6 +333,7 @@ class Bench:
 
     async def cycle(self):
         d = self.dut
+        await self._flush()
         self.n += 1
         await Timer(1, unit="ns")                  # t = 1
         d.irqc_oe.value = 0
@@ -316,4 +434,5 @@ class Bench:
 
     async def settle(self):
         """Let the last closing edge's updates land before reading state."""
+        await self._flush()
         await Timer(1, unit="ps")

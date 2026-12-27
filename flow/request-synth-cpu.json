@@ -1,0 +1,18 @@
+{
+  "schema": "klt.synthesize.request/1",
+  "engine": "yosys",
+  "sources": [
+    "../rtl/adderless_core.v",
+    "../rtl/adderless_cpu.v"
+  ],
+  "hdl_toplevel": "adderless_core",
+  "pdk": { "cell_library": "gf180mcu_fd_sc_mcu7t5v0", "corner": "tt_025C_5v00" },
+  "constraints": {
+    "clock_period_ns": null,
+    "dont_use": [
+      "gf180mcu_fd_sc_mcu7t5v0__addf_*",
+      "gf180mcu_fd_sc_mcu7t5v0__addh_*"
+    ]
+  },
+  "outputs": { "dir": "build/synth-cpu" }
+}

@@ -47,6 +47,124 @@ Gates 2 and 3 require a routed CPU layout with a `klt lvs` request using
 `reference.form: "gate-level-verilog"` and `options.power_connectivity`,
 and a `klt erc` supply spec.
 
+## CPU flow (issue #81)
+
+`make flow-cpu` runs `flow/flow_cpu.py`: the CPU core through synthesis,
+the DR-0001 structural no-adder check (with a CPU control), the mapped
+CPU suite (with its mutant control) and the five-view DR-0006 timing
+estimates, from the committed requests, writing or checking one record
+per step under `evidence/`. `make flow-cpu-write` regenerates them.
+Needs the pinned venv, `yosys`, `openroad` and `iverilog` on `PATH` and
+an installed gf180mcu PDK (`--pdk gf180mcuC`), like the smoke flow.
+
+| Step | Request | Command | Evidence | Gate |
+| --- | --- | --- | --- | --- |
+| `synth` | `request-synth-cpu.json` | `klt synthesize` | `evidence/cpu-synth.json` | `status: "ok"`, no structural finding, `addf`/`addh` excluded by `constraints.dont_use` and absent from the netlist |
+| `elaborate` | — | `yosys ... proc; write_json` | `evidence/cpu-elaborate.json` | the pre-mapping check's input |
+| `noadder` | — | `tools/check_no_adder.py` on the `synth` netlist | `evidence/cpu-noadder.json` | exit 0: no word arithmetic before mapping, no adder cell, no two-word carry signature, every cone classified |
+| `control` | generated from `rtl/adderless_core.v` | `klt synthesize`, then the same check | `evidence/cpu-control.json` | the control (INC computing `A + rs` with a gate-built ripple adder, zero adder cells) is rejected for a carry signature `x[k] ^ y[k] ^ (x[j] & y[j])` between A and a register |
+| `sim` | generated | `klt functional-verification` | `verification/evidence/cpu-mapped.json` | all 35 tests of `verification/test_cpu.py` pass on the mapped core |
+| `sim_control` | generated, `defines: ADDERLESS_MUTATE` | `klt functional-verification` | `verification/evidence/cpu-mapped-control.json` | the mapped mutant fails both branch cycle-table tests on an `AssertionError` naming the cycle table |
+| `sta-max`, `sta-min` | generated | `klt sta` (`verilog` mode, five corners) | `evidence/cpu-sta-max.json`, `cpu-sta-min.json` | none: the estimates are recorded |
+
+Every record names the RTL and request hashes and the netlist SHA-256
+(`netlist_sha256`) of the artifact it consumed; the structural check,
+the control and the timing estimates read the `synth` netlist byte for
+byte, and each simulation record names its own netlist (the mutant's
+differs), its state map and the PDK cell models by SHA-256.
+
+### Boundaries
+
+- **Mapping boundary: `adderless_core`.** `request-synth-cpu.json` names
+  both RTL files but synthesizes the core. The wrapper's one line,
+  `assign data = data_oe ? data_o : 8'bz`, is a tri-state drive the
+  standard-cell view cannot carry: synthesized as top, Yosys connects
+  `data` to `data_o` unconditionally and leaves `data_oe` unread
+  (klayout-tools issue #11416). The core keeps `data_i`, `data_o` and
+  `data_oe` as ports; the structural check and the timing estimates see
+  those; every simulation, RTL and mapped, resolves the bus in the RTL
+  `adderless_cpu`.
+- **Simulation boundary: the state map.** The mapped core has no
+  architectural registers, only library flip-flops, and Yosys recodes
+  `state` to a one-hot register whose bit order is not the RTL's. The
+  runner writes `flow/build/cpu/<step>/state-map.json` from the netlist
+  and the FSM recoding table of that netlist's own Yosys log: the
+  flip-flops of `a`, `r0`-`r6`, `pc`, `ir`, `target`, `valid`, `sp`,
+  `stack`, the flags and the interrupt state, and `state`'s encoding.
+  `verification/cpu_bench.py` reads it through `ADDERLESS_STATE_MAP`;
+  `test_cpu.py` is the same file for both views. A register write is a
+  load: every flip-flop's `D` is forced to its own `Q`, the written
+  ones to the new bit, one clock edge, then released (the PDK cell
+  models keep their state in UDPs, which VPI cannot write). A missing
+  register in the map is BLOCKED, never a pass.
+- **Cell models.** The simulations compile the PDK's own Verilog models
+  (`gf180mcu_fd_sc_mcu7t5v0.v`, `primitives.v`, `-DFUNCTIONAL`, zero
+  delay) from the installed `gf180mcuC`; their SHA-256 is in each record.
+
+### What the committed evidence says (klt 0.9.2, Yosys 0.67+post `b8e7da6f`,
+OpenROAD 26Q3-1510, Icarus 13.0, open_pdks `f6eeac7d`)
+
+- `synth`: **1130 cells, 33,110.2 µm²**, of which 14,545.4 µm² is
+  sequential (216 flip-flops: 144 `dffq_1` without reset, 71 `dffrnq_1`,
+  1 `dffsnq_1`); zero `addf`/`addh`; netlist SHA-256
+  `187f6dfa…`. The RTL `state` register became a 12-bit one-hot
+  register plus a 4-bit binary copy the datapath reads.
+- `noadder`: **FAIL, and incomplete.** The pre-mapping check passes (no
+  word arithmetic in the elaborated core). On the mapped core: no adder
+  cell; **23 two-word carry signatures**, all on opcode and state decode
+  (`ir[6] ^ ir[4] ^ (prog_data[6] & prog_data[5])` and the like, at
+  `state_d[0]`, `state_d[3]` and 21 internal gates) -- the documented
+  limit that a parity-shaped decoder is the same function as a sum bit;
+  314 cone ends are wires (the `pc`/`prog_addr` output bits, clock and
+  reset pins) and 186 are muxes; **42 cones are incomplete** (the
+  register-file write data `_1901_.D`-`_1955_.D`, the saved flags and
+  the interrupt state: the mux search runs out of budget before it
+  classifies them) and **148 gate outputs' carry test** proved nothing
+  (3 ran out of budget; 145 are wider than the exhaustive limit, and the
+  search split a source a signature could use and found none, so it is
+  not a negative); no step word is rebuilt because the incrementer's operand is
+  the register-file mux, not a source. Each is named in the record's
+  `incomplete` with its endpoint and reason. This does not establish
+  #3 F2: each flip-flop `D` cone in the inventory carries the
+  `register` bit it updates (`a[*]`, `r0[*]`-`r6[*]` = ALU write data;
+  `pc[*]` = PC; `sp[*]`, `valid[*]`, `stack[*][*]` = stack), but the
+  datapath cones are not all classified.
+- `control`: **PASS** -- the control synthesizes with zero adder cells,
+  the same check rejects it, and 73 of its 93 signatures are the
+  inserted adder's (A's bits XORed and ANDed with one register's; `r5[1] ^ a[1] ^ (r5[0] & a[0])` and so on through
+  bit 7, for every register). The 23 golden signatures and the 20 new
+  decode ones are listed too.
+- `sim`: **PASS**, 35 of 35. `sim_control`: **PASS** -- the mapped
+  mutant fails `dr0005_taken_jz_table` and
+  `dr0005_conditional_branch_tables` on `cycle table differs`.
+- `sta-max` / `sta-min` (**estimates**: netlist mode, no placement, no
+  extracted parasitics; 100 ns clock, 0.5 ns uncertainty, ideal clock,
+  50 % duty; 50 fF / 1.0 ns and 10 fF / 0.1 ns output load / input
+  transition; DR-0006 budgets as `prog_data` input delay 1-75 ns,
+  `data_i` 50-75 ns, `rst_n` released at 50 ns, outputs valid at
+  T/4 (`prog_addr`, `halt`), 3T/4 (`strobe`, `data_o`, `data_oe`),
+  7T/8 (`select`) and T/8 (`ack`) with 1 ns hold; `irq` a false path
+  into the first synchronizer stage, which is therefore the one
+  unconstrained endpoint): **setup slack -2.6 to -9.2 ns and hold slack
+  -0.1 to -1.0 ns at every view**, `fmax` 9.2-9.7 MHz. The limiting
+  setup path is the cycle-1 decode `prog_data -> strobe`/`select`
+  (output setup, against the 3T/4 ROM envelope); the limiting hold path
+  is the `pc` flip-flop to `prog_addr` (output hold, 1 ns required).
+  Rows 8 and 10 need extracted timing and a measured layout; the mixed
+  electrical corners, the 6 MHz fallback and the 25 MHz stretch are not
+  run.
+
+### Statuses (`flow/flow_cpu.py`)
+
+Same convention as the smoke flow: PASS 0, FAIL 1 (an unmet gate is a
+failure in check mode too, even when the committed evidence reproduces),
+BLOCKED 2 (a tool missing, no report, a state map that cannot be
+derived, a timing response without all five views' setup and hold
+paths). `--write` never replaces committed evidence with a BLOCKED
+record; it goes to `flow/build/cpu/blocked-<step>.json`. Check mode
+also compares the two `verification/evidence/cpu-mapped*.json` reports,
+netlist, state-map, request and cell-model hashes included. `make flow-cpu` currently exits 1 on the structural check.
+
 ## Smoke flow (issue #18)
 
 `flow_smoke.py` pushes `rtl/smoke_reg.v` (the 1-bit register from the

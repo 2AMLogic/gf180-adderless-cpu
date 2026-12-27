@@ -54,11 +54,24 @@ LIMITS.
   (opcode decode with a parity shape is the same function as a sum bit; the
   checker is not told which sources are data).  It also sets unreachable
   state encodings.  Both are failures to look at, not reasons to loosen it.
-* BDD variable order follows the netlist and is not optimised; a large
-  design can exhaust the node budget and fail without a full inventory.
 * Flip-flops bound the cones: arithmetic spread over several clock cycles
   (a bit-serial adder) is not seen.  Latches and three-state cells fail.
-* A search or BDD budget that runs out is a failure.
+* A search or BDD budget that runs out is a failure, reported under
+  `incomplete` with the gate or cone it stopped at, never as a pass.
+
+SCALE (issue #81).  Every cone is built in its own BDD, numbered from the
+cone end (a shared order made a CPU-sized netlist exhaust the node
+budget), and a gate output's carry test runs once, in the first cone it
+is met in.  The carry region test is exhaustive up to EXACT_SUPPORT
+sources; above that the function is first restricted one source at a
+time, the source most gate functions of the cone depend on first, within
+SEARCH_BUDGET residuals.  Such a search can find a signature but cannot
+rule one out once it has split a binate source, so a wide gate output
+with nothing found is then `incomplete`.  Cone classification gives up after MUX_BUDGET
+functions and tests for a comparator only up to EXACT_SUPPORT sources;
+either limit is reported as `incomplete`.  The CPU's register-file and
+control muxes leave most of its datapath cones unclassified or
+incomplete: that is the strictness above, not evidence of an adder.
 
 Exit codes: 0 pass, 1 check failure, 2 could-not-run.  Stdlib only.
 """
@@ -67,6 +80,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import heapq
 import json
 import re
 import sys
@@ -76,7 +90,9 @@ REPO = Path(__file__).resolve().parent.parent
 DEFAULT_CELLS = REPO / "tools" / "no_adder" / "cells.json"
 ADDER_CELL_RE = re.compile(r"__add[fh](_|$)")
 NODE_BUDGET = 2_000_000
-MUX_BUDGET = 50_000
+MUX_BUDGET = 400
+EXACT_SUPPORT = 24
+SEARCH_BUDGET = 100
 
 
 class CheckError(Exception):
@@ -175,8 +191,67 @@ class BDD:
 
 
 # ------------------------------------------------------------- classifiers
-def carry_signature(bdd, f):
-    """-> (x, y, u, v) if some setting of the rest makes f x^y^(u&v)."""
+def carry_signature(bdd, f, fanout=None):
+    """-> (x, y, u, v) if some setting of the other sources leaves f
+    x^y^(u&v) in four distinct sources.
+
+    Up to EXACT_SUPPORT sources the region test below is exhaustive.  A
+    larger function is first restricted one source at a time -- the
+    source the most gate functions of its cone depend on first, both
+    values, smallest residual first -- until a residual is small enough
+    for that test.  fanout maps a source to that count.  Splitting a
+    source loses every signature that uses it, so a search that split a
+    binate source (only those can be in a signature) and found nothing
+    has proved nothing: like one that used up SEARCH_BUDGET residuals,
+    it raises Budget -- incomplete, never a pass."""
+    if len(bdd.support(f)) <= EXACT_SUPPORT:
+        return carry_region(bdd, f)
+    heap = [(len(bdd.support(f)), 0, f)]
+    seen, order, lossy = set(), 0, False
+    while heap:
+        _, _, g = heapq.heappop(heap)
+        if g in seen:
+            continue
+        seen.add(g)
+        supp = bdd.support(g)
+        if len(supp) < 4:
+            continue
+        if len(supp) <= EXACT_SUPPORT:
+            found = carry_region(bdd, g)
+            if found:
+                return found
+            continue
+        two_sided = binate(bdd, g)
+        if len(two_sided) < 4:
+            continue
+        if len(seen) > SEARCH_BUDGET:
+            raise Budget("carry search budget exhausted")
+        w = max(supp, key=lambda v: ((fanout or {}).get(v, 0), -v))
+        lossy = lossy or w in two_sided
+        for value in (0, 1):
+            h = bdd.restrict(g, w, value)
+            order += 1
+            heapq.heappush(heap, (len(bdd.support(h)), order, h))
+    if lossy:
+        raise Budget("carry search not exhaustive: signatures using a "
+                     "split source were not tested")
+    return None
+
+
+def binate(bdd, f):
+    """-> the sources f both rises and falls with."""
+    out = set()
+    for v in bdd.support(f):
+        lo, hi = bdd.restrict(f, v, 0), bdd.restrict(f, v, 1)
+        if bdd.apply("&", lo, bdd.neg(hi)) and \
+                bdd.apply("&", bdd.neg(lo), hi):
+            out.add(v)
+    return out
+
+
+def carry_region(bdd, f):
+    """-> (x, y, u, v) if a region where x and y both matter for every
+    value of u and v has v mattering to u somewhere in it."""
     supp = sorted(bdd.support(f))
     if len(supp) < 4:
         return None
@@ -283,13 +358,21 @@ class Classifier:
             if cube_literals(bdd, f, dead) is not None:
                 return {"class": "reduction", "op": op, "sources": supp}
         if len(supp) == 2:
-            return {"class": "bitwise", "sources": supp}
+            table = 0
+            for m in range(4):
+                g = f
+                while g > 1:
+                    v, lo, hi = bdd.nodes[g]
+                    g = hi if m >> supp.index(v) & 1 else lo
+                table |= g << m
+            return {"class": "bitwise", "sources": supp, "truth": table}
         step = step_shape(bdd, f)
         if step:
             x, direction, lower = step
             return {"class": f"step({direction})", "target": x,
                     "lower_bits": sorted(lower), "sources": supp}
-        pairs = comparator_pairs(bdd, f, self.cmp_memo)
+        pairs = comparator_pairs(bdd, f, self.cmp_memo) \
+            if len(supp) <= EXACT_SUPPORT else None
         if pairs:
             return {"class": "comparator", "sources": supp,
                     "pairs_msb_first": [list(p[:2]) for p in pairs],
@@ -314,26 +397,33 @@ class Classifier:
         return None
 
 
-def step_words(bdd, funcs):
-    """Words stepped by +1/-1, bit order rebuilt from the functions."""
-    starts = sorted(v for v in {v for f in funcs for v in bdd.support(f)}
-                    if bdd.neg(bdd.var(v)) in funcs)
-    every = sorted({v for f in funcs for v in bdd.support(f)})
+def step_words(cones):
+    """Words stepped by +1/-1, rebuilt from the classified cones (the
+    functions' target and lower bits, never names): bit 0 is a wire
+    cone equal to NOT v, bit k a step cone over bits 0..k-1."""
+    inverted = {c["sources"][0] for c in cones
+                if c["class"] == "wire" and c["inverted"]}
+    steps = {}
+    for c in cones:
+        if c["class"].startswith("step("):
+            steps.setdefault(c["class"][5:-1], []).append(
+                (c["target"], frozenset(c["lower_bits"])))
     words = []
-    for direction, polarity in (("+1", 1), ("-1", 0)):
-        for v0 in starts:
-            word = [v0]
-            prefix = bdd.var(v0) if polarity else bdd.neg(bdd.var(v0))
+    for direction, second in (("+1", 0b0110), ("-1", 0b1001)):
+        for v0 in sorted(inverted):
+            word, lower = [v0], {v0}
             while True:
-                for x in every:
-                    if x not in word and \
-                            bdd.apply("^", bdd.var(x), prefix) in funcs:
-                        break
+                if len(word) == 1:
+                    nxt = [x for c in cones if c["class"] == "bitwise"
+                           and c["truth"] == second and v0 in c["sources"]
+                           for x in c["sources"] if x != v0]
                 else:
+                    nxt = [t for t, low in steps.get(direction, [])
+                           if low == lower]
+                if len(nxt) != 1:
                     break
-                word.append(x)
-                lit = bdd.var(x) if polarity else bdd.neg(bdd.var(x))
-                prefix = bdd.apply("&", prefix, lit)
+                word.append(nxt[0])
+                lower = lower | {nxt[0]}
             if len(word) > 1:
                 words.append({"step": direction, "bits_lsb_first": word})
     return words
@@ -589,8 +679,66 @@ def evaluate(bdd, text, env):
 
 
 # ------------------------------------------------------------- mapped check
+def build_cone(driver, root, failures):
+    """-> (bdd, values, names): a fresh BDD for one cone, its bits'
+    functions and the sources' names.  A source (input or flip-flop
+    output) is numbered when first met walking the cone from its end,
+    so the variable order follows the netlist's shape.  An undriven
+    net or a combinational loop is recorded and read as a source."""
+    bdd = BDD()
+    names, values = [], {(None, 0): 0, (None, 1): 1}
+
+    def depends(bit):
+        how = driver.get(bit)
+        if how is None or how[0] in ("in", "ff"):
+            return []
+        return [how[1]] if how[0] == "alias" else list(how[2].values())
+
+    def add_source(bit):
+        values[bit] = bdd.var(len(names))
+        names.append(bit_name(bit))
+
+    stack, open_ = [root], set()
+    while stack:
+        bit = stack[-1]
+        if bit in values:
+            stack.pop()
+            continue
+        how = driver.get(bit)
+        if how is None:
+            failures.append(f"undriven net {bit_name(bit)}")
+            add_source(bit)
+            stack.pop()
+            continue
+        if how[0] in ("in", "ff"):
+            add_source(bit)
+            stack.pop()
+            continue
+        todo = [b for b in depends(bit) if b not in values]
+        if todo:
+            if bit in open_:
+                failures.append(f"combinational loop at {bit_name(bit)}")
+                add_source(bit)
+                stack.pop()
+                continue
+            open_.add(bit)
+            stack.extend(reversed(todo))
+            continue
+        if how[0] == "alias":
+            values[bit] = values[how[1]]
+        else:
+            env = {p: values[b] for p, b in how[2].items()}
+            values[bit] = evaluate(bdd, how[1], env)
+        stack.pop()
+    return bdd, values, names
+
+
 def check_mapped(text, cells, top_name=None):
-    """-> (failures, inventory dict)."""
+    """-> (failures, inventory dict).  Every cone is built in its own
+    BDD (a shared order makes large cones exhaust the node budget); a
+    gate output's carry test is done once, in the first cone it is met
+    in.  A test or classification that runs out of budget is reported
+    under inventory["incomplete"] and fails the netlist."""
     mods = Parser(text).modules()
     if top_name is None:
         used = {c for m in mods.values() for c, _, _ in m.instances}
@@ -601,7 +749,7 @@ def check_mapped(text, cells, top_name=None):
     if top_name not in mods:
         raise CheckError(f"netlist: no module {top_name}")
     inputs, outputs, gates, aliases = flatten(mods, mods[top_name])
-    failures = []
+    failures, incomplete = [], []
 
     driver = {}                      # bit -> ("in"|"alias"|"gate"|"ff", ...)
 
@@ -638,7 +786,7 @@ def check_mapped(text, cells, top_name=None):
         for pin, func in info["outputs"].items():
             if pins.get(pin):
                 kind = "ff" if "ff" in info else "gate"
-                drive(pins[pin][0], (kind, func, args, info, inst))
+                drive(pins[pin][0], (kind, func, args, info, inst, cell))
                 if kind == "ff":
                     state.append(pins[pin][0])
         if "ff" in info:
@@ -651,106 +799,93 @@ def check_mapped(text, cells, top_name=None):
         if how and how[0] == "alias" and how[1] not in loads:
             loads.add(how[1])
             pending.append(how[1])
+    public = {}                      # gate output -> names aliasing it
+    for lhs, rhs in aliases:
+        if rhs in driver and driver[rhs][0] == "gate":
+            public.setdefault(rhs, []).append(bit_name(lhs))
 
-    bdd = BDD()
-    names, values = [], {(None, 0): 0, (None, 1): 1}
+    analysed, carries, cones = {}, [], []
+    dangling = [(b, f"unused gate output {bit_name(b)}")
+                for b, how in driver.items()
+                if how[0] == "gate" and b not in loads]
+    visited = set()
 
-    def depends(bit):
-        how = driver.get(bit)
-        if how is None or how[0] in ("in", "ff"):
-            return []
-        return [how[1]] if how[0] == "alias" else list(how[2].values())
-
-    def add_source(bit):
-        values[bit] = bdd.var(len(names))
-        names.append(bit_name(bit))
-
-    def build(root):
-        """Iterative post-order; source order follows the netlist's shape."""
-        stack, open_ = [root], set()
-        while stack:
-            bit = stack[-1]
-            if bit in values:
-                stack.pop()
+    def analyse(bit, label):
+        try:
+            bdd, values, names = build_cone(driver, bit, failures)
+        except Budget as exc:
+            reason = f"{type(exc).__name__}: {exc}"
+            visited.add(bit)
+            incomplete.append({"cone": label, "check": "cone build",
+                               "reason": reason})
+            failures.append(f"analysis incomplete: cone {label}: {reason}")
+            cones.append({"output": label, "class": "incomplete",
+                          "reason": reason, "sources": [], "gates": 0,
+                          "cells": {}})
+            return
+        visited.update(values)
+        gate_bits = [b for b in values
+                     if b in driver and driver[b][0] == "gate"]
+        fanout = None
+        for g in gate_bits:
+            if g in analysed:
                 continue
-            how = driver.get(bit)
-            if how is None:
-                failures.append(f"undriven net {bit_name(bit)}")
-                add_source(bit)
-                continue
-            if how[0] in ("in", "ff"):
-                add_source(bit)
-                continue
-            todo = [b for b in depends(bit) if b not in values]
-            if todo:
-                if bit in open_:
-                    failures.append(
-                        f"combinational loop at {bit_name(bit)}")
-                    add_source(bit)
-                    continue
-                open_.add(bit)
-                stack.extend(reversed(todo))
-                continue
-            if how[0] == "alias":
-                values[bit] = values[how[1]]
-            else:
-                env = {p: values[b] for p, b in how[2].items()}
-                values[bit] = evaluate(bdd, how[1], env)
-
-    cones = []
-    try:
-        dangling = [(b, f"unused gate output {bit_name(b)}")
-                    for b, how in driver.items()
-                    if how[0] == "gate" and b not in loads]
-        for bit, label in ends + dangling:
-            build(bit)
-        # Every gate output is analysed.  Plain aliases that nothing reads
-        # (names Yosys leaves behind) carry no logic and are not walked.
-        for bit, how in driver.items():
-            if how[0] in ("gate", "ff"):
-                build(bit)
-
-        for bit in state:            # a flop whose Q is not the state itself
-            how = driver[bit]
-            if how[1] != how[3]["ff"]["state"][0]:
-                failures.append(f"unsupported flip-flop output {how[1]}")
-
-        seen = {}
-        for bit, how in driver.items():
-            if how[0] != "gate":
-                continue
-            f = values[bit]
-            if f not in seen:
-                seen[f] = carry_signature(bdd, f)
-            if seen[f]:
-                x, y, u, v = (names[n] for n in seen[f])
-                failures.append(
-                    f"two-word carry at {bit_name(bit)} (gate {how[4]}): "
-                    f"{x} ^ {y} ^ ({u} & {v})")
-
-        classifier = Classifier(bdd)
-        for bit, label in ends + dangling:
-            f = values[bit]
+            if fanout is None:
+                fanout = {}
+                for b in gate_bits:
+                    for v in bdd.support(values[b]):
+                        fanout[v] = fanout.get(v, 0) + 1
             try:
-                found = classifier.classify(f)
-            except Budget:
-                found = None
-            if found is None:
-                failures.append(f"unclassified cone: {label}")
-                found = {"class": "unclassified",
-                         "sources": sorted(bdd.support(f))}
-            cones.append({"output": label, **named(found, names)})
-        funcs = {values[bit] for bit, _ in ends}
-        words = [{"step": w["step"],
-                  "bits_lsb_first": [names[v] for v in w["bits_lsb_first"]]}
-                 for w in step_words(bdd, funcs)]
-    except (Budget, RecursionError, KeyError) as exc:
-        failures.append(f"analysis incomplete: {type(exc).__name__}: {exc}")
-        words = []
+                analysed[g] = carry_signature(bdd, values[g], fanout)
+            except Budget as exc:
+                analysed[g] = None
+                incomplete.append({"gate": driver[g][4], "net": bit_name(g),
+                                   "check": "two-word carry",
+                                   "reason": f"{type(exc).__name__}: {exc}"})
+                continue
+            if analysed[g]:
+                carries.append({
+                    "gate": driver[g][4], "cell": driver[g][5],
+                    "net": bit_name(g), "aliases": public.get(g, []),
+                    "sources": [names[v] for v in analysed[g]]})
+        cone_cells = {}
+        for b in gate_bits:
+            cone_cells[driver[b][5]] = cone_cells.get(driver[b][5], 0) + 1
+        classifier = Classifier(bdd)
+        f = values[bit]
+        reason = None
+        try:
+            found = classifier.classify(f)
+        except Budget as exc:
+            found, reason = None, f"{type(exc).__name__}: {exc}"
+            incomplete.append({"cone": label, "check": "cone class",
+                               "reason": reason})
+        if found is None:
+            failures.append(f"unclassified cone: {label}")
+            found = {"class": "incomplete" if reason else "unclassified",
+                     "sources": sorted(bdd.support(f))}
+            if reason:
+                found["reason"] = reason
+        cones.append({"output": label, **named(found, names),
+                      "gates": len(gate_bits), "cells": cone_cells})
+    for bit, label in ends + dangling:
+        analyse(bit, label)
+    # Gates no end or unused output leads to (an isolated feedback loop).
+    for b, how in driver.items():
+        if how[0] == "gate" and b not in visited:
+            analyse(b, f"unreached gate output {bit_name(b)}")
+    words = step_words(cones[:len(ends)])
 
+    for c in carries:
+        x, y, u, v = c["sources"]
+        failures.append(f"two-word carry at {c['net']} (gate {c['gate']}): "
+                        f"{x} ^ {y} ^ ({u} & {v})")
+    failures += [f"analysis incomplete: {c['net']} (gate {c['gate']}): "
+                 f"{c['reason']}" for c in incomplete if "gate" in c]
     return failures, {"top": top_name, "cells": histogram,
-                      "step_words": words, "cones": cones}
-
+                      "step_words": words,
+                      "cones": cones, "carry_signatures": carries,
+                      "incomplete": incomplete}
 
 def named(desc, names):
     """Replace variable numbers in a class description by source names."""

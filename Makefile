@@ -1,7 +1,7 @@
 .PHONY: smoke smoke-control harness-tests check-pins flow-smoke \
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
-	no-adder-netlists clean
+	no-adder-netlists flow-cpu flow-cpu-write clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -65,6 +65,7 @@ flow-smoke-write: $(FV_VENV)/bin/klt
 # no engine, PDK or network.
 flow-tests:
 	python3 -I tools/test_flow_exits.py
+	python3 -I -B tools/test_flow_cpu.py
 
 # Instruction-level simulator (issue #65): the DR-0005 expected traces,
 # conformance, interrupt timing and the negative controls.  Standard
@@ -115,3 +116,17 @@ no-adder-tests:
 # Regenerate the test netlists (needs yosys and an installed gf180mcu PDK).
 no-adder-netlists: $(FV_VENV)/bin/klt
 	python3 -I -B tools/no_adder/generate.py $(FV_VENV)/bin/klt
+
+# CPU implementation flow (issue #81): synthesis of rtl/adderless_core.v
+# to the DR-0006 library from flow/request-synth-cpu.json, the DR-0001
+# structural no-adder check (with a ripple-adder CPU control), the mapped
+# CPU suite (with its mutant control) and the five-view DR-0006 timing
+# estimates.  Check mode: re-run and require flow/evidence/cpu-*.json and
+# verification/evidence/cpu-mapped*.json to reproduce.  Needs yosys,
+# openroad and iverilog on PATH, the installed gf180mcu PDK and the
+# pinned venv; flow/README.md says what each step's verdict means.
+flow-cpu: $(FV_VENV)/bin/klt
+	python3 flow/flow_cpu.py --venv $(FV_VENV)
+
+flow-cpu-write: $(FV_VENV)/bin/klt
+	python3 flow/flow_cpu.py --venv $(FV_VENV) --write

@@ -68,7 +68,12 @@
     "reference above, for this repo: a missing required command is reported by",
     "`make flow-smoke` as BLOCKED (exit 2, harness or tool failure), not exit",
     "1, because the issue #18 exit convention reserves 1 for a design verdict",
-    "that fails."
+    "that fails.",
+    "PIN RECORD (issue #81, 2026-12-27): klt_required_commands grows by",
+    "functional-verification and sta, the two commands flow/flow_cpu.py adds",
+    "to synthesize for the CPU lane (the mapped CPU suite and the five-view",
+    "DR-0006 netlist timing estimates). The version pin is unchanged at",
+    "klayout-tools==0.9.2."
   ],
   "klt_install": "klayout-tools==0.9.2",
   "klt_required_commands": [
@@ -76,7 +81,9 @@
     "lvs",
     "erc",
     "synthesize",
-    "place-and-route"
+    "place-and-route",
+    "functional-verification",
+    "sta"
   ],
   "klt_last_verified_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
   "klayout_package_min": "0.30"
