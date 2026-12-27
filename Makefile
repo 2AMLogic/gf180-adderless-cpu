@@ -65,6 +65,7 @@ flow-smoke-write: $(FV_VENV)/bin/klt
 # no engine, PDK or network.
 flow-tests:
 	python3 -I tools/test_flow_exits.py
+	python3 -I -B tools/test_flow_cpu.py
 
 # Instruction-level simulator (issue #65): the DR-0005 expected traces,
 # conformance, interrupt timing and the negative controls.  Standard

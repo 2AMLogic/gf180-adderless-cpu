@@ -65,7 +65,9 @@ budget), and a gate output's carry test runs once, in the first cone it
 is met in.  The carry region test is exhaustive up to EXACT_SUPPORT
 sources; above that the function is first restricted one source at a
 time, the source most gate functions of the cone depend on first, within
-SEARCH_BUDGET residuals.  Cone classification gives up after MUX_BUDGET
+SEARCH_BUDGET residuals.  Such a search can find a signature but cannot
+rule one out once it has split a binate source, so a wide gate output
+with nothing found is then `incomplete`.  Cone classification gives up after MUX_BUDGET
 functions and tests for a comparator only up to EXACT_SUPPORT sources;
 either limit is reported as `incomplete`.  The CPU's register-file and
 control muxes leave most of its datapath cones unclassified or
@@ -197,13 +199,15 @@ def carry_signature(bdd, f, fanout=None):
     larger function is first restricted one source at a time -- the
     source the most gate functions of its cone depend on first, both
     values, smallest residual first -- until a residual is small enough
-    for that test.  fanout maps a source to that count.  Nothing found
-    within SEARCH_BUDGET residuals raises Budget: incomplete, never a
-    pass."""
+    for that test.  fanout maps a source to that count.  Splitting a
+    source loses every signature that uses it, so a search that split a
+    binate source (only those can be in a signature) and found nothing
+    has proved nothing: like one that used up SEARCH_BUDGET residuals,
+    it raises Budget -- incomplete, never a pass."""
     if len(bdd.support(f)) <= EXACT_SUPPORT:
         return carry_region(bdd, f)
     heap = [(len(bdd.support(f)), 0, f)]
-    seen, order = set(), 0
+    seen, order, lossy = set(), 0, False
     while heap:
         _, _, g = heapq.heappop(heap)
         if g in seen:
@@ -217,14 +221,32 @@ def carry_signature(bdd, f, fanout=None):
             if found:
                 return found
             continue
+        two_sided = binate(bdd, g)
+        if len(two_sided) < 4:
+            continue
         if len(seen) > SEARCH_BUDGET:
             raise Budget("carry search budget exhausted")
         w = max(supp, key=lambda v: ((fanout or {}).get(v, 0), -v))
+        lossy = lossy or w in two_sided
         for value in (0, 1):
             h = bdd.restrict(g, w, value)
             order += 1
             heapq.heappush(heap, (len(bdd.support(h)), order, h))
+    if lossy:
+        raise Budget("carry search not exhaustive: signatures using a "
+                     "split source were not tested")
     return None
+
+
+def binate(bdd, f):
+    """-> the sources f both rises and falls with."""
+    out = set()
+    for v in bdd.support(f):
+        lo, hi = bdd.restrict(f, v, 0), bdd.restrict(f, v, 1)
+        if bdd.apply("&", lo, bdd.neg(hi)) and \
+                bdd.apply("&", bdd.neg(lo), hi):
+            out.add(v)
+    return out
 
 
 def carry_region(bdd, f):
@@ -786,8 +808,22 @@ def check_mapped(text, cells, top_name=None):
     dangling = [(b, f"unused gate output {bit_name(b)}")
                 for b, how in driver.items()
                 if how[0] == "gate" and b not in loads]
-    for bit, label in ends + dangling:
-        bdd, values, names = build_cone(driver, bit, failures)
+    visited = set()
+
+    def analyse(bit, label):
+        try:
+            bdd, values, names = build_cone(driver, bit, failures)
+        except Budget as exc:
+            reason = f"{type(exc).__name__}: {exc}"
+            visited.add(bit)
+            incomplete.append({"cone": label, "check": "cone build",
+                               "reason": reason})
+            failures.append(f"analysis incomplete: cone {label}: {reason}")
+            cones.append({"output": label, "class": "incomplete",
+                          "reason": reason, "sources": [], "gates": 0,
+                          "cells": {}})
+            return
+        visited.update(values)
         gate_bits = [b for b in values
                      if b in driver and driver[b][0] == "gate"]
         fanout = None
@@ -832,6 +868,12 @@ def check_mapped(text, cells, top_name=None):
                 found["reason"] = reason
         cones.append({"output": label, **named(found, names),
                       "gates": len(gate_bits), "cells": cone_cells})
+    for bit, label in ends + dangling:
+        analyse(bit, label)
+    # Gates no end or unused output leads to (an isolated feedback loop).
+    for b, how in driver.items():
+        if how[0] == "gate" and b not in visited:
+            analyse(b, f"unreached gate output {bit_name(b)}")
     words = step_words(cones[:len(ends)])
 
     for c in carries:

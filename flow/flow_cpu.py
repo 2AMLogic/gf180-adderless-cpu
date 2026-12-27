@@ -30,7 +30,9 @@ Statuses and exit codes
   FAIL 1      a gate is unmet (a failing structural check is a design
               verdict), or the committed evidence does not reproduce
   BLOCKED 2   the pinned toolchain or a host engine is missing, klt or
-              yosys produced no report, or a step could not run
+              yosys produced no report, a report lacks evidence, or a
+              step could not run.  A BLOCKED record never replaces
+              committed evidence
 """
 
 from __future__ import annotations
@@ -271,12 +273,29 @@ def state_map(na, netlist: str, log: str) -> dict:
         bits = vector("state", 4)
         if len(set(bits)) != 4:
             raise ValueError("state register is not four flops")
-    grouped = {i for v in registers.values() for i in v} | set(bits) | \
-        {i for v in stack for i in v}
+    grouped = {i for v in registers.values() for i in v} | \
+        set(bits.values() if table else bits) | {i for v in stack for i in v}
     return {"flops": flops, "registers": registers, "stack": stack,
             "state": {"bits": bits, "one_hot": bool(table)},
             "unmapped": [flops[i]["q"] for i in range(len(flops))
                          if i not in grouped]}
+
+
+def register_pins(smap: dict) -> dict:
+    """-> {"<inst>.<D pin>": architectural register bit} of a state map."""
+    named = {}
+    for name, bits in smap["registers"].items():
+        for i, flop in enumerate(bits):
+            named[flop] = f"{name}[{i}]" if name in VECTORS else name
+    for j, bits in enumerate(smap["stack"]):
+        for i, flop in enumerate(bits):
+            named[flop] = f"stack[{j}][{i}]"
+    state = smap["state"]["bits"]
+    for i, flop in (state.items() if isinstance(state, dict)
+                    else enumerate(state)):
+        named[flop] = f"state[{i}]"
+    return {f"{f['inst']}.{f['d_pin']}": named[i]
+            for i, f in enumerate(smap["flops"]) if i in named}
 
 
 # ------------------------------------------------------------- no-adder
@@ -314,33 +333,36 @@ def noadder_verdict(result: dict) -> tuple:
 
 
 def control_rejected(rep: dict, golden: dict) -> list:
-    """-> [] when the control is rejected on the inserted adder."""
+    """-> [] when the control is rejected on the inserted adder.  Witnesses
+    are compared with the golden ones by their sources alone: synthesis
+    numbers instances afresh in every run."""
     reasons = []
     if any("__add" in c for c in rep["cells"]):
         reasons.append("control netlist carries adder cells")
-    inserted = [s for s in rep["carry_signatures"] if ripple(s["sources"])]
-    if not [s for s in inserted if s not in golden["carry_signatures"]]:
-        reasons.append("no two-word carry signature between register words "
+    known = {roles(s["sources"]) for s in golden["carry_signatures"]}
+    if not [s for s in rep["carry_signatures"]
+            if ripple(s["sources"]) and roles(s["sources"]) not in known]:
+        reasons.append("no two-word carry signature of A and a register "
                        "on the inserted adder")
     return reasons
 
 
+def roles(sources) -> tuple:
+    """(x, y, u, v) as its XOR pair and its AND pair."""
+    return (frozenset(sources[:2]), frozenset(sources[2:]))
+
+
 def ripple(sources) -> bool:
-    """The signature of a ripple sum bit k >= 1 over two register words
-    x and y: x[k] ^ y[k] ^ (x[j] & y[j]) with j < k."""
-    bits = {}
-    for src in sources:
-        m = re.fullmatch(r"(a|r[0-6])\[(\d+)\]", src)
-        if not m:
-            return False
-        bits[src] = (m[1], int(m[2]))
-    words = {w for w, _ in bits.values()}
-    if len(words) != 2:
+    """The signature of a ripple sum bit k >= 1 of A + rs, in the order
+    (x, y, u, v) of x^y^(u&v): a[k] and r[n][k] XORed, a[j] and r[n][j]
+    of the same register ANDed, j < k."""
+    found = [re.fullmatch(r"(a|r[0-6])\[(\d+)\]", s) for s in sources]
+    if len(found) != 4 or not all(found):
         return False
-    highs = {i for w, i in bits.values() if i == max(
-        k for ww, k in bits.values() if ww == w)}
-    return len(bits) == 4 and len({(w, k) for w, k in bits.values()}) == 4 \
-        and min(k for _, k in bits.values()) < max(k for _, k in bits.values())
+    x, y, u, v = [(m[1], int(m[2])) for m in found]
+    return x[1] == y[1] and u[1] == v[1] and u[1] < x[1] \
+        and x[0] != y[0] and "a" in (x[0], y[0]) \
+        and {x[0], y[0]} == {u[0], v[0]}
 
 
 # --------------------------------------------------------------- mapped sim
@@ -358,6 +380,24 @@ def fv_request(path: Path, netlist: Path, state_map_path: Path, pdk: Path,
            "env": {"ADDERLESS_STATE_MAP": str(state_map_path)}}
     dump(path, doc)
     return path
+
+
+def request_identity(path: Path, pdk: Path) -> str:
+    """SHA-256 of an fv request with its paths named from the checkout or
+    the PDK model directory, so it does not depend on where either is."""
+    doc = json.loads(path.read_text())
+
+    def name(value):
+        full = Path(os.path.normpath(path.parent / value))
+        for root, prefix in ((pdk, "<pdk>/"), (REPO, "")):
+            if full.is_relative_to(root):
+                return prefix + full.relative_to(root).as_posix()
+        return str(full)
+
+    doc["sources"] = [name(s) for s in doc["sources"]]
+    doc["testbench"]["search_path"] = name(doc["testbench"]["search_path"])
+    doc["env"] = {k: name(v) for k, v in doc["env"].items()}
+    return hashlib.sha256(json.dumps(doc, sort_keys=True).encode()).hexdigest()
 
 
 def sim_record(report: dict, klt: Path, claim: str, defines: dict,
@@ -441,6 +481,31 @@ def sta_request(path: Path, netlist: Path, load_pf: float, slew_ns: float):
     return path
 
 
+def sta_gate(report: dict) -> list:
+    """-> [] when the response holds all five views, each with its setup
+    and hold slack and limiting path.  Negative slack is an estimate."""
+    reasons = []
+    if report.get("status") != "ok":
+        reasons.append(f"status {report.get('status')!r}")
+    corners = report.get("corners") or []
+    got = [c.get("corner") for c in corners]
+    if sorted(map(str, got)) != sorted(CORNERS):
+        reasons.append(f"views returned {got}, not the five requested")
+
+    def number(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+    for c in corners:
+        for slack, key in (("worst_slack_ns", "worst_setup_path"),
+                           ("worst_hold_slack_ns", "worst_hold_path")):
+            path = c.get(key) or {}
+            if not number(c.get(slack)) or path.get("status") != "ok" or \
+                    not number(path.get("slack_ns")) or \
+                    not path.get("startpoint") or not path.get("endpoint"):
+                reasons.append(f"{c.get('corner')}: no {key} measurement")
+    return reasons
+
+
 # --------------------------------------------------------------------- main
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
@@ -479,7 +544,7 @@ def main() -> int:
     (REPO / WORK).mkdir(parents=True)
     vers = versions(klt)
     print("toolchain: " + json.dumps(vers))
-    records, results, files = {}, {}, {}
+    records, results, files, published = {}, {}, {}, {}
 
     def record(step, status, report=None, reasons=(), cmd=None, extra=None):
         records[step] = finish(block(step, cmd or [], vers, extra), status,
@@ -543,12 +608,21 @@ def main() -> int:
             out = REPO / WORK / "no-adder-cpu.json"
             result = noadder(na, netlist, elab, out)
             status, reasons, rep = noadder_verdict(result)
+            cones = compact(rep["cones"])
+            try:
+                pins = register_pins(state_map(na, netlist.read_text(),
+                                               log.read_text()))
+                for cone in cones:
+                    if cone["output"] in pins:
+                        cone["register"] = pins[cone["output"]]
+            except (ValueError, KeyError) as exc:
+                status, reasons = "BLOCKED", [f"state map: {exc}"]
             record("noadder", status, {
                 "netlist_sha256": files["sha"], "verdict":
                 rep["verdict"], "failures": rep["failures"], "incomplete":
                 rep["incomplete"], "carry_signatures":
                 rep["carry_signatures"], "step_words": rep["step_words"],
-                "cones": compact(rep["cones"]), "premapping": rep["premapping"],
+                "cones": cones, "premapping": rep["premapping"],
                 "inputs": rep["inputs"]}, reasons)
 
             # control: INC replaced by a gate-built ripple adder of A and rs
@@ -629,8 +703,16 @@ def main() -> int:
             record(step, "BLOCKED", reasons=[why], cmd=cmd)
             continue
         rec = sim_record(report, vers["klt"], claim, defines, s["sha"],
-                         sha256(smap_path), sha256(req), models)
+                         sha256(smap_path), request_identity(req, pdk_models),
+                         models)
         status, reasons, _ = sim_verdict(rec, step == "sim_control")
+        if step == "sim" and status == "PASS" and s["sha"] != files["sha"]:
+            status, reasons = "FAIL", ["simulated netlist is not the "
+                                       "synthesized one (sha256 differs)"]
+        rec = json.loads(json.dumps(rec).replace(str(REPO) + "/", ""))
+        name = "cpu-mapped.json" if step == "sim" else "cpu-mapped-control.json"
+        if status != "BLOCKED":
+            published[step] = (VEVID / name, rec)
         extra = {"state_map_sha256": sha256(smap_path),
                  "state_register_one_hot": smap["state"]["one_hot"],
                  "unmapped_flops": smap["unmapped"], "request": json.loads(
@@ -638,9 +720,8 @@ def main() -> int:
         record(step, status, rec, reasons, cmd, extra)
         if args.write:
             VEVID.mkdir(parents=True, exist_ok=True)
-            name = "cpu-mapped.json" if step == "sim" else "cpu-mapped-control.json"
             target = VEVID / name
-            if status == "PASS" or step == "sim":
+            if status == "PASS" or (step == "sim" and status == "FAIL"):
                 target.write_text(json.dumps(rec, indent=1, sort_keys=True)
                                   + "\n")
                 print(f"WROTE {target.relative_to(REPO)} verdict={status}")
@@ -673,19 +754,27 @@ def main() -> int:
                 "clock_period_ns": CLOCK_NS, "geometry_source":
                 "netlist_estimate", "netlist_sha256": files["sha"],
                 "corners": CORNERS}
-            record("sta-" + label, "PASS", report, [], cmd)
+            reasons = sta_gate(report)
+            record("sta-" + label, "BLOCKED" if reasons else "PASS", report,
+                   reasons, cmd)
 
     if args.write:
-        EVID.mkdir(parents=True, exist_ok=True)
-        for step, rec in records.items():
-            path = EVID / f"cpu-{step}.json"
-            path.write_text(json.dumps(scrub_step(step, rec), indent=1,
-                                       sort_keys=True) + "\n")
-            print(f"WROTE {path.relative_to(REPO)} verdict={rec['flow']['verdict']}")
+        write_evidence(records)
         worst = max((RANK[v] for v in results.values()), default=2)
         print(f"flow-cpu: {[k for k, v in RANK.items() if v == worst][0]}")
         return worst
-    return check(records, results)
+    return check(records, results, published)
+
+
+def write_evidence(records: dict) -> None:
+    """Write each step's record.  A blocked run is no result: its record
+    goes to the build directory and the committed evidence stands."""
+    for step, rec in records.items():
+        blocked = rec["flow"]["verdict"] == "BLOCKED"
+        path = (REPO / WORK / f"blocked-{step}.json") if blocked \
+            else EVID / f"cpu-{step}.json"
+        dump(path, scrub_step(step, rec))
+        print(f"WROTE {path.relative_to(REPO)} verdict={rec['flow']['verdict']}")
 
 
 def scrub_step(step: str, rec: dict) -> dict:
@@ -702,20 +791,19 @@ def scrub_step(step: str, rec: dict) -> dict:
     return out
 
 
-def check(records: dict, results: dict) -> int:
+def check(records: dict, results: dict, published: dict) -> int:
     """Check mode: the committed evidence must reproduce, and an unmet
     gate is still a failure whatever the evidence says."""
     worst = max((RANK[v] for v in results.values()), default=2)
-    for step, rec in records.items():
-        path = EVID / f"cpu-{step}.json"
-        if rec["flow"]["verdict"] == "BLOCKED":
-            worst = max(worst, 2)
-            continue
+    pairs = [(step, EVID / f"cpu-{step}.json", scrub_step(step, rec))
+             for step, rec in records.items()
+             if rec["flow"]["verdict"] != "BLOCKED"]
+    pairs += [(step, path, rec) for step, (path, rec) in published.items()]
+    for step, path, fresh in pairs:
         if not path.exists():
             print(f"BLOCKED: no committed evidence at {path.relative_to(REPO)}")
             return 2
         committed = json.loads(path.read_text())
-        fresh = scrub_step(step, rec)
         diffs = diff_paths(committed, fresh)
         if diffs:
             worst = max(worst, 1)

@@ -62,7 +62,7 @@ an installed gf180mcu PDK (`--pdk gf180mcuC`), like the smoke flow.
 | `synth` | `request-synth-cpu.json` | `klt synthesize` | `evidence/cpu-synth.json` | `status: "ok"`, no structural finding, `addf`/`addh` excluded by `constraints.dont_use` and absent from the netlist |
 | `elaborate` | — | `yosys ... proc; write_json` | `evidence/cpu-elaborate.json` | the pre-mapping check's input |
 | `noadder` | — | `tools/check_no_adder.py` on the `synth` netlist | `evidence/cpu-noadder.json` | exit 0: no word arithmetic before mapping, no adder cell, no two-word carry signature, every cone classified |
-| `control` | generated from `rtl/adderless_core.v` | `klt synthesize`, then the same check | `evidence/cpu-control.json` | the control (INC computing `A + rs` with a gate-built ripple adder, zero adder cells) is rejected for a carry signature `x[k] ^ y[k] ^ (x[j] & y[j])` between two register words |
+| `control` | generated from `rtl/adderless_core.v` | `klt synthesize`, then the same check | `evidence/cpu-control.json` | the control (INC computing `A + rs` with a gate-built ripple adder, zero adder cells) is rejected for a carry signature `x[k] ^ y[k] ^ (x[j] & y[j])` between A and a register |
 | `sim` | generated | `klt functional-verification` | `verification/evidence/cpu-mapped.json` | all 35 tests of `verification/test_cpu.py` pass on the mapped core |
 | `sim_control` | generated, `defines: ADDERLESS_MUTATE` | `klt functional-verification` | `verification/evidence/cpu-mapped-control.json` | the mapped mutant fails both branch cycle-table tests on an `AssertionError` naming the cycle table |
 | `sta-max`, `sta-min` | generated | `klt sta` (`verilog` mode, five corners) | `evidence/cpu-sta-max.json`, `cpu-sta-min.json` | none: the estimates are recorded |
@@ -119,17 +119,19 @@ OpenROAD 26Q3-1510, Icarus 13.0, open_pdks `f6eeac7d`)
   reset pins) and 186 are muxes; **42 cones are incomplete** (the
   register-file write data `_1901_.D`-`_1955_.D`, the saved flags and
   the interrupt state: the mux search runs out of budget before it
-  classifies them) and **3 gate outputs' carry search** ran out of
-  budget; no step word is rebuilt because the incrementer's operand is
+  classifies them) and **148 gate outputs' carry test** proved nothing
+  (3 ran out of budget; 145 are wider than the exhaustive limit, and the
+  search split a source a signature could use and found none, so it is
+  not a negative); no step word is rebuilt because the incrementer's operand is
   the register-file mux, not a source. Each is named in the record's
   `incomplete` with its endpoint and reason. This does not establish
-  #3 F2: the ALU, PC and stack updates are identifiable by their
-  endpoints (`a[*]`, `r0[*]`-`r6[*]` = ALU write data; `pc[*]` = PC;
-  `sp[*]`, `valid[*]`, `stack[*][*]` = stack) but the datapath cones are
-  not classified.
+  #3 F2: each flip-flop `D` cone in the inventory carries the
+  `register` bit it updates (`a[*]`, `r0[*]`-`r6[*]` = ALU write data;
+  `pc[*]` = PC; `sp[*]`, `valid[*]`, `stack[*][*]` = stack), but the
+  datapath cones are not all classified.
 - `control`: **PASS** -- the control synthesizes with zero adder cells,
   the same check rejects it, and 73 of its 93 signatures are the
-  inserted adder's (`r5[1] ^ a[1] ^ (r5[0] & a[0])` and so on through
+  inserted adder's (A's bits XORed and ANDed with one register's; `r5[1] ^ a[1] ^ (r5[0] & a[0])` and so on through
   bit 7, for every register). The 23 golden signatures and the 20 new
   decode ones are listed too.
 - `sim`: **PASS**, 35 of 35. `sim_control`: **PASS** -- the mapped
@@ -157,7 +159,11 @@ OpenROAD 26Q3-1510, Icarus 13.0, open_pdks `f6eeac7d`)
 Same convention as the smoke flow: PASS 0, FAIL 1 (an unmet gate is a
 failure in check mode too, even when the committed evidence reproduces),
 BLOCKED 2 (a tool missing, no report, a state map that cannot be
-derived). `make flow-cpu` currently exits 1 on the structural check.
+derived, a timing response without all five views' setup and hold
+paths). `--write` never replaces committed evidence with a BLOCKED
+record; it goes to `flow/build/cpu/blocked-<step>.json`. Check mode
+also compares the two `verification/evidence/cpu-mapped*.json` reports,
+netlist, state-map, request and cell-model hashes included. `make flow-cpu` currently exits 1 on the structural check.
 
 ## Smoke flow (issue #18)
 

@@ -120,7 +120,7 @@ class Reg:
         if self.bench.pending:
             bits = [self.bench.pending.get(i, None) for i in self.flops]
             if any(b is not None for b in bits):
-                known = [str(self.bench.flops[i][self.bench.q_pin].value)
+                known = [str(self.bench.flops[i][self.bench.q_pin[i]].value)
                          for i in self.flops]
                 return LogicArray("".join(
                     b if b is not None else k
@@ -172,6 +172,7 @@ class Bench:
                                    for bits in state_map["stack"]])
         bits = state_map["state"]["bits"]
         self.state_bits = [bits[k] for k in sorted(bits, key=int)]             if isinstance(bits, dict) else list(bits)     # rtl state -> flop
+        self.state_one_hot = state_map["state"]["one_hot"]
         self.state_decode = {flop: n for n, flop in
                              enumerate(self.state_bits)}
         self.core = self
@@ -297,6 +298,10 @@ class Bench:
 
     def state(self):
         if hasattr(self, "state_bits"):
+            if not self.state_one_hot:      # binary register, LSB first
+                return int("".join(
+                    str(self.flops[i][self.q_pin[i]].value)
+                    for i in reversed(self.state_bits)), 2)
             hot = [self.state_decode[i] for i in self.state_bits
                    if str(self.flops[i][self.q_pin[i]].value) == "1"]
             assert len(hot) == 1, f"state register is not one-hot: {hot}"

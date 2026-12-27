@@ -41,7 +41,7 @@
     "../../../../rtl/adderless_cpu.v"
    ]
   },
-  "state_map_sha256": "e369280f9d26eba57daf55dfdc3fe5326c04d9d2d03110affe1b855fca137fa2",
+  "state_map_sha256": "541dcbbafd97031b8ff4ea15b6830025418b755b0af251c3d671fb41f0353fdf",
   "state_register_one_hot": true,
   "step": "sim_control",
   "tool_versions": {
@@ -51,18 +51,6 @@
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
   "unmapped_flops": [
-   "state[0]",
-   "state[1]",
-   "state[2]",
-   "state[3]",
-   "state[4]",
-   "state[5]",
-   "state[6]",
-   "ack",
-   "state[8]",
-   "data_oe",
-   "halt",
-   "state[11]",
    "_0010_",
    "_0011_",
    "_0012_",

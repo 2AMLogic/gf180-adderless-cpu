@@ -1307,6 +1307,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1806_.D",
+   "register": "stack[7][0]",
    "select": "rst_n",
    "sources": [
     "stack[7][0]",
@@ -1347,6 +1348,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1807_.D",
+   "register": "stack[7][1]",
    "select": "rst_n",
    "sources": [
     "stack[7][1]",
@@ -1387,6 +1389,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1808_.D",
+   "register": "stack[7][2]",
    "select": "rst_n",
    "sources": [
     "stack[7][2]",
@@ -1426,6 +1429,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1809_.D",
+   "register": "stack[7][3]",
    "select": "rst_n",
    "sources": [
     "stack[7][3]",
@@ -1465,6 +1469,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1810_.D",
+   "register": "stack[7][4]",
    "select": "rst_n",
    "sources": [
     "stack[7][4]",
@@ -1504,6 +1509,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1811_.D",
+   "register": "stack[7][5]",
    "select": "rst_n",
    "sources": [
     "stack[7][5]",
@@ -1544,6 +1550,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1812_.D",
+   "register": "stack[7][6]",
    "select": "rst_n",
    "sources": [
     "stack[7][6]",
@@ -1583,6 +1590,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1813_.D",
+   "register": "stack[7][7]",
    "select": "rst_n",
    "sources": [
     "stack[7][7]",
@@ -1622,6 +1630,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1814_.D",
+   "register": "stack[7][8]",
    "select": "rst_n",
    "sources": [
     "stack[7][8]",
@@ -1661,6 +1670,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1815_.D",
+   "register": "stack[7][9]",
    "select": "rst_n",
    "sources": [
     "stack[7][9]",
@@ -1700,6 +1710,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1816_.D",
+   "register": "stack[7][10]",
    "select": "rst_n",
    "sources": [
     "stack[7][10]",
@@ -1740,6 +1751,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1817_.D",
+   "register": "stack[6][0]",
    "select": "rst_n",
    "sources": [
     "stack[6][0]",
@@ -1780,6 +1792,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1818_.D",
+   "register": "stack[6][1]",
    "select": "rst_n",
    "sources": [
     "stack[6][1]",
@@ -1820,6 +1833,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1819_.D",
+   "register": "stack[6][2]",
    "select": "rst_n",
    "sources": [
     "stack[6][2]",
@@ -1859,6 +1873,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1820_.D",
+   "register": "stack[6][3]",
    "select": "rst_n",
    "sources": [
     "stack[6][3]",
@@ -1898,6 +1913,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1821_.D",
+   "register": "stack[6][4]",
    "select": "rst_n",
    "sources": [
     "stack[6][4]",
@@ -1937,6 +1953,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1822_.D",
+   "register": "stack[6][5]",
    "select": "rst_n",
    "sources": [
     "stack[6][5]",
@@ -1977,6 +1994,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1823_.D",
+   "register": "stack[6][6]",
    "select": "rst_n",
    "sources": [
     "stack[6][6]",
@@ -2016,6 +2034,7 @@
    "class": "mux",
    "gates": 14,
    "output": "_1824_.D",
+   "register": "stack[6][7]",
    "select": "rst_n",
    "sources": [
     "stack[6][7]",
@@ -2055,6 +2074,7 @@
    "class": "mux",
    "gates": 14,
    "output": "_1825_.D",
+   "register": "stack[6][8]",
    "select": "rst_n",
    "sources": [
     "stack[6][8]",
@@ -2094,6 +2114,7 @@
    "class": "mux",
    "gates": 15,
    "output": "_1826_.D",
+   "register": "stack[6][9]",
    "select": "rst_n",
    "sources": [
     "stack[6][9]",
@@ -2133,6 +2154,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1827_.D",
+   "register": "stack[6][10]",
    "select": "rst_n",
    "sources": [
     "stack[6][10]",
@@ -2173,6 +2195,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1828_.D",
+   "register": "stack[5][0]",
    "select": "rst_n",
    "sources": [
     "stack[5][0]",
@@ -2213,6 +2236,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1829_.D",
+   "register": "stack[5][1]",
    "select": "rst_n",
    "sources": [
     "stack[5][1]",
@@ -2253,6 +2277,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1830_.D",
+   "register": "stack[5][2]",
    "select": "rst_n",
    "sources": [
     "stack[5][2]",
@@ -2292,6 +2317,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1831_.D",
+   "register": "stack[5][3]",
    "select": "rst_n",
    "sources": [
     "stack[5][3]",
@@ -2331,6 +2357,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1832_.D",
+   "register": "stack[5][4]",
    "select": "rst_n",
    "sources": [
     "stack[5][4]",
@@ -2370,6 +2397,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1833_.D",
+   "register": "stack[5][5]",
    "select": "rst_n",
    "sources": [
     "stack[5][5]",
@@ -2410,6 +2438,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1834_.D",
+   "register": "stack[5][6]",
    "select": "rst_n",
    "sources": [
     "stack[5][6]",
@@ -2449,6 +2478,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1835_.D",
+   "register": "stack[5][7]",
    "select": "rst_n",
    "sources": [
     "stack[5][7]",
@@ -2488,6 +2518,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1836_.D",
+   "register": "stack[5][8]",
    "select": "rst_n",
    "sources": [
     "stack[5][8]",
@@ -2527,6 +2558,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1837_.D",
+   "register": "stack[5][9]",
    "select": "rst_n",
    "sources": [
     "stack[5][9]",
@@ -2566,6 +2598,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1838_.D",
+   "register": "stack[5][10]",
    "select": "rst_n",
    "sources": [
     "stack[5][10]",
@@ -2606,6 +2639,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1839_.D",
+   "register": "stack[4][0]",
    "select": "sp[2]",
    "sources": [
     "stack[4][0]",
@@ -2646,6 +2680,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1840_.D",
+   "register": "stack[4][1]",
    "select": "sp[2]",
    "sources": [
     "stack[4][1]",
@@ -2686,6 +2721,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1841_.D",
+   "register": "stack[4][2]",
    "select": "sp[2]",
    "sources": [
     "stack[4][2]",
@@ -2725,6 +2761,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1842_.D",
+   "register": "stack[4][3]",
    "select": "sp[2]",
    "sources": [
     "stack[4][3]",
@@ -2764,6 +2801,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1843_.D",
+   "register": "stack[4][4]",
    "select": "sp[2]",
    "sources": [
     "stack[4][4]",
@@ -2803,6 +2841,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1844_.D",
+   "register": "stack[4][5]",
    "select": "sp[2]",
    "sources": [
     "stack[4][5]",
@@ -2843,6 +2882,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1845_.D",
+   "register": "stack[4][6]",
    "select": "sp[2]",
    "sources": [
     "stack[4][6]",
@@ -2882,6 +2922,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1846_.D",
+   "register": "stack[4][7]",
    "select": "sp[2]",
    "sources": [
     "stack[4][7]",
@@ -2921,6 +2962,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1847_.D",
+   "register": "stack[4][8]",
    "select": "sp[2]",
    "sources": [
     "stack[4][8]",
@@ -2960,6 +3002,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1848_.D",
+   "register": "stack[4][9]",
    "select": "sp[2]",
    "sources": [
     "stack[4][9]",
@@ -2999,6 +3042,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1849_.D",
+   "register": "stack[4][10]",
    "select": "sp[2]",
    "sources": [
     "stack[4][10]",
@@ -3039,6 +3083,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1850_.D",
+   "register": "stack[3][0]",
    "select": "sp[2]",
    "sources": [
     "stack[3][0]",
@@ -3079,6 +3124,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1851_.D",
+   "register": "stack[3][1]",
    "select": "sp[2]",
    "sources": [
     "stack[3][1]",
@@ -3119,6 +3165,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1852_.D",
+   "register": "stack[3][2]",
    "select": "sp[2]",
    "sources": [
     "stack[3][2]",
@@ -3158,6 +3205,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1853_.D",
+   "register": "stack[3][3]",
    "select": "sp[2]",
    "sources": [
     "stack[3][3]",
@@ -3197,6 +3245,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1854_.D",
+   "register": "stack[3][4]",
    "select": "sp[2]",
    "sources": [
     "stack[3][4]",
@@ -3236,6 +3285,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1855_.D",
+   "register": "stack[3][5]",
    "select": "sp[2]",
    "sources": [
     "stack[3][5]",
@@ -3276,6 +3326,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1856_.D",
+   "register": "stack[3][6]",
    "select": "sp[2]",
    "sources": [
     "stack[3][6]",
@@ -3315,6 +3366,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1857_.D",
+   "register": "stack[3][7]",
    "select": "sp[2]",
    "sources": [
     "stack[3][7]",
@@ -3354,6 +3406,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1858_.D",
+   "register": "stack[3][8]",
    "select": "sp[2]",
    "sources": [
     "stack[3][8]",
@@ -3393,6 +3446,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1859_.D",
+   "register": "stack[3][9]",
    "select": "sp[2]",
    "sources": [
     "stack[3][9]",
@@ -3432,6 +3486,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1860_.D",
+   "register": "stack[3][10]",
    "select": "sp[2]",
    "sources": [
     "stack[3][10]",
@@ -3473,6 +3528,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1861_.D",
+   "register": "stack[2][0]",
    "select": "rst_n",
    "sources": [
     "pc[0]",
@@ -3514,6 +3570,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1862_.D",
+   "register": "stack[2][1]",
    "select": "rst_n",
    "sources": [
     "pc[1]",
@@ -3555,6 +3612,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1863_.D",
+   "register": "stack[2][2]",
    "select": "rst_n",
    "sources": [
     "pc[2]",
@@ -3595,6 +3653,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1864_.D",
+   "register": "stack[2][3]",
    "select": "rst_n",
    "sources": [
     "pc[3]",
@@ -3635,6 +3694,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1865_.D",
+   "register": "stack[2][4]",
    "select": "rst_n",
    "sources": [
     "pc[4]",
@@ -3675,6 +3735,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1866_.D",
+   "register": "stack[2][5]",
    "select": "rst_n",
    "sources": [
     "pc[5]",
@@ -3716,6 +3777,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1867_.D",
+   "register": "stack[2][6]",
    "select": "rst_n",
    "sources": [
     "pc[6]",
@@ -3756,6 +3818,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1868_.D",
+   "register": "stack[2][7]",
    "select": "rst_n",
    "sources": [
     "pc[7]",
@@ -3796,6 +3859,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1869_.D",
+   "register": "stack[2][8]",
    "select": "rst_n",
    "sources": [
     "pc[8]",
@@ -3836,6 +3900,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1870_.D",
+   "register": "stack[2][9]",
    "select": "rst_n",
    "sources": [
     "pc[9]",
@@ -3876,6 +3941,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1871_.D",
+   "register": "stack[2][10]",
    "select": "rst_n",
    "sources": [
     "pc[10]",
@@ -3917,6 +3983,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1872_.D",
+   "register": "stack[1][0]",
    "select": "rst_n",
    "sources": [
     "pc[0]",
@@ -3958,6 +4025,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1873_.D",
+   "register": "stack[1][1]",
    "select": "rst_n",
    "sources": [
     "pc[1]",
@@ -3999,6 +4067,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1874_.D",
+   "register": "stack[1][2]",
    "select": "rst_n",
    "sources": [
     "pc[2]",
@@ -4039,6 +4108,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1875_.D",
+   "register": "stack[1][3]",
    "select": "rst_n",
    "sources": [
     "pc[3]",
@@ -4079,6 +4149,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1876_.D",
+   "register": "stack[1][4]",
    "select": "rst_n",
    "sources": [
     "pc[4]",
@@ -4119,6 +4190,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1877_.D",
+   "register": "stack[1][5]",
    "select": "rst_n",
    "sources": [
     "pc[5]",
@@ -4160,6 +4232,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1878_.D",
+   "register": "stack[1][6]",
    "select": "rst_n",
    "sources": [
     "pc[6]",
@@ -4200,6 +4273,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1879_.D",
+   "register": "stack[1][7]",
    "select": "rst_n",
    "sources": [
     "pc[7]",
@@ -4240,6 +4314,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1880_.D",
+   "register": "stack[1][8]",
    "select": "rst_n",
    "sources": [
     "pc[8]",
@@ -4280,6 +4355,7 @@
    "class": "mux",
    "gates": 11,
    "output": "_1881_.D",
+   "register": "stack[1][9]",
    "select": "rst_n",
    "sources": [
     "pc[9]",
@@ -4320,6 +4396,7 @@
    "class": "mux",
    "gates": 10,
    "output": "_1882_.D",
+   "register": "stack[1][10]",
    "select": "rst_n",
    "sources": [
     "pc[10]",
@@ -4360,6 +4437,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1883_.D",
+   "register": "stack[0][0]",
    "select": "sp[2]",
    "sources": [
     "stack[0][0]",
@@ -4400,6 +4478,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1884_.D",
+   "register": "stack[0][1]",
    "select": "sp[2]",
    "sources": [
     "stack[0][1]",
@@ -4440,6 +4519,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1885_.D",
+   "register": "stack[0][2]",
    "select": "sp[2]",
    "sources": [
     "stack[0][2]",
@@ -4479,6 +4559,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1886_.D",
+   "register": "stack[0][3]",
    "select": "sp[2]",
    "sources": [
     "stack[0][3]",
@@ -4518,6 +4599,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1887_.D",
+   "register": "stack[0][4]",
    "select": "sp[2]",
    "sources": [
     "stack[0][4]",
@@ -4557,6 +4639,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1888_.D",
+   "register": "stack[0][5]",
    "select": "sp[2]",
    "sources": [
     "stack[0][5]",
@@ -4597,6 +4680,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1889_.D",
+   "register": "stack[0][6]",
    "select": "sp[2]",
    "sources": [
     "stack[0][6]",
@@ -4636,6 +4720,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1890_.D",
+   "register": "stack[0][7]",
    "select": "sp[2]",
    "sources": [
     "stack[0][7]",
@@ -4675,6 +4760,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1891_.D",
+   "register": "stack[0][8]",
    "select": "sp[2]",
    "sources": [
     "stack[0][8]",
@@ -4714,6 +4800,7 @@
    "class": "mux",
    "gates": 13,
    "output": "_1892_.D",
+   "register": "stack[0][9]",
    "select": "sp[2]",
    "sources": [
     "stack[0][9]",
@@ -4753,6 +4840,7 @@
    "class": "mux",
    "gates": 12,
    "output": "_1893_.D",
+   "register": "stack[0][10]",
    "select": "sp[2]",
    "sources": [
     "stack[0][10]",
@@ -4799,6 +4887,7 @@
    "class": "mux",
    "gates": 29,
    "output": "_1894_.D",
+   "register": "sp[0]",
    "select": "sp[0]",
    "sources": [
     "sp[0]",
@@ -4861,6 +4950,7 @@
    "class": "mux",
    "gates": 34,
    "output": "_1895_.D",
+   "register": "sp[1]",
    "select": "sp[1]",
    "sources": [
     "sp[1]",
@@ -4922,6 +5012,7 @@
    "class": "mux",
    "gates": 45,
    "output": "_1896_.D",
+   "register": "sp[2]",
    "select": "ack",
    "sources": [
     "ack",
@@ -4995,6 +5086,7 @@
    "class": "mux",
    "gates": 77,
    "output": "_1897_.D",
+   "register": "r0[0]",
    "select": "state[0]",
    "sources": [
     "state[0]",
@@ -5080,6 +5172,7 @@
    "class": "mux",
    "gates": 93,
    "output": "_1898_.D",
+   "register": "r0[1]",
    "select": "prog_data[1]",
    "sources": [
     "prog_data[1]",
@@ -5173,6 +5266,7 @@
    "class": "mux",
    "gates": 96,
    "output": "_1899_.D",
+   "register": "r0[2]",
    "select": "prog_data[2]",
    "sources": [
     "prog_data[2]",
@@ -5268,6 +5362,7 @@
    "class": "mux",
    "gates": 104,
    "output": "_1900_.D",
+   "register": "r0[3]",
    "select": "state[0]",
    "sources": [
     "state[0]",
@@ -5362,6 +5457,7 @@
    "gates": 113,
    "output": "_1901_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r0[4]",
    "sources": [
     "prog_data[4]",
     "state[6]",
@@ -5453,6 +5549,7 @@
    "gates": 120,
    "output": "_1902_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r0[5]",
    "sources": [
     "prog_data[5]",
     "state[6]",
@@ -5551,6 +5648,7 @@
    "gates": 126,
    "output": "_1903_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r0[6]",
    "sources": [
     "prog_data[6]",
     "state[6]",
@@ -5645,6 +5743,7 @@
    "gates": 129,
    "output": "_1904_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r0[7]",
    "sources": [
     "state[0]",
     "prog_data[7]",
@@ -5755,7 +5854,8 @@
    "class": "incomplete",
    "gates": 193,
    "output": "_1905_.D",
-   "reason": "Budget: mux search budget exhausted",
+   "reason": "Budget: BDD node budget exhausted",
+   "register": "saved_z",
    "sources": [
     "saved_z",
     "z",
@@ -5907,6 +6007,7 @@
    "class": "mux",
    "gates": 61,
    "output": "_1906_.D",
+   "register": "pc[0]",
    "select": "state[0]",
    "sources": [
     "pc[0]",
@@ -5999,6 +6100,7 @@
    "class": "mux",
    "gates": 60,
    "output": "_1907_.D",
+   "register": "pc[1]",
    "select": "state[0]",
    "sources": [
     "pc[1]",
@@ -6092,6 +6194,7 @@
    "class": "mux",
    "gates": 65,
    "output": "_1908_.D",
+   "register": "pc[2]",
    "select": "state[11]",
    "sources": [
     "pc[2]",
@@ -6185,6 +6288,7 @@
    "class": "mux",
    "gates": 66,
    "output": "_1909_.D",
+   "register": "pc[3]",
    "select": "state[11]",
    "sources": [
     "pc[3]",
@@ -6277,6 +6381,7 @@
    "class": "mux",
    "gates": 69,
    "output": "_1910_.D",
+   "register": "pc[4]",
    "select": "state[11]",
    "sources": [
     "pc[4]",
@@ -6372,6 +6477,7 @@
    "class": "mux",
    "gates": 67,
    "output": "_1911_.D",
+   "register": "pc[5]",
    "select": "state[11]",
    "sources": [
     "pc[5]",
@@ -6467,6 +6573,7 @@
    "class": "mux",
    "gates": 68,
    "output": "_1912_.D",
+   "register": "pc[6]",
    "select": "state[11]",
    "sources": [
     "pc[6]",
@@ -6563,6 +6670,7 @@
    "class": "mux",
    "gates": 69,
    "output": "_1913_.D",
+   "register": "pc[7]",
    "select": "state[11]",
    "sources": [
     "pc[7]",
@@ -6660,6 +6768,7 @@
    "class": "mux",
    "gates": 70,
    "output": "_1914_.D",
+   "register": "pc[8]",
    "select": "state[11]",
    "sources": [
     "pc[8]",
@@ -6761,6 +6870,7 @@
    "class": "mux",
    "gates": 73,
    "output": "_1915_.D",
+   "register": "pc[9]",
    "select": "state[11]",
    "sources": [
     "pc[9]",
@@ -6862,6 +6972,7 @@
    "class": "mux",
    "gates": 66,
    "output": "_1916_.D",
+   "register": "pc[10]",
    "select": "state[11]",
    "sources": [
     "pc[10]",
@@ -6962,6 +7073,7 @@
    "gates": 72,
    "output": "_1917_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r6[0]",
    "sources": [
     "r6[0]",
     "state[0]",
@@ -7046,6 +7158,7 @@
    "class": "mux",
    "gates": 88,
    "output": "_1918_.D",
+   "register": "r6[1]",
    "select": "prog_data[1]",
    "sources": [
     "r6[1]",
@@ -7141,6 +7254,7 @@
    "class": "mux",
    "gates": 90,
    "output": "_1919_.D",
+   "register": "r6[2]",
    "select": "prog_data[2]",
    "sources": [
     "r6[2]",
@@ -7237,6 +7351,7 @@
    "gates": 99,
    "output": "_1920_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r6[3]",
    "sources": [
     "r6[3]",
     "state[0]",
@@ -7348,6 +7463,7 @@
    "gates": 108,
    "output": "_1921_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r6[4]",
    "sources": [
     "r6[4]",
     "prog_data[4]",
@@ -7463,6 +7579,7 @@
    "gates": 114,
    "output": "_1922_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r6[5]",
    "sources": [
     "r6[5]",
     "prog_data[5]",
@@ -7591,6 +7708,7 @@
    "gates": 121,
    "output": "_1923_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r6[6]",
    "sources": [
     "r6[6]",
     "prog_data[6]",
@@ -7686,6 +7804,7 @@
    "gates": 124,
    "output": "_1924_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r6[7]",
    "sources": [
     "r6[7]",
     "state[0]",
@@ -7816,6 +7935,7 @@
    "gates": 77,
    "output": "_1925_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r1[0]",
    "sources": [
     "state[0]",
     "prog_data[7]",
@@ -7900,6 +8020,7 @@
    "class": "mux",
    "gates": 93,
    "output": "_1926_.D",
+   "register": "r1[1]",
    "select": "prog_data[1]",
    "sources": [
     "prog_data[1]",
@@ -7993,6 +8114,7 @@
    "class": "mux",
    "gates": 96,
    "output": "_1927_.D",
+   "register": "r1[2]",
    "select": "prog_data[2]",
    "sources": [
     "prog_data[2]",
@@ -8088,6 +8210,7 @@
    "class": "mux",
    "gates": 104,
    "output": "_1928_.D",
+   "register": "r1[3]",
    "select": "state[0]",
    "sources": [
     "state[0]",
@@ -8182,6 +8305,7 @@
    "gates": 113,
    "output": "_1929_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r1[4]",
    "sources": [
     "prog_data[4]",
     "state[6]",
@@ -8273,6 +8397,7 @@
    "gates": 120,
    "output": "_1930_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r1[5]",
    "sources": [
     "prog_data[5]",
     "state[6]",
@@ -8371,6 +8496,7 @@
    "gates": 126,
    "output": "_1931_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r1[6]",
    "sources": [
     "prog_data[6]",
     "state[6]",
@@ -8465,6 +8591,7 @@
    "gates": 129,
    "output": "_1932_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r1[7]",
    "sources": [
     "state[0]",
     "prog_data[7]",
@@ -8534,6 +8661,7 @@
    "class": "mux",
    "gates": 4,
    "output": "_1933_.D",
+   "register": "ir[0]",
    "select": "ir[0]",
    "sources": [
     "ir[0]",
@@ -8575,6 +8703,7 @@
    "class": "mux",
    "gates": 4,
    "output": "_1934_.D",
+   "register": "ir[1]",
    "select": "ir[1]",
    "sources": [
     "ir[1]",
@@ -8615,6 +8744,7 @@
    "class": "mux",
    "gates": 4,
    "output": "_1935_.D",
+   "register": "ir[2]",
    "select": "ir[2]",
    "sources": [
     "ir[2]",
@@ -8655,6 +8785,7 @@
    "class": "mux",
    "gates": 4,
    "output": "_1936_.D",
+   "register": "ir[3]",
    "select": "ir[3]",
    "sources": [
     "ir[3]",
@@ -8695,6 +8826,7 @@
    "class": "mux",
    "gates": 4,
    "output": "_1937_.D",
+   "register": "ir[4]",
    "select": "ir[4]",
    "sources": [
     "ir[4]",
@@ -8735,6 +8867,7 @@
    "class": "mux",
    "gates": 3,
    "output": "_1938_.D",
+   "register": "ir[5]",
    "select": "ir[5]",
    "sources": [
     "ir[5]",
@@ -8775,6 +8908,7 @@
    "class": "mux",
    "gates": 4,
    "output": "_1939_.D",
+   "register": "ir[6]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -8816,6 +8950,7 @@
    "class": "mux",
    "gates": 6,
    "output": "_1940_.D",
+   "register": "ir[7]",
    "select": "state[0]",
    "sources": [
     "state[0]",
@@ -8873,6 +9008,7 @@
    "class": "mux",
    "gates": 63,
    "output": "_1941_.D",
+   "register": "valid[0]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -8937,6 +9073,7 @@
    "class": "mux",
    "gates": 63,
    "output": "_1942_.D",
+   "register": "valid[1]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -9001,6 +9138,7 @@
    "class": "mux",
    "gates": 64,
    "output": "_1943_.D",
+   "register": "valid[2]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -9063,6 +9201,7 @@
    "class": "mux",
    "gates": 63,
    "output": "_1944_.D",
+   "register": "valid[3]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -9125,6 +9264,7 @@
    "class": "mux",
    "gates": 63,
    "output": "_1945_.D",
+   "register": "valid[4]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -9188,6 +9328,7 @@
    "class": "mux",
    "gates": 66,
    "output": "_1946_.D",
+   "register": "valid[5]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -9251,6 +9392,7 @@
    "class": "mux",
    "gates": 63,
    "output": "_1947_.D",
+   "register": "valid[6]",
    "select": "ir[6]",
    "sources": [
     "ir[6]",
@@ -9306,6 +9448,7 @@
    "class": "mux",
    "gates": 37,
    "output": "_1948_.D",
+   "register": "valid[7]",
    "select": "sp[2]",
    "sources": [
     "sp[2]",
@@ -9372,6 +9515,7 @@
    "gates": 71,
    "output": "_1949_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r5[0]",
    "sources": [
     "r5[0]",
     "state[0]",
@@ -9456,6 +9600,7 @@
    "class": "mux",
    "gates": 87,
    "output": "_1950_.D",
+   "register": "r5[1]",
    "select": "prog_data[1]",
    "sources": [
     "r5[1]",
@@ -9549,6 +9694,7 @@
    "class": "mux",
    "gates": 89,
    "output": "_1951_.D",
+   "register": "r5[2]",
    "select": "prog_data[2]",
    "sources": [
     "r5[2]",
@@ -9648,6 +9794,7 @@
    "class": "mux",
    "gates": 98,
    "output": "_1952_.D",
+   "register": "r5[3]",
    "select": "state[0]",
    "sources": [
     "r5[3]",
@@ -9748,6 +9895,7 @@
    "gates": 107,
    "output": "_1953_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r5[4]",
    "sources": [
     "r5[4]",
     "prog_data[4]",
@@ -9847,6 +9995,7 @@
    "gates": 113,
    "output": "_1954_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r5[5]",
    "sources": [
     "r5[5]",
     "prog_data[5]",
@@ -9955,6 +10104,7 @@
    "gates": 120,
    "output": "_1955_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r5[6]",
    "sources": [
     "r5[6]",
     "prog_data[6]",
@@ -10050,6 +10200,7 @@
    "gates": 123,
    "output": "_1956_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r5[7]",
    "sources": [
     "r5[7]",
     "state[0]",
@@ -10152,6 +10303,7 @@
    "gates": 71,
    "output": "_1957_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r4[0]",
    "sources": [
     "r4[0]",
     "state[0]",
@@ -10237,6 +10389,7 @@
    "class": "mux",
    "gates": 87,
    "output": "_1958_.D",
+   "register": "r4[1]",
    "select": "prog_data[1]",
    "sources": [
     "r4[1]",
@@ -10331,6 +10484,7 @@
    "class": "mux",
    "gates": 89,
    "output": "_1959_.D",
+   "register": "r4[2]",
    "select": "prog_data[2]",
    "sources": [
     "r4[2]",
@@ -10430,6 +10584,7 @@
    "class": "mux",
    "gates": 98,
    "output": "_1960_.D",
+   "register": "r4[3]",
    "select": "state[0]",
    "sources": [
     "r4[3]",
@@ -10530,6 +10685,7 @@
    "gates": 107,
    "output": "_1961_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r4[4]",
    "sources": [
     "r4[4]",
     "prog_data[4]",
@@ -10629,6 +10785,7 @@
    "gates": 113,
    "output": "_1962_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r4[5]",
    "sources": [
     "r4[5]",
     "prog_data[5]",
@@ -10737,6 +10894,7 @@
    "gates": 120,
    "output": "_1963_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r4[6]",
    "sources": [
     "r4[6]",
     "prog_data[6]",
@@ -10832,6 +10990,7 @@
    "gates": 123,
    "output": "_1964_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r4[7]",
    "sources": [
     "r4[7]",
     "state[0]",
@@ -10954,6 +11113,7 @@
    "gates": 172,
    "output": "_1965_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "saved_c",
    "sources": [
     "saved_c",
     "state[0]",
@@ -11100,6 +11260,7 @@
    "gates": 70,
    "output": "_1966_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r3[0]",
    "sources": [
     "r3[0]",
     "state[0]",
@@ -11185,6 +11346,7 @@
    "class": "mux",
    "gates": 86,
    "output": "_1967_.D",
+   "register": "r3[1]",
    "select": "prog_data[1]",
    "sources": [
     "r3[1]",
@@ -11277,6 +11439,7 @@
    "class": "mux",
    "gates": 88,
    "output": "_1968_.D",
+   "register": "r3[2]",
    "select": "prog_data[2]",
    "sources": [
     "r3[2]",
@@ -11374,6 +11537,7 @@
    "class": "mux",
    "gates": 97,
    "output": "_1969_.D",
+   "register": "r3[3]",
    "select": "state[0]",
    "sources": [
     "r3[3]",
@@ -11468,6 +11632,7 @@
    "gates": 106,
    "output": "_1970_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r3[4]",
    "sources": [
     "r3[4]",
     "prog_data[4]",
@@ -11559,6 +11724,7 @@
    "gates": 112,
    "output": "_1971_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r3[5]",
    "sources": [
     "r3[5]",
     "prog_data[5]",
@@ -11657,6 +11823,7 @@
    "gates": 119,
    "output": "_1972_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r3[6]",
    "sources": [
     "r3[6]",
     "prog_data[6]",
@@ -11752,6 +11919,7 @@
    "gates": 122,
    "output": "_1973_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r3[7]",
    "sources": [
     "r3[7]",
     "state[0]",
@@ -11830,6 +11998,7 @@
    "class": "mux",
    "gates": 52,
    "output": "_1974_.D",
+   "register": "target[0]",
    "select": "state[6]",
    "sources": [
     "target[0]",
@@ -11905,6 +12074,7 @@
    "class": "mux",
    "gates": 50,
    "output": "_1975_.D",
+   "register": "target[1]",
    "select": "state[6]",
    "sources": [
     "target[1]",
@@ -11982,6 +12152,7 @@
    "class": "mux",
    "gates": 50,
    "output": "_1976_.D",
+   "register": "target[2]",
    "select": "ack",
    "sources": [
     "target[2]",
@@ -12057,6 +12228,7 @@
    "class": "mux",
    "gates": 52,
    "output": "_1977_.D",
+   "register": "target[3]",
    "select": "state[6]",
    "sources": [
     "target[3]",
@@ -12131,6 +12303,7 @@
    "class": "mux",
    "gates": 54,
    "output": "_1978_.D",
+   "register": "target[4]",
    "select": "state[6]",
    "sources": [
     "target[4]",
@@ -12202,6 +12375,7 @@
    "class": "mux",
    "gates": 53,
    "output": "_1979_.D",
+   "register": "target[5]",
    "select": "state[6]",
    "sources": [
     "target[5]",
@@ -12276,6 +12450,7 @@
    "class": "mux",
    "gates": 52,
    "output": "_1980_.D",
+   "register": "target[6]",
    "select": "state[6]",
    "sources": [
     "target[6]",
@@ -12350,6 +12525,7 @@
    "class": "mux",
    "gates": 52,
    "output": "_1981_.D",
+   "register": "target[7]",
    "select": "state[6]",
    "sources": [
     "target[7]",
@@ -12423,6 +12599,7 @@
    "class": "mux",
    "gates": 52,
    "output": "_1982_.D",
+   "register": "target[8]",
    "select": "ack",
    "sources": [
     "ir[0]",
@@ -12494,6 +12671,7 @@
    "class": "mux",
    "gates": 53,
    "output": "_1983_.D",
+   "register": "target[9]",
    "select": "ack",
    "sources": [
     "ir[1]",
@@ -12567,6 +12745,7 @@
    "class": "mux",
    "gates": 48,
    "output": "_1984_.D",
+   "register": "target[10]",
    "select": "state[6]",
    "sources": [
     "target[10]",
@@ -12654,6 +12833,7 @@
    "class": "mux",
    "gates": 78,
    "output": "_1985_.D",
+   "register": "a[0]",
    "select": "state[0]",
    "sources": [
     "a[0]",
@@ -12750,6 +12930,7 @@
    "class": "mux",
    "gates": 94,
    "output": "_1986_.D",
+   "register": "a[1]",
    "select": "prog_data[1]",
    "sources": [
     "a[1]",
@@ -12852,6 +13033,7 @@
    "class": "mux",
    "gates": 97,
    "output": "_1987_.D",
+   "register": "a[2]",
    "select": "prog_data[2]",
    "sources": [
     "a[2]",
@@ -12955,6 +13137,7 @@
    "class": "mux",
    "gates": 105,
    "output": "_1988_.D",
+   "register": "a[3]",
    "select": "state[0]",
    "sources": [
     "a[3]",
@@ -13057,6 +13240,7 @@
    "gates": 114,
    "output": "_1989_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "a[4]",
    "sources": [
     "a[4]",
     "prog_data[4]",
@@ -13155,6 +13339,7 @@
    "gates": 121,
    "output": "_1990_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "a[5]",
    "sources": [
     "a[5]",
     "prog_data[5]",
@@ -13263,6 +13448,7 @@
    "class": "mux",
    "gates": 127,
    "output": "_1991_.D",
+   "register": "a[6]",
    "select": "prog_data[6]",
    "sources": [
     "a[6]",
@@ -13369,6 +13555,7 @@
    "gates": 130,
    "output": "_1992_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "a[7]",
    "sources": [
     "a[7]",
     "state[0]",
@@ -13459,6 +13646,7 @@
    "gates": 77,
    "output": "_1993_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r2[0]",
    "sources": [
     "r2[0]",
     "state[0]",
@@ -13543,6 +13731,7 @@
    "class": "mux",
    "gates": 93,
    "output": "_1994_.D",
+   "register": "r2[1]",
    "select": "prog_data[1]",
    "sources": [
     "r2[1]",
@@ -13637,6 +13826,7 @@
    "class": "mux",
    "gates": 96,
    "output": "_1995_.D",
+   "register": "r2[2]",
    "select": "prog_data[2]",
    "sources": [
     "r2[2]",
@@ -13737,6 +13927,7 @@
    "class": "mux",
    "gates": 104,
    "output": "_1996_.D",
+   "register": "r2[3]",
    "select": "state[0]",
    "sources": [
     "r2[3]",
@@ -13838,6 +14029,7 @@
    "gates": 113,
    "output": "_1997_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r2[4]",
    "sources": [
     "r2[4]",
     "prog_data[4]",
@@ -13938,6 +14130,7 @@
    "gates": 120,
    "output": "_1998_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r2[5]",
    "sources": [
     "r2[5]",
     "prog_data[5]",
@@ -14046,6 +14239,7 @@
    "gates": 126,
    "output": "_1999_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r2[6]",
    "sources": [
     "r2[6]",
     "prog_data[6]",
@@ -14141,6 +14335,7 @@
    "gates": 129,
    "output": "_2000_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "r2[7]",
    "sources": [
     "r2[7]",
     "state[0]",
@@ -14249,6 +14444,7 @@
    "class": "mux",
    "gates": 83,
    "output": "_2001_.D",
+   "register": "state[0]",
    "select": "state[0]",
    "sources": [
     "state[0]",
@@ -14343,6 +14539,7 @@
    "class": "mux",
    "gates": 77,
    "output": "_2002_.D",
+   "register": "state[8]",
    "select": "prog_data[3]",
    "sources": [
     "prog_data[3]",
@@ -14428,6 +14625,7 @@
    "class": "mux",
    "gates": 49,
    "output": "_2003_.D",
+   "register": "state[4]",
    "select": "prog_data[3]",
    "sources": [
     "prog_data[3]",
@@ -14505,6 +14703,7 @@
    "class": "mux",
    "gates": 48,
    "output": "_2004_.D",
+   "register": "state[2]",
    "select": "prog_data[7]",
    "sources": [
     "prog_data[7]",
@@ -14557,6 +14756,7 @@
    "gates": 0,
    "inverted": false,
    "output": "_2005_.D",
+   "register": "state[10]",
    "sources": [
     "ack"
    ]
@@ -14614,6 +14814,7 @@
    "class": "mux",
    "gates": 53,
    "output": "_2006_.D",
+   "register": "state[6]",
    "select": "prog_data[0]",
    "sources": [
     "prog_data[0]",
@@ -14699,6 +14900,7 @@
    "class": "mux",
    "gates": 76,
    "output": "_2007_.D",
+   "register": "state[1]",
    "select": "prog_data[7]",
    "sources": [
     "prog_data[7]",
@@ -14788,6 +14990,7 @@
    "class": "mux",
    "gates": 49,
    "output": "_2008_.D",
+   "register": "state[9]",
    "select": "prog_data[7]",
    "sources": [
     "prog_data[7]",
@@ -14868,6 +15071,7 @@
    "class": "mux",
    "gates": 50,
    "output": "_2009_.D",
+   "register": "state[5]",
    "select": "prog_data[7]",
    "sources": [
     "prog_data[7]",
@@ -14947,6 +15151,7 @@
    "class": "mux",
    "gates": 49,
    "output": "_2010_.D",
+   "register": "state[3]",
    "select": "prog_data[3]",
    "sources": [
     "prog_data[3]",
@@ -15023,6 +15228,7 @@
    "class": "mux",
    "gates": 38,
    "output": "_2011_.D",
+   "register": "state[11]",
    "select": "state[1]",
    "sources": [
     "state[1]",
@@ -15077,6 +15283,7 @@
    "gates": 0,
    "inverted": false,
    "output": "_2012_.D",
+   "register": "state[7]",
    "sources": [
     "state[5]"
    ]
@@ -15150,6 +15357,7 @@
    "gates": 139,
    "output": "_2013_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "c",
    "sources": [
     "state[0]",
     "prog_data[3]",
@@ -15300,6 +15508,7 @@
    "gates": 160,
    "output": "_2014_.D",
    "reason": "Budget: mux search budget exhausted",
+   "register": "z",
    "sources": [
     "z",
     "prog_data[7]",
@@ -15447,6 +15656,7 @@
    "class": "mux",
    "gates": 51,
    "output": "_2015_.D",
+   "register": "ie",
    "select": "state[11]",
    "sources": [
     "state[11]",
@@ -15501,6 +15711,7 @@
    "gates": 0,
    "inverted": false,
    "output": "_2016_.D",
+   "register": "irq_s1",
    "sources": [
     "irq"
    ]
@@ -15531,6 +15742,7 @@
    "gates": 0,
    "inverted": false,
    "output": "_2017_.D",
+   "register": "irq_s2",
    "sources": [
     "irq_s1"
    ]
@@ -15995,9 +16207,154 @@
   "two-word carry at _0006_ (gate _1037_): ir[4] ^ state[0] ^ (ir[6] & ir[7])",
   "two-word carry at _0565_ (gate _1045_): ir[4] ^ state[0] ^ (ir[6] & ir[7])",
   "two-word carry at state_d[0] (gate _1048_): ir[4] ^ state[0] ^ (ir[6] & ir[7])",
+  "analysis incomplete: _0126_ (gate _1679_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0125_ (gate _1678_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0857_ (gate _1396_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0858_ (gate _1397_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0124_ (gate _1677_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0710_ (gate _1199_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0845_ (gate _1383_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0853_ (gate _1391_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0123_ (gate _1676_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0831_ (gate _1368_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0832_ (gate _1369_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0833_ (gate _1370_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0839_ (gate _1376_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0840_ (gate _1377_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0841_ (gate _1378_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0842_ (gate _1379_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0122_ (gate _1675_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0214_ (gate _1440_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0216_ (gate _1442_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0217_ (gate _1443_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0223_ (gate _1449_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0224_ (gate _1450_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0225_ (gate _1451_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0226_ (gate _1452_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0121_ (gate _1674_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0884_ (gate _1426_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0885_ (gate _1427_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0889_ (gate _1431_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0890_ (gate _1432_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0891_ (gate _1433_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0209_ (gate _1434_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0210_ (gate _1435_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0120_ (gate _1673_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0752_ (gate _1247_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0755_ (gate _1250_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0757_ (gate _1252_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0761_ (gate _1256_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0171_ (gate _1762_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0718_ (gate _1207_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0719_ (gate _1208_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0720_ (gate _1209_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0726_ (gate _1215_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0728_ (gate _1217_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0729_ (gate _1218_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0730_ (gate _1219_): Budget: carry search not exhaustive: signatures using a split source were not tested",
   "analysis incomplete: z_d (gate _1230_): Budget: carry search budget exhausted",
   "analysis incomplete: _0191_ (gate _1782_): Budget: carry search budget exhausted",
-  "analysis incomplete: _0054_ (gate _1359_): Budget: carry search budget exhausted"
+  "analysis incomplete: _0392_ (gate _1670_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0119_ (gate _1671_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0383_ (gate _1660_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0118_ (gate _1661_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0373_ (gate _1649_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0117_ (gate _1650_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0361_ (gate _1636_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0116_ (gate _1638_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0350_ (gate _1624_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0115_ (gate _1625_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0338_ (gate _1611_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0114_ (gate _1612_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0327_ (gate _1599_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0113_ (gate _1600_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0112_ (gate _1589_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0303_ (gate _1573_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0111_ (gate _1574_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0293_ (gate _1562_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0110_ (gate _1563_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0435_ (gate _1790_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0436_ (gate _1791_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0437_ (gate _1792_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0196_ (gate _1793_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0109_ (gate _1528_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0108_ (gate _1527_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0107_ (gate _1526_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0106_ (gate _1525_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0105_ (gate _1524_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0104_ (gate _1523_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0103_ (gate _1522_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0019_ (gate _1271_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0102_ (gate _1521_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0101_ (gate _1520_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0100_ (gate _1519_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0099_ (gate _1518_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0098_ (gate _1517_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0088_ (gate _1482_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0087_ (gate _1481_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0021_ (gate _1279_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0071_ (gate _1457_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0070_ (gate _1456_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0069_ (gate _1455_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0068_ (gate _1454_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0067_ (gate _1453_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0066_ (gate _1436_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0033_ (gate _1330_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0065_ (gate _1424_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0064_ (gate _1416_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0063_ (gate _1404_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0062_ (gate _1392_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0061_ (gate _1380_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0164_ (gate _1755_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0163_ (gate _1754_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0044_ (gate _1347_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0631_ (gate _1115_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0644_ (gate _1128_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0661_ (gate _1145_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0684_ (gate _1168_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0685_ (gate _1169_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: c_d (gate _1177_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0054_ (gate _1359_): Budget: carry search budget exhausted",
+  "analysis incomplete: _0161_ (gate _1750_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0160_ (gate _1749_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0159_ (gate _1748_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0158_ (gate _1747_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0157_ (gate _1746_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0156_ (gate _1745_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0155_ (gate _1744_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0058_ (gate _1364_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0154_ (gate _1743_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0153_ (gate _1739_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0152_ (gate _1735_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0151_ (gate _1731_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0149_ (gate _1726_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0148_ (gate _1722_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0147_ (gate _1717_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0146_ (gate _1713_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0143_ (gate _1702_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0142_ (gate _1701_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0141_ (gate _1700_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0140_ (gate _1699_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0139_ (gate _1698_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0138_ (gate _1697_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0137_ (gate _1696_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0129_ (gate _1686_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0136_ (gate _1695_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0135_ (gate _1694_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0134_ (gate _1693_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0133_ (gate _1692_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0132_ (gate _1691_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0131_ (gate _1690_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0130_ (gate _1689_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0150_ (gate _1727_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0557_ (gate _1033_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0558_ (gate _1034_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0559_ (gate _1035_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0571_ (gate _1052_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0000_ (gate _1063_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: state_d[1] (gate _1044_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: _0570_ (gate _1051_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+  "analysis incomplete: state_d[3] (gate _1054_): Budget: carry search not exhaustive: signatures using a split source were not tested"
  ],
  "flow": {
   "reasons": [
@@ -16066,9 +16423,154 @@
    "two-word carry at _0006_ (gate _1037_): ir[4] ^ state[0] ^ (ir[6] & ir[7])",
    "two-word carry at _0565_ (gate _1045_): ir[4] ^ state[0] ^ (ir[6] & ir[7])",
    "two-word carry at state_d[0] (gate _1048_): ir[4] ^ state[0] ^ (ir[6] & ir[7])",
+   "analysis incomplete: _0126_ (gate _1679_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0125_ (gate _1678_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0857_ (gate _1396_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0858_ (gate _1397_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0124_ (gate _1677_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0710_ (gate _1199_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0845_ (gate _1383_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0853_ (gate _1391_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0123_ (gate _1676_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0831_ (gate _1368_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0832_ (gate _1369_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0833_ (gate _1370_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0839_ (gate _1376_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0840_ (gate _1377_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0841_ (gate _1378_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0842_ (gate _1379_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0122_ (gate _1675_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0214_ (gate _1440_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0216_ (gate _1442_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0217_ (gate _1443_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0223_ (gate _1449_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0224_ (gate _1450_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0225_ (gate _1451_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0226_ (gate _1452_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0121_ (gate _1674_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0884_ (gate _1426_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0885_ (gate _1427_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0889_ (gate _1431_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0890_ (gate _1432_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0891_ (gate _1433_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0209_ (gate _1434_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0210_ (gate _1435_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0120_ (gate _1673_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0752_ (gate _1247_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0755_ (gate _1250_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0757_ (gate _1252_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0761_ (gate _1256_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0171_ (gate _1762_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0718_ (gate _1207_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0719_ (gate _1208_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0720_ (gate _1209_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0726_ (gate _1215_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0728_ (gate _1217_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0729_ (gate _1218_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0730_ (gate _1219_): Budget: carry search not exhaustive: signatures using a split source were not tested",
    "analysis incomplete: z_d (gate _1230_): Budget: carry search budget exhausted",
    "analysis incomplete: _0191_ (gate _1782_): Budget: carry search budget exhausted",
-   "analysis incomplete: _0054_ (gate _1359_): Budget: carry search budget exhausted"
+   "analysis incomplete: _0392_ (gate _1670_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0119_ (gate _1671_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0383_ (gate _1660_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0118_ (gate _1661_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0373_ (gate _1649_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0117_ (gate _1650_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0361_ (gate _1636_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0116_ (gate _1638_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0350_ (gate _1624_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0115_ (gate _1625_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0338_ (gate _1611_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0114_ (gate _1612_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0327_ (gate _1599_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0113_ (gate _1600_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0112_ (gate _1589_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0303_ (gate _1573_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0111_ (gate _1574_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0293_ (gate _1562_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0110_ (gate _1563_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0435_ (gate _1790_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0436_ (gate _1791_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0437_ (gate _1792_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0196_ (gate _1793_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0109_ (gate _1528_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0108_ (gate _1527_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0107_ (gate _1526_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0106_ (gate _1525_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0105_ (gate _1524_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0104_ (gate _1523_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0103_ (gate _1522_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0019_ (gate _1271_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0102_ (gate _1521_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0101_ (gate _1520_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0100_ (gate _1519_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0099_ (gate _1518_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0098_ (gate _1517_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0088_ (gate _1482_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0087_ (gate _1481_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0021_ (gate _1279_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0071_ (gate _1457_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0070_ (gate _1456_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0069_ (gate _1455_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0068_ (gate _1454_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0067_ (gate _1453_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0066_ (gate _1436_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0033_ (gate _1330_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0065_ (gate _1424_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0064_ (gate _1416_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0063_ (gate _1404_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0062_ (gate _1392_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0061_ (gate _1380_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0164_ (gate _1755_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0163_ (gate _1754_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0044_ (gate _1347_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0631_ (gate _1115_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0644_ (gate _1128_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0661_ (gate _1145_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0684_ (gate _1168_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0685_ (gate _1169_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: c_d (gate _1177_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0054_ (gate _1359_): Budget: carry search budget exhausted",
+   "analysis incomplete: _0161_ (gate _1750_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0160_ (gate _1749_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0159_ (gate _1748_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0158_ (gate _1747_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0157_ (gate _1746_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0156_ (gate _1745_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0155_ (gate _1744_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0058_ (gate _1364_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0154_ (gate _1743_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0153_ (gate _1739_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0152_ (gate _1735_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0151_ (gate _1731_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0149_ (gate _1726_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0148_ (gate _1722_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0147_ (gate _1717_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0146_ (gate _1713_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0143_ (gate _1702_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0142_ (gate _1701_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0141_ (gate _1700_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0140_ (gate _1699_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0139_ (gate _1698_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0138_ (gate _1697_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0137_ (gate _1696_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0129_ (gate _1686_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0136_ (gate _1695_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0135_ (gate _1694_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0134_ (gate _1693_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0133_ (gate _1692_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0132_ (gate _1691_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0131_ (gate _1690_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0130_ (gate _1689_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0150_ (gate _1727_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0557_ (gate _1033_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0558_ (gate _1034_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0559_ (gate _1035_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0571_ (gate _1052_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0000_ (gate _1063_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: state_d[1] (gate _1044_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: _0570_ (gate _1051_): Budget: carry search not exhaustive: signatures using a split source were not tested",
+   "analysis incomplete: state_d[3] (gate _1054_): Budget: carry search not exhaustive: signatures using a split source were not tested"
   ],
   "step": "noadder",
   "tool_versions": {
@@ -16081,9 +16583,159 @@
  },
  "incomplete": [
   {
+   "check": "two-word carry",
+   "gate": "_1679_",
+   "net": "_0126_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1678_",
+   "net": "_0125_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1396_",
+   "net": "_0857_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1397_",
+   "net": "_0858_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1677_",
+   "net": "_0124_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1199_",
+   "net": "_0710_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1383_",
+   "net": "_0845_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1391_",
+   "net": "_0853_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1676_",
+   "net": "_0123_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1368_",
+   "net": "_0831_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1369_",
+   "net": "_0832_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1370_",
+   "net": "_0833_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1376_",
+   "net": "_0839_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1377_",
+   "net": "_0840_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1378_",
+   "net": "_0841_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1379_",
+   "net": "_0842_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1675_",
+   "net": "_0122_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1901_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1440_",
+   "net": "_0214_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1442_",
+   "net": "_0216_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1443_",
+   "net": "_0217_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1449_",
+   "net": "_0223_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1450_",
+   "net": "_0224_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1451_",
+   "net": "_0225_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1452_",
+   "net": "_0226_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1674_",
+   "net": "_0121_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16091,14 +16743,134 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1426_",
+   "net": "_0884_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1427_",
+   "net": "_0885_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1431_",
+   "net": "_0889_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1432_",
+   "net": "_0890_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1433_",
+   "net": "_0891_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1434_",
+   "net": "_0209_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1435_",
+   "net": "_0210_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1673_",
+   "net": "_0120_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1903_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1247_",
+   "net": "_0752_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1250_",
+   "net": "_0755_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1252_",
+   "net": "_0757_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1256_",
+   "net": "_0761_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1762_",
+   "net": "_0171_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1904_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1207_",
+   "net": "_0718_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1208_",
+   "net": "_0719_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1209_",
+   "net": "_0720_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1215_",
+   "net": "_0726_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1217_",
+   "net": "_0728_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1218_",
+   "net": "_0729_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1219_",
+   "net": "_0730_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "two-word carry",
@@ -16115,7 +16887,151 @@
   {
    "check": "cone class",
    "cone": "_1905_.D",
-   "reason": "Budget: mux search budget exhausted"
+   "reason": "Budget: BDD node budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1670_",
+   "net": "_0392_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1671_",
+   "net": "_0119_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1660_",
+   "net": "_0383_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1661_",
+   "net": "_0118_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1649_",
+   "net": "_0373_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1650_",
+   "net": "_0117_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1636_",
+   "net": "_0361_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1638_",
+   "net": "_0116_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1624_",
+   "net": "_0350_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1625_",
+   "net": "_0115_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1611_",
+   "net": "_0338_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1612_",
+   "net": "_0114_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1599_",
+   "net": "_0327_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1600_",
+   "net": "_0113_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1589_",
+   "net": "_0112_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1573_",
+   "net": "_0303_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1574_",
+   "net": "_0111_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1562_",
+   "net": "_0293_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1563_",
+   "net": "_0110_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1790_",
+   "net": "_0435_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1791_",
+   "net": "_0436_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1792_",
+   "net": "_0437_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1793_",
+   "net": "_0196_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1528_",
+   "net": "_0109_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16123,9 +17039,33 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1527_",
+   "net": "_0108_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1526_",
+   "net": "_0107_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1525_",
+   "net": "_0106_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1920_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1524_",
+   "net": "_0105_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16133,9 +17073,21 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1523_",
+   "net": "_0104_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1922_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1522_",
+   "net": "_0103_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16143,9 +17095,21 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1271_",
+   "net": "_0019_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1924_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1521_",
+   "net": "_0102_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16153,9 +17117,39 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1520_",
+   "net": "_0101_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1519_",
+   "net": "_0100_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1518_",
+   "net": "_0099_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1517_",
+   "net": "_0098_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1929_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1482_",
+   "net": "_0088_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16163,9 +17157,21 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1481_",
+   "net": "_0087_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1931_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1279_",
+   "net": "_0021_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16178,9 +17184,39 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1457_",
+   "net": "_0071_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1456_",
+   "net": "_0070_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1455_",
+   "net": "_0069_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1454_",
+   "net": "_0068_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1953_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1453_",
+   "net": "_0067_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16188,9 +17224,21 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1436_",
+   "net": "_0066_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1955_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1330_",
+   "net": "_0033_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16198,9 +17246,39 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1424_",
+   "net": "_0065_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1957_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1416_",
+   "net": "_0064_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1404_",
+   "net": "_0063_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1392_",
+   "net": "_0062_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1380_",
+   "net": "_0061_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16208,9 +17286,21 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1755_",
+   "net": "_0164_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1962_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1754_",
+   "net": "_0163_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16218,9 +17308,51 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1347_",
+   "net": "_0044_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1964_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1115_",
+   "net": "_0631_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1128_",
+   "net": "_0644_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1145_",
+   "net": "_0661_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1168_",
+   "net": "_0684_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1169_",
+   "net": "_0685_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1177_",
+   "net": "c_d",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "two-word carry",
@@ -16234,9 +17366,39 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1750_",
+   "net": "_0161_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1966_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1749_",
+   "net": "_0160_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1748_",
+   "net": "_0159_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1747_",
+   "net": "_0158_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1746_",
+   "net": "_0157_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16244,9 +17406,21 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1745_",
+   "net": "_0156_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1971_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1744_",
+   "net": "_0155_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16254,9 +17428,93 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1364_",
+   "net": "_0058_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1973_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1743_",
+   "net": "_0154_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1739_",
+   "net": "_0153_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1735_",
+   "net": "_0152_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1731_",
+   "net": "_0151_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1726_",
+   "net": "_0149_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1722_",
+   "net": "_0148_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1717_",
+   "net": "_0147_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1713_",
+   "net": "_0146_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1702_",
+   "net": "_0143_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1701_",
+   "net": "_0142_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1700_",
+   "net": "_0141_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1699_",
+   "net": "_0140_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1698_",
+   "net": "_0139_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16264,9 +17522,27 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1697_",
+   "net": "_0138_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1990_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1696_",
+   "net": "_0137_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1686_",
+   "net": "_0129_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16274,9 +17550,39 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1695_",
+   "net": "_0136_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1993_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1694_",
+   "net": "_0135_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1693_",
+   "net": "_0134_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1692_",
+   "net": "_0133_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1691_",
+   "net": "_0132_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16284,9 +17590,21 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1690_",
+   "net": "_0131_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_1998_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1689_",
+   "net": "_0130_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16294,9 +17612,45 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
+   "check": "two-word carry",
+   "gate": "_1727_",
+   "net": "_0150_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
    "check": "cone class",
    "cone": "_2000_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1033_",
+   "net": "_0557_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1034_",
+   "net": "_0558_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1035_",
+   "net": "_0559_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1052_",
+   "net": "_0571_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1063_",
+   "net": "_0000_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -16307,6 +17661,24 @@
    "check": "cone class",
    "cone": "_2014_.D",
    "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1044_",
+   "net": "state_d[1]",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1051_",
+   "net": "_0570_",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
+  },
+  {
+   "check": "two-word carry",
+   "gate": "_1054_",
+   "net": "state_d[3]",
+   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   }
  ],
  "inputs": {
