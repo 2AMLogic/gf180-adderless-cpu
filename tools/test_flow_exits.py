@@ -97,7 +97,9 @@ if "--help" in argv:
           "arguments:\n    drc      run a headless DRC deck\n    lvs      "
           "compare\n    erc      connectivity model\n    synthesize\n     "
           "           synthesize RTL\n    place-and-route\n              "
-          "   place and route\n\noptions:\n  -h, --help\n")
+          "   place and route\n    functional-verification\n              "
+          "          run a cocotb regression\n    sta      standalone "
+          "timing analysis\n\noptions:\n  -h, --help\n")
     sys.exit(0)
 cmd = argv[0]
 scenario = os.environ.get("FLOW_TEST_SCENARIO", "clean")

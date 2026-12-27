@@ -8,5 +8,11 @@ Verilog sources.
 | `adderless_core.v` | The CPU core, from DR-0001 to DR-0004, with the data bus split into input, output and output-enable. No word-level `+`, `-`, `<` or `>`; `make check-rtl` enforces it. |
 | `smoke_reg.v` | Toolchain exercise for the harness (issue #2); not part of the CPU. |
 
-The CPU has been simulated at zero delay only. It has not been synthesized
-to the library, placed, routed or timed.
+The core (`adderless_core`) is synthesized to `gf180mcu_fd_sc_mcu7t5v0` at
+`tt_025C_5v00` with `addf`/`addh` excluded, and passes its directed suite
+zero-delay on that mapped netlist (`make flow-cpu`, [flow/README.md](../flow/README.md)).
+The structural no-adder check on the mapped core fails on opcode-decode
+carry signatures and leaves the datapath cones unclassified, so #3 F2 is
+not established. The timing estimates are pre-layout. It has not been
+placed, routed or timed on extracted parasitics. The tri-state wrapper
+(`adderless_cpu`) is not mapped; it is RTL in every simulation.

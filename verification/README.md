@@ -131,6 +131,23 @@ says nothing about DR-0003's routed setup, hold and release limits; the
 source gate is not DR-0001's mapped-netlist adder check; and DR-0004's sweeps
 over all 256 vectors and every request phase are still to be done.
 
+## Mapped CPU suite (issue #81)
+
+`make flow-cpu` (flow/README.md, "CPU flow") also runs
+`verification/test_cpu.py` unchanged against the synthesized core
+(`adderless_core_synth.v`, the PDK's own functional cell models at zero
+delay) inside the RTL `adderless_cpu` wrapper, and records
+`verification/evidence/cpu-mapped.json` (35 of 35 pass). The mapped
+`ADDERLESS_MUTATE` netlist is the control: `cpu-mapped-control.json`
+records it failing both branch cycle-table tests on `cycle table
+differs`. `cpu_bench.py` carries the adaptation: with
+`ADDERLESS_STATE_MAP` set, the architectural registers are the library
+flip-flops the state map names, a register write is a load through the
+flip-flops' `D` pins, and the one-hot `state` register is decoded. The
+bus checks (CPU drive in OUT, high-impedance release, peripheral and
+interrupt-controller reads, the ownership monitor) run on the wrapper's
+`data` exactly as in the RTL suite.
+
 ## Agreement suite (issue #68)
 
 ```

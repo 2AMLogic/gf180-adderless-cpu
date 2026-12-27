@@ -35,3 +35,7 @@ behaviour were left out (the checker fails on them).  Regenerate with
 
 DR-0001 and DR-0006 cite upstream library `43beb45e4d32`; this copy is the
 ciel build above and was not compared against that commit.
+
+Since issue #81 the checker builds every cone in its own BDD and reports
+a budget that runs out under `incomplete` (see SCALE in its docstring);
+`flow/flow_cpu.py` runs it on the CPU and archives the compact inventory.
