@@ -1024,12 +1024,11 @@ def main() -> int:
     (REPO / WORK).mkdir(parents=True)
     vers = versions(klt)
     print("toolchain: " + json.dumps(vers))
-    records, results, files, published = {}, {}, {}, {}
+    records, files, published = {}, {}, {}
 
     def record(step, status, report=None, reasons=(), cmd=None, extra=None):
         records[step] = finish(block(step, cmd or [], vers, extra), status,
                                report, reasons)
-        results[step] = status
         print(f"{step}: {status}" + ("" if not reasons else
                                      " -- " + "; ".join(map(str, reasons[:4]))))
 
@@ -1331,10 +1330,16 @@ def main() -> int:
 
     if args.write:
         write_evidence(records)
-        worst = max((RANK[v] for v in results.values()), default=2)
-        print(f"flow-cpu: {[k for k, v in RANK.items() if v == worst][0]}")
-        return worst
-    return check(records, results, published)
+        rank = worst(records)
+        print(f"flow-cpu: {[k for k, v in RANK.items() if v == rank][0]}")
+        return rank
+    return check(records, published)
+
+
+def worst(records: dict) -> int:
+    """The rank of the worst record verdict, BLOCKED for an empty run."""
+    return max((RANK[rec["flow"]["verdict"]] for rec in records.values()),
+               default=2)
 
 
 def write_evidence(records: dict) -> None:
@@ -1362,10 +1367,10 @@ def scrub_step(step: str, rec: dict) -> dict:
     return out
 
 
-def check(records: dict, results: dict, published: dict) -> int:
+def check(records: dict, published: dict) -> int:
     """Check mode: the committed evidence must reproduce, and an unmet
     gate is still a failure whatever the evidence says."""
-    worst = max((RANK[v] for v in results.values()), default=2)
+    rank = worst(records)
     pairs = [(step, EVID / f"cpu-{step}.json", scrub_step(step, rec))
              for step, rec in records.items()
              if rec["flow"]["verdict"] != "BLOCKED"]
@@ -1377,11 +1382,11 @@ def check(records: dict, results: dict, published: dict) -> int:
         committed = json.loads(path.read_text())
         diffs = diff_paths(committed, fresh)
         if diffs:
-            worst = max(worst, 1)
+            rank = max(rank, 1)
             print(f"{step}: committed evidence FAILS to reproduce at "
                   + ", ".join(diffs[:8]))
-    print("flow-cpu: " + ["PASS", "FAIL", "BLOCKED"][worst])
-    return worst
+    print("flow-cpu: " + ["PASS", "FAIL", "BLOCKED"][rank])
+    return rank
 
 
 def diff_paths(a, b, prefix="") -> list:

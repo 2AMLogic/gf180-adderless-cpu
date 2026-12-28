@@ -448,7 +448,7 @@ class Sta(unittest.TestCase):
             self.assertEqual(saved["flow"]["verdict"], "FAIL")
             self.assertEqual(saved["corners"][1]["data_oe_release_path"]["slack_ns"],
                              -0.88)
-            self.assertEqual(flow.check({"sta-max": rec}, {"sta-max": status}, {}), 1)
+            self.assertEqual(flow.check({"sta-max": rec}, {}), 1)
 
     def test_release_measures_falling_enable_on_the_final_netlist(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -633,7 +633,7 @@ class Evidence(unittest.TestCase):
 
     def check(self, records, published):
         with contextlib.redirect_stdout(io.StringIO()):
-            return flow.check(records, {"sim": "PASS"}, published)
+            return flow.check(records, published)
 
     def test_blocked_record_keeps_the_committed_evidence(self):
         kept = self.root / "evidence" / "cpu-sim.json"
@@ -683,11 +683,17 @@ class Evidence(unittest.TestCase):
     def test_published_report_is_checked(self):
         path = self.root / "cpu-mapped.json"
         published = {"sim": (path, {"provenance": {"netlist_sha256": "a"}})}
-        self.assertEqual(self.check({}, published), 2)
+        records = {"sim": flow.finish({}, "PASS")}
+        with contextlib.redirect_stdout(io.StringIO()):
+            flow.write_evidence(records)
+        self.assertEqual(self.check(records, published), 2)
         flow.dump(path, published["sim"][1])
-        self.assertEqual(self.check({}, published), 0)
+        self.assertEqual(self.check(records, published), 0)
         flow.dump(path, {"provenance": {"netlist_sha256": "b"}})
-        self.assertEqual(self.check({}, published), 1)
+        self.assertEqual(self.check(records, published), 1)
+
+    def test_a_run_without_a_record_is_blocked(self):
+        self.assertEqual(self.check({}, {}), 2)
 
     def test_request_identity_ignores_where_the_checkout_is(self):
         def identity(root):
