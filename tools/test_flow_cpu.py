@@ -309,6 +309,21 @@ class Evidence(unittest.TestCase):
             f"{flow.HOLD_ORDER[0]}: OpenROAD did not complete within "
             f"{flow.KLT_TIMEOUT_S}s"])
 
+    def test_missing_reference_trace_blocks_the_mapped_agreement(self):
+        programs = ["taken_jz"]
+        runner = types.SimpleNamespace(
+            LOADED=types.SimpleNamespace(programs=dict.fromkeys(programs)))
+        report = {"status": "pass", "tests": [
+            {"name": f"t{i}", "status": "passed"}
+            for i in range(len(programs) + 2)]}
+        from agreement import suite
+        with mock.patch.object(suite, "TRACES", self.root / "committed"):
+            status, reasons, rows = flow.agreement_verdict(
+                report, self.root / "fresh", False, runner)
+        self.assertEqual((status, rows), ("BLOCKED", 0))
+        self.assertIn("taken_jz", reasons[0])
+        self.assertEqual(flow.worse("PASS", status), "BLOCKED")
+
     def test_published_report_is_checked(self):
         path = self.root / "cpu-mapped.json"
         published = {"sim": (path, {"provenance": {"netlist_sha256": "a"}})}

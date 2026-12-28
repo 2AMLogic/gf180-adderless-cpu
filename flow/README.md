@@ -289,8 +289,30 @@ come from running the same falling-edge check on the reviewed netlist.
 | `ff_n40C_5v50` | +2.773 | +2.946 | +2.957 | +2.968 |
 | `ff_125C_5v50` | +2.041 | +2.284 | +2.380 | +2.396 |
 
-**Wire margin and residual misses.** No miss remains at the ten pre-layout
-views. These are netlist estimates with zero wire delay: for hold that
+**Open miss: `select` across the fetch-to-IN handoff (DR-0003).** The
+slack gate does not close the bus timing. DR-0003 requires `select` to
+stay one-hot for the addressed port from 12.5 ns before the cycle-1
+closing edge through 1 ns after cycle 2, and the repaired netlist does
+not. Cycle 1 decodes `prog_data` and cycle 2 reads `port_oh`, with
+nothing ordering the two paths at the handoff. A cell-delay gate
+simulation of `IN #0` then `NOP` (review of PR #88, netlist
+`81674100…`, zero wire delay) saw a transition inside the window at all
+ten views; the netlist before this change (`187f6dfa…`) held. At
+`ss_125C_4v50`, with edges at 250 and 350 ns:
+
+| Load / input transition | `select` inside 237.5-351 ns (required `0x01`) |
+| --- | --- |
+| 50 fF / 1.0 ns | `0x00` at 255.918 ns, `0x01` at 258.459 ns |
+| 10 fF / 0.1 ns | `0x09` at 254.593 ns, `0x01` at 255.193 ns, `0x00` at 255.200 ns, `0x01` at 257.786 ns |
+
+The sampling edges read the right values, so the cycle traces pass, and
+`make flow-cpu` has no pin-transition check that would catch it. Decoding
+`ir[2:0]` again for the cycle-2 `select` (keeping `port_oh` for `strobe`)
+does not fix it: tried with the same stimulus, `select` still dropped to
+`0x00` at all five minimum-load views.
+
+**Wire margin and residual slack misses.** No setup, hold or release
+slack miss remains at the ten pre-layout views. These are netlist estimates with zero wire delay: for hold that
 is the pessimistic side (every routed wire adds to the repaired paths,
 so the placed repair may need fewer buffers), for
 setup the optimistic one (the `prog_data -> select` budget has 1.23 ns
@@ -312,7 +334,7 @@ Same convention as the smoke flow: PASS 0, FAIL 1 (an unmet gate is a
 failure in check mode too, even when the committed evidence reproduces),
 BLOCKED 2 (a tool missing, no report, a state map that cannot be
 derived, a hold repair that did not run at every view, including a timeout,
-or a timing response missing any setup, hold or release path). `--write` never
+a missing committed agreement trace, or a timing response missing any setup, hold or release path). `--write` never
 replaces committed evidence with a BLOCKED record; it goes to
 `flow/build/cpu/blocked-<step>.json`. Check mode also compares the four
 `verification/evidence/cpu-mapped*.json` reports, netlist, state-map,

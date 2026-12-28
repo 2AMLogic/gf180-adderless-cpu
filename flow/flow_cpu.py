@@ -555,6 +555,9 @@ def agreement_verdict(report: dict, trace_dir: Path, control: bool,
         return "PASS", [f"mutant fails {len(failed)} of {len(tests)} "
                         f"agreement tests: {failed}"], rows
     status, reasons, rows = traces.verify(trace_dir, suite.TRACES, programs)
+    # a missing committed reference is no measurement: the flow's BLOCKED
+    if status == "NOT_RUN":
+        status = "BLOCKED"
     return status, reasons, rows
 
 
