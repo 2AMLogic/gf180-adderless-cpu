@@ -12,9 +12,9 @@ The core (`adderless_core`) is synthesized to `gf180mcu_fd_sc_mcu7t5v0` at
 `tt_025C_5v00` with `addf`/`addh` excluded, and passes its directed suite
 and the agreement suite zero-delay on that mapped netlist, after its
 hold repair (`make flow-cpu`, [flow/README.md](../flow/README.md)).
-The structural no-adder check on the mapped core fails on opcode-decode
-carry signatures and leaves the datapath cones unclassified, so #3 F2 is
-not established. The OUT strobe reads a one-hot port register
+The structural no-adder check passes on the repaired netlist and
+classifies all 609 cone endpoints in the closed-latch view. The OUT
+strobe reads a one-hot port register
 (`port_oh`) latched with the opcode. This keeps the live ROM decode
 out of the strobe path, whose nominal decode budget is zero (DR-0006).
 The IN select uses a clock-low latch to keep a single output driver

@@ -701,8 +701,14 @@ def run_openroad(script: Path) -> str:
         return f"OpenROAD did not complete within {KLT_TIMEOUT_S}s"
     except OSError as exc:
         return f"cannot run OpenROAD: {exc}"
-    script.with_suffix(".log").write_text(proc.stdout + proc.stderr,
-                                         encoding="utf-8")
+    log = proc.stdout + "\n" + proc.stderr
+    script.with_suffix(".log").write_text(log, encoding="utf-8")
+    # OpenSTA can discard malformed Liberty data and still exit zero with
+    # numeric timing. Its Liberty diagnostics name the source file and line.
+    diagnostic = re.search(
+        r"^\[(?:WARNING|ERROR) STA-\d+\] .*\.lib line \d+,.*$", log, re.M)
+    if diagnostic:
+        return f"OpenROAD Liberty diagnostic: {diagnostic[0]}"
     if proc.returncode:
         return (proc.stderr or proc.stdout)[-400:] or f"exit {proc.returncode}"
     return ""
@@ -743,17 +749,16 @@ def release_path(corner: str, netlist: Path, libs: Path, work: Path,
     for path in (output, *paths.values()):
         path.unlink(missing_ok=True)
     error = run_openroad(script)
+    if error:
+        return {key: {"status": "error", "error": error}
+                for key in (*keys, "data_oe_release_path")}
     out = {}
     for key, mode in keys.items():
         try:
-            if error:
-                raise ValueError(error)
             out[key] = worst_check(paths[mode], mode)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             out[key] = {"status": "error", "error": str(exc)}
     try:
-        if error:
-            raise ValueError(error)
         check, = json.loads(output.read_text())["checks"]
         if check["path_type"] != "max" or check["endpoint"] != "data_oe":
             raise ValueError("expected a max path to data_oe")

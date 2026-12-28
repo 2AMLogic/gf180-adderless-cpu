@@ -169,7 +169,9 @@ from, its state map and the PDK cell models by SHA-256.
 (OpenROAD writes it as an empty or zero delay), so each view also
 requires every delay arc of each used Liberty cell to carry the delay and
 slew tables of the transitions it can produce (clear and preset arcs have
-one).
+  one). Hold repair, setup/hold, OUT release and select timing also reject
+  OpenSTA's Liberty read diagnostics. A table with missing values can
+  otherwise yield numeric delays even when OpenROAD exits successfully.
 
 ### CPU evidence at 10 MHz
 
@@ -274,10 +276,10 @@ The `before` columns have no clock slew; the `after` columns do.
 - At the typical Liberty view, the `c6ae140d` baseline maps to 1,130
   cells (33,110.2 µm²). The new core maps to **1,176 cells, 34,875.1 µm²**
   before hold repair, including 232 flip-flops and eight latches.
-  OpenROAD adds 54 delay cells and the four release buffers, for 1,234
-  cells (+8.4% area in the repair step). This exceeds the 35,000 µm² cell
-  budget at 70% utilization. DR-0006 measures row 10 on the routed
-  placement outline.
+  OpenROAD adds 54 delay cells and the four release buffers. The repaired
+  netlist has **1,234 cells, 38,137.2 µm²**, summed from the same typical
+  Liberty view. This exceeds the 35,000 µm² cell budget at 70% utilization.
+  DR-0006 measures row 10 on the routed placement outline.
 - `noadder`: **PASS** (issue #84). The pre-mapping check passes (no word
   arithmetic in the elaborated core). The mapped core has no adder cell
   and no two-word carry, all 609 cone ends are classified and

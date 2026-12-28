@@ -278,6 +278,64 @@ endmodule
         with self.assertRaisesRegex(ValueError, "absent"):
             check(liberty(), {"d"})
 
+    @unittest.skipUnless(shutil.which("openroad"), "needs OpenROAD")
+    def test_unreadable_liberty_table_blocks_select_and_release(self):
+        values = 'values("1, 2", "2, 3");'
+        tables = "\n".join(
+            f'{table}(delay) {{ index_1("0.1, 0.2"); index_2("0.01, 0.05"); {values} }}'
+            for table in self.timing.RISE + self.timing.FALL)
+        liberty = f"""library(test) {{
+          delay_model : table_lookup;
+          time_unit : "1ns";
+          capacitive_load_unit(1, pf);
+          lu_table_template(delay) {{
+            variable_1 : input_net_transition;
+            variable_2 : total_output_net_capacitance;
+            index_1("0.1, 0.2");
+            index_2("0.01, 0.05");
+          }}
+          cell(buffer) {{
+            pin(A) {{ direction : input; }}
+            pin(Z) {{
+              direction : output;
+              function : "A";
+              timing() {{
+                related_pin : "A";
+                timing_sense : positive_unate;
+                timing_type : combinational;
+                {tables}
+              }}
+            }}
+          }}
+        }}"""
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            corner = "ss_125C_4v50"
+            deck = work / "lib" / f"{flow.LIB}__{corner}.lib"
+            deck.parent.mkdir()
+            deck.write_text(liberty)
+            read = f"read_liberty {deck}"
+            script = work / "read.tcl"
+            script.write_text(read + "\n")
+            self.assertEqual(flow.run_openroad(script), "")
+
+            deck.write_text(liberty.replace(values, "", 1))
+            # Isolate the real Liberty read from the PDK-dependent commands.
+            with mock.patch.object(flow, "timing_script",
+                                   return_value=[read, "exit", "# release deadline"]):
+                paths = flow.release_path(corner, work / "core.v", work, work,
+                                          0.05, 1.0)
+            release = paths["data_oe_release_path"]
+            self.assertEqual(release["status"], "error")
+            self.assertRegex(release["error"], r"STA-1257.*cell_rise is missing values")
+
+            instances = {"u": ("buffer", {("A", "Z", ""): 1})}
+            with mock.patch.object(flow, "timing_script", return_value=[read, "exit"]):
+                with self.assertRaisesRegex(ValueError,
+                                            r"STA-1257.*cell_rise is missing values"):
+                    flow.select_timing_view(self.timing, corner, 0.05, 1.0,
+                                            work / "core.v", work, work, instances)
+
     def test_partial_annotation_and_short_runs_block(self):
         for invalid in ("", self.result.replace("136", "135"),
                         self.result + "SDF ERROR: sample.sdf: Unable to match ModPath"):
@@ -397,13 +455,13 @@ class Sta(unittest.TestCase):
             work = Path(tmp)
             netlist = work / "repaired.v"
 
-            def report(script):
+            def report(script, arrival=5.38e-9, hold=-4e-12):
                 flow.dump(script.with_suffix(".json"), {"checks": [{
                     "startpoint": "_2036_/Q", "endpoint": "data_oe",
-                    "path_type": "max", "data_arrival_time": 5.38e-9,
-                    "required_time": 4.5e-9, "slack": -8.8e-10}]})
+                    "path_type": "max", "data_arrival_time": arrival,
+                    "required_time": 4.5e-9, "slack": 4.5e-9 - arrival}]})
                 for mode, slacks in (("max", (2e-9, 1e-9)),
-                                     ("min", (3e-9, -4e-12))):
+                                     ("min", (3e-9, hold))):
                     flow.dump(work / f"{mode}-ss_125C_4v50.json", {"checks": [
                         {"startpoint": "a", "endpoint": "b", "path_type": mode,
                          "slack": slack} for slack in slacks]})
@@ -434,6 +492,26 @@ class Sta(unittest.TestCase):
             self.assertEqual(path["arrival_ns"], 5.38)
             self.assertEqual(path["required_ns"], 4.5)
             self.assertAlmostEqual(path["slack_ns"], -0.88)
+
+            def engine_result(cmd, **kwargs):
+                report(Path(cmd[-1]), arrival=3.456e-9, hold=4e-12)
+                return subprocess.CompletedProcess(
+                    cmd, 0, "[WARNING ODB-0220] obsolete LEF statement\n", stderr)
+
+            liberty_warning = ("[WARNING STA-1257] slow.lib line 42, "
+                               "cell_fall is missing values.\n")
+            for stderr, expected in (("", "PASS"), (liberty_warning, "BLOCKED")):
+                with self.subTest(expected=expected):
+                    with mock.patch.object(subprocess, "run", side_effect=engine_result):
+                        paths = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                                  0.05, 1.0)
+                    sta_report = self.report()
+                    sta_report["corners"][1].update(paths)
+                    status, reasons = flow.sta_verdict(sta_report)
+                    self.assertEqual(status, expected)
+                    if stderr:
+                        self.assertEqual({p["status"] for p in paths.values()}, {"error"})
+                        self.assertIn("cell_fall is missing values", "\n".join(reasons))
 
             # A new run with no report must never reuse the previous one.
             with mock.patch.object(flow, "run_openroad", return_value=""):
