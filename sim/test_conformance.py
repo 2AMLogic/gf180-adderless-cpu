@@ -3,7 +3,7 @@ import unittest
 
 from adderless_sim import (BusContention, BusError, Cpu, UnwrittenRead,
                            is_reserved)
-from simtest import (CLC, NOP, REI, RET, STC, WAI, alu, branch, call, cpu, ldi,
+from simtest import (CLC, REI, RET, STC, WAI, alu, branch, call, cpu, ldi,
                      stack, step_instruction)
 
 VALUES = (0x00, 0x01, 0x0F, 0x55, 0x80, 0xA5, 0xFE, 0xFF)

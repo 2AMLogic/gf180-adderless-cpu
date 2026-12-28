@@ -44,8 +44,6 @@ ROM_SIZE = 2048
 (FETCH, OPND, JUMP, OUT, IN, RET, REI2, REI3, WAIT, ACK, VEC,
  HALT) = range(12)
 
-SPARE_BIT = 10
-
 
 @dataclass
 class Snapshot:
