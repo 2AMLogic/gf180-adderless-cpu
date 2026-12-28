@@ -199,12 +199,6 @@ def compare(sim, rtl, what=""):
     return _verdict(AGREE, common)
 
 
-def rows_differ(want, got):
-    """Field-wise difference of two single rows, as (field, kind, want,
-    got), or None.  Used for the record's expected rows."""
-    return _difference(want, got)
-
-
 def check_rows(rows, expected, what=""):
     """Check a trace against rows written out from a decision record.
 
