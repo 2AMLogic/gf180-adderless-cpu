@@ -79,8 +79,9 @@ Deltas are adderless minus adder-ref, in percent of the reference.
 
 - The product's structural no-adder check passes on the repaired
   netlist (no adder cell, no two-word carry, 609 cone ends classified);
-  the **baseline is rejected** on 69 two-word carry signatures for
-  A and a register on the mapped netlist. For example, gate `_1236_`
+  the **baseline is rejected** on the mapped netlist. Of 69 two-word
+  carry signatures, 67 involve A and a register and qualify as ADD
+  witnesses. The other two involve A and `prog_data`. Gate `_1236_`
   (`xor2_1`) implements `r6[1] ^ a[1] ^ (r6[0] & a[0])`. The pre-mapping
   `$add` and 17 incomplete cone classifications are supporting diagnostics.
   The checker also rejects the gate-built ripple-adder control in `flow_cpu.py`.
