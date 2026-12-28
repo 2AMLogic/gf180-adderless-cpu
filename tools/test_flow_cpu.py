@@ -74,26 +74,41 @@ class Sta(unittest.TestCase):
             for c in flow.CORNERS]}
 
     def test_nonnegative_slack_passes_in_both_checks(self):
-        self.assertEqual(flow.sta_gate(self.report()), [])
-        self.assertEqual(flow.sta_gate(self.report(setup=0.25, hold=0.01)), [])
+        for report in (self.report(), self.report(setup=0.25, hold=0.01)):
+            self.assertEqual(flow.sta_verdict(report), ("PASS", []))
 
-    def test_negative_slack_fails_the_gate_in_either_check(self):
+    def test_negative_slack_is_a_recorded_failure_in_either_check(self):
         for setup, hold, key in ((-1.0, 0.0, "worst_setup_path"),
                                  (0.0, -0.001, "worst_hold_path")):
-            reasons = flow.sta_gate(self.report(setup, hold))
+            status, reasons = flow.sta_verdict(self.report(setup, hold))
+            self.assertEqual(status, "FAIL")
             self.assertEqual(len(reasons), len(flow.CORNERS), reasons)
             self.assertTrue(all(key in r for r in reasons), reasons)
-        self.assertEqual(flow.sta_gate(self.report(setup=-1.0, hold=-1.0)),
-                         flow.sta_gate(self.report(setup=-1.0, hold=-1.0)))
+        status, reasons = flow.sta_verdict(self.report(setup=-1.0, hold=-1.0))
+        self.assertEqual(status, "FAIL")
+        self.assertEqual(len(reasons), 2 * len(flow.CORNERS), reasons)
 
-    def test_missing_estimates(self):
+    def test_missing_estimates_are_blocked(self):
         for change in (lambda r: r.update(corners=[]),
+                       lambda r: r.update(status="error"),
                        lambda r: r["corners"].pop(),
                        lambda r: r["corners"][0].pop("worst_hold_path"),
                        lambda r: r["corners"][0].update(worst_slack_ns=None)):
-            report = self.report()
-            change(report)
-            self.assertTrue(flow.sta_gate(report))
+            # alone, and beside a measured miss: no result either way
+            for slack in (0.0, -1.0):
+                report = self.report(setup=slack)
+                change(report)
+                status, reasons = flow.sta_verdict(report)
+                self.assertEqual(status, "BLOCKED")
+                self.assertTrue(reasons)
+
+    def test_measured_miss_is_written_to_the_evidence_tree(self):
+        status, reasons = flow.sta_verdict(self.report(setup=-1.0))
+        rec = {"flow": {"verdict": status}, "reasons": reasons}
+        with mock.patch.object(flow, "dump") as dump, \
+                contextlib.redirect_stdout(io.StringIO()):
+            flow.write_evidence({"sta-max": rec})
+        self.assertEqual(dump.call_args[0][0], flow.EVID / "cpu-sta-max.json")
 
 
 class Hold(unittest.TestCase):

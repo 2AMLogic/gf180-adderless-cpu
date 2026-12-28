@@ -78,8 +78,10 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO / "verification"))
+# `verification` must come first: it holds the `agreement` package, which
+# tools/agreement.py would otherwise shadow.
 sys.path.insert(0, str(REPO / "tools"))
+sys.path.insert(0, str(REPO / "verification"))
 FLOW_REL = Path("flow")
 EVID = REPO / FLOW_REL / "evidence"
 BUILD_REL = FLOW_REL / "build"
@@ -594,17 +596,18 @@ def sta_request(path: Path, netlist: Path, load_pf: float, slew_ns: float):
     return path
 
 
-def sta_gate(report: dict) -> list:
-    """-> [] when the response holds all five views, each with its setup
-    and hold slack and limiting path, both nonnegative.  A negative slack
-    is an unmet gate, in check mode too."""
-    reasons = []
+def sta_verdict(report: dict) -> tuple:
+    """-> (status, reasons).  PASS when the response holds all five views,
+    each with its setup and hold slack and limiting path, both
+    nonnegative.  A missing measurement is BLOCKED (no result).  A measured
+    negative slack is FAIL: a result, so it is recorded and compared."""
+    missing, misses = [], []
     if report.get("status") != "ok":
-        reasons.append(f"status {report.get('status')!r}")
+        missing.append(f"status {report.get('status')!r}")
     corners = report.get("corners") or []
     got = [c.get("corner") for c in corners]
     if sorted(map(str, got)) != sorted(CORNERS):
-        reasons.append(f"views returned {got}, not the five requested")
+        missing.append(f"views returned {got}, not the five requested")
 
     def number(value):
         return isinstance(value, (int, float)) and not isinstance(value, bool)
@@ -616,11 +619,12 @@ def sta_gate(report: dict) -> list:
             if not number(c.get(slack)) or path.get("status") != "ok" or \
                     not number(path.get("slack_ns")) or \
                     not path.get("startpoint") or not path.get("endpoint"):
-                reasons.append(f"{c.get('corner')}: no {key} measurement")
+                missing.append(f"{c.get('corner')}: no {key} measurement")
             elif c[slack] < 0:
-                reasons.append(f"{c.get('corner')}: {key} slack "
-                               f"{c[slack]:.3f} ns")
-    return reasons
+                misses.append(f"{c.get('corner')}: {key} slack "
+                              f"{c[slack]:.3f} ns")
+    status = "BLOCKED" if missing else "FAIL" if misses else "PASS"
+    return status, missing + misses
 
 
 # ------------------------------------------------------------- hold repair
@@ -631,7 +635,8 @@ def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
     `repair_timing -hold`, the worst hold path after it, and the
     repaired netlist.  Same commands klt sta issues, in its order."""
     cons = sdc(HOLD_LOAD_PF, HOLD_SLEW_NS)
-    L = [f"read_liberty {liberty}",
+    L = [f"# hold repair at view {corner}",
+         f"read_liberty {liberty}",
          f"read_lef {libs / 'techlef' / (LIB + '__nom.tlef')}",
          f"read_lef {libs / 'lef' / (LIB + '.lef')}",
          f"read_verilog {netlist}", "link_design adderless_core",
@@ -1092,9 +1097,8 @@ def main() -> int:
                 "netlist_estimate", "netlist_sha256": files["sha"],
                 "synth_netlist_sha256": files["synth_sha"],
                 "corners": CORNERS}
-            reasons = sta_gate(report)
-            record("sta-" + label, "BLOCKED" if reasons else "PASS", report,
-                   reasons, cmd)
+            status, reasons = sta_verdict(report)
+            record("sta-" + label, status, report, reasons, cmd)
 
     if args.write:
         write_evidence(records)
