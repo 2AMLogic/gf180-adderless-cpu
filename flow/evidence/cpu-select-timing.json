@@ -1,7 +1,7 @@
 {
  "bench_sha256": "f5ee99ec068a134298b386e02c01549f974914707963e904b94e0a84a571fd07",
  "cell_model_fallback_pairs": 54,
- "cell_models_sha256": "16c15d3501bf416b6d3599365fa1af3ae791358ecf543d87229cce2d8b1bc784",
+ "cell_models_sha256": "8e1bd72b2fd372024bffe89202db7c48212d34f1e95fef8b7b8f10ecdca8bc2e",
  "clock_period_ns": 100.0,
  "flow": {
   "reasons": [],
@@ -33,8 +33,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "6bd684ebfb3ca751a24b8e2f2839b9e3f52d2eedf9600ce4f75d9c58e0c09883",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "46a0c414bb7ba369dc7478f0f2f6ad268c1c7c691983a9ca6314a4d917a59fb6",
    "simulation": {
     "max": {
      "cases": 72,
@@ -66,8 +66,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "227a40d3e5696dad65f685d92e0eaefc4fed9468aaca22a22a402af280528cbe",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "23a73407648dadfd132ebbb7e03297bf5e48a026c4f89dc1105e23c70ff24031",
    "simulation": {
     "max": {
      "cases": 72,
@@ -99,8 +99,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "64bf7dd0ab74bd9affeeed8df50a807fbd6c5e65b94396c0fe9c3a2f448608f8",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "2f73b87c0361ac4b444d180ce8ac0cb34688e90d853dd42addb81e19c188d19f",
    "simulation": {
     "max": {
      "cases": 72,
@@ -132,8 +132,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "bba360bdec9a7e5c9a1568f7c98ed604abbb083a23bed22e4cf0a2069662a7a6",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "589867ce483c93f2308392197ed97d8f4919b0d0df46b04dde70b3639cfbf32e",
    "simulation": {
     "max": {
      "cases": 72,
@@ -165,8 +165,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "91940126b416f6a4a508cae1cf50dc5dd15a1982195bc91631be81428f73226f",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "5e6803b9471746e87c7c06d968b8cff4a276a6d4e40c7359de6c968ece587d6f",
    "simulation": {
     "max": {
      "cases": 72,
@@ -198,8 +198,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "449bbeb43d776bf38d392e14309fe83b59bb280be407d679d62289cda3fd28ff",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "a8826e8ff47275cbb8f36b6a5ba0a8836b2a0ad9c31c2b656383ee24942f8c0d",
    "simulation": {
     "max": {
      "cases": 72,
@@ -231,8 +231,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "6357c3701d0388012b86732968f0e4ca85b52b8d1915afeeffe83200d92f4fd1",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "9a449d3f72c8e0b0a40d45bd7d82df1f37885c0f909ae837f0cac38e8156a3fd",
    "simulation": {
     "max": {
      "cases": 72,
@@ -264,8 +264,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "b1af7114b263d8a403228fd2e33171c46a2a628ee5537982efe5eabc93fe379c",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "2793c88ee29943da4b5b66037010b2cb26eaa924f390d05557a888712a3e0ecf",
    "simulation": {
     "max": {
      "cases": 72,
@@ -297,8 +297,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "50765a07c39d49aa05e8447f79664c4ebf1fda8b729331a87ef0117ea29978a1",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "de4513f186086bcffb8659748480895d1c7e236d9807aee8b18e9a16a6238eec",
    "simulation": {
     "max": {
      "cases": 72,
@@ -330,8 +330,8 @@
      "startpoint": "_2057_/Q"
     }
    },
-   "sdf_fallback_arcs_bracketed": 195,
-   "sdf_sha256": "58d50e5ee36ca726c58abbb0e2f6da1fa6fe79d9f4c0f6d306b1ff859d541bcd",
+   "sdf_arcs_merged_into_envelopes": 4964,
+   "sdf_sha256": "c2208b2cc9417937fd9a4143fdfa2f73af16b23078e30a62bd0eb6ba8ad37fb4",
    "simulation": {
     "max": {
      "cases": 72,

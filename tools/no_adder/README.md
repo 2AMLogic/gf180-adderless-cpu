@@ -30,8 +30,9 @@ The library is Copyright 2022 GlobalFoundries PDK Authors, licensed under
 the Apache License 2.0 (the same text as this repository's `LICENSE`).
 Changes: everything but pin directions, output functions and single-bit state
 groups was removed. The checker treats flip-flops and latches as state
-boundaries and rejects unsupported statetable, state-bank and
-three-state cells.  Regenerate with
+boundaries, checks latches a second time as transparent D-to-Q gates
+(latches on more than one enable are reported as incomplete), and rejects
+unsupported statetable, state-bank and three-state cells.  Regenerate with
 `extract_cells.py LIBERTY SOURCE_NOTE`.
 
 DR-0001 and DR-0006 cite upstream library `43beb45e4d32`; this copy is the

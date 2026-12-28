@@ -168,6 +168,35 @@ class NegativeControls(unittest.TestCase):
         self.assertEqual(cones["u.D"]["sources"], ["a"])
         self.assertEqual(cones["u.E"]["sources"], ["b"])
 
+    def two_bit_latch_adder(self, carry_enable):
+        return small(
+            "  wire p, q, g;\n"
+            f"  {LIB}xor2_1 x0 (.A1(a0), .A2(b0), .Z(s0));\n"
+            f"  {LIB}xor2_1 x1 (.A1(a1), .A2(b1), .Z(p));\n"
+            f"  {LIB}latq_1 l (.D(p), .E(en), .Q(q));\n"
+            f"  {LIB}and2_1 n (.A1(a0), .A2(b0), .Z(g));\n"
+            + (f"  wire h;\n  {LIB}latq_1 m (.D(g), .E({carry_enable}), .Q(h));\n"
+               if carry_enable else "")
+            + f"  {LIB}xor2_1 x2 (.A1(q), .A2({'h' if carry_enable else 'g'}), "
+            ".Z(s1));",
+            inputs="a0, a1, b0, b1, en, en2", outputs="s0, s1")
+
+    def test_adder_through_a_transparent_latch_is_caught(self):
+        for enable in (None, "en"):
+            with self.subTest(enable):
+                failures, inventory = check(self.two_bit_latch_adder(enable))
+                self.assertTrue([f for f in failures
+                                 if f.startswith("transparent latches:")
+                                 and "carry" in f], failures)
+                self.assertTrue(
+                    inventory["transparent_latches"]["carry_signatures"])
+
+    def test_latches_on_different_enables_are_incomplete(self):
+        failures, inventory = check(self.two_bit_latch_adder("en2"))
+        self.assertTrue([f for f in failures if "different enables" in f])
+        self.assertIn("latch transparency",
+                      [i["check"] for i in inventory["incomplete"]])
+
     def test_parity_and_majority_are_unclassified(self):
         xor3 = small(f"  {LIB}xor3_1 u (.A1(a), .A2(b), .A3(c), .Z(y));")
         majority = small(

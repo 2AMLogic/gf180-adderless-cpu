@@ -149,11 +149,16 @@ from, its state map and the PDK cell models by SHA-256.
 - **Cell models.** The functional suites compile the installed PDK's
   `gf180mcu_fd_sc_mcu7t5v0.v` and `primitives.v` with `-DFUNCTIONAL`
   (zero delay). The select-transition bench enables `specify` and runs
-  both `-Tmin` and `-Tmax` for each SDF. Icarus cannot represent the PDK's
-  edge-sensitive combinational `ifnone` fallback paths. The flow
-  merges each such pair into a single fallback with the smaller minimum
-  and larger maximum delays for each output transition. It strips the
-  zero-delay SDF interconnect section and blocks on annotation errors.
+  both `-Tmin` and `-Tmax` for each SDF. Icarus ignores SDF `COND` arcs
+  and cannot represent the PDK's edge-sensitive combinational `ifnone`
+  fallback paths. The flow therefore gives every cell pin pair one
+  unconditional model path, and one SDF delay envelope with the smallest
+  minimum and largest maximum of all its arcs for each output transition.
+  `-Tmin` and `-Tmax` simulate those two extremes, not every mixture of
+  conditional delays. The flow strips the zero-delay SDF interconnect
+  section, requires the SDF and models to name the same pin pairs, and
+  runs `vvp -sdf-warn`; any annotation warning other than the unsupported
+  timing checks is `BLOCKED`.
   OpenROAD handles the setup and hold checks. The record names the
   bench, sim models and SDFs by SHA-256.
 
@@ -248,8 +253,10 @@ against the 5 ns release deadline with 0.5 ns uncertainty.
   **1,234 cells, 38,137.2 µm²**. This exceeds the 35,000 µm² cell
   budget at 70% utilization. DR-0006 measures row 10 on the routed
   placement outline.
-- The structural checker treats each latch output as a state source
-  and checks its input cones. The elaboration uses no word arithmetic,
+- The structural checker reads the netlist twice: with each latch output
+  as a state source, and with each latch as a transparent D-to-Q gate.
+  Latches on more than one enable are reported as incomplete. The
+  transparent reading adds no failure on this netlist. The elaboration uses no word arithmetic,
   and the mapped netlist has zero `addf`/`addh` cells. The checker
   reports 21 two-word carry signatures, 40 unclassified cones and 154
   budget-limited carry searches. The baseline reported 23, 42 and 148,

@@ -6,6 +6,8 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -68,26 +70,88 @@ class SelectTiming(unittest.TestCase):
     timing = load("select_timing", "flow/select_timing.py")
     result = "SELECT_TIMING_RESULT cases=72 windows=136 violations=0\n"
 
-    def test_cell_delays_bracket_both_edges_and_drop_only_zero_wires(self):
-        sdf = (
-            ' (CELL\n'
-            '  (CELLTYPE "adderless_core")\n'
-            '  (INSTANCE)\n'
-            '  (DELAY\n'
-            '   (ABSOLUTE\n'
-            '    (INTERCONNECT clk _1_/CLK (0.00000::0.00000))\n'
-            '   )\n'
-            '  )\n'
-            ' )\n'
-            '    (IOPATH S Z (0.50000::0.90000) (0.40000::0.60000))\n'
-            '    (IOPATH S Z (0.60000::0.80000) (0.10000::0.70000))\n'
-        )
-        normalized, pairs = self.timing.cell_only_sdf(sdf)
-        self.assertEqual(pairs, 1)
-        self.assertEqual(normalized,
-                         "    (IOPATH S Z (0.50000::0.90000) (0.10000::0.70000))\n")
+    MODELS = """`timescale 1ns/1ps
+module cell_a(A, B, Z);
+  input A, B;
+  output Z;
+  buf (Z, A);
+  specify
+    if(B===1'b1)
+    // comb arc A --> Z
+     (A => Z) = (1.0,1.0);
+    ifnone
+    // comb arc A --> Z
+     (A => Z) = (1.0,1.0);
+  endspecify
+endmodule
+"""
+
+    @staticmethod
+    def sdf(conditional, wire="0.00000"):
+        return (
+            '(DELAYFILE\n (SDFVERSION "3.0")\n (TIMESCALE 1ns)\n'
+            ' (CELL\n  (CELLTYPE "adderless_core")\n  (INSTANCE)\n'
+            '  (DELAY\n   (ABSOLUTE\n'
+            f'    (INTERCONNECT a u/A ({wire}::{wire}))\n'
+            '   )\n  )\n )\n'
+            ' (CELL\n  (CELLTYPE "cell_a")\n  (INSTANCE u)\n'
+            '  (DELAY\n   (ABSOLUTE\n'
+            '    (IOPATH A Z (0.50000::0.60000) (0.40000::0.40000))\n'
+            '    (COND B===1\'b1\n'
+            f'     (IOPATH A Z ({conditional}::{conditional}) (0.20000::0.20000)))\n'
+            '    (IOPATH A Z () (0.30000::0.30000))\n'
+            '    (IOPATH A Z (0.55000::0.55000))\n'
+            '   )\n  )\n'
+            '  (TIMINGCHECK\n'
+            '    (HOLD (COND EN === 1\'b1 (posedge A)) (posedge B) (0.1::0.1))\n'
+            '  )\n )\n)\n')
+
+    def test_conditional_arcs_join_one_envelope_per_pin_pair(self):
+        models, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        self.assertNotIn("if", models.replace("specify", "").replace("endif", ""))
+        self.assertEqual(arcs, {"cell_a": {("A", "Z")}})
+        normalized, merged = self.timing.cell_only_sdf(self.sdf("0.90000"), arcs)
+        self.assertEqual(merged, 3)
+        self.assertNotIn("(COND B", normalized)
+        self.assertIn("(IOPATH A Z (0.50000::0.90000) (0.20000::0.55000))",
+                      normalized)
         with self.assertRaisesRegex(ValueError, "expected zero-delay"):
-            self.timing.cell_only_sdf(sdf.replace("::0.00000", "::0.10000"))
+            self.timing.cell_only_sdf(self.sdf("0.9", "0.10000"), arcs)
+        with self.assertRaisesRegex(ValueError, "paths differ"):
+            self.timing.cell_only_sdf(
+                self.sdf("0.9"), {"cell_a": {("A", "Z"), ("B", "Z")}})
+
+    @unittest.skipUnless(shutil.which("iverilog"), "needs Icarus")
+    def test_a_conditional_delay_change_moves_the_waveform(self):
+        models, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        bench = """`timescale 1ns/1ps
+module core(input a, output z);
+  cell_a u(a, 1'b1, z);
+endmodule
+module tb;
+  reg a = 0;
+  wire z;
+  core c(a, z);
+  initial begin $sdf_annotate("t.sdf", c); #10 a = 1; #30 $finish; end
+  always @(posedge z) $display("rise %0.3f", $realtime);
+endmodule
+"""
+        seen = []
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "t.v").write_text(models + bench)
+            subprocess.run(["iverilog", "-gspecify", "-Tmax", "-s", "tb",
+                            "-o", "t.vvp", "t.v"], cwd=work, check=True)
+            for delay in ("0.90000", "3.00000"):
+                sdf, _ = self.timing.cell_only_sdf(self.sdf(delay), arcs)
+                (work / "t.sdf").write_text(sdf)
+                proc = subprocess.run(["vvp", "t.vvp", "-sdf-warn"], cwd=work,
+                                      capture_output=True, text=True, check=True)
+                for line in (proc.stdout + proc.stderr).splitlines():
+                    if "SDF WARNING" in line:
+                        self.assertIn("TIMINGCHECK not supported", line)
+                seen.append(re.findall(r"rise ([\d.]+)", proc.stdout))
+        self.assertEqual(seen, [["10.900"], ["13.000"]])
 
     def test_partial_annotation_and_short_runs_block(self):
         for invalid in ("", self.result.replace("136", "135"),
@@ -96,7 +160,7 @@ class SelectTiming(unittest.TestCase):
                 self.timing.bench_result(invalid)
 
     def test_measured_dropout_is_distinct_from_a_blocked_view(self):
-        def view(_timing, corner, load, slew, _netlist, _libs, _work):
+        def view(_timing, corner, load, slew, _netlist, _libs, _work, _arcs):
             count = int(corner == "ss_125C_4v50" and load == 0.05)
             result = self.timing.bench_result(
                 self.result.replace("violations=0", f"violations={count}"))
@@ -113,7 +177,7 @@ class SelectTiming(unittest.TestCase):
             primitives.touch()
             with mock.patch.object(flow, "load_module", return_value=self.timing), \
                     mock.patch.object(self.timing, "compile_benches",
-                                      return_value=(primitives, 1)), \
+                                      return_value=(primitives, 1, {})), \
                     mock.patch.object(flow, "select_timing_view", side_effect=view):
                 status, report, reasons = flow.select_checks(netlist, pdk, work / "fail")
             self.assertEqual(status, "FAIL")
@@ -122,7 +186,7 @@ class SelectTiming(unittest.TestCase):
             self.assertTrue(all("select -T" in r and "violations" in r for r in reasons))
             with mock.patch.object(flow, "load_module", return_value=self.timing), \
                     mock.patch.object(self.timing, "compile_benches",
-                                      return_value=(primitives, 1)), \
+                                      return_value=(primitives, 1, {})), \
                     mock.patch.object(flow, "select_timing_view",
                                       side_effect=ValueError("missing SDF")):
                 status, _, reasons = flow.select_checks(netlist, pdk, work / "blocked")

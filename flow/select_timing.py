@@ -15,11 +15,22 @@ FALLBACK_PAIR = re.compile(
     r"\s+ifnone\s+// comb arc negedge [^\n]+\s+"
     r"\(negedge \1 => \(\2:\1\)\) = \3;"
 )
-ARC_DELAYS = r"\(([\d.-]+)::([\d.-]+)\) \(([\d.-]+)::([\d.-]+)\)"
-SDF_PAIR = re.compile(
-    rf"(?m)^    \(IOPATH (\w+) (\w+) {ARC_DELAYS}\)\n"
-    rf"    \(IOPATH \1 \2 {ARC_DELAYS}\)$"
-)
+# Icarus ignores SDF COND arcs, and an SDF arc without a condition does not
+# reach a conditional specify path. Each pin pair therefore gets exactly one
+# unconditional path in the models and one delay envelope in the SDF.
+CONDITIONAL_PATH = re.compile(
+    r"\bif\s*\([^\n]*\)\s*(?://[^\n]*\s*)*\([^;]*;")
+SPECIFY = re.compile(r"(?ms)^\s*specify\b.*?^\s*endspecify")
+MODULE = re.compile(r"(?ms)^module (\w+)\s*\(.*?^endmodule")
+MODEL_PATH = re.compile(
+    r"(?m)^\s*(?:ifnone\s+)?\(\s*(?:(?:pos|neg)edge\s+)?(\w+)\s*=>\s*\(?\s*(\w+)")
+# One delay covers both edges; an empty one, (), marks an edge the arc cannot
+# produce.
+DELAY = r"(\((?:[\d.-]+::[\d.-]+)?\))"
+IOPATH = rf"\(IOPATH (\w+) (\w+) {DELAY}(?: {DELAY})?\)"
+SDF_ARC = re.compile(
+    rf"(?m)^    (?:{IOPATH}|\(COND [^\n]+\n     {IOPATH}\))\n")
+SDF_CELL = re.compile(r'(?ms)^ \(CELL\n  \(CELLTYPE "(\w+)"\).*?^ \)\n')
 ROOT_WIRES = re.compile(
     r'(?m)^ \(CELL\n  \(CELLTYPE "adderless_core"\)\n  \(INSTANCE\)\n'
     r'  \(DELAY\n   \(ABSOLUTE\n((?:    \(INTERCONNECT [^\n]+\)\n)+)'
@@ -31,8 +42,35 @@ RESULT = re.compile(
 )
 
 
-def cell_only_sdf(sdf):
-    """Strip zero-delay wires and merge the two fallback IOPATH envelopes."""
+def unconditional_models(text):
+    """-> (models, {module: {(input, output)}}, fallback pairs merged)."""
+    text, pairs = FALLBACK_PAIR.subn(r"ifnone (\1 => \2) = \3;", text)
+
+    def plain(block):
+        return re.sub(r"\bifnone\b", "", CONDITIONAL_PATH.sub("", block[0]))
+
+    text = SPECIFY.sub(plain, text)
+    arcs = {}
+    for module in MODULE.finditer(text):
+        for block in SPECIFY.findall(module[0]):
+            arcs.setdefault(module[1], set()).update(MODEL_PATH.findall(block))
+    return text, arcs, pairs
+
+
+def delay_envelope(delays):
+    """SDF delay values -> the one that brackets every minimum and maximum."""
+    present = [tuple(map(float, d[1:-1].split("::")))
+               for d in delays if d != "()"]
+    if not present:
+        return "()"
+    lows, highs = zip(*present)
+    return f"({min(lows):.5f}::{max(highs):.5f})"
+
+
+def cell_only_sdf(sdf, arcs):
+    """Strip zero-delay wires and give every cell pin pair one delay envelope,
+    over all its conditions and edges. Raise unless the SDF and the models
+    name the same pin pairs: an unannotated path keeps a placeholder delay."""
     root = ROOT_WIRES.search(sdf)
     if not root or not all(ZERO_WIRE.fullmatch(line)
                            for line in root[1].splitlines()):
@@ -40,23 +78,42 @@ def cell_only_sdf(sdf):
     sdf = sdf[:root.start()] + sdf[root.end():]
     if "(INTERCONNECT" in sdf or "(IOPATH" not in sdf:
         raise ValueError("expected cell-only SDF after stripping zero-delay wires")
+    merged = 0
 
-    def bracket(match):
-        source, target, *values = match.groups()
-        lo_rise, hi_rise, lo_fall, hi_fall, alt_lo_rise, alt_hi_rise, \
-            alt_lo_fall, alt_hi_fall = map(float, values)
-        rise = f"{min(lo_rise, alt_lo_rise):.5f}::{max(hi_rise, alt_hi_rise):.5f}"
-        fall = f"{min(lo_fall, alt_lo_fall):.5f}::{max(hi_fall, alt_hi_fall):.5f}"
-        return f"    (IOPATH {source} {target} ({rise}) ({fall}))"
+    def envelope(cell):
+        nonlocal merged
+        found = {}
+        for arc in SDF_ARC.finditer(cell[0]):
+            groups = arc.groups()
+            source, target, rise, fall = groups[:4] if groups[0] else groups[4:]
+            found.setdefault((source, target), []).append((rise, fall or rise))
+        if set(found) != arcs.get(cell[1], set()):
+            raise ValueError(f"SDF and model paths differ for {cell[1]}")
+        lines = []
+        for (source, target), values in found.items():
+            merged += len(values) - 1
+            delays = " ".join(map(delay_envelope, zip(*values)))
+            lines.append(f"    (IOPATH {source} {target} {delays})\n")
+        body = cell[0]
+        first = SDF_ARC.search(body)
+        if first:
+            body = (body[:first.start()] + "".join(lines)
+                    + SDF_ARC.sub("", body[first.start():]))
+        if body.count("(IOPATH") != len(found) or \
+                re.search(r"\(COND [^\n]*\n\s*\(IOPATH", body):
+            raise ValueError(f"unsupported SDF delay entry in {cell[1]}")
+        return body
 
-    return SDF_PAIR.subn(bracket, sdf)
+    sdf, cells = SDF_CELL.subn(envelope, sdf)
+    if not cells or cells != sdf.count("(CELLTYPE"):
+        raise ValueError("could not read every SDF cell")
+    return sdf, merged
 
 
 def compile_benches(bench, netlist, pdk, lib, work, timeout):
     """Use the same PDK functions as the mapped suite, with specify delays."""
     model = pdk / f"{lib}.v"
-    compatible, pairs = FALLBACK_PAIR.subn(r"ifnone (\1 => \2) = \3;",
-                                          model.read_text())
+    compatible, arcs, pairs = unconditional_models(model.read_text())
     if not pairs:
         raise ValueError("could not identify the PDK's combinational fallback paths")
     model = work / "cell_models.v"
@@ -70,7 +127,7 @@ def compile_benches(bench, netlist, pdk, lib, work, timeout):
                                   timeout=timeout)
         if proc.returncode:
             raise ValueError(f"Icarus -T{mode} compilation failed (see compile-{mode}.log)")
-    return model, pairs
+    return model, pairs, arcs
 
 
 def bench_result(output):
@@ -91,7 +148,8 @@ def bench_result(output):
 
 
 def simulate(work, sdf_path, mode, timeout):
-    proc = subprocess.run(["vvp", f"select-{mode}.vvp", f"+sdf={sdf_path.name}"],
+    proc = subprocess.run(["vvp", f"select-{mode}.vvp", "-sdf-warn",
+                           f"+sdf={sdf_path.name}"],
                           cwd=work, capture_output=True, text=True, timeout=timeout)
     log = f"{sdf_path.stem}-{mode}.log"
     (work / log).write_text(proc.stdout + proc.stderr)
