@@ -8,6 +8,21 @@ comparison results and the supporting flow revisions here.
 | Record | What it is |
 | --- | --- |
 | [`adder-ref-comparison.json`](adder-ref-comparison.json), [`adder-ref-comparison.md`](adder-ref-comparison.md) | The with-adder comparison of DR-0006 row 11 (issue #87): the product core and the `adder-ref` baseline through one flow, pre-layout estimates. The table is generated from the record. |
+| [CPU core area](cpu-core-area-2026-12-28.json) | Attempted placement outline for DR-0006 row 10 (issue #86). |
+
+## CPU placement core
+
+`make flow-cpu-par-write` records the placement outline against DR-0006 row
+10. Each new `cpu-core-area-<date>-<digest>.json` embeds that run's seven
+physical-flow step records under `evidence`. The digest covers the complete
+measurement and its evidence, so separate attempts on the same day retain
+their supporting data. The latest `flow/evidence/cpu-area.json` identifies
+the measurement used in check mode. An achieved area requires a completed
+route of the identified hold repair, clean DRC and matching LVS.
+
+The original `cpu-core-area-2026-12-28.json` records an attempted outline.
+Before a new write replaces its latest step files, the runner copies their
+contents into a measurement bundle alongside this original.
 
 ## With-adder comparison (DR-0006 row 11, issue #87)
 

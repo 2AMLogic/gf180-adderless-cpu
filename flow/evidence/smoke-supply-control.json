@@ -1,0 +1,798 @@
+{
+ "flow": {
+  "claim": "negative control for the CPU supply gate, run on the smoke register's routed layout because the CPU core has no routed layout yet (flow/evidence/cpu-par.json is BLOCKED): with its VDD Metal4 straps deleted, klt lvs power_connectivity must be 'mismatch'",
+  "deleted": {
+   "deleted_vdd_straps": 3,
+   "kept_vss_straps": 3
+  },
+  "gate": "control_fails",
+  "gates": {
+   "power_connectivity": "mismatch",
+   "status": "match"
+  },
+  "how": "one-off: `make flow-smoke` (flow/build/par/smoke_reg.{gds,def,v}), then flow_physical.strip_vdd_straps on smoke_reg.gds (the VDD SPECIALNET's three Metal4 stripes at x = 31.92, 76.72, 121.52 um deleted; the three VSS stripes kept), then `klt lvs flow/request-lvs-smoke.json` with layout.file pointed at the severed copy.  The CPU runner's control step runs the same two functions on the CPU GDS once there is one; tools/test_flow_physical.py covers its verdicts.",
+  "reasons": [],
+  "step": "control-mechanism-check",
+  "tool_versions": {
+   "klt": "klt 0.9.2"
+  },
+  "upstream_issue": "https://github.com/2AMLogic/klayout-tools/issues/11677",
+  "verdict": "PASS"
+ },
+ "power_connectivity": {
+  "excluded_pins": [],
+  "expected_nets": null,
+  "finding_count": 1,
+  "findings": [
+   {
+    "description": "standard-cell power/ground pin 'VDD' reaches 13 distinct nets across 614 instance(s) -- '$18' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_29); '$19' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_31); '$20' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_33); '$21' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_10); '$22' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_12); '$23' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_14); '$24' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_16); '$26' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_18); '$27' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_20); '$28' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_22); '$5' (80 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_0); '$6' (41 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__dffrnq_1_0); 'VDD' (83 instance(s), e.g. gf180mcu_fd_sc_mcu9t5v0__endcap_24). A single-power-domain block must wire every instance's same-named supply pin to the same net; declare options.power_connectivity.expected_nets to state which one is correct, or set options.power_connectivity: false if this design is genuinely multi-domain. If this design has no power distribution network routed at all -- every instance's supply pin landing on its own net is the same signature as no PDN having been added -- the more likely fix is request.power in klt place-and-route rather than either option above",
+    "expected_net": null,
+    "instance_count": 614,
+    "nets": [
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_29"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_32"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_4"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_5"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_2"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_1"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_15"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_2"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_43"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_55"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$18"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_31"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_34"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_6"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_7"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_3"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_16"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_2"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_3"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_44"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_56"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$19"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_33"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_36"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_8"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_9"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_4"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_17"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_3"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_4"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_45"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_57"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$20"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_10"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_11"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_35"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_38"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_5"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_18"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_4"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_46"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_5"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_58"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$21"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_12"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_13"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_37"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_40"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_6"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_19"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_5"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_47"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_59"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_6"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$22"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_14"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_15"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_39"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_42"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_7"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_20"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_6"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_48"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_60"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_7"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$23"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_16"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_17"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_41"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_44"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_8"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_21"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_7"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_49"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_61"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_8"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$24"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_18"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_19"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_43"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_46"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_9"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_22"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_8"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_50"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_62"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_9"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$26"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_20"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_21"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_45"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_48"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_10"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_23"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_9"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_10"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_51"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_63"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$27"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_22"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_23"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_47"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_50"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_11"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_10"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_24"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_11"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_52"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_64"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$28"
+     },
+     {
+      "instance_count": 80,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_0"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_1"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_26"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_28"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_0"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_12"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_13"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_0"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_14"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_16"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$5"
+     },
+     {
+      "instance_count": 41,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__dffrnq_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__dffrnq_1_0"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_2"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_27"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_3"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_30"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_16",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_16_1"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_0"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_14"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_1"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_42"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "$6"
+     },
+     {
+      "instance_count": 83,
+      "instances": [
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_24"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_25"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_49"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__endcap",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__endcap_51"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_11"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_1",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_1_25"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_12"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_13"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_15"
+       },
+       {
+        "cell": "gf180mcu_fd_sc_mcu9t5v0__fill_2",
+        "circuit": "smoke_reg",
+        "instance": "gf180mcu_fd_sc_mcu9t5v0__fill_2_17"
+       }
+      ],
+      "instances_truncated": true,
+      "net": "VDD"
+     }
+    ],
+    "pin": "VDD",
+    "rule": "power.inconsistent_pin_net",
+    "severity": "error"
+   }
+  ],
+  "instance_count": 614,
+  "power_pins": [
+   "VDD",
+   "VSS"
+  ],
+  "power_pins_derivation": {
+   "corroborated": false,
+   "master_count": 1,
+   "masters": [
+    "GF180MCU_FD_SC_MCU9T5V0__DFFRNQ_1"
+   ],
+   "reason": "the reference instantiates a single standard-cell master (GF180MCU_FD_SC_MCU9T5V0__DFFRNQ_1), so no second master can corroborate which of its declared-but-unconnected pins are supplies -- a signal pin left dangling on that master is indistinguishable here from a power/ground pin (see docs/cli/lvs.md, \"power_pins_derivation\")",
+   "rule": "declared-by-every-instantiated-master"
+  },
+  "reason": null,
+  "status": "mismatch",
+  "unchecked_expected_pins": []
+ },
+ "status": "match"
+}

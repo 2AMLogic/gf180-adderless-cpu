@@ -33,19 +33,18 @@ The three gates, and where each is read:
    `"kind": "supply"` over every strap layer, reporting one electrical
    island per supply and zero `missing_tie`.
 
-The CPU starter [`request-par.json`](request-par.json) selects the
+[`request-par.json`](request-par.json) is the CPU core's request: the
 7-track `gf180mcu_fd_sc_mcu7t5v0` library, the `tt_025C_5v00` corner and
 the `GF018hv5v_mcu_sc7` site. Its `power` block uses the 7-track PDN
-strap geometry. The Metal1 followpins rail is 0.60 µm wide on the
+strap geometry; the Metal1 followpins rail is 0.60 µm wide on the
 3.92 µm row pitch, matching the library's LEF abutment rails and site
-height. Fill in the `<!-- FILL: ... -->` markers for the netlist,
-top-level module, floorplan, IO layers and clock port once synthesis is
-wired up. The starter retains the `ongrid`, `split_cuts` and default
-100 µm tap pitch settings implicated in the smoke DRC failure below.
-Gate 1 and DRC for the CPU starter are pending CPU implementation.
-Gates 2 and 3 require a routed CPU layout with a `klt lvs` request using
-`reference.form: "gate-level-verilog"` and `options.power_connectivity`,
-and a `klt erc` supply spec.
+height. The request is filled in ([CPU physical flow](#cpu-physical-flow-issue-86)):
+its `ongrid`, `split_cuts` and default tap pitch, the settings implicated
+in the smoke DRC failure below, are gone. Gates 2 and 3 read the
+`klt lvs` request [`request-lvs-cpu.json`](request-lvs-cpu.json)
+(`reference.form: "gate-level-verilog"`, `options.power_connectivity`)
+and the `klt erc` supply spec [`request-erc-cpu.json`](request-erc-cpu.json)
+once there is a routed CPU layout.
 
 ## CPU flow (issues #81, #85)
 
@@ -323,6 +322,207 @@ replaces committed evidence with a BLOCKED record; it goes to
 `verification/evidence/cpu-mapped*.json` reports, netlist, state-map,
 request and cell-model hashes included. `make flow-cpu` currently
 returns 1 for the `sta-min` hold miss recorded above.
+
+## CPU physical flow (issue #86)
+
+`make flow-cpu-par` runs `flow/flow_physical.py`: the hold-repaired CPU
+core through place-and-route with its power grid, DRC, gate-level LVS
+with its power/ground half, the supply ERC read, a missing-strap supply
+control, the DR-0006 row-10 core-outline measurement and the five-view
+extracted timing with propagated clocks. The runner reuses
+`flow_smoke.py`'s step contract and judges and `flow_cpu.py`'s synthesis,
+hold repair and DR-0006 constraints, so the physical evidence comes from
+the machinery the smoke flow established and times the netlist the
+netlist estimates do. The flow writes or checks one record per step under
+`evidence/`; `make flow-cpu-par-write` regenerates them. Needs the same
+host as `make flow-cpu`.
+
+| Step | Request | Command | Evidence | Gate |
+| --- | --- | --- | --- | --- |
+| `par` | `request-par.json` | `klt place-and-route` | `evidence/cpu-par.json` | gate 1: `power.pdn: true` with a named tapcell master; the route complete (`route_drc_violation_count` 0, no net without a wire); the netlist is the committed hold repair |
+| `drc` | `request-drc-cpu.json` | `klt drc --deck gf180mcu` | `evidence/cpu-drc.json` | `status: "clean"` |
+| `lvs` | `request-lvs-cpu.json` | `klt lvs`, `reference.form: "gate-level-verilog"`, `options.power_connectivity` | `evidence/cpu-lvs.json` | gate 2: `status` and `power_connectivity.status` both `"match"` |
+| `erc` | `request-erc-cpu.json` | `klt erc` supply read | `evidence/cpu-erc.json` | gate 3: one island per supply, zero `missing_tie`, tie check run |
+| `control` | `request-lvs-cpu.json`, on the severed GDS | `klt lvs` | `evidence/cpu-supply-control.json` | the original LVS matches, the control removes at least one VDD stripe, and LVS reports a VDD connectivity error |
+| `area` | — | the routed DEF's `DIEAREA` and placement rows | `evidence/cpu-area.json`, `measurements/cpu-core-area-<date>-<digest>.json` | within 0.05 mm², with `par`, `drc` and `lvs` all PASS for an achieved area |
+| `sta` | generated: `sdc()` at both loads and both slews | `klt sta` (`def` mode, propagated clock) and an OpenROAD clock-slew pass | `evidence/cpu-sta-extracted.json` | max-RC setup and `data_oe` release and min-RC hold slack ≥ 0 at all 20 views, a complete SPEF annotation and no unexplained unconstrained endpoint |
+
+### Netlist identity
+
+The routed netlist is the `hold` step's output, regenerated on every run
+by `klt synthesize` of `request-synth-cpu.json` and
+`flow_cpu.hold_repair`. Every record names the synthesized and the
+repaired netlist's sha256, and `par` fails when either differs from the
+one `flow/evidence/cpu-synth.json` and `cpu-hold.json` name: the
+committed functional, structural and timing evidence covers exactly that
+netlist, and a route of anything else is not evidence about it.
+
+### Power geometry: a decision about the real block
+
+`request-par.json` is the starter filled in: `adderless_core`, the
+`hold` netlist under `flow/build/`, 7-track library and site, gf180mcuC,
+`Metal3`/`Metal4` pin layers, `clk` at 100 ns, seed 1. Its power block
+keeps the starter's 7-track PDN straps (ORFS's
+`pdn_grid_strategy_7t_6M.cfg`: a 0.60 µm Metal1 followpin on the 3.92 µm
+row pitch, Metal4 straps at 44.8 µm with 0.56 µm spacing, Metal5 straps
+at 89.6 µm) and takes the smoke register's DRC-clean revision of #23:
+
+- **No `ongrid`, no `split_cuts`.** The starter carried ORFS's via-stack
+  tuning (`-ongrid Metal2 Metal3 Metal4`, `-split_cuts {Metal3 0.128}`)
+  for the Metal1-to-Metal4 connect; the smoke's clean rerun dropped both
+  to clear off-grid and wrong-width vias. The same deck rules apply to the
+  7-track core, and the via stack is the same, so the CPU request drops
+  them too. Whether that alone leaves the CPU's own via stacks clean is
+  what `drc` measures; the routed core's record is the evidence.
+- **`power.tapcell.distance_um: 10`.** The default 100 µm failed the
+  smoke's tap-spacing rule; 10 µm passed it. On the core this inserts
+  722 `filltie` cells at 70 % utilization (the effective utilization
+  rises from 72 % before them to 79 % with taps and endcaps).
+- **`constraints.max_fanout: 32`.** Not a power setting, but it is what
+  makes the route start: the reset net `rst_n` fans out to 92 pins, and
+  without a fanout limit the global router's guide tree for that net
+  comes back disconnected, so detailed routing stops with
+  `DRT-0206 checkConnectivity` at 65, 70 and 80 % utilization alike.
+  With the limit `repair_design` splits it into four buffered nets.
+- **`max_antenna_repair_iterations: 0`.** The antenna repair pass is a
+  second full `detailed_route` after the initial route. It is disabled
+  while the initial route is incomplete.
+
+The utilization is **70 %**. The issue asked for the smallest core that
+routes, starting under the 0.05 mm² target: 80 % (a 46,112 µm² core)
+does not route, and neither does any setting tried, as the record below
+shows, so no core can be called the smallest that routes.
+
+### Supply control
+
+`klt erc` counts **labelled** islands (`nets[].matched_islands`): a
+severed net that carries one label still grades clean, and klt's DEF→GDS
+merge labels only the top-level pins, so VDD and VSS each carry one. The
+control that proves the supply gate can fail is therefore the LVS power
+compare, which reads
+the layout's VDD/VSS by DEF net name (`def_net_names`, `def_pins`) and
+compares them with the gate-level reference. The control deletes the VDD
+Metal4 straps from a copy of the routed GDS (the five 4.48 µm vertical
+stripes the DEF's VDD `SPECIALNET` names, read back by their x centers)
+after the unmodified layout passes signal and power LVS. The control records
+how many stripes it removed. It passes when it removes at least one and LVS
+reports a power mismatch with a VDD pin split across nets, on an unexpected
+net, or unconnected. The Make
+targets use the pinned klt interpreter for the KLayout (`pya`) GDS edit.
+
+### Extracted timing
+
+The runner uses the RC models selected by the installed gf180mcuC PDK's
+`libs.tech/librelane/config.tcl`. It pairs `rules.openrcx.gf180mcuC.min` and
+`.max` with the matching 7-track `__min.tlef` and `__max.tlef`. Each rule
+file supplies model index zero. OpenROAD extracts the routed DEF separately
+with each model. The evidence records the model and SPEF hashes, constraints,
+and readings at all five Liberty corners for each load (10 or 50 fF) and input
+slew (0.1 or 1.0 ns). Both the klt STA pass and the OpenROAD clock-slew pass
+use the condition's SPEF, propagated clocks and 0.5 ns of uncertainty.
+Maximum RC grades setup and the falling `data_oe` release. Minimum RC grades
+hold. The release must carry the 4.5 ns budget (5 ns less the uncertainty) and
+arrive within it. The OpenROAD pass applies the input slew to every input port, `clk`
+included, so the propagated clock starts with it. Missing readings, incomplete
+annotation, unconstrained endpoints or a view in which klt observed no clock
+sink or network latency block that condition. The one excepted endpoint is the
+first IRQ synchronizer stage: the only flip-flop the routed `irq` port drives,
+through buffers, whose output drives only the second stage. Each view also
+reports the ACK output path, the vector capture path (`data_i` to
+`target[7:0]`, located through `cpu-noadder.json`'s register map) and the path
+into the second synchronizer stage; a missing one blocks the view. A route whose `par` verdict is
+not PASS is still timed for diagnosis, but timing cannot pass on it.
+`spef_sha256` identifies the raw file; check mode compares
+`spef_content_sha256`, which omits the `*DATE` line.
+
+If an installation lacks a required model or tech LEF, its sign-off check
+is BLOCKED. The runner also records nominal timing for diagnosis, using the
+nominal rules when installed. If OpenRCX rejects a routed DEF because it
+contains shorts, the record includes the error and propagated-clock estimates
+under `parasitics: "estimate_only"`. A sign-off extraction rejected for a
+short is a FAIL. This extraction runs outside klt's built-in 7-track
+`post_route_spef` path. [klt extraction tracking issue](https://github.com/2AMLogic/klayout-tools/issues/11676)
+
+### Recording and replay
+
+`--write` publishes each step's verdict and archives every measured outline
+with the seven step records that support it. The area record links to its
+measurement. Check mode compares the committed results, including BLOCKED
+steps, and verifies that measurement. The physical verdict is printed
+separately. Evidence drift exits 1, including when the physical verdict is
+BLOCKED. With matching evidence, PASS exits 0, FAIL exits 1 and BLOCKED exits 2.
+
+A fresh physical run clears the previous route before synthesizing. It stores
+the report or failure in `flow/build/par-cpu/observation.json` together with
+the effective request, netlist and artifact hashes, the resolved PDK root and
+the hashes of its standard-cell LEF, GDS and Liberty files, RCX models and
+KLayout layer map. Each new P&R record publishes the input hashes under
+`physical_inputs` and the output hashes under `route_artifacts`, using paths
+relative to the PDK and route directory, respectively. Check mode compares
+each map present in the committed record, excluding log and stage-metric
+hashes. The original BLOCKED record predates both maps. Its netlist hashes,
+route trace, stage metrics and outline still have to reproduce.
+`--from-par` checks all inputs and artifacts against the saved observation
+before comparing committed evidence. Run
+`.venv-fv/bin/python flow/flow_physical.py --from-par` to check the
+downstream steps again on that route.
+
+This runner and `flow_cpu.py` share the synthesis and hold-repair
+directories, so each holds `.cpu-build.lock` (repository root, outside
+everything a flow or `make clean` removes) while it runs; the second one waits.
+`flow_smoke.py` clears only its own build outputs. A failed `klt pdk find` is BLOCKED (exit 2).
+
+A route timeout stops klt and its engine before sampling partial outputs, and
+SIGTERM, SIGHUP or an interrupt stops them before the lock is released.
+The record keeps the entire observed violation trace and the start of its
+final run of equal counts. Check mode compares the counts up to that point,
+the last count, stage metrics and attempted outline. The stop mechanism
+and the number of repeated trailing samples can vary with host speed.
+
+### What the committed evidence says
+
+On this toolchain (klt 0.9.2, Yosys 0.67+post `b8e7da6f`, OpenROAD
+26Q3-1510, open_pdks `f6eeac7d` gf180mcuC) the committed run is
+**BLOCKED at `par`.** `klt place-and-route`
+reaches the route stage with the netlist `cpu-hold.json` names
+(`4c46d59a…`, 1,234 cells). Global routing reports no overflow. Metal2
+was the busiest layer at 36 %. The seven detailed-route counts were
+648, 373, 370, 114, 46, 29 and 29. The original record stores the prefix
+up to the first 29 and reports seven observations. Each of the final
+29 violations is a `Short` on `Metal1` at a Via1 landing on a signal
+pin whose enclosure overlaps the power-pin stub the 7-track cells draw
+inside their VDD/VSS pin (`inv_1`, `endcap`, `filltie` all carry one,
+uncovered by the followpin stripe), or the next pin's landing.
+At 80 % utilization a separate attempt still had 45 violations, and
+after three iterations at 65 % and 50 % and at seeds 2 and 3 there are
+43-63 violations on `Metal1` of the same kind.
+Without `max_fanout` the route stage stops at once with DRT-0206 on the
+reset net at every utilization tried. The gap is
+[klayout-tools #11677](https://github.com/2AMLogic/klayout-tools/issues/11677).
+
+- `par`: **BLOCKED**, recorded with the iteration counts, the attempted
+  outline and the stop cause (`evidence/cpu-par.json`). Floorplan at
+  70 %: 58 rows of 415 sites, a **232.40 × 227.36 µm placement core
+  (52,838.5 µm², 0.0528 mm²)** in a 241.415 µm square die, 2,072
+  instances after 722 `filltie` tapcells and 116 endcaps (79 % of the
+  core after them). No routed DEF or GDS exists.
+- `drc`, `lvs`, `erc`, `control`, `sta`: **BLOCKED**, not reached.
+- The supply control's mechanism is checked on real klt all the same, on
+  the smoke register's routed layout: with its three VDD Metal4 stripes
+  deleted the way the control deletes the core's, `klt lvs` reports
+  `power_connectivity.status: "mismatch"`
+  (`power.inconsistent_pin_net`: VDD reaches 13 distinct nets across 614
+  instances) while the signal compare still matches
+  (`evidence/smoke-supply-control.json`, a one-off the record describes).
+- `area`: **FAIL**, the attempted outline only: 0.0528 mm² misses the
+  0.05 mm² target and is within the 0.08 mm² fallback, not the stretch.
+  It establishes no achieved area; the record says so
+  (`evidence/cpu-area.json`,
+  `measurements/cpu-core-area-2026-12-28.json`).
+
+A reproducing run of `make flow-cpu-par` exits 2 for this physical result. The downstream steps are
+covered by hermetic tests. The outstanding CPU measurements on #86 require
+a completed route and applicable min/max extraction models.
 
 ## With-adder comparison (issue #87, DR-0006 row 11)
 

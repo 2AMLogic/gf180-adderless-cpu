@@ -502,7 +502,7 @@ class Sta(unittest.TestCase):
                                "cell_fall is missing values.\n")
             for stderr, expected in (("", "PASS"), (liberty_warning, "BLOCKED")):
                 with self.subTest(expected=expected):
-                    with mock.patch.object(subprocess, "run", side_effect=engine_result):
+                    with mock.patch.object(flow, "run_group", side_effect=engine_result):
                         paths = flow.release_path("ss_125C_4v50", netlist, work, work,
                                                   0.05, 1.0)
                     sta_report = self.report()
@@ -649,7 +649,7 @@ class Evidence(unittest.TestCase):
         netlist = self.root / "synth.v"
         netlist.write_text("module adderless_core(); endmodule\n")
         timeout = subprocess.TimeoutExpired("openroad", flow.KLT_TIMEOUT_S)
-        with mock.patch.object(subprocess, "run", side_effect=timeout):
+        with mock.patch.object(flow, "run_group", side_effect=timeout):
             result = flow.hold_repair(None, netlist, self.root,
                                       self.root / flow.WORK / "hold")
         self.assertIsNone(result["netlist"])

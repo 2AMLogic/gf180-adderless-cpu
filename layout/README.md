@@ -4,6 +4,11 @@ GDS and DRC/LVS reports. For the block, empty until there is something to
 lay out: the only layout here is the smoke register's (issue #18), which
 is a toolchain exercise, not the block.
 
+The CPU route recorded for issue #86 stopped before it produced a layout.
+`make flow-cpu-par` writes route artifacts under `flow/build/`. The
+committed CPU DRC, LVS and ERC records mark those checks as BLOCKED.
+[Physical flow results](../flow/README.md#cpu-physical-flow-issue-86)
+
 ## Toolchain pin
 
 `toolchain.json` pins the klayout-tools install the layout and flow

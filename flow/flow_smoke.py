@@ -293,6 +293,24 @@ def effective_request(step: Step, over: dict) -> str:
     return str(out)
 
 
+OWNED_OUTPUTS = (FLOW_REL / "build" / "synth", FLOW_REL / "build" / "par")
+
+
+def clean_own_outputs() -> None:
+    """Remove this flow's build outputs only: flow/build/ also holds the CPU
+    flows' work directories and saved route."""
+    owned = {(REPO / rel).resolve() for rel in OWNED_OUTPUTS}
+    for step in STEPS:
+        outputs = load_json(REPO / step.request).get("outputs")
+        if outputs:
+            path = (REPO / FLOW_REL / outputs["dir"]).resolve()
+            if path not in owned:
+                raise ValueError(f"{step.request}: outputs.dir {outputs['dir']!r} "
+                                 "is not a directory the smoke flow owns")
+            shutil.rmtree(path, ignore_errors=True)
+        (REPO / EFFECTIVE_REL / Path(step.request).name).unlink(missing_ok=True)
+
+
 def par_request() -> dict:
     return load_json(REPO / BY_NAME["par"].request)
 
@@ -431,11 +449,18 @@ def judge(step: Step, report: dict) -> tuple:
                                         and "erc.missing_tie" not in skipped)
         gates["missing_tie_findings"] = sum(
             1 for f in findings if "missing_tie" in json.dumps(f))
-        gates["gate3_erc"] = (all(v == 1 for v in gates["islands"].values())
+        shorts = sum(1 for f in findings if "supply_short" in json.dumps(f))
+        if shorts:  # named only when present: clean records stay as they are
+            gates["supply_short_findings"] = shorts
+        gates["gate3_erc"] = (not shorts
+                              and all(v == 1 for v in gates["islands"].values())
                               and gates["missing_tie_checked"]
                               and gates["missing_tie_findings"] == 0)
         if gates["gate3_erc"]:
             return "PASS", gates, []
+        if shorts:
+            return "FAIL", gates, [f"gate 3 unmet: {shorts} supply short "
+                                   "finding(s)"]
         if gates["missing_tie_checked"]:
             return "FAIL", gates, [f"gate 3 unmet: islands "
                                    f"{gates['islands']}, missing_tie findings "
@@ -584,7 +609,11 @@ def main() -> int:
     if over:
         print(f"request overrides for this run: "
               f"{json.dumps(over, sort_keys=True)}")
-    shutil.rmtree(REPO / BUILD_REL, ignore_errors=True)
+    try:
+        clean_own_outputs()
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"BLOCKED: cannot clean the smoke outputs: {exc}")
+        return EXIT["BLOCKED"]
 
     versions = engine_versions(sorted({b for s in STEPS for b in s.engines}))
     worst, records = "PASS", {}
