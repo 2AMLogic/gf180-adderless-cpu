@@ -1,4 +1,5 @@
 """Icarus cell-delay simulation for the DR-0003 select windows."""
+from collections import Counter
 import re
 import subprocess
 
@@ -23,14 +24,16 @@ CONDITIONAL_PATH = re.compile(
 SPECIFY = re.compile(r"(?ms)^\s*specify\b.*?^\s*endspecify")
 MODULE = re.compile(r"(?ms)^module (\w+)\s*\(.*?^endmodule")
 MODEL_PATH = re.compile(
-    r"(?m)^\s*(?:ifnone\s+)?\(\s*(?:(?:pos|neg)edge\s+)?(\w+)\s*=>\s*\(?\s*(\w+)")
+    r"(?m)^\s*(?:if\s*\(([^\n]+)\)\s*|ifnone\s*)?"
+    r"\(\s*(?:(?:pos|neg)edge\s+)?(\w+)\s*=>\s*\(?\s*(\w+)")
 # One delay covers both edges; an empty one, (), marks an edge the arc cannot
 # produce.
 DELAY = r"(\((?:[\d.-]+::[\d.-]+)?\))"
 IOPATH = rf"\(IOPATH (\w+) (\w+) {DELAY}(?: {DELAY})?\)"
 SDF_ARC = re.compile(
-    rf"(?m)^    (?:{IOPATH}|\(COND [^\n]+\n     {IOPATH}\))\n")
-SDF_CELL = re.compile(r'(?ms)^ \(CELL\n  \(CELLTYPE "(\w+)"\).*?^ \)\n')
+    rf"(?m)^    (?:\(COND (?P<condition>[^\n]+)\n     )?{IOPATH}(?(condition)\))\n")
+SDF_CELL = re.compile(
+    r'(?ms)^ \(CELL\n  \(CELLTYPE "(\w+)"\)\n  \(INSTANCE (\S+)\)\n.*?^ \)\n')
 ROOT_WIRES = re.compile(
     r'(?m)^ \(CELL\n  \(CELLTYPE "adderless_core"\)\n  \(INSTANCE\)\n'
     r'  \(DELAY\n   \(ABSOLUTE\n((?:    \(INTERCONNECT [^\n]+\)\n)+)'
@@ -42,53 +45,110 @@ RESULT = re.compile(
 )
 
 
+def model_paths(text):
+    """Count each specify path, including conditions and repeated pin pairs.
+
+    OpenROAD emits separate IOPATHs for paired input edges without naming
+    the edge, so multiplicity matters even for identical (pin, pin, COND).
+    """
+    arcs = {}
+    for module in MODULE.finditer(text):
+        paths = Counter()
+        for block in SPECIFY.findall(module[0]):
+            plain = re.sub(r"//[^\n]*", "", block)
+            entries = MODEL_PATH.findall(plain)
+            conditions = sum(bool(condition) for condition, _, _ in entries)
+            if (len(entries) != plain.count("=>") or "*>" in plain
+                    or conditions != len(re.findall(r"\bif\s*\(", plain))):
+                raise ValueError(f"unsupported specify path in {module[1]}")
+            for condition, source, target in entries:
+                paths[source, target, "".join(condition.split())] += 1
+        if paths:
+            arcs[module[1]] = paths
+    return arcs
+
+
 def unconditional_models(text):
-    """-> (models, {module: {(input, output)}}, fallback pairs merged)."""
+    """Return compatible models and the arc inventory of the original PDK."""
+    arcs = model_paths(text)
     text, pairs = FALLBACK_PAIR.subn(r"ifnone (\1 => \2) = \3;", text)
 
     def plain(block):
         return re.sub(r"\bifnone\b", "", CONDITIONAL_PATH.sub("", block[0]))
 
     text = SPECIFY.sub(plain, text)
-    arcs = {}
-    for module in MODULE.finditer(text):
-        for block in SPECIFY.findall(module[0]):
-            arcs.setdefault(module[1], set()).update(MODEL_PATH.findall(block))
+    compatible = model_paths(text)
+    for cell, paths in arcs.items():
+        expected = Counter({(src, dst, ""): 1 for src, dst, _ in paths})
+        if compatible.get(cell) != expected:
+            raise ValueError(f"expected one unconditional model path per pin pair in {cell}")
     return text, arcs, pairs
 
 
+def mapped_instances(netlist, arcs, lib):
+    """Only the constant tie cells may be absent from the SDF."""
+    from check_no_adder import CheckError, Parser
+
+    try:
+        top = Parser(netlist).modules()["adderless_core"]
+    except (CheckError, KeyError) as exc:
+        raise ValueError(f"cannot read mapped adderless_core: {exc}") from exc
+    instances = {}
+    for cell, name, _ in top.instances:
+        if name in instances:
+            raise ValueError(f"duplicate mapped instance {name}")
+        paths = arcs.get(cell, Counter())
+        if not paths and cell not in (f"{lib}__tieh", f"{lib}__tiel"):
+            raise ValueError(f"no model paths for {name} ({cell})")
+        instances[name] = (cell, paths)
+    return instances
+
+
 def delay_envelope(delays):
-    """SDF delay values -> the one that brackets every minimum and maximum."""
-    present = [tuple(map(float, d[1:-1].split("::")))
-               for d in delays if d != "()"]
-    if not present:
+    """OpenROAD's two values are not necessarily in ascending order."""
+    values = [float(v) for delay in delays if delay != "()"
+              for v in delay[1:-1].split("::")]
+    if not values:
         return "()"
-    lows, highs = zip(*present)
-    return f"({min(lows):.5f}::{max(highs):.5f})"
+    return f"({min(values):.5f}::{max(values):.5f})"
 
 
-def cell_only_sdf(sdf, arcs):
+def cell_only_sdf(sdf, instances):
     """Strip zero-delay wires and give every cell pin pair one delay envelope,
-    over all its conditions and edges. Raise unless the SDF and the models
-    name the same pin pairs: an unannotated path keeps a placeholder delay."""
+    after matching raw IOPATHs to the mapped instances' original model paths."""
     root = ROOT_WIRES.search(sdf)
     if not root or not all(ZERO_WIRE.fullmatch(line)
                            for line in root[1].splitlines()):
         raise ValueError("expected zero-delay SDF interconnect for the core")
     sdf = sdf[:root.start()] + sdf[root.end():]
-    if "(INTERCONNECT" in sdf or "(IOPATH" not in sdf:
+    if "(INTERCONNECT" in sdf:
         raise ValueError("expected cell-only SDF after stripping zero-delay wires")
     merged = 0
+    remaining = instances.copy()
 
     def envelope(cell):
         nonlocal merged
+        kind, name = cell.groups()
+        expected = remaining.pop(name, None)
+        if expected is None or expected[0] != kind:
+            raise ValueError(f"unexpected or repeated SDF instance {name} ({kind})")
+        _, required = expected
+        annotated = Counter()
         found = {}
         for arc in SDF_ARC.finditer(cell[0]):
-            groups = arc.groups()
-            source, target, rise, fall = groups[:4] if groups[0] else groups[4:]
-            found.setdefault((source, target), []).append((rise, fall or rise))
-        if set(found) != arcs.get(cell[1], set()):
-            raise ValueError(f"SDF and model paths differ for {cell[1]}")
+            condition, source, target, rise, fall = arc.groups()
+            fall = fall or rise
+            if rise == fall == "()":
+                raise ValueError(f"missing SDF delay for {name} ({kind}) {source} -> {target}")
+            annotated[source, target, "".join((condition or "").split())] += 1
+            found.setdefault((source, target), []).append((rise, fall))
+        for label, diff in (("missing", required - annotated),
+                            ("unexpected", annotated - required)):
+            if diff:
+                source, target, condition = next(iter(diff))
+                detail = f" if {condition}" if condition else ""
+                raise ValueError(f"{label} SDF arc for {name} ({kind}): "
+                                 f"{source} -> {target}{detail}")
         lines = []
         for (source, target), values in found.items():
             merged += len(values) - 1
@@ -101,10 +161,13 @@ def cell_only_sdf(sdf, arcs):
                     + SDF_ARC.sub("", body[first.start():]))
         if body.count("(IOPATH") != len(found) or \
                 re.search(r"\(COND [^\n]*\n\s*\(IOPATH", body):
-            raise ValueError(f"unsupported SDF delay entry in {cell[1]}")
+            raise ValueError(f"unsupported SDF delay entry in {name} ({kind})")
         return body
 
     sdf, cells = SDF_CELL.subn(envelope, sdf)
+    for name, (kind, required) in remaining.items():
+        if required:
+            raise ValueError(f"missing SDF instance {name} ({kind})")
     if not cells or cells != sdf.count("(CELLTYPE"):
         raise ValueError("could not read every SDF cell")
     return sdf, merged
@@ -116,6 +179,7 @@ def compile_benches(bench, netlist, pdk, lib, work, timeout):
     compatible, arcs, pairs = unconditional_models(model.read_text())
     if not pairs:
         raise ValueError("could not identify the PDK's combinational fallback paths")
+    instances = mapped_instances(netlist.read_text(), arcs, lib)
     model = work / "cell_models.v"
     model.write_text(compatible)
     for mode in DELAY_MODES:
@@ -127,7 +191,7 @@ def compile_benches(bench, netlist, pdk, lib, work, timeout):
                                   timeout=timeout)
         if proc.returncode:
             raise ValueError(f"Icarus -T{mode} compilation failed (see compile-{mode}.log)")
-    return model, pairs, arcs
+    return model, pairs, instances
 
 
 def bench_result(output):

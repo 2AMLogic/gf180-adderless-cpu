@@ -151,16 +151,21 @@ from, its state map and the PDK cell models by SHA-256.
   (zero delay). The select-transition bench enables `specify` and runs
   both `-Tmin` and `-Tmax` for each SDF. Icarus ignores SDF `COND` arcs
   and cannot represent the PDK's edge-sensitive combinational `ifnone`
-  fallback paths. The flow therefore gives every cell pin pair one
-  unconditional model path, and one SDF delay envelope with the smallest
-  minimum and largest maximum of all its arcs for each output transition.
-  `-Tmin` and `-Tmax` simulate those two extremes, not every mixture of
-  conditional delays. The flow strips the zero-delay SDF interconnect
-  section, requires the SDF and models to name the same pin pairs, and
-  runs `vvp -sdf-warn`; any annotation warning other than the unsupported
-  timing checks is `BLOCKED`.
-  OpenROAD handles the setup and hold checks. The record names the
-  bench, sim models and SDFs by SHA-256.
+  fallback paths. Before combining delays, the flow matches each SDF
+  instance to its name and cell type in the repaired netlist. Only constant
+  ties may be absent. For each timed instance it checks the input, output,
+  condition and number of occurrences of every IOPATH against the original
+  PDK `specify` paths. A missing instance or arc makes the view `BLOCKED`.
+  The repaired core has 1,231 timed instances and three ties.
+
+  Each pin pair then gets one unconditional model path. Its SDF delay
+  envelope takes the smallest and largest value in **either** column of
+  every arc, separately for rising and falling outputs. `-Tmin` and
+  `-Tmax` simulate those two extremes. The flow strips zero-delay
+  interconnect and runs `vvp -sdf-warn`. An annotation warning other than
+  the unsupported timing checks is `BLOCKED`. OpenROAD handles setup and
+  hold. The evidence records hashes for the bench, original and simulation
+  models, and normalized SDFs.
 
 ### CPU evidence at 10 MHz
 

@@ -79,6 +79,8 @@ module cell_a(A, B, Z);
     if(B===1'b1)
     // comb arc A --> Z
      (A => Z) = (1.0,1.0);
+    if(B===1'b0)
+     (A => Z) = (1.0,1.0);
     ifnone
     // comb arc A --> Z
      (A => Z) = (1.0,1.0);
@@ -86,44 +88,111 @@ module cell_a(A, B, Z);
 endmodule
 """
 
+    NETLIST = """module adderless_core(a, z);
+ input a;
+ output z;
+ wire b;
+ lib__tieh tie (.Z(b));
+ cell_a u (.A(a), .B(b), .Z(z));
+endmodule
+"""
+
+    def models_and_instances(self):
+        models, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        return models, self.timing.mapped_instances(self.NETLIST, arcs, "lib")
+
     @staticmethod
-    def sdf(conditional, wire="0.00000"):
+    def sdf_with_paths(kind, paths, wire="0.00000"):
         return (
             '(DELAYFILE\n (SDFVERSION "3.0")\n (TIMESCALE 1ns)\n'
             ' (CELL\n  (CELLTYPE "adderless_core")\n  (INSTANCE)\n'
             '  (DELAY\n   (ABSOLUTE\n'
             f'    (INTERCONNECT a u/A ({wire}::{wire}))\n'
             '   )\n  )\n )\n'
-            ' (CELL\n  (CELLTYPE "cell_a")\n  (INSTANCE u)\n'
-            '  (DELAY\n   (ABSOLUTE\n'
-            '    (IOPATH A Z (0.50000::0.60000) (0.40000::0.40000))\n'
-            '    (COND B===1\'b1\n'
-            f'     (IOPATH A Z ({conditional}::{conditional}) (0.20000::0.20000)))\n'
-            '    (IOPATH A Z () (0.30000::0.30000))\n'
-            '    (IOPATH A Z (0.55000::0.55000))\n'
+            f' (CELL\n  (CELLTYPE "{kind}")\n  (INSTANCE u)\n'
+            f'  (DELAY\n   (ABSOLUTE\n{paths}'
             '   )\n  )\n'
             '  (TIMINGCHECK\n'
             '    (HOLD (COND EN === 1\'b1 (posedge A)) (posedge B) (0.1::0.1))\n'
             '  )\n )\n)\n')
 
+    def sdf(self, conditional, wire="0.00000"):
+        paths = (
+            "    (IOPATH A Z (0.60000::0.50000) (0.55000::0.40000))\n"
+            "    (COND B===1'b1\n"
+            f"     (IOPATH A Z ({conditional}::{conditional}) (0.30000::0.20000)))\n"
+            "    (COND B===1'b0\n"
+            "     (IOPATH A Z (0.55000::0.55000)))\n")
+        return self.sdf_with_paths("cell_a", paths, wire)
+
     def test_conditional_arcs_join_one_envelope_per_pin_pair(self):
-        models, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        models, instances = self.models_and_instances()
         self.assertNotIn("if", models.replace("specify", "").replace("endif", ""))
-        self.assertEqual(arcs, {"cell_a": {("A", "Z")}})
-        normalized, merged = self.timing.cell_only_sdf(self.sdf("0.90000"), arcs)
-        self.assertEqual(merged, 3)
+        normalized, merged = self.timing.cell_only_sdf(self.sdf("0.90000"), instances)
+        self.assertEqual(merged, 2)
         self.assertNotIn("(COND B", normalized)
         self.assertIn("(IOPATH A Z (0.50000::0.90000) (0.20000::0.55000))",
                       normalized)
         with self.assertRaisesRegex(ValueError, "expected zero-delay"):
-            self.timing.cell_only_sdf(self.sdf("0.9", "0.10000"), arcs)
-        with self.assertRaisesRegex(ValueError, "paths differ"):
-            self.timing.cell_only_sdf(
-                self.sdf("0.9"), {"cell_a": {("A", "Z"), ("B", "Z")}})
+            self.timing.cell_only_sdf(self.sdf("0.9", "0.10000"), instances)
+
+    def test_missing_mapped_instance_blocks_even_if_other_instances_match(self):
+        _, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        netlist = self.NETLIST.replace("endmodule", "cell_a v (.A(a), .B(b)); endmodule")
+        instances = self.timing.mapped_instances(netlist, arcs, "lib")
+        with self.assertRaisesRegex(ValueError, r"missing SDF instance v \(cell_a\)"):
+            self.timing.cell_only_sdf(self.sdf("0.9"), instances)
+
+    def test_only_known_constant_ties_can_lack_model_paths(self):
+        _, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        with self.assertRaisesRegex(ValueError, r"no model paths for tie \(buffer\)"):
+            self.timing.mapped_instances(self.NETLIST.replace("lib__tieh", "buffer"),
+                                         arcs, "lib")
+
+    def test_missing_pin_pair_in_present_instance(self):
+        model = self.MODELS.replace("  endspecify", "    (B => Z) = (1,1);\n  endspecify")
+        _, arcs, _ = self.timing.unconditional_models(model)
+        instances = self.timing.mapped_instances(self.NETLIST, arcs, "lib")
+        with self.assertRaisesRegex(ValueError, r"missing SDF arc for u \(cell_a\): B -> Z"):
+            self.timing.cell_only_sdf(self.sdf("0.9"), instances)
+
+    def test_missing_conditional_arc_blocks_even_if_pin_pair_is_present(self):
+        _, instances = self.models_and_instances()
+        sdf = self.sdf("0.9")
+        missing = "    (COND B===1'b0\n     (IOPATH A Z (0.55000::0.55000)))\n"
+        for replacement in ("", missing.replace("1'b0", "1'b1")):
+            with self.subTest(replacement=replacement), self.assertRaisesRegex(
+                    ValueError, r"missing SDF arc for u \(cell_a\): A -> Z if B===1'b0"):
+                self.timing.cell_only_sdf(sdf.replace(missing, replacement), instances)
+
+    def test_empty_transition_does_not_widen_the_envelope(self):
+        self.assertEqual(self.timing.delay_envelope(["()", "(0.3::0.2)"]),
+                         "(0.20000::0.30000)")
+        self.assertEqual(self.timing.delay_envelope(["()"]), "()")
+
+    def test_paired_input_edges_require_two_unqualified_sdf_arcs(self):
+        models = """module edge_cell(A, Z);
+  specify
+    ifnone // comb arc posedge A
+     (posedge A => (Z:A)) = (1.0,1.0);
+    ifnone // comb arc negedge A
+     (negedge A => (Z:A)) = (1.0,1.0);
+  endspecify
+endmodule
+"""
+        _, arcs, pairs = self.timing.unconditional_models(models)
+        self.assertEqual(pairs, 1)
+        instances = {"u": ("edge_cell", arcs["edge_cell"])}
+        line = "    (IOPATH A Z (0.60000::0.50000) (0.55000::0.40000))\n"
+        with self.assertRaisesRegex(ValueError, r"missing SDF arc for u \(edge_cell\): A -> Z"):
+            self.timing.cell_only_sdf(self.sdf_with_paths("edge_cell", line), instances)
+        sdf = self.sdf_with_paths("edge_cell", line * 2)
+        _, merged = self.timing.cell_only_sdf(sdf, instances)
+        self.assertEqual(merged, 1)
 
     @unittest.skipUnless(shutil.which("iverilog"), "needs Icarus")
     def test_a_conditional_delay_change_moves_the_waveform(self):
-        models, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        models, instances = self.models_and_instances()
         bench = """`timescale 1ns/1ps
 module core(input a, output z);
   cell_a u(a, 1'b1, z);
@@ -143,7 +212,7 @@ endmodule
             subprocess.run(["iverilog", "-gspecify", "-Tmax", "-s", "tb",
                             "-o", "t.vvp", "t.v"], cwd=work, check=True)
             for delay in ("0.90000", "3.00000"):
-                sdf, _ = self.timing.cell_only_sdf(self.sdf(delay), arcs)
+                sdf, _ = self.timing.cell_only_sdf(self.sdf(delay), instances)
                 (work / "t.sdf").write_text(sdf)
                 proc = subprocess.run(["vvp", "t.vvp", "-sdf-warn"], cwd=work,
                                       capture_output=True, text=True, check=True)
@@ -160,7 +229,7 @@ endmodule
                 self.timing.bench_result(invalid)
 
     def test_measured_dropout_is_distinct_from_a_blocked_view(self):
-        def view(_timing, corner, load, slew, _netlist, _libs, _work, _arcs):
+        def view(_timing, corner, load, slew, _netlist, _libs, _work, _instances):
             count = int(corner == "ss_125C_4v50" and load == 0.05)
             result = self.timing.bench_result(
                 self.result.replace("violations=0", f"violations={count}"))
@@ -173,6 +242,7 @@ endmodule
             netlist.touch()
             pdk = work / "verilog"
             pdk.mkdir()
+            (pdk / f"{flow.LIB}.v").write_text(self.MODELS)
             primitives = pdk / "primitives.v"
             primitives.touch()
             with mock.patch.object(flow, "load_module", return_value=self.timing), \

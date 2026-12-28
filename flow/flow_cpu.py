@@ -734,7 +734,7 @@ def release_path(corner: str, netlist: Path, libs: Path, work: Path,
         return {"status": "error", "error": str(exc)}
 
 
-def select_timing_view(timing, corner, load, slew, netlist, libs, work, arcs):
+def select_timing_view(timing, corner, load, slew, netlist, libs, work, instances):
     """Use the STA electrical view for the select output paths and SDF."""
     tag = f"{corner}-{load}"
     script = work / f"{tag}.tcl"
@@ -759,7 +759,7 @@ def select_timing_view(timing, corner, load, slew, netlist, libs, work, arcs):
                        "slack_ns": round(slack * 1e9, 6)}
     if paths.keys() != set(timing.DELAY_MODES):
         raise ValueError("missing select output setup or hold path")
-    sdf, merged = timing.cell_only_sdf(raw_sdf.read_text(), arcs)
+    sdf, merged = timing.cell_only_sdf(raw_sdf.read_text(), instances)
     sdf_path = work / f"{tag}.sdf"
     sdf_path.write_text(sdf)
     sims = {mode: timing.simulate(work, sdf_path, mode, KLT_TIMEOUT_S)
@@ -776,12 +776,15 @@ def select_checks(netlist, pdk, work):
               "clock_period_ns": CLOCK_NS, "wire_parasitics": "none",
               "views": []}
     try:
-        model, pairs, arcs = timing.compile_benches(
+        model, pairs, instances = timing.compile_benches(
             bench, netlist, pdk, LIB, work, KLT_TIMEOUT_S)
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         return "BLOCKED", report, [f"select bench: {exc}"]
     report.update(cell_models_sha256=sha256(model),
+                  original_cell_models_sha256=sha256(pdk / f"{LIB}.v"),
                   cell_model_fallback_pairs=pairs,
+                  mapped_instances=len(instances),
+                  timed_instances=sum(1 for _, paths in instances.values() if paths),
                   primitives_sha256=sha256(pdk / "primitives.v"))
 
     errors, misses = [], []
@@ -793,7 +796,7 @@ def select_checks(netlist, pdk, work):
             try:
                 view.update(select_timing_view(
                     timing, corner, load, slew, netlist, pdk.parent, work,
-                    arcs))
+                    instances))
             except (OSError, ValueError, KeyError, TypeError,
                     subprocess.TimeoutExpired) as exc:
                 errors.append(f"{label}: {exc}")
