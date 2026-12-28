@@ -39,28 +39,60 @@ def load_bench():
 
 
 class Control(unittest.TestCase):
-    GOOD = ["r5[1]", "a[1]", "r5[0]", "a[0]"]
+    """The control gate reads the checker's own two-word verdicts: a
+    carry of A and one register for every register and sum bit 1 to 7 (issue #84)."""
+    GOOD = {"verdict": "two-word carry", "words": ["a", "r5"], "bit": 1,
+            "carry_bit": 0, "sources": ["r5[1]", "a[1]", "r5[0]", "a[0]"]}
 
-    def rejected(self, sources, golden=()):
-        rep = {"cells": {}, "carry_signatures": [
-            {"gate": "_1_", "sources": sources}]}
-        return flow.control_rejected(rep, {"carry_signatures": [
-            {"gate": "_999_", "sources": s} for s in golden]}) == []
+    @staticmethod
+    def signature(bit, carry, words=("a", "r5"), verdict="two-word carry"):
+        return {"verdict": verdict, "words": list(words), "bit": bit,
+                "carry_bit": carry, "sources": ["x"] * 4}
 
-    def test_adder_of_a_and_a_register(self):
-        self.assertTrue(self.rejected(self.GOOD))
+    def reasons(self, signatures, golden_carries=0):
+        rep = {"cells": {}, "carry_signatures": signatures,
+               "two_word_carries": sum(s["verdict"] == "two-word carry"
+                                       for s in signatures)}
+        golden = {"two_word_carries": golden_carries}
+        reasons, inserted = flow.control_rejected(rep, golden)
+        expected = [s for s in signatures if s.get("words", ["", ""])[0] == "a"
+                    and s["words"][1].startswith("r")
+                    and s["verdict"] == "two-word carry"
+                    and s["carry_bit"] < s["bit"]]
+        self.assertEqual(inserted, expected)
+        return reasons
 
-    def test_unrelated_sources_do_not_count(self):
-        for sources in (["r0[6]", "r0[4]", "r0[2]", "r1[0]"],
-                        ["r1[1]", "r2[1]", "r1[0]", "r2[0]"],
-                        ["r5[1]", "a[1]", "r4[0]", "a[0]"],
-                        ["r5[0]", "a[0]", "r5[1]", "a[1]"],
-                        ["r5[1]", "a[0]", "r5[1]", "a[0]"]):
-            self.assertFalse(self.rejected(sources), sources)
+    def test_every_sum_bit_of_a_and_every_register_is_required(self):
+        full = [self.signature(k, k - 1, ("a", f"r{r}"))
+                for r in range(7) for k in range(1, 8)]
+        self.assertEqual(self.reasons(full), [])
+        for drop in range(len(full)):
+            self.assertTrue(self.reasons(full[:drop] + full[drop + 1:]))
+        # One register's witnesses do not stand in for the others'.
+        self.assertTrue(self.reasons(
+            [self.signature(k, k - 1) for k in range(1, 8)]))
+        self.assertTrue(self.reasons([self.signature(k, k) for k in
+                                      range(1, 8)]))      # carry not below
 
-    def test_golden_witness_is_recognised_under_another_instance_name(self):
-        swapped = ["a[1]", "r5[1]", "a[0]", "r5[0]"]
-        self.assertFalse(self.rejected(self.GOOD, [swapped]))
+    def test_unrelated_signatures_do_not_count(self):
+        for words in (["r0", "r1"], ["a", "a"], ["a", "ir"], ["a", "pc"]):
+            self.assertTrue(self.reasons(
+                [self.signature(k, k - 1, words) for k in range(1, 8)]),
+                words)
+        excluded = [self.signature(k, k - 1, verdict="excluded")
+                    for k in range(1, 8)]
+        self.assertTrue(self.reasons(excluded))
+
+    def test_adder_cells_fail_the_control(self):
+        rep = {"cells": {"gf180mcu_fd_sc_mcu7t5v0__addf_1": 1},
+               "carry_signatures": [dict(self.GOOD)],
+               "two_word_carries": 1}
+        reasons, _ = flow.control_rejected(rep, {"two_word_carries": 0})
+        self.assertIn("control netlist carries adder cells", reasons)
+
+    def test_a_golden_core_with_a_carry_is_not_a_control(self):
+        reasons = self.reasons([dict(self.GOOD)], golden_carries=1)
+        self.assertIn("golden core already carries two-word carries", reasons)
 
 
 class Sta(unittest.TestCase):

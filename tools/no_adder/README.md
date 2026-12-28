@@ -39,3 +39,21 @@ ciel build above and was not compared against that commit.
 Since issue #81 the checker builds every cone in its own BDD and reports
 a budget that runs out under `incomplete` (see SCALE in its docstring);
 `flow/flow_cpu.py` runs it on the CPU and archives the compact inventory.
+
+Since issue #84 a carry signature fails a netlist only when it is a
+two-word carry (THE TWO-WORD RULE in the docstring): operands that are
+bits of two data words, carry the same lower bit of both.  The words come
+from the elaborated design, so `--elaborated` now feeds the mapped check
+too.  `--control-word NAME` declares a whole control word and
+`--control-word NAME[high:low]` declares an inclusive field.  The CPU
+flow declares `state` and `ir[7:3]`.  For gate outputs with up to
+24 sources, `carry_signatures` records a discovered exclusion with
+`verdict: "excluded"` and its `reason`, alongside a qualifying carry at
+the same gate if there is one.
+For wider outputs the search tests only candidates the rule can accept.
+The negative controls 6 to 9
+(`carry_select`, `subtract_complement`, `shifted_adder`, `decoder_adder`)
+have no adder cell and are rejected on a two-word carry of `a` and `b`
+for every carry-dependent sum bit; `decode_parity` is the decoder that is
+the same function as a sum bit and passes the carry test (its
+parity-shaped cones are still reported as unclassified).

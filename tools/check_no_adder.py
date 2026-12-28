@@ -6,20 +6,27 @@ inventory and a verdict (JSON).  Also reads the elaborated design (Yosys
 `proc; write_json`) and refuses word arithmetic there.
 
 METHOD.  Every verdict comes from logic functions (BDDs).  Net, instance,
-port and module names are only copied into the report.
+port and module names are only copied into the report -- with one
+exception, the word of a source (HOW WORDS ARE IDENTIFIED), which is read
+from the elaborated design's names and can only set a carry signature
+aside, never create or excuse anything else.
 
 Sources are the module's input bits and the flip-flop outputs.  A cone ends
 at every output bit, every flip-flop input pin and every gate output that
 drives nothing.  Four things fail a netlist:
 
 1. Any `addf`/`addh` instance of any drive strength (by cell name; this is
-   the one test that reads a name, and it is the library's cell name).
+   the one test that reads a netlist name, and it is the library's cell
+   name).
 2. A two-word carry signature on ANY gate output, not only cone ends: some
    setting of the other sources leaves the function as x ^ y ^ (u AND v),
-   up to input and output inversion, in four distinct sources.  Bit 1 and
-   above of any two-word sum or difference has this form (ripple or
-   lookahead, selected through a mux or not), since setting the sources is
-   "each control selection".
+   up to input and output inversion, in four distinct sources, AND the
+   four sources form a carry chain (THE TWO-WORD RULE).  Bit 1 and above
+   of any two-word sum or difference has this form (ripple, lookahead,
+   carry-select or not, shifted operand or not, selected through a mux or
+   not), since setting the sources is "each control selection".  Every
+   witness of a gate is judged; the first one set aside does not set the
+   gate aside.
 3. A cone end that matches none of these classes ("unclassified"):
      constant, wire (copy or inversion: shifts and moves)
      reduction   AND or OR of literals
@@ -34,11 +41,32 @@ drives nothing.  Four things fail a netlist:
 4. An unknown cell, undriven or multiply driven net, combinational loop, or
    a construct this reader does not parse.  Nothing is skipped.
 
-HOW WORDS ARE IDENTIFIED.  Never from names or [n] suffixes.  A step word is
-rebuilt from the functions: bit 0 is a cone equal to NOT v, and bit k is a
-cone equal to x ^ AND(bits 0..k-1) (inverted bits for -1).  A comparator's
-two words and their order come from the pair-by-pair peel.  Bitwise and mux
-cones list their sources and the select.
+HOW WORDS ARE IDENTIFIED.  A step word is rebuilt from the functions: bit
+0 is a cone equal to NOT v, and bit k a cone equal to x ^ AND(bits 0..k-1)
+(inverted bits for -1).  A comparator's two words and their order come
+from the pair-by-pair peel.  Bitwise and mux cones list their sources and
+the select.  These never read a name.
+
+THE TWO-WORD RULE (DR-0001 rule 3, in its terms).  A carry signature
+(x, y, u, v) is a two-word carry -- a failure -- only when x and y are
+bits of two different DATA words and u, v are the same lower bit of those
+two words.  A data word is any word DR-0001 rule 3 protects: a register,
+the program counter, a stack entry, the stack index, input data or an
+operand immediate.  The design declares which words or fields are control
+(an opcode field, the cycle state); a decoder may combine bits of those,
+and bits of one word with each other, without being an adder.  Each
+source's word comes from the elaborated design's names: the netlist
+source `a[3]` is bit 3 of the elaborated word `a`.  A netlist alias of a
+source, and every other elaborated word holding the same bit (a field
+packed into a wider vector), gives it another reading; a signature is set
+aside only if every reading sets it aside.  Two words that each hold both
+operands are not two words.  A source that is no bit of any elaborated
+word, under any of its names, has an unknown word: it excuses nothing and
+may be any carry bit.  The
+positions are compared through one shift: x = X[k] and y = Y[k-d] (an
+operand may be shifted, a + (r << 1)), and the carry must be X[j] and
+Y[j-d] with j < k.  Without an elaborated design no source has a word
+and every signature is a two-word carry.
 
 LIMITS.
 * A magnitude comparator and a subtractor that keeps only its borrow are
@@ -49,29 +77,34 @@ LIMITS.
 * A one-bit sum is XOR; it passes as `bitwise`.
 * Addition of a constant other than +1/-1 is not a two-word sum.  Some
   such bits fall into the mux class (cofactors that are wires or XORs).
+  Neither is a sum of one word with a shifted copy of itself (a * 3): the
+  rule needs two words.  Likewise two fields of one vector that the
+  design never names separately are read as one word.
 * The classes are strict.  Decode or control logic that DR-0001 does not
-  forbid can come out "unclassified", and can also show the carry signature
-  (opcode decode with a parity shape is the same function as a sum bit; the
-  checker is not told which sources are data).  It also sets unreachable
-  state encodings.  Both are failures to look at, not reasons to loosen it.
+  forbid can come out "unclassified".  It also sets unreachable state
+  encodings.  Both are failures to look at, not reasons to loosen it.
 * Flip-flops bound the cones: arithmetic spread over several clock cycles
   (a bit-serial adder) is not seen.  Latches and three-state cells fail.
 * A search or BDD budget that runs out is a failure, reported under
   `incomplete` with the gate or cone it stopped at, never as a pass.
 
-SCALE (issue #81).  Every cone is built in its own BDD, numbered from the
-cone end (a shared order made a CPU-sized netlist exhaust the node
+SCALE (issues #81, #84).  Every cone is built in its own BDD, numbered from
+the cone end (a shared order made a CPU-sized netlist exhaust the node
 budget), and a gate output's carry test runs once, in the first cone it
-is met in.  The carry region test is exhaustive up to EXACT_SUPPORT
-sources; above that the function is first restricted one source at a
-time, the source most gate functions of the cone depend on first, within
-SEARCH_BUDGET residuals.  Such a search can find a signature but cannot
-rule one out once it has split a binate source, so a wide gate output
-with nothing found is then `incomplete`.  Cone classification gives up after MUX_BUDGET
-functions and tests for a comparator only up to EXACT_SUPPORT sources;
-either limit is reported as `incomplete`.  The CPU's register-file and
-control muxes leave most of its datapath cones unclassified or
-incomplete: that is the strictness above, not evidence of an adder.
+is met in.  Up to EXACT_SUPPORT sources the region test is exhaustive
+and finds every witness; the first is judged for the record.  Above that,
+the chain search enumerates only the quadruples the two-word rule can
+accept -- two words, one shift, the carry below the operands -- and tests
+each exhaustively; it needs the words, so it runs on an elaborated
+design, and it never splits a source.  Without words a wide gate falls
+back to restricting one source at a time, the source most gate functions
+of the cone depend on first, within SEARCH_BUDGET residuals; that search
+can find a signature but cannot rule one out once it has split a binate
+source, so a wide gate with nothing found is then `incomplete`.  Cone
+classification gives up after MUX_BUDGET functions and tests for a
+comparator only up to EXACT_SUPPORT sources; either limit is reported as
+`incomplete`.  The mux search tries the select whose cofactors use the
+fewest sources first, which is the select that splits a leaf off a tree.
 
 Exit codes: 0 pass, 1 check failure, 2 could-not-run.  Stdlib only.
 """
@@ -89,8 +122,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 DEFAULT_CELLS = REPO / "tools" / "no_adder" / "cells.json"
 ADDER_CELL_RE = re.compile(r"__add[fh](_|$)")
-NODE_BUDGET = 2_000_000
-MUX_BUDGET = 400
+NODE_BUDGET = 6_000_000
+CACHE_LIMIT = 3_000_000          # apply/restrict memo entries, then flushed
+GC_AT = 1_500_000                 # nodes, then the classifier collects
+MUX_BUDGET = 4000
 EXACT_SUPPORT = 24
 SEARCH_BUDGET = 100
 
@@ -154,9 +189,15 @@ class BDD:
             v = min(va, vb)
             al, ah = self.nodes[a][1:] if va == v else (a, a)
             bl, bh = self.nodes[b][1:] if vb == v else (b, b)
-            self.cache[key] = self.node(
-                v, self.apply(op, al, bl), self.apply(op, ah, bh))
+            self.remember(key, self.node(
+                v, self.apply(op, al, bl), self.apply(op, ah, bh)))
         return self.cache[key]
+
+    def remember(self, key, value):
+        if len(self.cache) >= CACHE_LIMIT:
+            self.cache.clear()
+        self.cache[key] = value
+        return value
 
     def neg(self, a):
         return self.apply("^", a, 1)
@@ -169,8 +210,8 @@ class BDD:
             return hi if val else lo
         key = ("r", f, v, val)
         if key not in self.cache:
-            self.cache[key] = self.node(var, self.restrict(lo, v, val),
-                                        self.restrict(hi, v, val))
+            self.remember(key, self.node(var, self.restrict(lo, v, val),
+                                         self.restrict(hi, v, val)))
         return self.cache[key]
 
     def diff(self, f, v):
@@ -188,6 +229,34 @@ class BDD:
                 v, lo, hi = self.nodes[f]
                 self.cache[key] = (self.support(lo) | self.support(hi)) | {v}
         return self.cache[key]
+
+    def collect(self, roots):
+        """Free every node no root reaches (the search's dead ends).
+        -> remap: old id -> new id, 0 for a freed node.  The apply and
+        restrict memo is dropped with them."""
+        mark = bytearray(len(self.nodes))
+        stack = list(roots)
+        while stack:
+            n = stack.pop()
+            if n <= 1 or mark[n]:
+                continue
+            mark[n] = 1
+            stack.append(self.nodes[n][1])
+            stack.append(self.nodes[n][2])
+        remap = [0] * len(self.nodes)
+        remap[1] = 1  # Terminals keep their ids, including on child edges.
+        nodes = [(1 << 30, 0, 0), (1 << 30, 1, 1)]
+        for old in range(2, len(self.nodes)):
+            if mark[old]:
+                remap[old] = len(nodes)
+                nodes.append(self.nodes[old])
+        for i in range(2, len(nodes)):
+            _, lo, hi = nodes[i]
+            nodes[i] = (nodes[i][0], remap[lo], remap[hi])
+        self.nodes = nodes
+        self.unique = {(v, lo, hi): i for i, (v, lo, hi) in enumerate(nodes)}
+        self.cache = {}
+        return remap
 
 
 # ------------------------------------------------------------- classifiers
@@ -275,6 +344,265 @@ def carry_region(bdd, f):
     return None
 
 
+# ------------------------------------------------------------ two-word rule
+BIT_RE = re.compile(r"(.*?)\s*\[(\d+)\]$")
+
+
+class Words:
+    """Word, bit and role of each source, from the elaborated design.
+
+    A word is a named net of the elaborated top module (a port, a
+    register, a wire), or one entry of a memory; its bits are the net's,
+    LSB first.  The netlist source `a[3]` is bit 3 of the word `a`.  A
+    source has one view (word, position, role) for every word that holds
+    its elaborated bit under any name the netlist gives it, so a netlist
+    alias or a field packed into a wider vector keeps its identity.  A
+    bit in a declared control word or field has role `control`, every
+    other bit `data`; a source that is no bit of any word has no view and
+    excuses nothing.  Without a design every source is unknown."""
+
+    def __init__(self, design=None, top=None, control=()):
+        self.width, self.upto, self.offset = {}, {}, {}
+        self.bits, self.holders = {}, {}
+        if design is not None:
+            modules = design.get("modules") or {}
+            if top is None:
+                used = {c["type"] for m in modules.values()
+                        for c in m.get("cells", {}).values()}
+                tops = [n for n in modules if n not in used]
+                if len(tops) != 1:
+                    raise CheckError(f"elaborated design: cannot pick a "
+                                     f"top module: {tops}")
+                top = tops[0]
+            mod = modules.get(top)
+            if mod is None:
+                raise CheckError(f"elaborated design: no module {top}")
+            for name, net in mod.get("netnames", {}).items():
+                if net.get("hide_name", 0):
+                    continue
+                self._word(name, len(net["bits"]), net.get("upto", 0),
+                           net.get("offset", 0))
+                self.bits[name] = net["bits"]
+                for pos, ident in enumerate(net["bits"]):
+                    if isinstance(ident, int):      # not a constant
+                        self.holders.setdefault(ident, []).append((name, pos))
+            for name, mem in mod.get("memories", {}).items():
+                for i in range(mem["size"]):
+                    self._word(f"{name}[{i}]", mem["width"], 0, 0)
+        self.top = top
+        self.control = set(control)
+        self.control_fields = set()
+        self.control_bits = set()
+        for field in self.control - self.width.keys():
+            match = re.fullmatch(r"(.+)\[(\d+):(\d+)\]", field)
+            if not match:
+                continue
+            word, high, low = match.groups()
+            high, low = int(high), int(low)
+            if not 0 <= low <= high < self.width.get(word, 0):
+                raise CheckError(f"invalid control field {field}")
+            self.control_fields.add(field)
+            self.control_bits.update((word, i) for i in range(low, high + 1))
+
+    def _word(self, name, width, upto, offset):
+        self.width[name] = width
+        self.upto[name] = upto
+        self.offset[name] = offset
+
+    def describe(self):
+        """-> the rule's inputs, for the record."""
+        return {"top": self.top, "control_words": sorted(
+                    n for n in self.control if n in self.width),
+                "control_fields": sorted(self.control_fields),
+                "words": {n: {"width": w, "role": (
+                    "control" if n in self.control else "data")}
+                    for n, w in sorted(self.width.items())}}
+
+    def _find(self, name):
+        """-> (word, position or None) of a netlist name, or None."""
+        found = BIT_RE.fullmatch(name)
+        word, bit = (found[1], int(found[2])) if found else (name, None)
+        if word not in self.width:
+            return None
+        width = self.width[word]
+        if bit is None:
+            return (word, 0 if width == 1 else None)
+        bit -= self.offset[word]
+        if not 0 <= bit < width:
+            return (word, None)         # recoded past the declared width
+        return (word, width - 1 - bit if self.upto[word] else bit)
+
+    def look(self, *names):
+        """-> [(word, position or None, role)] of a netlist source, given
+        every name the netlist has for it (its own first).  Empty if no
+        name is a bit of an elaborated word."""
+        views = []
+        for name in names:
+            found = self._find(name)
+            if found is None:
+                continue
+            word, pos = found
+            views.append(found)
+            if pos is not None and word in self.bits:
+                views += self.holders.get(self.bits[word][pos], [])
+        views = list(dict.fromkeys(views))
+        control = any(w in self.control or (w, p) in self.control_bits
+                      for w, p in views)     # the declaration is of the bit
+        return [(w, p, "control" if control else "data") for w, p in views]
+
+
+def frames(x, y, info):
+    """Readings of operands (x, y) under the two-word rule.  info maps a
+    source to its views.  -> (readings, reason): each reading is
+    (X, Y, shift, bit), bit `bit` of word X against bit `bit - shift` of
+    word Y; shift and bit are None if a position is unknown, and X and Y
+    too if a source is unknown.  With no reading, reason says why the
+    rule sets the pair aside ({} stands for the operand it names)."""
+    if not info[x] or not info[y]:
+        return [(None, None, None, None)], None
+    for s in (x, y):
+        word, _, role = info[s][0]
+        if role == "control":
+            return [], (s, f"operand {{}} is a control bit of {word}")
+    held_x = {w for w, _, _ in info[x]}
+    held_y = {w for w, _, _ in info[y]}
+    out = []
+    for X, i, _ in info[x]:
+        for Y, k, _ in info[y]:
+            # Two words that each hold both bits (a word and a wider view
+            # of it) do not make the bits operands of two words.
+            if X == Y or (Y in held_x and X in held_y):
+                continue
+            if i is None or k is None:
+                out.append((X, Y, None, None))
+            else:
+                out.append((X, Y, i - k, i))
+    return out, None if out else (None, "operands are two bits of one word")
+
+
+def carry_reading(u, v, reading, info, names):
+    """-> (two-word carry?, reason, record fields) of carry sources (u, v)
+    under one reading of the operands.  An unknown source may be any bit,
+    so it excuses nothing."""
+    X, Y, shift, bit = reading
+    fields = {"words": [X, Y]}
+    if bit is None:
+        return True, "operand position unknown", fields
+    fields["bit"] = bit
+
+    def places(s):          # [(word, position in the operands' frame)]
+        if not info[s]:
+            return [(X, None), (Y, None)]
+        return [(w, None if p is None else p + (shift if w == Y else 0))
+                for w, p, _ in info[s] if w in (X, Y)]
+
+    at_u, at_v = places(u), places(v)
+    for s, at in ((u, at_u), (v, at_v)):
+        if not at:
+            return False, (f"carry source {names[s]} is not a bit of "
+                           f"either operand word"), fields
+    pairs = [(p, q) for wp, p in at_u for wq, q in at_v if wp != wq]
+    if not pairs:
+        return False, "carry sources are two bits of one word", fields
+    for p, q in pairs:
+        known = p if q is None else q
+        if p is not None and q is not None and p != q:
+            continue
+        if known is None or known < bit:
+            if known is not None and info[u] and info[v]:
+                if p is None or q is None:
+                    return True, "carry position unknown", fields
+                fields["carry_bit"] = known
+                return True, None, fields
+            return True, "carry position unknown", fields
+    p, q = pairs[0]
+    if p != q:
+        return False, (f"carry sources are bits {p} and {q} of the "
+                       f"operands' frame, not one bit"), fields
+    return False, f"carry bit {p} is not below operand bit {bit}", fields
+
+
+def judge(witness, info, names):
+    """-> (two-word carry?, reason, record fields) of a carry signature
+    under the two-word rule.  A signature is set aside only if every
+    reading of its sources sets it aside."""
+    x, y, u, v = witness
+    own = {"words": [info[s][0][0] if info[s] else names[s]
+                     for s in (x, y)]}
+    for s in (x, y):
+        if not info[s]:
+            return True, (f"operand {names[s]} is not a bit of any "
+                          f"elaborated word"), own
+    readings, reason = frames(x, y, info)
+    if not readings:
+        s, text = reason
+        return False, text if s is None else text.format(names[s]), own
+    results = [carry_reading(u, v, r, info, names) for r in readings]
+    two_word = next((r for r in results if r[0]), None)
+    if two_word:
+        return two_word
+    if own["words"][0] == own["words"][1]:
+        return False, "operands are two bits of one word", own
+    return results[0]
+
+
+def chain_search(bdd, f, info, names):
+    """-> a carry signature of f that the two-word rule does not set
+    aside, or None.  Exhaustive over the quadruples the rule can accept:
+    for each pair of operands it admits, every pair of sources that can
+    be the carry (the same bit of both operand words below the operands,
+    or any pair when a position is unknown) is tested with the region
+    test.  Only binate sources can be in a signature.  Never splits a
+    source, so it never raises the search budget."""
+    supp = sorted(bdd.support(f))
+    if len(supp) < 4:
+        return None
+    bina = sorted(binate(bdd, f))
+    if len(bina) < 4:
+        return None
+    deriv = {}
+
+    def d(v):
+        if v not in deriv:
+            deriv[v] = bdd.diff(f, v)
+        return deriv[v]
+
+    place, anywhere = {}, []
+    for v in supp:
+        if not info[v]:
+            anywhere.append(v)          # unknown: may be any bit
+        for word, pos, _ in info[v]:
+            place.setdefault((word, pos), []).append(v)
+    for i, x in enumerate(bina):
+        for y in bina[i + 1:]:
+            readings, _ = frames(x, y, info)
+            if not readings:
+                continue
+            region = bdd.forall(bdd.forall(
+                bdd.apply("&", d(x), d(y)), x), y)
+            if region == 0:
+                continue
+            candidates = []
+            if any(bit is None for *_, bit in readings):
+                candidates = [(u, v) for u in bina for v in bina]
+            else:
+                for X, Y, shift, bit in readings:
+                    spare = anywhere + place.get((X, None), []) + \
+                        place.get((Y, None), [])
+                    for j in range(bit):
+                        at_x = place.get((X, j), []) + spare
+                        at_y = place.get((Y, j - shift), []) + spare
+                        candidates += [(u, v) for u in at_x for v in at_y]
+                        candidates += [(v, u) for u in at_x for v in at_y]
+            candidates = [c for c in dict.fromkeys(candidates)
+                          if c[0] != c[1] and not {x, y} & set(c)]
+            for u, v in candidates:
+                square = bdd.forall(bdd.forall(region, u), v)
+                if square and bdd.apply("&", square, bdd.diff(d(u), v)):
+                    return (x, y, u, v)
+    return None
+
+
 def cube_literals(bdd, f, dead):
     """Literals [(var, polarity)] if f is a single path to the other
     terminal (dead=0: an AND of literals; dead=1: an OR), else None."""
@@ -337,16 +665,36 @@ class Classifier:
         self.bdd = bdd
         self.memo = {}
         self.cmp_memo = {}
+        self.stack = []             # functions being classified, innermost last
 
     def classify(self, f):
-        """-> class description (dict with variable numbers) or None."""
-        if f not in self.memo:
-            if len(self.memo) >= MUX_BUDGET:
-                raise Budget("mux search budget exhausted")
-            self.memo[f] = self._classify(f)
-        return self.memo[f]
+        """-> class description (dict with variable numbers) or None.
 
-    def _classify(self, f):
+        Classification is a search, and most of what it builds is thrown
+        away: the cofactors of the selects not taken.  When the BDD has
+        grown past GC_AT the classifier collects it, keeping the
+        classified functions and the ones in progress; ids change, so a
+        caller re-reads its function from the stack after a nested call
+        and recomputes a cofactor it still needs."""
+        if f in self.memo:
+            return self.memo[f]
+        if len(self.memo) >= MUX_BUDGET:
+            raise Budget("mux search budget exhausted")
+        if len(self.bdd.nodes) > GC_AT:
+            remap = self.bdd.collect(set(self.memo) | set(self.stack) | {f})
+            self.memo = {remap[root]: desc for root, desc in self.memo.items()}
+            self.stack = [remap[x] for x in self.stack]
+            f, self.cmp_memo = remap[f], {}
+        self.stack.append(f)
+        try:
+            desc = self._classify()
+        finally:
+            f = self.stack.pop()
+        self.memo[f] = desc
+        return desc
+
+    def _classify(self):
+        f = self.stack[-1]
         bdd = self.bdd
         supp = sorted(bdd.support(f))
         if not supp:
@@ -377,20 +725,32 @@ class Classifier:
             return {"class": "comparator", "sources": supp,
                     "pairs_msb_first": [list(p[:2]) for p in pairs],
                     "pair_kinds": [p[2] for p in pairs]}
-        return self._mux(f, supp)
+        return self._mux(supp)
 
-    def _mux(self, f, supp):
+    def _mux(self, supp):
         bdd = self.bdd
+        f = self.stack[-1]
+        tries = []
         for s in supp:
             g, h = bdd.restrict(f, s, 0), bdd.restrict(f, s, 1)
-            sg, sh = bdd.support(g), bdd.support(h)
-            if sg == sh:
-                if len(sg) > 2 or any(
-                        bdd.restrict(g, v, 1) == bdd.restrict(h, v, 0)
-                        for v in sg):
-                    continue
+            tries.append((len(bdd.support(g)) + len(bdd.support(h)), s))
+        # The select that leaves the fewest sources in its cofactors
+        # splits a leaf off a tree; a data source split leaves two nearly
+        # whole trees, which the budget would be spent on first.
+        for _, s in sorted(tries):
+            f = self.stack[-1]
+            g, h = bdd.restrict(f, s, 0), bdd.restrict(f, s, 1)
+            if bdd.support(g) == bdd.support(h) and any(
+                    bdd.restrict(g, v, 1) == bdd.restrict(h, v, 0)
+                    for v in bdd.support(g)):
+                continue        # s and v play the same part: parity or vote
             low = self.classify(g)
-            high = low and self.classify(h)
+            if not low:
+                continue
+            # Two branches over the same sources are a decode (one leaf
+            # per setting of the selects); each is classified on its own.
+            f = self.stack[-1]
+            high = self.classify(bdd.restrict(f, s, 1))
             if high:
                 return {"class": "mux", "select": s, "sources": supp,
                         "when_0": low, "when_1": high}
@@ -733,12 +1093,14 @@ def build_cone(driver, root, failures):
     return bdd, values, names
 
 
-def check_mapped(text, cells, top_name=None):
+def check_mapped(text, cells, top_name=None, words=None):
     """-> (failures, inventory dict).  Every cone is built in its own
     BDD (a shared order makes large cones exhaust the node budget); a
     gate output's carry test is done once, in the first cone it is met
     in.  A test or classification that runs out of budget is reported
-    under inventory["incomplete"] and fails the netlist."""
+    under inventory["incomplete"] and fails the netlist.  words (a Words)
+    gives each source its word; without it every carry signature is a
+    two-word carry."""
     mods = Parser(text).modules()
     if top_name is None:
         used = {c for m in mods.values() for c, _, _ in m.instances}
@@ -800,9 +1162,16 @@ def check_mapped(text, cells, top_name=None):
             loads.add(how[1])
             pending.append(how[1])
     public = {}                      # gate output -> names aliasing it
+    synonyms = {}                    # source name -> names aliasing it
     for lhs, rhs in aliases:
         if rhs in driver and driver[rhs][0] == "gate":
             public.setdefault(rhs, []).append(bit_name(lhs))
+        root, seen = rhs, {lhs}
+        while root not in seen and driver.get(root, ("",))[0] == "alias":
+            seen.add(root)
+            root = driver[root][1]
+        if root[0] is not None:
+            synonyms.setdefault(bit_name(root), []).append(bit_name(lhs))
 
     analysed, carries, cones = {}, [], []
     dangling = [(b, f"unused gate output {bit_name(b)}")
@@ -826,33 +1195,56 @@ def check_mapped(text, cells, top_name=None):
         visited.update(values)
         gate_bits = [b for b in values
                      if b in driver and driver[b][0] == "gate"]
-        fanout = None
+        fanout, info = None, None
         for g in gate_bits:
             if g in analysed:
                 continue
-            if fanout is None:
+            f = values[g]
+            if fanout is None and words is None and \
+                    len(bdd.support(f)) > EXACT_SUPPORT:
                 fanout = {}
                 for b in gate_bits:
                     for v in bdd.support(values[b]):
                         fanout[v] = fanout.get(v, 0) + 1
+            aside = None            # a first witness the rule sets aside
             try:
-                analysed[g] = carry_signature(bdd, values[g], fanout)
+                if len(bdd.support(f)) > EXACT_SUPPORT:
+                    found = None if words is not None else \
+                        carry_signature(bdd, f, fanout)
+                else:
+                    found = carry_region(bdd, f)
+                if words is not None:
+                    if info is None:
+                        info = {v: words.look(n, *synonyms.get(n, []))
+                                for v, n in enumerate(names)}
+                    if not (found and judge(found, info, names)[0]):
+                        other = chain_search(bdd, f, info, names)
+                        if other:
+                            aside, found = found, other
             except Budget as exc:
                 analysed[g] = None
                 incomplete.append({"gate": driver[g][4], "net": bit_name(g),
                                    "check": "two-word carry",
                                    "reason": f"{type(exc).__name__}: {exc}"})
                 continue
-            if analysed[g]:
+            for witness in filter(None, (aside, found)):
+                two_word, reason, fields = \
+                    (True, None, {}) if words is None else \
+                    judge(witness, info, names)
                 carries.append({
                     "gate": driver[g][4], "cell": driver[g][5],
                     "net": bit_name(g), "aliases": public.get(g, []),
-                    "sources": [names[v] for v in analysed[g]]})
+                    "sources": [names[v] for v in witness],
+                    "verdict": "two-word carry" if two_word else "excluded",
+                    **fields, **({"reason": reason} if reason else {})})
+                analysed[g] = witness if two_word else None
         cone_cells = {}
         for b in gate_bits:
             cone_cells[driver[b][5]] = cone_cells.get(driver[b][5], 0) + 1
         classifier = Classifier(bdd)
         f = values[bit]
+        # Classification can renumber f. Variable numbers stay stable.
+        sources = bdd.support(f)
         reason = None
         try:
             found = classifier.classify(f)
@@ -863,7 +1255,7 @@ def check_mapped(text, cells, top_name=None):
         if found is None:
             failures.append(f"unclassified cone: {label}")
             found = {"class": "incomplete" if reason else "unclassified",
-                     "sources": sorted(bdd.support(f))}
+                     "sources": sorted(sources)}
             if reason:
                 found["reason"] = reason
         cones.append({"output": label, **named(found, names),
@@ -874,17 +1266,25 @@ def check_mapped(text, cells, top_name=None):
     for b, how in driver.items():
         if how[0] == "gate" and b not in visited:
             analyse(b, f"unreached gate output {bit_name(b)}")
-    words = step_words(cones[:len(ends)])
 
     for c in carries:
+        if c["verdict"] != "two-word carry":
+            continue
         x, y, u, v = c["sources"]
         failures.append(f"two-word carry at {c['net']} (gate {c['gate']}): "
                         f"{x} ^ {y} ^ ({u} & {v})")
     failures += [f"analysis incomplete: {c['net']} (gate {c['gate']}): "
                  f"{c['reason']}" for c in incomplete if "gate" in c]
     return failures, {"top": top_name, "cells": histogram,
-                      "step_words": words,
+                      "step_words": step_words(cones[:len(ends)]),
                       "cones": cones, "carry_signatures": carries,
+                      "exclusion_scope": f"gate outputs with at most "
+                                         f"{EXACT_SUPPORT} sources",
+                      "excluded_signatures": sum(
+                          c["verdict"] == "excluded" for c in carries),
+                      "two_word_carries": sum(
+                          c["verdict"] == "two-word carry" for c in carries),
+                      "words": words.describe() if words else None,
                       "incomplete": incomplete}
 
 def named(desc, names):
@@ -945,6 +1345,10 @@ def main(argv=None):
                      help="skip the pre-mapping check (recorded as not run)")
     ap.add_argument("--cells", type=Path, default=DEFAULT_CELLS)
     ap.add_argument("--top")
+    ap.add_argument("--control-word", action="append", default=[],
+                    metavar="NAME",
+                    help="control word NAME or field NAME[high:low] whose "
+                         "bits a decoder may combine; repeatable")
     ap.add_argument("--out", required=True, type=Path,
                     help="inventory and verdict (JSON)")
     args = ap.parse_args(argv)
@@ -961,14 +1365,16 @@ def main(argv=None):
             return raw.decode()
 
         library = json.loads(read(args.cells, "cells"))
+        words = None
         if args.elaborated:
-            failures, counts = check_elaborated(
-                json.loads(read(args.elaborated, "elaborated")))
+            design = json.loads(read(args.elaborated, "elaborated"))
+            failures, counts = check_elaborated(design)
             report["premapping"] = {"word_cells": counts,
                                     "failures": failures}
             report["failures"] += failures
+            words = Words(design, args.top, args.control_word)
         failures, inventory = check_mapped(
-            read(args.netlist, "netlist"), library["cells"], args.top)
+            read(args.netlist, "netlist"), library["cells"], args.top, words)
         report["failures"] += failures
         report.update(inventory)
         if not report["failures"]:
