@@ -35,8 +35,12 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parent.parent
+with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
+    from flow_physical import measurement_doc, run_klt
+
 TREE_DIRS = ("flow", "layout", "rtl", "tools", "verification")
 
 PROV = {"klt_version": "0.9.2", "klt_git_commit": "c0ffee",
@@ -734,6 +738,42 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertIn("evidence drift:", result.stdout)
         self.assertIn("/flow/route/plateau_violations", result.stdout)
 
+    def test_replay_against_a_route_record_without_identity_hashes(self):
+        result = self.run_flow("par_fails", "--write")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
+        # The first runner published a date-only measurement and no P&R hashes.
+        area = self.evidence("area")
+        del area["flow"]["measurement"]
+        evidence = self.tmp / "flow/evidence"
+        (evidence / "cpu-area.json").write_text(json.dumps(area))
+        measurement = measurement_doc(area)
+        legacy = self.tmp / "measurements" / f"cpu-core-area-{measurement['recorded_at']}.json"
+        legacy.write_text(json.dumps(measurement))
+        par = self.evidence("par")
+        del par["flow"]["physical_inputs"], par["flow"]["route_artifacts"]
+        par_path = evidence / "cpu-par.json"
+        par_path.write_text(json.dumps(par))
+
+        result = self.run_flow("par_fails", "--from-par")
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("committed evidence reproduces", result.stdout)
+        self.assertEqual(self.calls().count("place-and-route"), 1)
+        self.assertEqual(self.evidence("par"), par)
+
+        par["flow"]["route"]["plateau_violations"] += 1
+        par_path.write_text(json.dumps(par))
+        result = self.run_flow("par_fails", "--from-par")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("/flow/route/plateau_violations", result.stdout)
+
+        par["flow"]["route"]["plateau_violations"] -= 1
+        par["flow"]["route_artifacts"] = {"adderless_core.cts.def": "f" * 64}
+        par_path.write_text(json.dumps(par))
+        result = self.run_flow("par_fails", "--from-par")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("/flow/route_artifacts/adderless_core.cts.def", result.stdout)
+
     def test_same_day_measurements_keep_their_step_records(self):
         self.assertEqual(self.run_flow("par_fails", "--write").returncode, 2)
         old = self.tmp / self.evidence("area")["flow"]["measurement"]
@@ -774,11 +814,6 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(previous["core_area_mm2"], json.loads(saved)["core_area_mm2"])
 
     def test_timeout_stops_engine_with_redirected_output(self):
-        sys.path.insert(0, str(REPO / "flow"))
-        try:
-            from flow_physical import run_klt
-        finally:
-            sys.path.pop(0)
         ready = self.tmp / "started"
         artifact = self.tmp / "late.def"
         worker = ("import sys,time; from pathlib import Path; "

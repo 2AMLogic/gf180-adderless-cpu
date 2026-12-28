@@ -456,12 +456,14 @@ A fresh physical run clears the previous route before synthesizing. It stores
 the report or failure in `flow/build/par-cpu/observation.json` together with
 the effective request, netlist and artifact hashes, the resolved PDK root and
 the hashes of its standard-cell LEF, GDS and Liberty files, RCX models and
-KLayout layer map. The P&R record publishes those hashes (`physical_inputs`,
-paths relative to the PDK) and the route's (`route_artifacts`); check mode
-compares them, leaving out logs and stage metrics. The committed `cpu-par.json`
-predates both fields, so check mode reports drift there until the next
-`--write`.
-`--from-par` requires these identities to match before using the saved observation. Run
+KLayout layer map. Each new P&R record publishes the input hashes under
+`physical_inputs` and the output hashes under `route_artifacts`, using paths
+relative to the PDK and route directory, respectively. Check mode compares
+each map present in the committed record, excluding log and stage-metric
+hashes. The original BLOCKED record predates both maps. Its netlist hashes,
+route trace, stage metrics and outline still have to reproduce.
+`--from-par` checks all inputs and artifacts against the saved observation
+before comparing committed evidence. Run
 `.venv-fv/bin/python flow/flow_physical.py --from-par` to check the
 downstream steps again on that route.
 

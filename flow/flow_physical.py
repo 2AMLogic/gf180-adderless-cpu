@@ -1418,8 +1418,14 @@ def check(records: dict) -> int:
             if not isinstance(old, dict) or not isinstance(old.get("flow"), dict):
                 raise ValueError("missing flow record")
             committed[name] = old
-            paths = smoke.diff_paths(comparable(COMMAND[name], old),
-                                     comparable(COMMAND[name], rec))
+            observed = comparable(COMMAND[name], rec)
+            if name == "par":
+                # The original P&R evidence predates both identity maps.
+                # A map in the baseline is always part of the comparison.
+                for key in ("physical_inputs", "route_artifacts"):
+                    if key not in old["flow"]:
+                        observed["flow"].pop(key, None)
+            paths = smoke.diff_paths(comparable(COMMAND[name], old), observed)
             if paths:
                 drift.append(f"{name}: committed evidence FAILS to reproduce at "
                              + ", ".join(paths[:smoke.DIFF_SHOWN]))
