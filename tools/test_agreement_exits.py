@@ -11,10 +11,11 @@ manifest (standard library only).
 
 Covers the tiers the live lane cannot hit on a healthy toolchain: klt
 emitting no JSON (BLOCKED, 2), a run that produced no trace pair or
-compared no row (BLOCKED, 2, in check and in control mode: never a pass),
-a mutant whose named tests fail for another reason (CONTROL_DEFECT, 1),
-and the write guard: a BLOCKED control run leaves the committed control
-record byte-identical.
+compared no row (BLOCKED, 2, in check and in control mode: never a pass,
+whatever the named tests' messages), a mutant whose named tests fail for
+another reason or carry no comparator message, null included
+(CONTROL_DEFECT, 1), and the write guard: a BLOCKED control run leaves
+the committed control record byte-identical.
 
 Run: python3 -I tools/test_agreement_exits.py
 """
@@ -121,6 +122,25 @@ class AgreementExitCodeTests(unittest.TestCase):
         report["status"] = "pass"
         self.check(self.run_agreement(report, True, "--control"),
                    1, "CONTROL_DEFECT", "absent")
+
+    def test_control_with_a_null_message_is_a_defect(self):
+        # a null message is no comparator report, and must not crash
+        report = canned("agreement-control.json")
+        for test in report["tests"]:
+            if test["status"] == "failed":
+                test["error_message"] = None
+        self.check(self.run_agreement(report, True, "--control"),
+                   1, "CONTROL_DEFECT", "another reason")
+
+    def test_control_without_traces_is_blocked_whatever_the_message(self):
+        # nothing compared blocks before the named tests are checked
+        report = canned("agreement-control.json")
+        for test in report["tests"]:
+            if test["status"] == "failed":
+                test["error_message"] = "TypeError: boom"
+        proc = self.run_agreement(report, False, "--control")
+        self.check(proc, 2, "CONTROL_BLOCKED", "no trace row was compared")
+        self.assertNotIn("another reason", proc.stdout + proc.stderr)
 
     def test_control_on_comparator_reports_is_ok(self):
         self.check(self.run_agreement(canned("agreement-control.json"), True,

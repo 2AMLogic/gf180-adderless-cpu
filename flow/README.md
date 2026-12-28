@@ -144,8 +144,9 @@ from, its state map and the PDK cell models by SHA-256.
   `agreement-traces/` directory, points `ADDERLESS_TRACE_DIR` there, and
   `agreement.traces.verify` checks the mapped core's traces against the
   simulator's and the committed RTL ones, as `tools/agreement.py` does
-  for the RTL. The control applies `tools/agreement.py`'s own
-  `MUST_FAIL` list and report pattern to the mapped mutant.
+  for the RTL. The control runs `tools/agreement.py`'s own named-test
+  check (`missed_named_tests`: its `MUST_FAIL` list and report pattern)
+  on the mapped mutant, before the rows are counted.
 - **Cell models.** The functional suites compile the installed PDK's
   `gf180mcu_fd_sc_mcu7t5v0.v` and `primitives.v` with `-DFUNCTIONAL`
   (zero delay). The select-transition bench enables `specify` and runs
