@@ -702,6 +702,121 @@ class Evidence(unittest.TestCase):
                          identity(self.root / "deeper/two"))
 
 
+class MappedAgreementControl(unittest.TestCase):
+    """The mapped control runs the RTL runner's own named-test check
+    (tools/agreement.py missed_named_tests) on the committed mapped
+    control report, the committed RTL traces standing in for the mapped
+    mutant's (issue #93)."""
+
+    # how one named test is broken -> the reason it is missed with
+    BROKEN = (("absent", "absent"), ("passed", "passed"),
+              ("unrelated", "failed for another reason: TypeError: boom"),
+              ("missing", "failed for another reason: "),
+              ("null", "failed for another reason: "))
+
+    @classmethod
+    def setUpClass(cls):
+        cls.runner = flow.load_module("agreement_runner",
+                                      REPO / "tools" / "agreement.py")
+        cls.report = json.loads((REPO / "verification" / "evidence" /
+                                 "cpu-mapped-agreement-control.json")
+                                .read_text(encoding="utf-8"))
+        cls.traces = REPO / "verification" / "agreement" / "traces"
+
+    def verdict(self, report, trace_dir):
+        return flow.agreement_verdict(report, trace_dir, True, self.runner)
+
+    def no_traces(self):
+        """A trace directory with no file in it."""
+        path = Path(tempfile.mkdtemp(prefix="agreement-none-"))
+        self.addCleanup(shutil.rmtree, path, ignore_errors=True)
+        return path
+
+    def with_messages(self, message):
+        """The committed control report with every named test's
+        message replaced by `message`."""
+        return self.broken(self.report["tests"], self.runner.MUST_FAIL,
+                           "unrelated", message)
+
+    @staticmethod
+    def broken(tests, names, how, message="TypeError: boom"):
+        """`tests` with each of `names` broken the given way."""
+        copy = json.loads(json.dumps(tests))
+        by_name = {t["name"]: t for t in copy}
+        for name in names:
+            test = by_name[name]
+            if how == "passed":
+                test["status"] = "passed"
+            elif how == "unrelated":
+                test["error_message"] = message
+            elif how == "missing":
+                test.pop("error_message", None)
+            elif how == "null":
+                test["error_message"] = None
+        if how == "absent":
+            copy = [t for t in copy if t["name"] not in names]
+        return copy
+
+    def test_committed_report_and_traces_pass(self):
+        status, reasons, rows = self.verdict(self.report, self.traces)
+        failed = [t["name"] for t in self.report["tests"]
+                  if t["status"] == "failed"]
+        self.assertEqual(status, "PASS", reasons)
+        self.assertGreater(rows, 0)
+        self.assertEqual(reasons, [f"mutant fails {len(failed)} of "
+                                   f"{len(self.report['tests'])} "
+                                   f"agreement tests: {failed}"])
+
+    def test_wrong_or_null_message_fails_with_no_row_counted(self):
+        for message in ("TypeError: boom", None):
+            report = dict(self.report, tests=self.with_messages(message))
+            status, reasons, rows = self.verdict(report, self.traces)
+            self.assertEqual((status, rows), ("FAIL", 0),
+                             (message, reasons))
+            self.assertEqual(len(reasons), 1)
+            self.assertIn("mutant did not fail on a trace mismatch",
+                          reasons[0])
+            for name in self.runner.MUST_FAIL:
+                self.assertIn(f"'{name}': 'failed for another reason: ",
+                              reasons[0])
+
+    def test_missing_traces_alone_block(self):
+        status, reasons, rows = self.verdict(self.report, self.no_traces())
+        self.assertEqual((status, rows), ("BLOCKED", 0), reasons)
+        self.assertEqual(reasons, ["no trace row was compared"])
+
+    def test_missing_traces_and_a_wrong_message_fail(self):
+        # the names are checked before the rows are counted, so unlike
+        # the RTL control a complete run whose named tests fail for
+        # another reason is FAIL with nothing compared
+        report = dict(self.report, tests=self.with_messages("TypeError: boom"))
+        status, reasons, rows = self.verdict(report, self.no_traces())
+        self.assertEqual((status, rows), ("FAIL", 0), reasons)
+        self.assertIn("another reason", reasons[0])
+
+    def test_each_named_test_is_missed_on_its_own(self):
+        tests = {t["name"]: t for t in self.report["tests"]}
+        self.assertEqual(self.runner.missed_named_tests(tests), {})
+        for name in self.runner.MUST_FAIL:
+            for how, reason in self.BROKEN:
+                copy = {t["name"]: t for t in self.broken(
+                    self.report["tests"], [name], how)}
+                self.assertEqual(self.runner.missed_named_tests(copy),
+                                 {name: reason}, (name, how))
+
+    def test_each_caller_formats_its_own_excerpt(self):
+        # the RTL control quotes the first 120 characters; the mapped
+        # control keeps them plain
+        name = self.runner.MUST_FAIL[0]
+        tests = {t["name"]: t for t in self.broken(
+            self.report["tests"], [name], "unrelated", "x" * 200)}
+        self.assertEqual(self.runner.missed_named_tests(tests, repr),
+                         {name: "failed for another reason: "
+                                + repr("x" * 120)})
+        self.assertEqual(self.runner.missed_named_tests(tests),
+                         {name: "failed for another reason: " + "x" * 120})
+
+
 class Handle:
     def __init__(self, value):
         self.value = value

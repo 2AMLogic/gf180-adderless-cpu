@@ -111,6 +111,29 @@ def compare(committed, fresh, current_hashes):
     return status, reasons
 
 
+def missed_named_tests(tests: dict, excerpt=str) -> dict:
+    """The MUST_FAIL tests that did not fail on a comparator report,
+    keyed by name with the reason: absent, another status, or "failed
+    for another reason: <excerpt>".  `tests` are keyed by name.  A
+    missing or null message is an empty string, for the match and for
+    the excerpt alike.  `excerpt` formats the first 120 characters of
+    the message (flow/flow_cpu.py's mapped control shares this check
+    and keeps the excerpt plain; the RTL control quotes it)."""
+    missed = {}
+    for name in MUST_FAIL:
+        test = tests.get(name)
+        if test is None:
+            missed[name] = "absent"
+            continue
+        message = test.get("error_message") or ""
+        if test["status"] != "failed":
+            missed[name] = test["status"]
+        elif not REPORT.search(message):
+            missed[name] = (f"failed for another reason: "
+                            f"{excerpt(message[:120])}")
+    return missed
+
+
 def control_verdict(report: dict) -> tuple:
     tests = {t["name"]: t for t in report.get("tests", [])}
     if not tests:
@@ -118,15 +141,7 @@ def control_verdict(report: dict) -> tuple:
                            f"{report.get('status')}")
     if not _fresh.get("rows"):
         return "BLOCKED", "no trace row was compared"
-    missed = {}
-    for name in MUST_FAIL:
-        test = tests.get(name)
-        if test is None:
-            missed[name] = "absent"
-        elif test["status"] != "failed":
-            missed[name] = test["status"]
-        elif not REPORT.search(test.get("error_message") or ""):
-            missed[name] = f"failed for another reason: {test.get('error_message', '')[:120]!r}"
+    missed = missed_named_tests(tests, repr)
     if missed:
         return "FAIL", f"mutant did NOT fail on a trace mismatch: {missed}"
     failed = sum(t["status"] == "failed" for t in tests.values())

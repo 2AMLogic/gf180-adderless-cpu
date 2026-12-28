@@ -517,8 +517,9 @@ def agreement_verdict(report: dict, trace_dir: Path, control: bool,
     """The DR-0005 rule on a mapped core.  Golden: every test passes and
     the core's traces agree with the simulator's and reproduce the
     committed RTL ones.  Control: tools/agreement.py's named tests fail
-    on a comparator report, as its control_verdict requires.  -> (status,
-    reasons, rows compared); the module ran `runner.MUST_FAIL` tests."""
+    on a comparator report (its missed_named_tests, the check its
+    control_verdict runs).  -> (status, reasons, rows compared); the
+    module ran `runner.MUST_FAIL` tests."""
     from agreement import suite, traces
     tests = {t["name"].removeprefix(AGREEMENT_MODULE + "."): t
              for t in report.get("tests", [])}
@@ -531,16 +532,7 @@ def agreement_verdict(report: dict, trace_dir: Path, control: bool,
         if report.get("status") != "pass" or bad:
             return "FAIL", [f"agreement tests failed: {bad}"], 0
     else:
-        missed = {}
-        for name in runner.MUST_FAIL:
-            t = tests.get(name)
-            if t is None:
-                missed[name] = "absent"
-            elif t["status"] != "failed":
-                missed[name] = t["status"]
-            elif not runner.REPORT.search(t.get("error_message") or ""):
-                missed[name] = ("failed for another reason: "
-                                + (t.get("error_message") or "")[:120])
+        missed = runner.missed_named_tests(tests)
         if missed:
             return "FAIL", [f"mutant did not fail on a trace mismatch: "
                             f"{missed}"], 0
