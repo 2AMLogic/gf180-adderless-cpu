@@ -216,3 +216,7 @@ the agreement request, so modes, statuses and exit codes are the ones in
 the table above, with one addition: a run that compared no trace row is
 BLOCKED, never a pass. `python3 tools/agreement.py --venv .venv-fv --write`
 (and `--control --write`) records the evidence.
+
+`make random`, `random-control`, `random-ci` and `random-seed SEED=n` run
+the same comparison on seeded random programs (issue #104); see
+[agreement/README.md](agreement/README.md#random-programs-issue-104).

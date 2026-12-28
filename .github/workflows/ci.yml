@@ -95,3 +95,7 @@ jobs:
         run: make agreement
       - name: Agreement negative control (mutant core must fail on a trace mismatch)
         run: make agreement-control
+      # Random programs (issue #104): a fixed subset of the recorded seeds
+      # must reproduce, and the mutant core must fail on it.
+      - name: Random-program agreement subset and its mutant control
+        run: make random-ci

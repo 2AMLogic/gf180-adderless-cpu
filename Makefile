@@ -2,7 +2,8 @@
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
-	adder-ref-tests compare compare-write clean
+	adder-ref-tests compare compare-write random random-write random-control \
+	random-ci random-seed clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -102,6 +103,29 @@ agreement-control: $(FV_VENV)/bin/klt
 agreement-tests:
 	python3 -I -B -m unittest discover -s verification -p "test_agreement_*.py" -t verification
 	python3 -I tools/test_agreement_exits.py
+
+# Random programs (issue #104): seeded programs on the simulator and the
+# RTL, compared cycle by cycle.  `random` reproduces the committed record of
+# all 200 seeds and its coverage table; `random-ci` is the fixed subset CI
+# runs, with its mutant control; `random-seed SEED=n` re-runs one seed.
+RANDOM_CI_SEEDS ?= 0-19
+RANDOM_RUN = python3 tools/random_agreement.py --venv $(FV_VENV)
+
+random: $(FV_VENV)/bin/klt
+	$(RANDOM_RUN)
+
+random-write: $(FV_VENV)/bin/klt
+	$(RANDOM_RUN) --write
+
+random-control: $(FV_VENV)/bin/klt
+	$(RANDOM_RUN) --control
+
+random-ci: $(FV_VENV)/bin/klt
+	$(RANDOM_RUN) --seeds $(RANDOM_CI_SEEDS)
+	$(RANDOM_RUN) --seeds $(RANDOM_CI_SEEDS) --control
+
+random-seed: $(FV_VENV)/bin/klt
+	$(RANDOM_RUN) --seeds $(SEED)
 
 # Fast lane: the committed evidence must name the pinned toolchain.
 check-pins:

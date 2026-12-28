@@ -102,6 +102,41 @@ verdict.
   [`tools/smoke.py`](../../tools/smoke.py) (PASS 0, FAIL 1, NOT_RUN and
   BLOCKED 2, STALE 3).
 
+## Random programs (issue #104)
+
+```sh
+make random             # all 200 seeds; the record and table reproduce
+make random-control     # the mutant core must fail on comparator reports
+make random-ci          # seeds 0-19 and their control (the CI lane)
+make random-seed SEED=7 # one seed by itself
+```
+
+[`randprog.py`](randprog.py) makes a program and its input schedule (IRQ
+requests with vectors, port data) from a seed; its docstring says why every
+program is legal and ends.  **The end** is a halt on the reserved byte at the
+program's `end` label, followed by four halted cycles.  A program not there
+within 10,000 cycles, or halted elsewhere, fails.
+[`../test_random_programs.py`](../test_random_programs.py) compares one seed
+per test with `compare.py`, so a failure names the seed, cycle and field.
+[`tools/random_agreement.py`](../../tools/random_agreement.py) records
+[`../evidence/random.json`](../evidence/random.json) (seeds, a hash of each
+program and schedule, rows compared, RTL hashes, tool versions),
+`random-control.json`, and the [coverage table](random_coverage.md), which
+[`coverage.py`](coverage.py) computes from the executed traces.  The check
+fails if a mnemonic, a conditional branch outcome, an `IN` or `OUT` port or
+an accepted interrupt is missing.  Traces are not committed: a seed
+regenerates them.
+
+Not generated: reserved bytes other than the final one, `SHL`/`SHR` alias
+bytes, unwritten reads, stack overflow and empty pops, raw IRQ pulses, and
+masked `WAI` (it never ends).  These are left to the directed suite and to
+`test_cpu.py`.  `WAI`→`RET` and `WAI`→`WAI`
+cannot occur with these programs: the instruction fetched after `WAI` is a
+handler's first, and handlers hold neither as their first instruction.
+
+A mismatch is reduced to a small program and filed as its own issue;
+`spec/decisions/` decides which side is wrong.
+
 ## Not here
 
 Timing inside a cycle (the traces describe the transfer window only);
