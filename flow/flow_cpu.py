@@ -110,8 +110,6 @@ CORNERS = ["ss_n40C_4v50", "ss_125C_4v50", "tt_025C_5v00",
 CLOCK_NS = 100.0
 OUT_RELEASE_NS = 5.0  # DR-0003: release after the OUT capture edge
 OE_BUFFERS = ("clkbuf_1", "buf_20", "buf_1", "buf_20")
-STEP_ORDER = ["synth", "elaborate", "hold", "noadder", "control", "sim",
-              "sim_control", "sta", "select-timing"]
 # Hold is worst at the fastest launch: the fast views first, then the
 # typical and slow ones (their flip-flops need longer hold times).
 HOLD_ORDER = ["ff_n40C_5v50", "ff_125C_5v50", "tt_025C_5v00",
@@ -160,13 +158,6 @@ def drop(record: dict, path: list) -> None:
         node = node[key]
     if isinstance(node, dict):
         node.pop(path[-1], None)
-
-
-def scrub(text: str, obj):
-    """-> a JSON copy with machine paths and the run's scratch prefix
-    removed."""
-    return json.loads(json.dumps(obj).replace(str(REPO) + "/", "")
-                      .replace(json.dumps(str(WORK))[1:-1], "<build>"))
 
 
 def stop_process_group(proc: subprocess.Popen) -> None:
@@ -1408,11 +1399,11 @@ def write_evidence(records: dict) -> None:
         blocked = rec["flow"]["verdict"] == "BLOCKED"
         path = (REPO / WORK / f"blocked-{step}.json") if blocked \
             else EVID / f"cpu-{step}.json"
-        dump(path, scrub_step(step, rec))
+        dump(path, scrub_step(rec))
         print(f"WROTE {path.relative_to(REPO)} verdict={rec['flow']['verdict']}")
 
 
-def scrub_step(step: str, rec: dict) -> dict:
+def scrub_step(rec: dict) -> dict:
     """The committable form: machine paths, run ids and klt's own
     version provenance dropped (the flow block's versions stay)."""
     out = json.loads(json.dumps(rec).replace(str(REPO) + "/", ""))
@@ -1430,7 +1421,7 @@ def check(records: dict, published: dict) -> int:
     """Check mode: the committed evidence must reproduce, and an unmet
     gate is still a failure whatever the evidence says."""
     rank = worst(records)
-    pairs = [(step, EVID / f"cpu-{step}.json", scrub_step(step, rec))
+    pairs = [(step, EVID / f"cpu-{step}.json", scrub_step(rec))
              for step, rec in records.items()
              if rec["flow"]["verdict"] != "BLOCKED"]
     pairs += [(step, path, rec) for step, (path, rec) in published.items()]

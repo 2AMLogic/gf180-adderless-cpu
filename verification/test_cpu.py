@@ -13,7 +13,7 @@ import random
 import cocotb
 from cocotb.triggers import Timer
 
-from cpu_bench import (ACK, FETCH, HALT, NOP, WAIT, Bench)
+from cpu_bench import (ACK, FETCH, NOP, WAIT, Bench)
 
 E = {}   # empty return stack
 RESERVED = ([0x80 | ccc << 3 | a for ccc in (5, 6, 7) for a in range(8)]
