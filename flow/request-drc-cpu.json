@@ -1,0 +1,8 @@
+{
+  "schema": "klt.drc.request/1",
+  "file": "build/par-cpu/adderless_core.gds",
+  "deck": "gf180mcu",
+  "engine": "curated",
+  "top": "adderless_core",
+  "pdk": "gf180mcuC"
+}

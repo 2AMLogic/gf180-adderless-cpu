@@ -1,0 +1,485 @@
+"""Exit-code contract tests for flow/flow_physical.py (issue #86).
+
+Subprocess-driven and hermetic, modelled on tools/test_flow_exits.py:
+each case points --venv at a scratch fake venv whose bin/klt answers
+`--version`, `--help`, `pdk find` and the flow's subcommands with canned
+klt-shaped reports and writes the artifacts a later step reads (the
+synthesized netlist, the routed GDS, DEF and Verilog); a fake `openroad`
+answers the hold-repair, extraction and timing scripts the runner writes,
+and a fake `yosys` only reports a version.  No real klt, OpenROAD, PDK,
+klayout or network is involved.  The committed cpu-synth/cpu-hold records
+of the tree copy are rewritten to name the fake netlist, so the identity
+gate passes there and its failure is its own case.
+
+Covers: every step PASS and the evidence reproducing; a route that does
+not complete (FAIL); a route that completes with routing DRC violations
+(FAIL, listing them); a netlist that is not the committed hold repair
+(FAIL); DRC violations (FAIL); an LVS power mismatch (FAIL); a skipped
+tie check (BLOCKED); the supply control whose severed GDS still matches
+(FAIL) and one whose LVS reaches no verdict (BLOCKED); a timing miss
+(FAIL, recorded) and a view klt could not time (BLOCKED); a klt tool
+failure in par with its downstream steps recorded as not reached; and a
+pin that names a command the install lacks (BLOCKED before any step).
+
+Run: python3 tools/test_flow_physical.py
+"""
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+TREE_DIRS = ("flow", "layout", "rtl", "tools", "verification")
+
+PROV = {"klt_version": "0.9.2", "klt_git_commit": "c0ffee",
+        "klt_reinstall_spec": "klayout-tools==0.9.2",
+        "pdk": {"name": "gf180mcuC", "source": "search root: ~/x"},
+        "deck": {"name": "d", "content_hash": "sha256:deck"},
+        "input": {"content_hash": "sha256:in", "role": "layout"}}
+
+NETLIST = """module adderless_core (clk, rst_n, a, q);
+ input clk;
+ input rst_n;
+ input a;
+ output q;
+ gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _0000_ ( .CK(clk), .D(a), .Q(q), .RN(rst_n) );
+endmodule
+"""
+NET_SHA = hashlib.sha256(NETLIST.encode()).hexdigest()
+DEF = """VERSION 5.8 ;
+DESIGN adderless_core ;
+UNITS DISTANCE MICRONS 2000 ;
+DIEAREA ( 0 0 ) ( 482830 482830 ) ;
+ROW ROW_0 GF018hv5v_mcu_sc7 8960 15680 N DO 415 BY 1 STEP 1120 0 ;
+COMPONENTS 1 ;
+END COMPONENTS
+SPECIALNETS 2 ;
+    - VDD ( PIN VDD )
+      + NEW Metal4 8960 + SHAPE STRIPE ( 63840 22920 ) ( 63840 463160 )
+      NEW Metal1 1200 + SHAPE FOLLOWPIN ( 8960 462560 ) ( 473760 462560 )
+    - VSS ( PIN VSS )
+      + NEW Metal4 8960 + SHAPE STRIPE ( 53760 15080 ) ( 53760 470400 ) ;
+END SPECIALNETS
+END DESIGN
+"""
+
+REPORTS = {
+    "synthesize": {
+        "status": "ok", "instance_count": 1,
+        "instance_counts_by_type": {"gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 1},
+        "structural": {"has_critical": False}, "netlist_sha256": NET_SHA,
+        "netlist_path": {"path": "flow/build/synth-cpu/adderless_core_synth.v",
+                         "scope": "repo"},
+        "provenance": dict(PROV, input={"content_hash": "sha256:rtl",
+                                        "role": "source"})},
+    "place-and-route": {
+        "status": "ok", "stage_reached": "route",
+        "core_area_um2": 2322.4, "die_area_um2": 2542.1, "utilization_pct": 70.5,
+        "route_drc_violation_count": 0, "antenna_violation_count": 0,
+        "congestion": {"completeness": {"unrouted_net_count": 0}},
+        "power": {"pdn": True, "tapcell_master": "gf180mcu_fd_sc_mcu7t5v0__filltie",
+                  "placed": {"tapcells": 14, "components": 100,
+                             "def_path": {"path": "flow/build/par-cpu/x.def",
+                                          "scope": "repo"}}},
+        "def_path": {"path": "flow/build/par-cpu/adderless_core.def", "scope": "repo"},
+        "provenance": dict(PROV, input={"content_hash": "sha256:netlist",
+                                        "role": "netlist"})},
+    "drc": {
+        "status": "clean", "violation_count": 0, "rule_counts": {},
+        "violations": [], "coverage": {"nothing_checked": False,
+                                       "rules_skipped": ["a.b.1"]},
+        "file": {"path": "flow/build/par-cpu/adderless_core.gds", "scope": "repo"},
+        "provenance": dict(PROV)},
+    "lvs": {
+        "status": "match", "power_connectivity": {"status": "match"},
+        "layout": {"path": "flow/build/par-cpu/adderless_core.gds", "scope": "repo"},
+        "reference": {"path": "flow/build/par-cpu/adderless_core.v", "scope": "repo"},
+        "provenance": dict(PROV)},
+    "erc": {
+        "status": "clean", "erc_status": "clean", "erc_findings": [],
+        "nets": [{"name": "VDD", "matched_islands": 1},
+                 {"name": "VSS", "matched_islands": 1}],
+        "erc_coverage": {"skipped": [], "missing_tie_checked": True},
+        "file": {"path": "flow/build/par-cpu/adderless_core.gds", "scope": "repo"},
+        "spec": "flow/request-erc-cpu.json",
+        "provenance": dict(PROV)},
+    "sta": {
+        "status": "ok", "clock_mode": "propagated", "geometry_source": "routed",
+        "def_path": {"path": "flow/build/par-cpu/adderless_core.def", "scope": "repo"},
+        "spef_path": {"path": "flow/build/physical/adderless_core.spef", "scope": "repo"},
+        "provenance": dict(PROV),
+        "corners": [{"corner": c, "deck": {"name": c, "content_hash": "sha256:x"},
+                     "spef_annotation": {"annotation_complete": True,
+                                         "design_nets_annotated": 10,
+                                         "design_nets_total": 10},
+                     "constraint_completeness": {"status": "complete"},
+                     "worst_setup_path": {"status": "ok", "check_type": "setup",
+                                          "startpoint": "_0000_/Q", "endpoint": "q",
+                                          "slack_ns": 40.0},
+                     "worst_hold_path": {"status": "ok", "check_type": "hold",
+                                         "startpoint": "_0000_/Q", "endpoint": "_0000_/D",
+                                         "slack_ns": 0.2}}
+                    for c in ("ss_n40C_4v50", "ss_125C_4v50", "tt_025C_5v00",
+                              "ff_n40C_5v50", "ff_125C_5v50")]},
+}
+
+FAKE_KLT = r'''#!/usr/bin/env python3
+import json, os, shutil, sys
+argv = sys.argv[1:]
+def emit(report, code=0):
+    print(json.dumps(report)); sys.exit(code)
+scenario = os.environ.get("FLOW_TEST_SCENARIO", "clean")
+if "--version" in argv:
+    print("klt 0.9.2"); sys.exit(0)
+if "--help" in argv:
+    print("usage: klt [-h] [--version] <command> ...\n\npositional arguments:\n    "
+          "drc\n    lvs\n    erc\n    synthesize\n    place-and-route\n    "
+          "functional-verification\n    sta\n    pdk\n    stats\n\n")
+    sys.exit(0)
+cmd = argv[0]
+with open(os.environ["FLOW_TEST_LOG"], "a") as fh:
+    fh.write(cmd + "\n")
+if cmd == "pdk":
+    emit({"root": os.environ["FLOW_TEST_TMP"]})
+report = json.loads(json.dumps(__REPORTS__[cmd]))
+repo = os.environ["FLOW_TEST_REPO"]
+def write(rel, text):
+    path = os.path.join(repo, rel); os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(text)
+if cmd == "synthesize":
+    if scenario == "synth_fails":
+        sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "yosys died"}})); sys.exit(1)
+    write("flow/build/synth-cpu/adderless_core_synth.v", __NETLIST__)
+    write("flow/build/synth-cpu/synth_adderless_core.run.log", "log\n")
+if cmd == "place-and-route":
+    if scenario == "par_fails":
+        write("flow/build/par-cpu/adderless_core.cts.def", __DEF__)
+        write("flow/build/par-cpu/adderless_core_cts_metrics.json", '{"design__instance__count__stdcell": 1900}')
+        write("flow/build/par-cpu/openroad-logs/abc/stdout.log",
+              "[INFO DRT-0195] Start 0th optimization iteration.\n    Completing 100% with 373 violations.\n"
+              "    Completing 100% with 29 violations.\n    Completing 100% with 29 violations.\n")
+        sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "openroad 'route' stage failed: [ERROR DRT-0206] checkConnectivity error"}}))
+        sys.exit(1)
+    routed_def = __DEF__
+    if scenario == "area_miss":
+        routed_def = __DEF__.replace("DO 415 BY 1", "DO 2000 BY 150")
+    for name, text in (("adderless_core.gds", "gds"), ("adderless_core.def", routed_def),
+                       ("adderless_core.v", __NETLIST__)):
+        write("flow/build/par-cpu/" + name, text)
+    if scenario == "par_violations":
+        report.update({"route_drc_violation_count": 29, "congestion": {"completeness": {"unrouted_net_count": 2}}})
+if cmd == "drc" and scenario == "drc_violations":
+    report.update({"status": "violations", "violation_count": 2,
+                   "rule_counts": {"metal1.short.1": 2},
+                   "violations": [{"rule": "metal1.short.1"}, {"rule": "metal1.short.1"}]})
+    emit(report, 3)
+if cmd == "lvs":
+    control = "control" in argv[1]
+    if scenario == "lvs_mismatch" and not control:
+        report["status"], report["power_connectivity"] = "mismatch", {"status": "mismatch"}
+    if control:
+        if scenario == "control_unchecked":
+            report["power_connectivity"] = {"status": "unchecked"}
+        elif scenario != "control_not_failing":
+            report["status"], report["power_connectivity"] = "mismatch", {"status": "mismatch"}
+if cmd == "erc" and scenario == "erc_tie_skipped":
+    report["erc_status"] = "clean_partial"
+    report["erc_coverage"] = {"skipped": [{"id": "erc.missing_tie:[\"nwell_tie\"]",
+                                           "reason": "degenerate_tap_declaration"}],
+                              "missing_tie_checked": False}
+if cmd == "sta" and scenario == "sta_error":
+    sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "OpenROAD failed"}}))
+    sys.exit(1)
+if cmd == "sta" and scenario == "timing_incomplete":
+    report["corners"][0]["constraint_completeness"] = {"status": "incomplete"}
+emit(report)
+'''.replace("__REPORTS__", repr(REPORTS)).replace("__NETLIST__", repr(NETLIST)) \
+   .replace("__DEF__", repr(DEF))
+
+FAKE_OPENROAD = r'''#!/usr/bin/env python3
+import os, re, shutil, sys
+scenario = os.environ.get("FLOW_TEST_SCENARIO", "clean")
+script = sys.argv[-1]
+text = open(script).read()
+if "write_verilog" in text:
+    src = re.search(r"^read_verilog (.+)$", text, re.M)[1].strip()
+    dst = re.search(r"^write_verilog (.+)$", text, re.M)[1].strip()
+    shutil.copyfile(src, dst)
+    print("=== HOLD BEFORE ===\nNo hold violations found\n=== HOLD AFTER ===\nNo hold violations found")
+elif "write_spef" in text:
+    if scenario == "extraction_fails":
+        sys.stderr.write("[ERROR ODB-0390] order_wires failed: net net2, shorts to another term at wire point (284480 458520)\n")
+        sys.exit(1)
+    dst = re.search(r"^write_spef (.+)$", text, re.M)[1].strip()
+    open(dst, "w").write("*SPEF fake\n")
+for m in re.finditer(r"^report_checks -path_delay (\w+)( -fall_to \[get_ports data_oe\])? -format json > (.+)$", text, re.M):
+    mode, fall, dst = m.group(1), m.group(2), m.group(3).strip()
+    slack = -0.5e-9 if scenario == "timing_miss" and mode == "max" else 1.0e-9
+    check = {"path_type": mode, "startpoint": "_0000_/Q", "endpoint": "data_oe" if fall else "q",
+             "slack": slack, "data_arrival_time": 2e-9, "required_time": 4.5e-9 if fall else 90e-9}
+    open(dst, "w").write(json.dumps({"checks": [check]}))
+'''.replace("import os, re, shutil, sys", "import json, os, re, shutil, sys")
+
+FAKE_PYA = r'''import shutil
+class _Box:
+    def width(self): return 0
+    def height(self): return 0
+class _Shapes(list):
+    def each(self): return iter(self)
+    def erase(self, shape): self.remove(shape)
+class _Cell:
+    def shapes(self, layer): return _Shapes()
+class Layout:
+    dbu = 0.0005
+    def layer(self, info): return info
+    def read(self, path): self.src = path
+    def top_cell(self): return _Cell()
+    def write(self, path): shutil.copyfile(self.src, path)
+class LayerInfo:
+    def __init__(self, a, b): self.a, self.b = a, b
+'''
+
+COMMANDS = ["pdk", "synthesize", "place-and-route", "drc", "lvs", "erc", "lvs",
+            "sta", "sta", "sta", "sta"]
+
+
+class FlowPhysicalExitCodeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="flow-physical-"))
+        for d in TREE_DIRS:
+            shutil.copytree(REPO / d, self.tmp / d,
+                            ignore=shutil.ignore_patterns("build", ".klt", "__pycache__"))
+        shutil.rmtree(self.tmp / "flow" / "build", ignore_errors=True)
+        for step in ("synth", "hold"):
+            path = self.tmp / "flow" / "evidence" / f"cpu-{step}.json"
+            doc = json.loads(path.read_text())
+            doc["netlist_sha256"] = NET_SHA
+            path.write_text(json.dumps(doc))
+        venv = self.tmp / "venv"
+        (venv / "bin").mkdir(parents=True)
+        klt = venv / "bin" / "klt"
+        klt.write_text(FAKE_KLT.replace("#!/usr/bin/env python3", f"#!{sys.executable}"),
+                       encoding="utf-8")
+        klt.chmod(0o755)
+        self.simbin = self.tmp / "simbin"
+        self.simbin.mkdir()
+        for name, text in (("openroad", FAKE_OPENROAD),
+                           ("yosys", "#!/bin/sh\necho 'Yosys 0.67+post fake'\n")):
+            stub = self.simbin / name
+            stub.write_text(text.replace("#!/usr/bin/env python3", f"#!{sys.executable}"),
+                           encoding="utf-8")
+            stub.chmod(0o755)
+        (self.simbin / "pya.py").write_text(FAKE_PYA, encoding="utf-8")
+        techlef = self.tmp / "gf180mcuC" / "libs.ref" / "gf180mcu_fd_sc_mcu7t5v0" / "techlef"
+        techlef.mkdir(parents=True)
+        (techlef / "gf180mcu_fd_sc_mcu7t5v0__nom.tlef").write_text(
+            "SITE GF018hv5v_mcu_sc7\n  CLASS core ;\n  SIZE 0.56 BY 3.92 ;\n"
+            "END GF018hv5v_mcu_sc7\n", encoding="utf-8")
+        self.log = self.tmp / "calls.log"
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_flow(self, scenario="clean", *flags, engines=True):
+        env = dict(os.environ)
+        empty = self.tmp / "emptybin"
+        empty.mkdir(exist_ok=True)
+        env["PATH"] = str(self.simbin if engines else empty)
+        env["PYTHONPATH"] = str(self.simbin)
+        env["FLOW_TEST_SCENARIO"] = scenario
+        env["FLOW_TEST_LOG"] = str(self.log)
+        env["FLOW_TEST_TMP"] = str(self.tmp)
+        env["FLOW_TEST_REPO"] = str(self.tmp)
+        return subprocess.run(
+            [sys.executable, "-B", str(self.tmp / "flow" / "flow_physical.py"),
+             "--venv", str(venv_dir(self.tmp)), *flags],
+            cwd=str(self.tmp), capture_output=True, text=True, env=env, timeout=300)
+
+    def evidence(self, name):
+        path = self.tmp / "flow" / "evidence" / {
+            "control": "cpu-supply-control.json", "sta": "cpu-sta-extracted.json"}.get(
+                name, f"cpu-{name}.json")
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def calls(self):
+        return self.log.read_text(encoding="utf-8").split() if self.log.exists() else []
+
+    def test_all_steps_pass_then_reproduce(self):
+        p = self.run_flow("clean", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.log.unlink()
+        p = self.run_flow()
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(self.calls(), COMMANDS)
+        self.assertIn("flow-physical: PASS", p.stdout)
+        for step in ("par", "drc", "lvs", "erc", "control", "area", "sta"):
+            rec = self.evidence(step)
+            self.assertEqual(rec["flow"]["verdict"], "PASS", step)
+            self.assertNotIn("/" + str(self.tmp), json.dumps(rec),
+                             "evidence leaks the host path")
+            self.assertEqual(rec["flow"]["netlist_sha256"], NET_SHA)
+        self.assertEqual(self.evidence("par")["flow"]["gates"]["gate1_pdn"], True)
+        self.assertEqual(self.evidence("lvs")["flow"]["gates"]["gate2_lvs"], True)
+        self.assertEqual(self.evidence("erc")["flow"]["gates"]["gate3_erc"], True)
+        control = self.evidence("control")
+        self.assertEqual(control["flow"]["gates"]["power_connectivity"], "mismatch")
+        self.assertIn("VDD Metal4 straps", control["flow"]["control"])
+        # klt resolves a request's paths against the request's directory
+        req = self.tmp / "flow" / "build" / "physical" / "request-lvs-control.json"
+        doc = json.loads(req.read_text())
+        for rel in (doc["layout"]["file"], doc["layout"]["def_pins"],
+                    doc["reference"]["netlist"]):
+            self.assertTrue((req.parent / rel).exists(), rel)
+        self.assertTrue(doc["layout"]["file"].endswith("control-no-vdd-straps.gds"))
+        area = self.evidence("area")
+        self.assertEqual(area["flow"]["gates"]["core_area_mm2"], 0.000911)
+        self.assertTrue(area["flow"]["gates"]["establishes_achieved_area"])
+        sta = self.evidence("sta")
+        self.assertEqual(len(sta["views"]), 4)
+        self.assertEqual(sta["geometry_source"], "routed")
+        self.assertEqual(sta["clock_mode"], "propagated")
+        measurements = list((self.tmp / "measurements").glob("cpu-core-area-*.json"))
+        self.assertEqual(len(measurements), 1)
+        self.assertEqual(json.loads(measurements[0].read_text())["core_width_um"], 232.4)
+
+    def test_area_miss_is_recorded_as_a_failure(self):
+        p = self.run_flow("area_miss", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        area = self.evidence("area")
+        self.assertEqual(area["flow"]["verdict"], "FAIL")
+        self.assertTrue(any("target missed" in r for r in area["flow"]["reasons"]))
+        self.assertFalse(area["flow"]["gates"]["within_fallback"])
+        rec = json.loads(next((self.tmp / "measurements").glob("cpu-core-area-*.json")).read_text())
+        self.assertFalse(rec["within_target"])
+
+    def test_area_is_attempted_only_without_a_clean_layout(self):
+        p = self.run_flow("drc_violations", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        area = self.evidence("area")
+        self.assertFalse(area["flow"]["gates"]["establishes_achieved_area"])
+        self.assertTrue(any("attempted outline only" in r for r in area["flow"]["reasons"]))
+
+    def test_route_that_does_not_complete_fails_and_downstream_is_blocked(self):
+        p = self.run_flow("par_fails", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertEqual(self.calls(), ["pdk", "synthesize", "place-and-route"])
+        self.assertIn("not reached: step par is BLOCKED", p.stdout)
+
+    def test_routing_drc_violations_are_listed(self):
+        p = self.run_flow("par_violations", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        reasons = self.evidence("par")["flow"]["reasons"]
+        self.assertTrue(any("29 routing DRC violations" in r for r in reasons), reasons)
+        self.assertTrue(any("2 nets with no routed wire" in r for r in reasons))
+
+    def test_a_netlist_that_is_not_the_committed_hold_repair_fails_par(self):
+        path = self.tmp / "flow" / "evidence" / "cpu-hold.json"
+        doc = json.loads(path.read_text())
+        doc["netlist_sha256"] = "f" * 64
+        path.write_text(json.dumps(doc))
+        p = self.run_flow("clean", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        reasons = self.evidence("par")["flow"]["reasons"]
+        self.assertTrue(any("not the one committed cpu-hold.json names" in r for r in reasons))
+
+    def test_drc_violations_lvs_mismatch_and_skipped_tie(self):
+        for scenario, code, step, verdict in (("drc_violations", 1, "drc", "FAIL"),
+                                              ("lvs_mismatch", 1, "lvs", "FAIL"),
+                                              ("erc_tie_skipped", 2, "erc", "BLOCKED")):
+            with self.subTest(scenario=scenario):
+                self.log.unlink(missing_ok=True)
+                p = self.run_flow(scenario, "--write")
+                self.assertEqual(p.returncode, code, p.stdout + p.stderr)
+                rec = self.evidence(step)
+                self.assertEqual(rec["flow"]["verdict"], verdict)
+                if scenario == "drc_violations":
+                    self.assertIn("2 DRC violations", json.dumps(rec["flow"]["reasons"]))
+
+    def test_supply_control_must_fail_and_must_reach_a_verdict(self):
+        p = self.run_flow("control_not_failing", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("control did not fail", json.dumps(self.evidence("control")["flow"]["reasons"]))
+        self.log.unlink()
+        p = self.run_flow("control_unchecked", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertEqual(self.calls().count("lvs"), 2)
+
+    def test_timing_miss_is_recorded_and_a_missing_view_blocks(self):
+        p = self.run_flow("timing_miss", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        sta = self.evidence("sta")
+        self.assertEqual(sta["flow"]["verdict"], "FAIL")
+        self.assertTrue(any("clock-slew setup" in r for r in sta["flow"]["reasons"]))
+        self.log.unlink()
+        p = self.run_flow("sta_error", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertEqual(self.calls().count("sta"), 1)
+
+    def test_shorts_in_the_route_leave_estimates_and_a_recorded_failure(self):
+        p = self.run_flow("extraction_fails", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        sta = self.evidence("sta")
+        self.assertEqual(sta["flow"]["verdict"], "FAIL")
+        self.assertEqual(sta["parasitics"], "estimate_only")
+        self.assertIsNone(sta["spef_sha256"])
+        self.assertEqual(len(sta["views"]), 4)
+        self.assertIn("no extracted parasitics", json.dumps(sta["flow"]["reasons"]))
+        self.assertIn("order_wires", sta["extraction_error"])
+
+    def test_incomplete_constraints_block_the_view(self):
+        p = self.run_flow("timing_incomplete", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        blocked = self.evidence("sta")
+        self.assertIn("constraint completeness incomplete", json.dumps(blocked["flow"]["reasons"]))
+        self.assertIn("VDD Metal4 straps", json.dumps(self.evidence("control")["flow"]))
+
+    def test_a_failed_route_is_recorded_with_its_trace_and_the_attempted_outline(self):
+        p = self.run_flow("par_fails", "--write",
+                          "--blocked-issue", "https://example.invalid/1")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        par = self.evidence("par")
+        self.assertEqual(par["flow"]["verdict"], "BLOCKED")
+        self.assertEqual(par["flow"]["route"]["iterations"], [[0, 373], [1, 29]])
+        self.assertEqual(par["flow"]["route"]["plateau_since_iteration"], 1)
+        self.assertEqual(par["flow"]["route"]["iterations_observed"], 3)
+        self.assertIn("plateaued at 29 violations from optimization iteration 1",
+                      json.dumps(par["flow"]["reasons"]))
+        self.assertIn("DRT-0206", par["flow"]["stop_cause"])
+        self.assertEqual(par["flow"]["attempted_outline"]["core_width_um"], 232.4)
+        self.assertEqual(par["flow"]["attempted_outline"]["source"], "adderless_core.cts.def")
+        self.assertEqual(par["flow"]["upstream_issue"], "https://example.invalid/1")
+        for step in ("drc", "lvs", "erc", "control", "sta"):
+            rec = self.evidence(step)
+            self.assertEqual(rec["flow"]["verdict"], "BLOCKED", step)
+            self.assertIn("not reached: step par is BLOCKED", json.dumps(rec["flow"]["reasons"]))
+        area = self.evidence("area")
+        self.assertEqual(area["flow"]["verdict"], "FAIL")
+        self.assertFalse(area["routed"])
+        self.assertTrue(any("no routed layout" in r for r in area["flow"]["reasons"]))
+        rec = json.loads(next((self.tmp / "measurements").glob("cpu-core-area-*.json")).read_text())
+        self.assertFalse(rec["establishes_achieved_area"])
+        self.assertIn("adderless_core.cts.def", rec["reasons"][0])
+
+    def test_a_clean_run_needs_no_upstream_issue(self):
+        p = self.run_flow("clean", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertNotIn("upstream_issue", self.evidence("par")["flow"])
+
+    def test_missing_pin_command_blocks_before_any_step(self):
+        p = self.run_flow("clean", engines=False)
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("BLOCKED: host engine(s) not on PATH: openroad, yosys", p.stdout)
+
+
+def venv_dir(tmp):
+    return tmp / "venv"
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -39,6 +39,15 @@ rejection of altered traces. [CPU test results](verification/evidence/cpu.json)
 The instruction set is original to this repo. The design excludes adders
 and multipliers and makes no compatibility claim with any historical part.
 
+The core's physical flow is in place (`make flow-cpu-par`) but its route
+does not converge on the pinned toolchain: detailed routing leaves 29
+Metal1 shorts it never resolves
+([klayout-tools #11677](https://github.com/2AMLogic/klayout-tools/issues/11677)),
+so there is no routed layout to check and the AREA row stays unmeasured.
+The attempted 70 %-utilization outline, 232.4 × 227.4 µm (0.0528 mm²),
+already misses the 0.05 mm² target.
+[Physical flow results](flow/README.md#cpu-physical-flow-issue-86)
+
 ## Built agent-native
 
 Every specification, decision record, testbench, and line of documentation in

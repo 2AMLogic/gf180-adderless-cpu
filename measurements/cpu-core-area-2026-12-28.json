@@ -1,0 +1,44 @@
+{
+  "schema": "gf180-adderless-cpu/measurements.core-area/1",
+  "recorded_at": "2026-12-28",
+  "row": "spec/target-table.md row 10 (DR-0006 area)",
+  "boundary": "the CPU placement core outline (width x height, the placement rows of klt's DEF for the core): CPU cells, control, CTS and timing repairs, physical-only cells and the whitespace inside it; pads and the integrator's program ROM excluded; the fetch interface and its CPU-side logic included",
+  "targets_mm2": {
+    "target": 0.05,
+    "fallback": 0.08,
+    "stretch": 0.03
+  },
+  "core_width_um": 232.4,
+  "core_height_um": 227.36,
+  "core_area_mm2": 0.052838,
+  "klt_core_area_um2": null,
+  "source": "adderless_core.cts.def",
+  "routed": false,
+  "requested_utilization_pct": 70,
+  "instance_count": 2072,
+  "within_target": false,
+  "within_fallback": true,
+  "within_stretch": false,
+  "establishes_achieved_area": false,
+  "verdict": "FAIL",
+  "reasons": [
+    "no routed layout: the outline is the one the floorplan set, read from klt's adderless_core.cts.def",
+    "attempted outline only: drc BLOCKED, lvs BLOCKED; no achieved area",
+    "row 10 target missed: 0.052838 mm\u00b2 > 0.05 mm\u00b2 (within fallback: True)"
+  ],
+  "drc_lvs_clean": false,
+  "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
+  "request": "flow/request-par.json",
+  "utilization_pct": 79.14,
+  "evidence": {
+    "par": "flow/evidence/cpu-par.json",
+    "drc": "flow/evidence/cpu-drc.json",
+    "lvs": "flow/evidence/cpu-lvs.json",
+    "erc": "flow/evidence/cpu-erc.json"
+  },
+  "engine_versions": {
+    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)",
+    "openroad": "OpenROAD 26Q3-1510-g6cb3f2b704",
+    "klt": "klt 0.9.2"
+  }
+}

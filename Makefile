@@ -1,7 +1,8 @@
 .PHONY: smoke smoke-control harness-tests check-pins flow-smoke \
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
-	no-adder-netlists flow-cpu flow-cpu-write clean
+	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
+	clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -61,11 +62,13 @@ flow-smoke: $(FV_VENV)/bin/klt
 flow-smoke-write: $(FV_VENV)/bin/klt
 	python3 flow/flow_smoke.py --venv $(FV_VENV) --write
 
-# Hermetic exit-code contract tests for flow/flow_smoke.py: a fake klt,
-# no engine, PDK or network.
+# Hermetic exit-code contract tests for flow/flow_smoke.py,
+# flow/flow_cpu.py and flow/flow_physical.py: fake klt, yosys and
+# openroad, no PDK or network.
 flow-tests:
 	python3 -I tools/test_flow_exits.py
 	python3 -I -B tools/test_flow_cpu.py
+	python3 -I -B tools/test_flow_physical.py
 
 # Instruction-level simulator (issue #65): the DR-0005 expected traces,
 # conformance, interrupt timing and the negative controls.  Standard
@@ -133,3 +136,20 @@ flow-cpu: $(FV_VENV)/bin/klt
 
 flow-cpu-write: $(FV_VENV)/bin/klt
 	python3 flow/flow_cpu.py --venv $(FV_VENV) --write
+
+# CPU physical flow (issue #86): the hold-repaired adderless_core through
+# place-and-route with its power grid, then DRC, gate-level LVS with power
+# connectivity, the supply ERC read, a missing-strap supply control, the
+# DR-0006 row-10 core-outline measurement and the five-view extracted
+# timing with propagated clocks, from flow/request-par.json and the
+# flow/request-*-cpu.json requests.  Check mode: re-run and require
+# flow/evidence/cpu-{par,drc,lvs,erc,supply-control,area,sta-extracted}.json
+# and measurements/ to reproduce.  Needs the pinned venv, yosys and
+# openroad on PATH and the installed gf180mcu PDK; the route step alone
+# runs for over an hour when detailed routing does not converge
+# (flow/README.md, "CPU physical flow").
+flow-cpu-par: $(FV_VENV)/bin/klt
+	python3 flow/flow_physical.py --venv $(FV_VENV)
+
+flow-cpu-par-write: $(FV_VENV)/bin/klt
+	python3 flow/flow_physical.py --venv $(FV_VENV) --write
