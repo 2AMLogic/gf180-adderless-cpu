@@ -1,0 +1,8 @@
+{
+ "program": "add_unwritten", "runs": [
+  {"case": "", "image_sha256": "c90e859816029426976b14802e701fb7d9e9ba0906e778f646c973844a7fe703", "outcome": "unwritten_read", "refused": 3, "error": "program reads R0 before writing it (opcode 0x71)", "rows": [
+   {"cycle":1,"a":0,"r":[null,null,null,null,null,null,null],"pc":0,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":0,"consume":1,"byte":192,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null},
+   {"cycle":2,"a":0,"r":[null,null,null,null,null,null,null],"pc":1,"z":0,"c":0,"ie":0,"saved_z":0,"saved_c":0,"stack":[null,null,null,null,null,null,null,null],"addr":1,"consume":1,"byte":5,"halt":0,"ack":0,"strobe":0,"select":0,"bus_owner":null,"bus":null}
+  ]}
+ ]
+}
