@@ -27,7 +27,8 @@ CELLS = json.loads((DATA / "cells.json").read_text())["cells"]
 LIB = "gf180mcu_fd_sc_mcu7t5v0__"
 PASSING = ["incrementer", "decrementer", "comparator", "muxed_ops"]
 TWO_WORD = ["ripple_adder", "subtractor", "cla_adder", "borrow_only",
-            "mux_adder"]
+            "mux_adder", "carry_select", "subtract_complement",
+            "shifted_adder", "decoder_adder"]
 
 
 def netlist(name):
@@ -38,8 +39,19 @@ def elaborated(name):
     return json.loads((DATA / "elaborated" / f"{name}.json").read_text())
 
 
-def check(text, cells=CELLS):
-    return na.check_mapped(text, cells)
+def check(text, cells=CELLS, words=None):
+    return na.check_mapped(text, cells, None, words)
+
+
+def words_of(name, control=()):
+    """The words of a committed circuit, from its elaborated design."""
+    return na.Words(elaborated(name), None, control)
+
+
+def design_of(**widths):
+    """An elaborated design of nothing but named words."""
+    return {"modules": {"t": {"netnames": {
+        n: {"bits": [0] * w} for n, w in widths.items()}}}}
 
 
 def small(body, inputs="a, b, c", outputs="y"):
@@ -246,6 +258,140 @@ class NegativeControls(unittest.TestCase):
         self.assertEqual(failures, [])
         cones = {c["output"]: c["class"] for c in inventory["cones"]}
         self.assertEqual(cones["output borrow"], "comparator")
+
+
+class TwoWordRule(unittest.TestCase):
+    """DR-0001 rule 3 as the checker states it: a carry signature is a
+    two-word carry only when its operands are two bits of two data words
+    and its carry is the same lower bit of both (issue #84)."""
+
+    def two_word(self, inventory):
+        return [c for c in inventory["carry_signatures"]
+                if c["verdict"] == "two-word carry"]
+
+    def test_new_controls_are_rejected_with_every_sum_bit(self):
+        # carry-select, subtract by complement, a shifted operand and an
+        # operand that passes through a decoder: no addf/addh cell, and
+        # a two-word carry of a and b for every carry-dependent sum bit.
+        for name, first in (("carry_select", 1), ("subtract_complement", 1),
+                            ("shifted_adder", 2), ("decoder_adder", 1)):
+            with self.subTest(name):
+                failures, inventory = check(
+                    netlist(name), words=words_of(name))
+                self.assertFalse([c for c in inventory["cells"]
+                                  if na.ADDER_CELL_RE.search(c)])
+                self.assertEqual(inventory["incomplete"] and
+                                 [i for i in inventory["incomplete"]
+                                  if i["check"] == "two-word carry"], [])
+                found = {c["bit"] for c in self.two_word(inventory)
+                         if sorted(c["words"]) == ["a", "b"]}
+                self.assertEqual(found, set(range(first, 8)))
+                self.assertTrue([f for f in failures
+                                 if f.startswith("two-word carry")])
+
+    def test_shifted_operand_matches_bits_through_one_shift(self):
+        # a + (b << 1): sum bit k XORs a[k] with b[k-1]; its carry is
+        # a[k-1] and b[k-2] or lower, never a[k] with b[k].
+        inventory = check(netlist("shifted_adder"),
+                          words=words_of("shifted_adder"))[1]
+        for c in self.two_word(inventory):
+            x, y, u, v = [re.fullmatch(r"(\w)\[(\d)\]", s).groups()
+                          for s in c["sources"]]
+            self.assertEqual((int(x[1]), int(y[1])),
+                             (c["bit"], c["bit"] - 1))
+            self.assertLess(int(u[1]), c["bit"])
+            self.assertLess(int(v[1]), c["bit"] - 1)
+            self.assertLess(c["carry_bit"], c["bit"])
+
+    def test_decoder_parity_is_set_aside_and_listed_with_its_reason(self):
+        # The same function as a sum bit, on opcode bits: no failure, and
+        # every signature the rule set aside is in the record with why.
+        for control, reasons in (((), {"operands are two bits of one word"}),
+                                 (("op",), {"operands are two bits of one word",
+                                            "operand op[5] is a bit of the "
+                                            "control word op"})):
+            with self.subTest(control):
+                failures, inventory = check(
+                    netlist("decode_parity"), words=words_of("decode_parity",
+                                                             control))
+                # A parity-shaped cone is in no class; that strictness is
+                # the checker's, and is not what the rule decides.
+                self.assertEqual([f for f in failures
+                                  if not f.startswith("unclassified")], [])
+                self.assertEqual({c["reason"] for c in
+                                  inventory["carry_signatures"]}, reasons)
+                self.assertEqual(inventory["excluded_signatures"], 2)
+                self.assertEqual(inventory["two_word_carries"], 0)
+                for c in inventory["carry_signatures"]:
+                    self.assertEqual(c["verdict"], "excluded")
+
+    def test_without_the_rule_the_decoder_parity_fails(self):
+        failures, inventory = check(netlist("decode_parity"))
+        self.assertEqual(len(self.two_word(inventory)), 2)
+        self.assertEqual(len([f for f in failures
+                              if f.startswith("two-word")]), 2)
+        self.assertEqual(inventory["excluded_signatures"], 0)
+
+    def test_first_witness_set_aside_a_qualifying_one_still_rejects(self):
+        # y = (a[5] ^ a[0] ^ (a[1] & a[2])) ^ (a[1] ^ b[1] ^ (a[0] & b[0])].
+        # Walked from y, the decoder's sources are numbered first, so the
+        # first witness is its parity (two bits of a); the adder's bit 1
+        # is behind it.
+        text = ("module t(a, b, y);\n input [7:0] a;\n input [7:0] b;\n"
+                " output y;\n  wire d, s, n1, n2;\n"
+                f"  {LIB}and2_1 u1 (.A1(a[1]), .A2(a[2]), .Z(n1));\n"
+                f"  {LIB}xor3_1 u2 (.A1(a[5]), .A2(a[0]), .A3(n1), .Z(d));\n"
+                f"  {LIB}and2_1 u3 (.A1(a[0]), .A2(b[0]), .Z(n2));\n"
+                f"  {LIB}xor3_1 u4 (.A1(a[1]), .A2(b[1]), .A3(n2), .Z(s));\n"
+                f"  {LIB}xor2_1 u5 (.A1(d), .A2(s), .Z(y));\nendmodule\n")
+        words = na.Words(design_of(a=8, b=8))
+        failures, inventory = check(text, words=words)
+        by_source = {tuple(c["sources"]): c for c in inventory["carry_signatures"]}
+        parity = by_source[("a[5]", "a[0]", "a[1]", "a[2]")]
+        self.assertEqual((parity["verdict"], parity["reason"]),
+                         ("excluded", "operands are two bits of one word"))
+        adder = by_source[("a[1]", "b[1]", "a[0]", "b[0]")]
+        self.assertEqual((adder["verdict"], adder["bit"], adder["carry_bit"]),
+                         ("two-word carry", 1, 0))
+        self.assertIn("two-word carry at y (gate u5): a[1] ^ b[1] ^ "
+                      "(a[0] & b[0])", failures)
+        self.assertEqual(adder["gate"], "u5")
+
+    def test_a_source_of_no_known_word_is_not_excused(self):
+        # The rule reads words from the elaborated design.  A design that
+        # does not name b leaves b's bits unknown, and they excuse nothing.
+        hidden = json.loads(json.dumps(elaborated("ripple_adder"))
+                            .replace('"b"', '"zz"'))
+        for label, design in (("unnamed", design_of(a=8)),
+                              ("renamed", hidden)):
+            with self.subTest(label):
+                failures, inventory = check(
+                    netlist("ripple_adder"), words=na.Words(design))
+                found = self.two_word(inventory)
+                self.assertGreaterEqual(len(found), 7)
+                self.assertTrue(all(c["reason"] and "not a bit of any "
+                                    "elaborated word" in c["reason"]
+                                    for c in found))
+                self.assertEqual(inventory["excluded_signatures"], 0)
+                self.assertTrue([f for f in failures
+                                 if f.startswith("two-word carry")])
+                self.assertTrue([f for f in failures
+                                 if f.startswith("two-word carry")])
+
+    def test_renamed_adder_with_the_original_words_is_still_rejected(self):
+        text, _ = rename(netlist("ripple_adder"))
+        failures, inventory = check(text, words=words_of("ripple_adder"))
+        self.assertGreaterEqual(len(self.two_word(inventory)), 7)
+
+    def test_the_words_are_recorded(self):
+        inventory = check(netlist("decode_parity"),
+                          words=words_of("decode_parity", ("op",)))[1]
+        self.assertEqual(inventory["words"]["control_words"], ["op"])
+        self.assertEqual(inventory["words"]["words"]["op"],
+                         {"width": 8, "role": "control"})
+        self.assertEqual(inventory["words"]["words"]["a"],
+                         {"width": 8, "role": "data"})
+        self.assertIsNone(check(netlist("decode_parity"))[1]["words"])
 
 
 class Flattening(unittest.TestCase):

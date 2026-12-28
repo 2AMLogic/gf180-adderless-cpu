@@ -299,9 +299,18 @@ def register_pins(smap: dict) -> dict:
 
 
 # ------------------------------------------------------------- no-adder
+# Words DR-0001 lets a decoder combine bits of (the checker's two-word
+# rule, issue #84): the latched opcode and the cycle state.  Every other
+# word of the core -- registers, pc, stack, sp, target, valid, flags,
+# data_i, prog_data (an operand immediate in its second cycle) -- is data.
+CONTROL_WORDS = ("ir", "state")
+
+
 def noadder(na, netlist: Path, elab: Path, out: Path) -> dict:
     code = na.main(["--netlist", str(netlist), "--elaborated", str(elab),
-                    "--out", str(out)])
+                    "--out", str(out),
+                    *[w for name in CONTROL_WORDS for w in
+                      ("--control-word", name)]])
     return {"report": json.loads(out.read_text()), "exit": code}
 
 
@@ -333,36 +342,29 @@ def noadder_verdict(result: dict) -> tuple:
 
 
 def control_rejected(rep: dict, golden: dict) -> list:
-    """-> [] when the control is rejected on the inserted adder.  Witnesses
-    are compared with the golden ones by their sources alone: synthesis
-    numbers instances afresh in every run."""
+    """-> [] when the control is rejected on the inserted adder: a
+    two-word carry of A and one register for every carry-dependent sum
+    bit 1 to 7 (bit 0 is a plain XOR), and nothing of the kind on the
+    golden core.  Witnesses are compared by their words and bit, which
+    the checker derives; synthesis numbers instances afresh in every
+    run."""
     reasons = []
     if any("__add" in c for c in rep["cells"]):
         reasons.append("control netlist carries adder cells")
-    known = {roles(s["sources"]) for s in golden["carry_signatures"]}
-    if not [s for s in rep["carry_signatures"]
-            if ripple(s["sources"]) and roles(s["sources"]) not in known]:
+    if golden["two_word_carries"]:
+        reasons.append("golden core already carries two-word carries")
+    inserted = [s for s in rep["carry_signatures"]
+                if s["verdict"] == "two-word carry" and "a" in s["words"]
+                and any(re.fullmatch(r"r[0-6]", w) for w in s["words"])
+                and s["carry_bit"] < s["bit"]]
+    bits = sorted({s["bit"] for s in inserted})
+    if bits != list(range(1, 8)):
+        reasons.append(f"two-word carries of A and a register on sum bits "
+                       f"{bits}, not 1 to 7")
+    if not inserted:
         reasons.append("no two-word carry signature of A and a register "
                        "on the inserted adder")
-    return reasons
-
-
-def roles(sources) -> tuple:
-    """(x, y, u, v) as its XOR pair and its AND pair."""
-    return (frozenset(sources[:2]), frozenset(sources[2:]))
-
-
-def ripple(sources) -> bool:
-    """The signature of a ripple sum bit k >= 1 of A + rs, in the order
-    (x, y, u, v) of x^y^(u&v): a[k] and r[n][k] XORed, a[j] and r[n][j]
-    of the same register ANDed, j < k."""
-    found = [re.fullmatch(r"(a|r[0-6])\[(\d+)\]", s) for s in sources]
-    if len(found) != 4 or not all(found):
-        return False
-    x, y, u, v = [(m[1], int(m[2])) for m in found]
-    return x[1] == y[1] and u[1] == v[1] and u[1] < x[1] \
-        and x[0] != y[0] and "a" in (x[0], y[0]) \
-        and {x[0], y[0]} == {u[0], v[0]}
+    return reasons, inserted
 
 
 # --------------------------------------------------------------- mapped sim
@@ -621,7 +623,10 @@ def main() -> int:
                 "netlist_sha256": files["sha"], "verdict":
                 rep["verdict"], "failures": rep["failures"], "incomplete":
                 rep["incomplete"], "carry_signatures":
-                rep["carry_signatures"], "step_words": rep["step_words"],
+                rep["carry_signatures"], "two_word_carries":
+                rep["two_word_carries"], "excluded_signatures":
+                rep["excluded_signatures"], "words": rep["words"],
+                "step_words": rep["step_words"],
                 "cones": cones, "premapping": rep["premapping"],
                 "inputs": rep["inputs"]}, reasons)
 
@@ -653,16 +658,18 @@ def main() -> int:
                     if cstatus == "BLOCKED":
                         record("control", "BLOCKED", reasons=creasons)
                     else:
-                        reasons += control_rejected(crep, rep)
+                        inserted_r, inserted = control_rejected(crep, rep)
+                        reasons += inserted_r
                         reasons += ([] if cres["exit"] == 1 else
                                     ["control check did not fail"])
                         record("control", "PASS" if not reasons else "FAIL", {
                             "netlist_sha256": cs["sha"],
                             "inserted": "INC = A + rs, gate-built ripple adder",
-                            "inserted_signatures": [s for s in crep[
-                                "carry_signatures"] if ripple(s["sources"])],
+                            "inserted_signatures": inserted,
                             "carry_signature_count": len(
                                 crep["carry_signatures"]),
+                            "two_word_carries": crep["two_word_carries"],
+                            "excluded_signatures": crep["excluded_signatures"],
                             "incomplete": crep["incomplete"],
                             "failures": crep["failures"][:40]}, reasons,
                             cs["cmd"])

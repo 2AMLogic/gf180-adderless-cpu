@@ -109,31 +109,42 @@ OpenROAD 26Q3-1510, Icarus 13.0, open_pdks `f6eeac7d`)
   1 `dffsnq_1`); zero `addf`/`addh`; netlist SHA-256
   `187f6dfa…`. The RTL `state` register became a 12-bit one-hot
   register plus a 4-bit binary copy the datapath reads.
-- `noadder`: **FAIL, and incomplete.** The pre-mapping check passes (no
+- `noadder`: **PASS** (issue #84). The pre-mapping check passes (no
   word arithmetic in the elaborated core). On the mapped core: no adder
-  cell; **23 two-word carry signatures**, all on opcode and state decode
-  (`ir[6] ^ ir[4] ^ (prog_data[6] & prog_data[5])` and the like, at
-  `state_d[0]`, `state_d[3]` and 21 internal gates) -- the documented
-  limit that a parity-shaped decoder is the same function as a sum bit;
-  314 cone ends are wires (the `pc`/`prog_addr` output bits, clock and
-  reset pins) and 186 are muxes; **42 cones are incomplete** (the
-  register-file write data `_1901_.D`-`_1955_.D`, the saved flags and
-  the interrupt state: the mux search runs out of budget before it
-  classifies them) and **148 gate outputs' carry test** proved nothing
-  (3 ran out of budget; 145 are wider than the exhaustive limit, and the
-  search split a source a signature could use and found none, so it is
-  not a negative); no step word is rebuilt because the incrementer's operand is
-  the register-file mux, not a source. Each is named in the record's
-  `incomplete` with its endpoint and reason. This does not establish
-  #3 F2: each flip-flop `D` cone in the inventory carries the
-  `register` bit it updates (`a[*]`, `r0[*]`-`r6[*]` = ALU write data;
-  `pc[*]` = PC; `sp[*]`, `valid[*]`, `stack[*][*]` = stack), but the
-  datapath cones are not all classified.
+  cell; **no two-word carry**; all 545 cone ends classified (314 wires,
+  228 muxes, 3 constants) and `incomplete` empty. The check now applies
+  DR-0001 rule 3 as a two-word rule: a carry signature fails the core
+  only when its operands are bits of two data words and its carry is the
+  same lower bit of both, the words read from the elaborated design
+  (`ir` and `state` declared control words; everything else -- `a`,
+  `r0`-`r6`, `pc`, `sp`, `target`, `valid`, `stack[*]`, the flags,
+  `data_i`, and `prog_data` as an operand immediate -- is data). The
+  rule sets **7 signatures aside**, each listed in the record with its
+  reason (`prog_data[5] ^ prog_data[0] ^ (prog_data[1] & prog_data[2])`
+  and the like, and `sp[1] ^ sp[0] ^ (ack & ir[6])`: two bits of one
+  word, the opcode or the stack index decoded). Wide gate outputs (more
+  than 24 sources) are searched exhaustively over the quadruples the
+  rule can accept instead of by the lossy restriction search, and the
+  mux search tries the select that splits a leaf off first and reads a
+  decode (two branches over the same sources) as a mux, so the 42
+  formerly incomplete cones and 148 unproved gate tests are finished.
+  The four flip-flops of the FSM recoder's binary state copy
+  (`_0010_`-`_0013_`) are no bit of any elaborated word; nothing about
+  them excuses a signature, and none was needed. No step word is
+  rebuilt (`step_words` is empty): the step leaves sit inside the
+  register-file and PC mux trees, whose ends are muxes.
+  This establishes #3 F2 for the mapped core: every flip-flop `D` cone
+  in the inventory carries the `register` bit it updates and is
+  classified.
 - `control`: **PASS** -- the control synthesizes with zero adder cells,
-  the same check rejects it, and 73 of its 93 signatures are the
-  inserted adder's (A's bits XORed and ANDed with one register's; `r5[1] ^ a[1] ^ (r5[0] & a[0])` and so on through
-  bit 7, for every register). The 23 golden signatures and the 20 new
-  decode ones are listed too.
+  the same check rejects it, and all **82 two-word carries** are the
+  inserted adder's: A's bits XORed with one register's and ANDed with
+  the same register's lower bits (`r5[1] ^ a[1] ^ (r5[0] & a[0])` and so
+  on), with a signature for every carry-dependent sum bit 1 to 7 for
+  every register `r0`-`r6` (bit 0 is a plain XOR). Its 5 decode
+  signatures are set aside by the rule like the golden ones, and its 24
+  incomplete cones are the adder's own sum and carry cones, which the
+  class search cannot call a mux.
 - `sim`: **PASS**, 35 of 35. `sim_control`: **PASS** -- the mapped
   mutant fails `dr0005_taken_jz_table` and
   `dr0005_conditional_branch_tables` on `cycle table differs`.
@@ -163,7 +174,7 @@ derived, a timing response without all five views' setup and hold
 paths). `--write` never replaces committed evidence with a BLOCKED
 record; it goes to `flow/build/cpu/blocked-<step>.json`. Check mode
 also compares the two `verification/evidence/cpu-mapped*.json` reports,
-netlist, state-map, request and cell-model hashes included. `make flow-cpu` currently exits 1 on the structural check.
+netlist, state-map, request and cell-model hashes included. `make flow-cpu` exits 0: every step passes and the committed evidence reproduces.
 
 ## Smoke flow (issue #18)
 
