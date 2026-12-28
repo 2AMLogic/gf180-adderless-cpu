@@ -268,40 +268,19 @@ def describe(name: str, rec: dict) -> None:
           + ("" if not f["reasons"] else " -- " + "; ".join(f["reasons"])))
 
 
-def stop_process_group(proc: subprocess.Popen) -> None:
-    """Stop klt and its engine before inspecting or replacing route artifacts."""
-    try:
-        os.killpg(proc.pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
-    proc.communicate()
-    # An orphan may have redirected its output and outlived communicate().
-    # A zombie has already closed its files and cannot write to the route.
-    while True:
-        table = subprocess.check_output(["ps", "-A", "-o", "pgid=,stat="],
-                                        env={"PATH": os.defpath}, text=True)
-        if not any(group == str(proc.pid) and not state.startswith("Z")
-                   for group, state in (line.split() for line in table.splitlines())):
-            return
-        time.sleep(0.05)
+terminate = cpu.terminate
 
 
 def run_klt(cmd: list, env: dict, timeout: int):
     """-> (report | None, exit | None, why-not); as smoke.run_klt with a
     caller-given timeout."""
     try:
-        with subprocess.Popen(cmd, cwd=REPO, env=env, start_new_session=True,
-                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                              text=True) as proc:
-            try:
-                stdout, stderr = proc.communicate(timeout=timeout)
-            except BaseException as exc:  # timeout, interrupt or termination
-                stop_process_group(proc)
-                if not isinstance(exc, subprocess.TimeoutExpired):
-                    raise
-                return None, None, f"klt did not complete within {timeout}s"
+        proc = cpu.run_group(cmd, cwd=REPO, env=env, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, None, f"klt did not complete within {timeout}s"
     except OSError as exc:
         return None, None, f"cannot run klt: {exc}"
+    stdout, stderr = proc.stdout, proc.stderr
     report = None
     for stream in (stdout, stderr):
         try:
@@ -471,6 +450,9 @@ def core_outline(path: Path, techlef: Path) -> dict:
             "row_count": len(rows), "site_height_um": heights}
 
 
+AREA_TOLERANCE_UM2 = 0.1
+
+
 def area_verdict(par: dict, outline: dict, par_verdict: str, drc: str, lvs: str) -> tuple:
     """DR-0006 row 10: the placement core outline against the target, the
     fallback and the stretch.  Only a DRC-clean, LVS-matched layout
@@ -478,6 +460,14 @@ def area_verdict(par: dict, outline: dict, par_verdict: str, drc: str, lvs: str)
     one and that is a failure."""
     mm2 = outline["core_width_um"] * outline["core_height_um"] / 1e6
     clean = par_verdict == drc == lvs == "PASS"
+    reading = par.get("core_area_um2")
+    # klt reports um2 to one decimal; both readings must also fall on the
+    # same side of every row-10 threshold
+    agrees = (cpu.number(reading)
+              and abs(reading - mm2 * 1e6) <= AREA_TOLERANCE_UM2
+              and all((reading / 1e6 <= limit) == (mm2 <= limit)
+                      for limit in TARGET_MM2.values()))
+    unconfirmed, clean = clean and not agrees, clean and agrees
     gates = {"core_area_mm2": round(mm2, 6),
              "klt_core_area_um2": par.get("core_area_um2"),
              "klt_die_area_um2": par.get("die_area_um2"),
@@ -486,7 +476,10 @@ def area_verdict(par: dict, outline: dict, par_verdict: str, drc: str, lvs: str)
              "within_stretch": mm2 <= TARGET_MM2["stretch"],
              "establishes_achieved_area": clean}
     reasons = []
-    if not clean:
+    if unconfirmed:
+        reasons.append(f"no achieved area: klt core_area_um2 {reading!r} does not "
+                       f"confirm the DEF outline {mm2 * 1e6:.1f} um2")
+    elif not clean:
         route_reason = f"par {par_verdict}, " if par_verdict == "FAIL" else ""
         reasons.append(f"attempted outline only: {route_reason}drc {drc}, "
                        f"lvs {lvs}; no achieved area")
@@ -1093,20 +1086,27 @@ def physical_inputs() -> dict:
                       for p in sorted(paths) if p.is_file()}}
 
 
+def route_inputs(req_path: Path, net: dict, versions: dict) -> dict:
+    """What a route reads, fingerprinted."""
+    netlist = req_path.parent / load_json(req_path)["netlist"]
+    return {"request_sha256": sha256(req_path), "repaired_netlist_sha256": sha256(netlist),
+            "synth_netlist_sha256": net["synth_sha"], "engines": versions,
+            "physical": physical_inputs()}
+
+
 def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, replay: bool):
-    """Reuse the report (including a failed attempt) only with its own artifacts."""
+    """-> the run observation.  Reuse the report (including a failed attempt)
+    only with its own artifacts; a run whose inputs changed under it is not
+    saved."""
     directory = REPO / PAR_DIR
     saved = directory / "observation.json"
     req_path = REPO / request
     req = load_json(req_path)
     if (req_path.parent / req["outputs"]["dir"]).resolve() != directory:
         raise ValueError("route output directory differs from the downstream requests")
-    input_sha = sha256(req_path.parent / req["netlist"])
-    if input_sha != net["sha"]:
+    inputs = route_inputs(req_path, net, versions)
+    if inputs["repaired_netlist_sha256"] != net["sha"]:
         raise ValueError("route request does not read the regenerated hold repair")
-    inputs = {"request_sha256": sha256(req_path), "repaired_netlist_sha256": input_sha,
-              "synth_netlist_sha256": net["synth_sha"], "engines": versions,
-              "physical": physical_inputs()}
     if replay:
         if not saved.is_file():
             raise ValueError("no saved route observation for --from-par")
@@ -1118,6 +1118,8 @@ def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, rep
             raise ValueError("saved route inputs or artifacts differ from this run")
     else:
         report, code, why = run_klt(cmd, env, PAR_TIMEOUT_S)
+        if route_inputs(req_path, net, versions) != inputs:
+            raise ValueError("route inputs changed during the run")
         artifacts = route_artifacts(directory)
         if report is not None:
             missing = [f"{TOP}.{ext}" for ext in ("def", "v", "gds")
@@ -1127,14 +1129,7 @@ def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, rep
         run = {"inputs": inputs, "artifacts": artifacts, "report": report,
                "code": code, "why": why}
         dump(saved, {"sha256": json_digest(run), "run": run})
-    return run["report"], run["code"], run["why"]
-
-
-def terminate(signum, _frame):
-    """Unwind, so that run_klt stops its process group before the lock drops."""
-    for sig in (signal.SIGTERM, signal.SIGHUP):
-        signal.signal(sig, signal.SIG_IGN)
-    raise SystemExit(128 + signum)
+    return run
 
 
 def main() -> int:
@@ -1226,14 +1221,16 @@ def run_flow(args, env: dict, versions: dict) -> int:
         par_req = effective_par_request(over)
         cmd = klt_command("par", par_req)
         try:
-            par_report, code, why = route_run(par_req, net, cmd, env, versions, args.from_par)
+            run = route_run(par_req, net, cmd, env, versions, args.from_par)
         except (OSError, ValueError, TypeError, KeyError) as exc:
             print(f"BLOCKED: cannot use route observation: {exc}")
             return EXIT["BLOCKED"]
-        # portable identities (names relative to the PDK and outputs.dir)
+        par_report, code, why = run["report"], run["code"], run["why"]
+        # portable identities (names relative to the PDK and outputs.dir),
+        # taken from the verified observation
         flow = fresh("par", cmd, code, time.time() - t0, {
-            "physical_inputs": physical_inputs()["files"],
-            "route_artifacts": route_artifacts(REPO / PAR_DIR)})
+            "physical_inputs": run["inputs"]["physical"]["files"],
+            "route_artifacts": run["artifacts"]})
         if par_report is None:
             plateau, outline = route_plateau(REPO / PAR_DIR), None
             try:
@@ -1318,6 +1315,15 @@ def run_flow(args, env: dict, versions: dict) -> int:
             keep("sta", blocked(flow, ["not reached: step par is BLOCKED"]))
         else:
             keep("sta", extracted_timing(flow, env, records["par"]["flow"]["verdict"], net))
+
+        # sign-off reads the same PDK and netlist as the route did
+        try:
+            unchanged = route_inputs(REPO / par_req, net, versions) == run["inputs"]
+        except (OSError, ValueError, KeyError):
+            unchanged = False
+        if not unchanged:
+            print("BLOCKED: route inputs changed during sign-off; nothing published")
+            return EXIT["BLOCKED"]
 
     if args.write:
         try:

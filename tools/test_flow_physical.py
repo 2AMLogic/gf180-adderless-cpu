@@ -92,7 +92,7 @@ REPORTS = {
                                         "role": "source"})},
     "place-and-route": {
         "status": "ok", "stage_reached": "route",
-        "core_area_um2": 2322.4, "die_area_um2": 2542.1, "utilization_pct": 70.5,
+        "core_area_um2": 911.0, "die_area_um2": 2542.1, "utilization_pct": 70.5,
         "route_drc_violation_count": 0, "antenna_violation_count": 0,
         "congestion": {"completeness": {"unrouted_net_count": 0}},
         "power": {"pdn": True, "tapcell_master": "gf180mcu_fd_sc_mcu7t5v0__filltie",
@@ -189,6 +189,14 @@ if cmd == "place-and-route":
     routed_def = __DEF__
     if scenario == "area_miss":
         routed_def = __DEF__.replace("DO 415 BY 1", "DO 2000 BY 150")
+        report["core_area_um2"] = 658560.0
+    if scenario == "area_disagrees":
+        report["core_area_um2"] = 52838.5
+    if scenario == "area_unread":
+        del report["core_area_um2"]
+    if scenario == "inputs_change":
+        with open(os.path.join(os.environ["FLOW_TEST_TMP"], "gf180mcuC/libs.tech/klayout/tech/gf180mcu.map"), "a") as fh:
+            fh.write("Metal4 NET 47 0\n")
     for name, text in (("adderless_core.gds", "gds"), ("adderless_core.def", routed_def),
                        ("adderless_core.v", __NETLIST__)):
         write("flow/build/par-cpu/" + name, text)
@@ -216,6 +224,10 @@ if cmd == "erc" and scenario == "erc_tie_skipped":
     report["erc_coverage"] = {"skipped": [{"id": "erc.missing_tie:[\"nwell_tie\"]",
                                            "reason": "degenerate_tap_declaration"}],
                               "missing_tie_checked": False}
+if cmd == "erc" and scenario == "erc_supply_short":
+    report.update({"status": "violations", "erc_status": "violations",
+                   "erc_findings": [{"rule": "erc.supply_short", "severity": "error"}]})
+    emit(report, 3)
 if cmd == "sta" and scenario == "sta_error":
     sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "OpenROAD failed"}}))
     sys.exit(1)
@@ -450,6 +462,64 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertFalse(area["flow"]["gates"]["within_fallback"])
         rec = json.loads(next((self.tmp / "measurements").glob("cpu-core-area-*.json")).read_text())
         self.assertFalse(rec["within_target"])
+
+    def test_area_needs_a_klt_reading_that_confirms_the_outline(self):
+        for scenario in ("area_disagrees", "area_unread"):
+            p = self.run_flow(scenario, "--write")
+            self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+            gates = self.evidence("area")["flow"]["gates"]
+            self.assertFalse(gates["establishes_achieved_area"], scenario)
+            self.assertEqual(gates["core_area_mm2"], 0.000911)
+            self.assertIn("does not confirm the DEF outline", p.stdout)
+
+    def test_a_supply_short_fails_the_erc_gate(self):
+        p = self.run_flow("erc_supply_short", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        flow = self.evidence("erc")["flow"]
+        self.assertEqual((flow["verdict"], flow["gates"]["gate3_erc"]), ("FAIL", False))
+
+    def test_inputs_changed_during_the_route_publish_nothing(self):
+        before = self.evidence("par")
+        p = self.run_flow("inputs_change", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("inputs changed during the run", p.stdout)
+        self.assertEqual(self.evidence("par"), before)
+        self.assertFalse((self.tmp / "flow/build/par-cpu/observation.json").exists())
+
+    def test_cancelling_the_pre_layout_runner_stops_its_engines(self):
+        ready, late = self.tmp / "started", self.tmp / "late.v"
+        engine = ("import time; from pathlib import Path; "
+                  f"Path({str(ready)!r}).touch(); time.sleep(2); Path({str(late)!r}).touch()")
+        tool = f"import subprocess, sys; subprocess.run([sys.executable, '-c', {engine!r}])"
+        runner = ("import os, sys, flow_cpu as f; "
+                  f"f.run([sys.executable, '-c', {tool!r}], dict(os.environ))")
+        proc = subprocess.Popen([sys.executable, "-B", "-c", runner], cwd=self.tmp / "flow")
+        try:
+            for _ in range(200):
+                if ready.exists():
+                    break
+                time.sleep(0.05)
+            proc.terminate()
+            self.assertEqual(proc.wait(timeout=10), 143)
+        finally:
+            proc.kill()
+        time.sleep(2.2)
+        self.assertTrue(ready.exists())
+        self.assertFalse(late.exists())
+
+    def test_smoke_cleanup_refuses_a_directory_it_does_not_own(self):
+        keep = self.tmp / "flow/build/unrelated.txt"
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        keep.write_text("x")
+        request = self.tmp / "flow/request-par-smoke.json"
+        doc = json.loads(request.read_text())
+        doc["outputs"]["dir"] = "build"
+        request.write_text(json.dumps(doc))
+        p = subprocess.run([sys.executable, "-B", "-c",
+                            "import flow_smoke; flow_smoke.clean_own_outputs()"],
+                           cwd=self.tmp / "flow", capture_output=True, text=True)
+        self.assertIn("not a directory the smoke flow owns", p.stderr)
+        self.assertTrue(keep.exists())
 
     def test_area_is_attempted_only_without_a_clean_layout(self):
         p = self.run_flow("drc_violations", "--write")

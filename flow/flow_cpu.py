@@ -84,8 +84,10 @@ import math
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -167,11 +169,64 @@ def scrub(text: str, obj):
                       .replace(json.dumps(str(WORK))[1:-1], "<build>"))
 
 
+def stop_process_group(proc: subprocess.Popen) -> None:
+    """Stop a tool and its engines before the caller touches their files."""
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.communicate()
+    # An orphan may have redirected its output and outlived communicate().
+    # A zombie has already closed its files and cannot write any more.
+    while True:
+        table = subprocess.check_output(["ps", "-A", "-o", "pgid=,stat="],
+                                        env={"PATH": os.defpath}, text=True)
+        if not any(group == str(proc.pid) and not state.startswith("Z")
+                   for group, state in (line.split() for line in table.splitlines())):
+            return
+        time.sleep(0.05)
+
+
+def terminate(signum, _frame):
+    """Unwind, so that run_group stops its process group before the lock
+    drops."""
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, signal.SIG_IGN)
+    raise SystemExit(128 + signum)
+
+
+def run_group(cmd: list, timeout=None, check=False, **kwargs):
+    """subprocess.run with captured text output, for a command that writes
+    build files: on a timeout, interrupt or termination the whole process
+    group (the tool and every engine it started) is stopped before this
+    returns or unwinds, so no writer outlives the caller's build lock."""
+    restore = []
+    if threading.current_thread() is threading.main_thread():
+        restore = [s for s in (signal.SIGTERM, signal.SIGHUP)
+                   if signal.getsignal(s) == signal.SIG_DFL]
+    for sig in restore:
+        signal.signal(sig, terminate)
+    try:
+        with subprocess.Popen(cmd, start_new_session=True, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, text=True, **kwargs) as proc:
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout)
+            except BaseException:
+                stop_process_group(proc)
+                raise
+    finally:
+        for sig in restore:
+            if signal.getsignal(sig) == terminate:
+                signal.signal(sig, signal.SIG_DFL)
+    if check and proc.returncode:
+        raise subprocess.CalledProcessError(proc.returncode, cmd, stdout, stderr)
+    return subprocess.CompletedProcess(cmd, proc.returncode, stdout, stderr)
+
+
 def run(cmd: list, env: dict, cwd=REPO, timeout=KLT_TIMEOUT_S):
     """-> (report | None, exit | None, why-not)."""
     try:
-        proc = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True,
-                              text=True, timeout=timeout)
+        proc = run_group(cmd, cwd=str(cwd), env=env, timeout=timeout)
     except subprocess.TimeoutExpired:
         return None, None, f"did not complete within {timeout}s"
     except OSError as exc:
@@ -687,9 +742,8 @@ def timing_script(corner: str, liberty: Path, libs: Path, netlist: Path,
 def run_openroad(script: Path) -> str:
     """Save the log and return a diagnostic if the view could not run."""
     try:
-        proc = subprocess.run(["openroad", "-exit", "-no_init", str(script)],
-                              cwd=REPO, capture_output=True, text=True,
-                              timeout=KLT_TIMEOUT_S)
+        proc = run_group(["openroad", "-exit", "-no_init", str(script)],
+                         cwd=REPO, timeout=KLT_TIMEOUT_S)
     except subprocess.TimeoutExpired:
         return f"OpenROAD did not complete within {KLT_TIMEOUT_S}s"
     except OSError as exc:
@@ -1097,10 +1151,9 @@ def main() -> int:
     if netlist_of("synth") and netlist_of("hold"):
         netlist, log = files["netlist"], files["log"]
         elab = REPO / WORK / "elab.json"
-        proc = subprocess.run(
+        proc = run_group(
             ["yosys", "-q", "-p", f"read_verilog {RTL[0]}; hierarchy -top "
-             f"adderless_core; proc; write_json {elab}"], cwd=REPO,
-            capture_output=True, text=True)
+             f"adderless_core; proc; write_json {elab}"], cwd=REPO)
         if proc.returncode or not elab.exists():
             record("elaborate", "BLOCKED", reasons=[proc.stderr[-300:]])
         else:
@@ -1148,11 +1201,10 @@ def main() -> int:
                 else:
                     reasons = synth_gate(cs["report"], cs["sha"])
                     celab = ctl_dir / "elab.json"
-                    subprocess.run(["yosys", "-q", "-p",
-                                    f"read_verilog {ctl_rtl.name}; hierarchy -top "
-                                    "adderless_core; proc; write_json "
-                                    f"{celab}"], cwd=ctl_dir, capture_output=True,
-                                   text=True, check=True)
+                    run_group(["yosys", "-q", "-p",
+                               f"read_verilog {ctl_rtl.name}; hierarchy -top "
+                               "adderless_core; proc; write_json "
+                               f"{celab}"], cwd=ctl_dir, check=True)
                     cres = noadder(na, cs["netlist"], celab,
                                    ctl_dir / "no-adder.json")
                     cstatus, creasons, crep = noadder_verdict(cres)
