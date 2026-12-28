@@ -20,9 +20,35 @@ from the netlist and the Yosys state-machine recoding table of its
 own synthesis log; verification/cpu_bench.py reads it through
 ADDERLESS_STATE_MAP.
 
-Steps: synth -> elaborate -> noadder; control (its own synthesis and
+Mapped agreement.  Each simulation step also runs the DR-0005 agreement
+suite (verification/test_agreement.py, unchanged) on its hold-repaired
+netlist and state map: the assembler's images, the simulator's traces
+and the mapped core's pins and architectural state must agree cycle for
+cycle, the mapped core's traces must reproduce the committed RTL traces
+(verification/agreement/traces/), and the ADDERLESS_MUTATE control must
+fail every program with a taken conditional branch on the comparator's
+own report -- the rule tools/agreement.py enforces on the RTL, applied
+to the netlist the timing estimates time.
+
+Steps: synth -> elaborate -> hold -> noadder; control (its own synthesis and
 check); sim and sim_control (each synthesizes its netlist first); sta.
 A step whose input step is BLOCKED is recorded BLOCKED (not reached).
+
+Hold repair (`hold`).  The DR-0006 budgets ask 1 ns of hold on every
+output pin and 0.5 ns of uncertainty, 1.5 ns at the pin, and a bare
+gf180mcu flip-flop launches in 0.4-1.0 ns: no RTL change can hold a pin
+that is a register output, so the synthesized netlist is repaired before
+anything else reads it.  `openroad repair_timing -hold` runs at each of
+the five views with the hold-worst electrical endpoint (the minimum load
+and transition, the fastest launch), worst view first, each run reading
+the previous netlist, under the same constraints the sta step times
+against and with no placement and no wire parasitics (zero wire delay is
+the pessimistic side for hold).  Every later step -- the structural
+check, both simulations and the timing estimates -- reads the repaired
+netlist; the synth record names the netlist as synthesized.  OpenROAD
+renames the nets it splits, so each state map is still derived from the
+netlist as synthesized (same flip-flop instances, their names intact)
+and names that netlist's sha256.
 
 Statuses and exit codes
   PASS 0      every step reached a verdict, every gate is met and, in
@@ -52,6 +78,8 @@ import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "verification"))
+sys.path.insert(0, str(REPO / "tools"))
 FLOW_REL = Path("flow")
 EVID = REPO / FLOW_REL / "evidence"
 BUILD_REL = FLOW_REL / "build"
@@ -64,8 +92,13 @@ RTL = ["rtl/adderless_core.v", "rtl/adderless_cpu.v"]
 CORNERS = ["ss_n40C_4v50", "ss_125C_4v50", "tt_025C_5v00",
            "ff_n40C_5v50", "ff_125C_5v50"]
 CLOCK_NS = 100.0
-STEP_ORDER = ["synth", "elaborate", "noadder", "control", "sim",
+STEP_ORDER = ["synth", "elaborate", "hold", "noadder", "control", "sim",
               "sim_control", "sta"]
+# Hold is worst at the fastest launch: the fast views first, then the
+# typical and slow ones (their flip-flops need longer hold times).
+HOLD_ORDER = ["ff_n40C_5v50", "ff_125C_5v50", "tt_025C_5v00",
+              "ss_n40C_4v50", "ss_125C_4v50"]
+HOLD_LOAD_PF, HOLD_SLEW_NS = 0.01, 0.1
 EXIT = {"PASS": 0, "FAIL": 1, "BLOCKED": 2}
 RANK = {"PASS": 0, "FAIL": 1, "BLOCKED": 2}
 MUST_FAIL = ("dr0005_taken_jz_table", "dr0005_conditional_branch_tables")
@@ -402,17 +435,25 @@ def request_identity(path: Path, pdk: Path) -> str:
 
 def sim_record(report: dict, klt: Path, claim: str, defines: dict,
                netlist_sha: str, state_map_sha: str, request_sha: str,
-               models_sha: dict) -> dict:
+               models_sha: dict, map_from_sha: str,
+               env_scrub=None) -> dict:
     out = copy.deepcopy(report)
     env = out.get("environment", {})
     for k in ("results_xml", "test_log", "build_log"):
         env.pop(k, None)
-    env["env"] = {"ADDERLESS_STATE_MAP": "<build>/state map"}
+    env["env"] = {"ADDERLESS_STATE_MAP": "<build>/state map",
+                  **(env_scrub or {})}
     for t in out.get("tests", []):
         t.pop("real_time_s", None)
+        # pytest's assertion text names the function's address
+        if t.get("error_message"):
+            t["error_message"] = re.sub(r"at 0x[0-9a-fA-F]+", "at <address>",
+                                        t["error_message"])
     out["provenance"] = {
         "claim": claim, "netlist_sha256": netlist_sha,
-        "state_map_sha256": state_map_sha, "request_sha256": request_sha,
+        "state_map_sha256": state_map_sha,
+        "state_map_derived_from_netlist_sha256": map_from_sha,
+        "request_sha256": request_sha,
         "cell_models_sha256": models_sha, "klt_version": klt,
         "defines": defines}
     return out
@@ -440,11 +481,78 @@ def sim_verdict(record: dict, control: bool) -> tuple:
     return "PASS", [f"mutant also fails {other}"], record
 
 
+# ---------------------------------------------------------- mapped agreement
+AGREEMENT_MODULE = "test_agreement"
+
+
+def agreement_request(path: Path, netlist: Path, state_map_path: Path,
+                      pdk: Path, outdir: Path, trace_dir: Path) -> Path:
+    """fv_request pointed at verification/test_agreement.py, with the
+    directory the module writes its core-side traces to."""
+    fv_request(path, netlist, state_map_path, pdk, outdir)
+    doc = json.loads(path.read_text())
+    doc["testbench"]["module"] = AGREEMENT_MODULE
+    doc["env"]["ADDERLESS_TRACE_DIR"] = str(trace_dir)
+    dump(path, doc)
+    return path
+
+
+def agreement_verdict(report: dict, trace_dir: Path, control: bool,
+                      runner) -> tuple:
+    """The DR-0005 rule on a mapped core.  Golden: every test passes and
+    the core's traces agree with the simulator's and reproduce the
+    committed RTL ones.  Control: tools/agreement.py's named tests fail
+    on a comparator report, as its control_verdict requires.  -> (status,
+    reasons, rows compared); the module ran `runner.MUST_FAIL` tests."""
+    from agreement import suite, traces
+    tests = {t["name"].removeprefix(AGREEMENT_MODULE + "."): t
+             for t in report.get("tests", [])}
+    programs = list(runner.LOADED.programs)
+    if len(tests) != len(programs) + 2:
+        return "BLOCKED", [f"{len(tests)} agreement tests ran; report "
+                           f"status {report.get('status')}"], 0
+    if not control:
+        bad = [n for n, t in tests.items() if t["status"] != "passed"]
+        if report.get("status") != "pass" or bad:
+            return "FAIL", [f"agreement tests failed: {bad}"], 0
+    else:
+        missed = {}
+        for name in runner.MUST_FAIL:
+            t = tests.get(name)
+            if t is None:
+                missed[name] = "absent"
+            elif t["status"] != "failed":
+                missed[name] = t["status"]
+            elif not runner.REPORT.search(t.get("error_message") or ""):
+                missed[name] = ("failed for another reason: "
+                                + (t.get("error_message") or "")[:120])
+        if missed:
+            return "FAIL", [f"mutant did not fail on a trace mismatch: "
+                            f"{missed}"], 0
+    if control:
+        # The mutant's traces must not reproduce the committed ones; what
+        # has to be shown is that the comparator compared rows and caught
+        # the shift, so the rows are counted, not verified.
+        rows = 0
+        for name in programs:
+            path = traces.path(trace_dir, name, "rtl")
+            if path.exists():
+                rows += sum(traces.compared_rows(run)
+                            for run in traces.read(path)["runs"])
+        if rows == 0:
+            return "BLOCKED", ["no trace row was compared"], 0
+        failed = [n for n, t in tests.items() if t["status"] == "failed"]
+        return "PASS", [f"mutant fails {len(failed)} of {len(tests)} "
+                        f"agreement tests: {failed}"], rows
+    status, reasons, rows = traces.verify(trace_dir, suite.TRACES, programs)
+    return status, reasons, rows
+
+
 # --------------------------------------------------------------------- sta
-def sta_request(path: Path, netlist: Path, load_pf: float, slew_ns: float):
-    """The DR-0006 core-boundary budgets at CLOCK_NS.  The netlist is
-    copied beside the request: klt sta hands OpenROAD a repo-relative
-    path but runs it in the request's directory (klayout-tools #11417)."""
+def sdc(load_pf: float, slew_ns: float) -> dict:
+    """The DR-0006 core-boundary budgets at CLOCK_NS as klt sta
+    constraints.  An output's max delay is T minus the time after the
+    launch edge DR-0003/0006 need it valid by; every output holds 1 ns."""
     half, quarter, eighth = CLOCK_NS / 2, CLOCK_NS / 4, CLOCK_NS / 8
     ins = {"prog_data": (1.0, 3 * quarter), "data_i": (half, 3 * quarter),
            "irq": (0.0, half), "rst_n": (half, half)}
@@ -454,36 +562,42 @@ def sta_request(path: Path, netlist: Path, load_pf: float, slew_ns: float):
             "data_oe": CLOCK_NS - quarter, "ack": eighth, "halt": quarter}
     widths = {"prog_data": 8, "data_i": 8, "prog_addr": 11, "select": 8,
               "strobe": 8, "data_o": 8}
-    shutil.copyfile(netlist, path.parent / netlist.name)
-    doc = {"schema": "klt.sta.request/1", "verilog": netlist.name,
-        "hdl_toplevel": "adderless_core",
-        "pdk": {"cell_library": LIB, "corners": CORNERS},
-        "constraints": {
-            "clock_port": "clk", "clock_period_ns": CLOCK_NS,
-            "clock_uncertainty_ns": 0.5,
-            "input_transition_ns": slew_ns, "output_load_pf": load_pf,
-            "false_path_from": ["irq"],
-            "input_delays": {}, "output_delays": {}}, "geometry_source":
-        "netlist_estimate"}
+    cons = {"clock_port": "clk", "clock_period_ns": CLOCK_NS,
+            "clock_uncertainty_ns": 0.5, "input_transition_ns": slew_ns,
+            "output_load_pf": load_pf, "false_path_from": ["irq"],
+            "input_delays": {}, "output_delays": {}}
     for name, (lo, hi) in ins.items():
         ports = [f"{name}[{i}]" for i in range(widths[name])] \
             if name in widths else [name]
         for port in ports:
-            doc["constraints"]["input_delays"][port] = {"min_ns": lo,
-                                                        "max_ns": hi}
+            cons["input_delays"][port] = {"min_ns": lo, "max_ns": hi}
     for name, valid_at in outs.items():
         ports = [f"{name}[{i}]" for i in range(widths[name])] \
             if name in widths else [name]
         for port in ports:
-            doc["constraints"]["output_delays"][port] = {
-                "min_ns": -1.0, "max_ns": CLOCK_NS - valid_at}
+            cons["output_delays"][port] = {"min_ns": -1.0,
+                                           "max_ns": CLOCK_NS - valid_at}
+    return cons
+
+
+def sta_request(path: Path, netlist: Path, load_pf: float, slew_ns: float):
+    """The DR-0006 core-boundary budgets at CLOCK_NS.  The netlist is
+    copied beside the request: klt sta hands OpenROAD a repo-relative
+    path but runs it in the request's directory (klayout-tools #11417)."""
+    shutil.copyfile(netlist, path.parent / netlist.name)
+    doc = {"schema": "klt.sta.request/1", "verilog": netlist.name,
+        "hdl_toplevel": "adderless_core",
+        "pdk": {"cell_library": LIB, "corners": CORNERS},
+        "constraints": sdc(load_pf, slew_ns), "geometry_source":
+        "netlist_estimate"}
     dump(path, doc)
     return path
 
 
 def sta_gate(report: dict) -> list:
     """-> [] when the response holds all five views, each with its setup
-    and hold slack and limiting path.  Negative slack is an estimate."""
+    and hold slack and limiting path, both nonnegative.  A negative slack
+    is an unmet gate, in check mode too."""
     reasons = []
     if report.get("status") != "ok":
         reasons.append(f"status {report.get('status')!r}")
@@ -503,7 +617,153 @@ def sta_gate(report: dict) -> list:
                     not number(path.get("slack_ns")) or \
                     not path.get("startpoint") or not path.get("endpoint"):
                 reasons.append(f"{c.get('corner')}: no {key} measurement")
+            elif c[slack] < 0:
+                reasons.append(f"{c.get('corner')}: {key} slack "
+                               f"{c[slack]:.3f} ns")
     return reasons
+
+
+# ------------------------------------------------------------- hold repair
+def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
+                netlist: Path, out: Path) -> Path:
+    """OpenROAD Tcl for one view: the sta constraints at the hold-worst
+    electrical endpoint, the hold violators before and after
+    `repair_timing -hold`, the worst hold path after it, and the
+    repaired netlist.  Same commands klt sta issues, in its order."""
+    cons = sdc(HOLD_LOAD_PF, HOLD_SLEW_NS)
+    L = [f"read_liberty {liberty}",
+         f"read_lef {libs / 'techlef' / (LIB + '__nom.tlef')}",
+         f"read_lef {libs / 'lef' / (LIB + '.lef')}",
+         f"read_verilog {netlist}", "link_design adderless_core",
+         "set_cmd_units -time ns -capacitance pF",
+         f"create_clock -name clk -period {CLOCK_NS} [get_ports clk]",
+         "set_clock_uncertainty -setup 0.5 [get_clocks clk]",
+         "set_clock_uncertainty -hold 0.5 [get_clocks clk]"]
+    for port, d in cons["input_delays"].items():
+        L += [f"set_input_delay -min {d['min_ns']} -clock clk "
+              f"[get_ports {{{port}}}]",
+              f"set_input_delay -max {d['max_ns']} -clock clk "
+              f"[get_ports {{{port}}}]"]
+    for port, d in cons["output_delays"].items():
+        L += [f"set_output_delay -min {d['min_ns']} -clock clk "
+              f"[get_ports {{{port}}}]",
+              f"set_output_delay -max {d['max_ns']} -clock clk "
+              f"[get_ports {{{port}}}]"]
+    L += ["set_input_transition "
+          f"{cons['input_transition_ns']} [lsearch -inline -all -not "
+          "-exact [all_inputs] [get_ports clk]]",
+          f"set_load {cons['output_load_pf']} [all_outputs]",
+          "set_false_path -from [get_ports irq]",
+          'puts "=== HOLD BEFORE ==="',
+          "report_check_types -min_delay -violators -format end -digits 4",
+          "repair_timing -hold -hold_margin 0.0",
+          'puts "=== HOLD AFTER ==="',
+          "report_check_types -min_delay -violators -format end -digits 4",
+          "report_checks -path_delay min -format full_clock_expanded "
+          "-fields {slew cap} -group_count 1 -endpoint_count 1 -digits 4",
+          f"write_verilog {out}"]
+    path.write_text("\n".join(L) + "\n", encoding="utf-8")
+    return path
+
+
+def hold_violators(log: str, section: str) -> list:
+    """The endpoints OpenROAD listed as hold violators under a
+    === HOLD <section> === marker, as 'endpoint (slack)'."""
+    m = re.search(rf"=== HOLD {section} ===\n(.*?)(?====|\Z)", log, re.S)
+    if not m:
+        return []
+    row = re.compile(r"^(\S+)(?: \((?:output|gf180mcu\S+)\))?\s+[\d.]+\s+"
+                     r"[\d.]+\s+(-[\d.]+) \(VIOLATED\)", re.M)
+    return [f"{mm[1]} ({mm[2]})" for mm in row.finditer(m.group(1))]
+
+
+def hold_view(corner: str, netlist: Path, libs: Path, out: Path) -> dict:
+    """One `repair_timing -hold` run at one view.  -> the run's readings,
+    or `error` when it produced no repaired netlist.  OpenROAD is a
+    container on this host and sees only the checkout, so every path
+    is inside it and the run's working directory is the checkout."""
+    script = hold_script(out.with_suffix(".tcl"), corner,
+                         libs / "lib" / f"{LIB}__{corner}.lib", libs,
+                         netlist, out)
+    proc = subprocess.run(["openroad", "-exit", "-no_init", str(script)],
+                          cwd=REPO, capture_output=True, text=True,
+                          timeout=KLT_TIMEOUT_S)
+    log = proc.stdout + proc.stderr
+    out.with_suffix(".log").write_text(log, encoding="utf-8")
+    if proc.returncode or not out.exists() or "=== HOLD AFTER ===" not in log:
+        return {"error": (proc.stderr or proc.stdout)[-400:]}
+    found = re.search(r"Found (\d+) endpoints with hold violations", log)
+    inserted = re.search(r"Inserted (\d+) hold buffers", log)
+    buffers = int(inserted[1]) if inserted else (
+        0 if "No hold violations found" in log else None)
+    area = re.search(r"^\s*final\s*\|[^|]*\|[^|]*\|[^|]*\|\s*([+-][\d.]+%)",
+                     log, re.M)
+    worst = None
+    tail = log[log.index("=== HOLD AFTER ==="):]
+    for block in re.split(r"(?=Startpoint: )", tail):
+        if "Path Group: clk" in block:
+            m = re.search(r"^\s*(-?[\d.]+)\s+slack \((?:MET|VIOLATED)\)",
+                          block, re.M)
+            if m:
+                worst = min(worst, float(m[1])) if worst is not None \
+                    else float(m[1])
+    before, after = hold_violators(log, "BEFORE"), hold_violators(log, "AFTER")
+    return {"corner": corner, "load_pf": HOLD_LOAD_PF,
+            "input_transition_ns": HOLD_SLEW_NS,
+            "violating_endpoints_before": len(before),
+            "violating_endpoints_after": len(after),
+            "worst_before": before[:3], "remaining_after": after[:20],
+            "hold_buffers_inserted": buffers,
+            "endpoints_openroad_found": int(found[1]) if found else None,
+            "area_delta": area[1] if area else None,
+            "worst_hold_slack_after_ns": worst}
+
+
+def hold_repair(na, netlist: Path, libs: Path, work: Path) -> dict:
+    """`repair_timing -hold` at every view, worst first, each run reading
+    the previous netlist.  -> the final netlist, its sha256, the cells it
+    added and each view's readings, with `reasons` for every view that
+    did not run (then there is no final netlist) and every view that
+    still reports a hold violator after its repair."""
+    work.mkdir(parents=True, exist_ok=True)
+    cur, views, reasons = netlist, [], []
+    for corner in HOLD_ORDER:
+        out = work / f"repaired-{corner}.v"
+        v = hold_view(corner, cur, libs, out)
+        if "error" in v:
+            reasons.append(f"{corner}: {v['error']}")
+            break
+        views.append(v)
+        cur = out
+        if v["violating_endpoints_after"]:
+            reasons.append(f"{corner}: {v['violating_endpoints_after']} hold "
+                           "violators remain after repair")
+    if len(views) < len(HOLD_ORDER):
+        return {"netlist": None, "sha": None, "synth_sha": sha256(netlist),
+                "views": views, "cells_added": None, "reasons": reasons}
+    final = work / "adderless_core_hold.v"
+    shutil.copyfile(cur, final)
+    before = cell_counts(na, netlist.read_text())
+    after = cell_counts(na, final.read_text())
+    added = {c: n - before.get(c, 0) for c, n in after.items()
+             if n > before.get(c, 0)}
+    return {"netlist": final, "sha": sha256(final),
+            "synth_sha": sha256(netlist), "views": views,
+            "cells_added": added, "reasons": reasons}
+
+
+def worse(a: str, b: str) -> str:
+    """The worse of two statuses (BLOCKED > FAIL > PASS)."""
+    return a if RANK[a] >= RANK[b] else b
+
+
+def cell_counts(na, text: str) -> dict:
+    """Instance count by cell type of a mapped netlist."""
+    top = na.Parser(text).modules()["adderless_core"]
+    out = {}
+    for cell, inst, pins in top.instances:
+        out[cell] = out.get(cell, 0) + 1
+    return out
 
 
 # --------------------------------------------------------------------- main
@@ -532,6 +792,8 @@ def main() -> int:
         print(f"BLOCKED: host engine(s) not on PATH: {', '.join(missing)}")
         return EXIT["BLOCKED"]
     na = load_module("check_no_adder", REPO / "tools/check_no_adder.py")
+    agr = load_module("agreement_runner", REPO / "tools/agreement.py")
+    from agreement import traces as atraces
     found = subprocess.run([str(klt), "pdk", "find", "--format", "json",
                             "--pdk", PDK_VARIANT], capture_output=True,
                            text=True, env=env, check=True).stdout
@@ -586,14 +848,30 @@ def main() -> int:
             "abc_timing": resp.get("timing")}
         record("synth", "PASS" if not reasons else "FAIL", summary, reasons,
                cmd, {"rtl_sha256": rtl})
-        files["netlist"], files["log"] = netlist, log
-        files["sha"] = summary["netlist_sha256"]
+        files["synth_netlist"], files["log"] = netlist, log
+        files["synth_sha"] = summary["netlist_sha256"]
+
+        # hold repair of the synthesized netlist (module docstring)
+        hr = hold_repair(na, netlist, pdk.parent, REPO / WORK / "hold")
+        status = "PASS" if not hr["reasons"] else "FAIL"
+        if hr["netlist"] is None:
+            status = "BLOCKED"      # a view did not run: no result
+        record("hold", status, {
+            "synth_netlist_sha256": hr["synth_sha"],
+            "netlist_sha256": hr["sha"], "cells_added": hr["cells_added"],
+            "views": hr["views"],
+            "constraints": sdc(HOLD_LOAD_PF, HOLD_SLEW_NS),
+            "placement": "none", "wire_parasitics": "none",
+            "engine": "openroad repair_timing -hold -hold_margin 0.0"},
+            hr["reasons"])
+        if hr["netlist"] is not None:
+            files["netlist"], files["sha"] = hr["netlist"], hr["sha"]
 
     def netlist_of(step):
         return records[step]["flow"]["verdict"] != "BLOCKED"
 
-    # elaborate + noadder + control
-    if netlist_of("synth"):
+    # elaborate + noadder + control (the hold-repaired netlist)
+    if netlist_of("synth") and netlist_of("hold"):
         netlist, log = files["netlist"], files["log"]
         elab = REPO / WORK / "elab.json"
         proc = subprocess.run(
@@ -610,8 +888,9 @@ def main() -> int:
             status, reasons, rep = noadder_verdict(result)
             cones = compact(rep["cones"])
             try:
-                pins = register_pins(state_map(na, netlist.read_text(),
-                                               log.read_text()))
+                pins = register_pins(state_map(
+                    na, files["synth_netlist"].read_text(),
+                    log.read_text()))
                 for cone in cones:
                     if cone["output"] in pins:
                         cone["register"] = pins[cone["output"]]
@@ -669,16 +948,25 @@ def main() -> int:
 
     # mapped simulation: golden, then the ADDERLESS_MUTATE control
     pdk_models = pdk
-    for step, defines, claim in (
+    for step, defines, claim, aclaim in (
             ("sim", {}, "the mapped CPU core passes the directed tests of "
              "verification/test_cpu.py under Icarus at zero delay with the "
-             "PDK's functional cell models, inside the RTL tri-state wrapper"),
+             "PDK's functional cell models, inside the RTL tri-state wrapper",
+             "the DR-0005 agreement suite on the hold-repaired mapped CPU "
+             "core: the assembler, the simulator and the mapped core agree "
+             "cycle for cycle on every program of verification/agreement/"
+             "suite.json, and the core's traces reproduce the committed "
+             "RTL traces (verification/agreement/traces/)"),
             ("sim_control", {"ADDERLESS_MUTATE": None},
              "negative control: the mapped ADDERLESS_MUTATE core (taken "
              "conditional branch one cycle short) fails the branch cycle "
-             "tables of the same suite")):
-        if not netlist_of("synth"):
-            record(step, "BLOCKED", reasons=["not reached: synthesis BLOCKED"])
+             "tables of the same suite",
+             "negative control: the mapped ADDERLESS_MUTATE core fails every "
+             "agreement program that takes a conditional branch, each on a "
+             "comparator report naming the cycle")):
+        if not netlist_of("synth") or not netlist_of("hold"):
+            record(step, "BLOCKED", reasons=["not reached: synthesis or hold "
+                                             "repair BLOCKED"])
             continue
         sdir = REPO / WORK / step
         sdir.mkdir(parents=True, exist_ok=True)
@@ -694,7 +982,14 @@ def main() -> int:
             continue
         smap_path = sdir / "state-map.json"
         dump(smap_path, smap)
-        req = fv_request(sdir / "request.json", s["netlist"], smap_path,
+        # the state map names the netlist as synthesized; the simulation
+        # reads its hold repair, the same repair the golden netlist had
+        rep = hold_repair(na, s["netlist"], pdk_models.parent, sdir / "hold")
+        if rep["netlist"] is None:
+            record(step, "BLOCKED", reasons=["hold repair: " + "; ".join(
+                rep["reasons"])], cmd=s["cmd"])
+            continue
+        req = fv_request(sdir / "request.json", rep["netlist"], smap_path,
                          pdk_models, sdir)
         cmd = [str(klt), "functional-verification", str(req), "--outdir",
                str(sdir / "run"), "--format", "json"]
@@ -702,32 +997,74 @@ def main() -> int:
         if report is None:
             record(step, "BLOCKED", reasons=[why], cmd=cmd)
             continue
-        rec = sim_record(report, vers["klt"], claim, defines, s["sha"],
+        rec = sim_record(report, vers["klt"], claim, defines, rep["sha"],
                          sha256(smap_path), request_identity(req, pdk_models),
-                         models)
+                         models, s["sha"])
         status, reasons, _ = sim_verdict(rec, step == "sim_control")
-        if step == "sim" and status == "PASS" and s["sha"] != files["sha"]:
+        if step == "sim" and status == "PASS" and rep["sha"] != files["sha"]:
             status, reasons = "FAIL", ["simulated netlist is not the "
-                                       "synthesized one (sha256 differs)"]
+                                        "hold-repaired synthesized one "
+                                        "(sha256 differs)"]
+
+        # the DR-0005 agreement suite on the same netlist and state map
+        # (module docstring, "Mapped agreement")
+        tdir = sdir / "agreement-traces"
+        shutil.rmtree(tdir, ignore_errors=True)
+        for program in agr.LOADED.programs.values():
+            atraces.write(tdir, program.name, "sim",
+                          atraces.sim_records(program))
+        areq = agreement_request(sdir / "request-agreement.json",
+                                 rep["netlist"], smap_path, pdk_models, sdir,
+                                 tdir)
+        acmd = [str(klt), "functional-verification", str(areq), "--outdir",
+                str(sdir / "run-agreement"), "--format", "json"]
+        areport, code, awhy = run(acmd, env)
+        if areport is None:
+            record(step, "BLOCKED", reasons=[f"agreement suite: {awhy}"],
+                   cmd=acmd)
+            continue
+        arec = sim_record(
+            areport, vers["klt"], aclaim, defines, rep["sha"],
+            sha256(smap_path), request_identity(areq, pdk_models), models,
+            s["sha"], {"ADDERLESS_TRACE_DIR": "<build>/agreement-traces"})
+        astatus, areasons, arows = agreement_verdict(
+            areport, tdir, step == "sim_control", agr)
+        arec = json.loads(json.dumps(arec).replace(str(REPO) + "/", ""))
+        status = worse(status, astatus)
+        reasons = reasons + areasons
         rec = json.loads(json.dumps(rec).replace(str(REPO) + "/", ""))
         name = "cpu-mapped.json" if step == "sim" else "cpu-mapped-control.json"
+        aname = ("cpu-mapped-agreement.json" if step == "sim" else
+                 "cpu-mapped-agreement-control.json")
         if status != "BLOCKED":
             published[step] = (VEVID / name, rec)
+            published[step + "_agreement"] = (VEVID / aname, arec)
         extra = {"state_map_sha256": sha256(smap_path),
+                 "state_map_from_netlist_sha256": s["sha"],
+                 "hold_repair": {"views": [v["corner"] for v in rep["views"]],
+                                "cells_added": rep["cells_added"],
+                                "remaining_violators": rep["reasons"]},
                  "state_register_one_hot": smap["state"]["one_hot"],
                  "unmapped_flops": smap["unmapped"], "request": json.loads(
-                     json.dumps(s["request"]))}
+                     json.dumps(s["request"])),
+                 "mapped_agreement": {"evidence": aname,
+                                      "tests": len(areport.get("tests", [])),
+                                      "rows_compared": arows}}
         record(step, status, rec, reasons, cmd, extra)
         if args.write:
             VEVID.mkdir(parents=True, exist_ok=True)
-            target = VEVID / name
-            if status == "PASS" or (step == "sim" and status == "FAIL"):
-                target.write_text(json.dumps(rec, indent=1, sort_keys=True)
-                                  + "\n")
-                print(f"WROTE {target.relative_to(REPO)} verdict={status}")
+            # a golden FAIL is recorded like the directed suite's; a control
+            # is recorded only when it is a verdict (PASS)
+            keep = status == "PASS" or (step == "sim" and status == "FAIL")
+            for target, doc in ((VEVID / name, rec), (VEVID / aname, arec)):
+                if keep:
+                    target.write_text(json.dumps(doc, indent=1, sort_keys=True)
+                                      + "\n")
+                    print(f"WROTE {target.relative_to(REPO)} verdict={status}")
 
-    # five-view timing estimates, both electrical endpoints
-    if netlist_of("synth"):
+    # five-view timing estimates of the hold-repaired netlist, both
+    # electrical endpoints
+    if netlist_of("synth") and netlist_of("hold"):
         for label, load, slew in (("max", 0.05, 1.0), ("min", 0.01, 0.1)):
             sdir = REPO / WORK / f"sta-{label}"
             sdir.mkdir(parents=True, exist_ok=True)
@@ -753,6 +1090,7 @@ def main() -> int:
                 "load_pf": load, "input_transition_ns": slew,
                 "clock_period_ns": CLOCK_NS, "geometry_source":
                 "netlist_estimate", "netlist_sha256": files["sha"],
+                "synth_netlist_sha256": files["synth_sha"],
                 "corners": CORNERS}
             reasons = sta_gate(report)
             record("sta-" + label, "BLOCKED" if reasons else "PASS", report,

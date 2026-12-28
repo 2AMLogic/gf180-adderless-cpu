@@ -64,16 +64,27 @@ class Control(unittest.TestCase):
 
 
 class Sta(unittest.TestCase):
-    def report(self):
-        path = {"status": "ok", "slack_ns": -1.0, "startpoint": "a",
+    def report(self, setup=0.0, hold=0.0):
+        path = {"status": "ok", "slack_ns": setup, "startpoint": "a",
                 "endpoint": "b"}
+        hold_path = dict(path, slack_ns=hold)
         return {"status": "ok", "corners": [
-            {"corner": c, "worst_slack_ns": -1.0, "worst_setup_path": path,
-             "worst_hold_slack_ns": -1.0, "worst_hold_path": path}
+            {"corner": c, "worst_slack_ns": setup, "worst_setup_path": path,
+             "worst_hold_slack_ns": hold, "worst_hold_path": hold_path}
             for c in flow.CORNERS]}
 
-    def test_negative_slack_is_a_complete_estimate(self):
+    def test_nonnegative_slack_passes_in_both_checks(self):
         self.assertEqual(flow.sta_gate(self.report()), [])
+        self.assertEqual(flow.sta_gate(self.report(setup=0.25, hold=0.01)), [])
+
+    def test_negative_slack_fails_the_gate_in_either_check(self):
+        for setup, hold, key in ((-1.0, 0.0, "worst_setup_path"),
+                                 (0.0, -0.001, "worst_hold_path")):
+            reasons = flow.sta_gate(self.report(setup, hold))
+            self.assertEqual(len(reasons), len(flow.CORNERS), reasons)
+            self.assertTrue(all(key in r for r in reasons), reasons)
+        self.assertEqual(flow.sta_gate(self.report(setup=-1.0, hold=-1.0)),
+                         flow.sta_gate(self.report(setup=-1.0, hold=-1.0)))
 
     def test_missing_estimates(self):
         for change in (lambda r: r.update(corners=[]),
@@ -83,6 +94,100 @@ class Sta(unittest.TestCase):
             report = self.report()
             change(report)
             self.assertTrue(flow.sta_gate(report))
+
+
+class Hold(unittest.TestCase):
+    """The hold repair's log readings, on OpenROAD's own report format."""
+
+    LOG = """=== HOLD BEFORE ===
+min_delay/hold group clk
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+prog_addr[2] (output)                   1.5000    0.4683   -1.0317 (VIOLATED)
+_2043_/D (gf180mcu_fd_sc_mcu7t5v0__dffrnq_1)    0.5794    0.4078   -0.1717 (VIOLATED)
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0046] Found 2 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -1.032 | -1.204 | prog_addr[2]
+    final |       0 |       2 |            0 |    +8.1% |   0.009 |   0.000 | prog_addr[1]
+----------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 2 hold buffers.
+[INFO RSZ-0506] Runtime: 0.22s
+=== HOLD AFTER ===
+No paths found.
+
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _1912_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+                                49.2952   slack (MET)
+
+Startpoint: _1913_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: prog_addr[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+                                 0.0085   slack (MET)
+
+Startpoint: prog_data[1] (input port clocked by clk)
+Endpoint: select[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+                                 0.0200   slack (MET)
+"""
+
+    def test_violators_are_read_per_section(self):
+        self.assertEqual(flow.hold_violators(self.LOG, "BEFORE"),
+                         ["prog_addr[2] (-1.0317)", "_2043_/D (-0.1717)"])
+        self.assertEqual(flow.hold_violators(self.LOG, "AFTER"), [])
+
+    def test_clean_view_reports_no_violators(self):
+        clean = self.LOG.replace(self.LOG[self.LOG.index(
+            "min_delay/hold group clk"):self.LOG.index(
+            "[WARNING EST-0027]")], "No paths found.\n")
+        self.assertEqual(flow.hold_violators(clean, "BEFORE"), [])
+
+    def test_the_script_constraints_are_the_sta_ones(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            tcl = flow.hold_script(tmp / "h.tcl", "ff_n40C_5v50",
+                                   Path("/l/x.lib"), Path("/l"),
+                                   Path("/l/n.v"), Path("/l/out.v"))
+            text = tcl.read_text()
+        self.assertIn("read_liberty /l/x.lib", text)
+        self.assertIn("read_verilog /l/n.v", text)
+        self.assertIn("[get_ports {prog_data[0]}]", text)
+        self.assertIn("set_input_delay -min 1.0 -clock clk [get_ports {prog_data[0]}]",
+                      text)
+        self.assertIn("set_input_delay -max 75.0 -clock clk [get_ports {prog_data[0]}]",
+                      text)
+        self.assertIn("set_output_delay -min -1.0 -clock clk [get_ports {strobe[7]}]",
+                      text)
+        self.assertIn("set_output_delay -max 25.0 -clock clk [get_ports {strobe[7]}]",
+                      text)
+        self.assertIn("set_output_delay -max 12.5 -clock clk [get_ports {select[7]}]",
+                      text)
+        self.assertIn("set_output_delay -max 87.5 -clock clk [get_ports {ack}]",
+                      text)
+        self.assertIn("set_input_transition 0.1 ", text)
+        self.assertIn("set_load 0.01 [all_outputs]", text)
+        self.assertIn("set_false_path -from [get_ports irq]", text)
+        self.assertEqual(text.count("repair_timing -hold"), 1)
+        self.assertIn("write_verilog /l/out.v", text)
+        self.assertNotIn("set_input_delay", text.split("set_false_path")[1])
+
+    def test_hold_repair_reads_the_same_constraints_as_sta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "src").mkdir()
+            (tmp / "src" / "n.v").write_text(
+                "module adderless_core(); endmodule\n")
+            req = flow.sta_request(tmp / "r.json", tmp / "src" / "n.v",
+                                   0.01, 0.1)
+            cons = json.loads(req.read_text())["constraints"]
+        self.assertEqual(cons, flow.sdc(flow.HOLD_LOAD_PF, flow.HOLD_SLEW_NS))
 
 
 class Evidence(unittest.TestCase):

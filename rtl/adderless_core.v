@@ -70,6 +70,7 @@ module adderless_core (
     // Sequencing state.
     reg [3:0]  state;
     reg [7:0]  ir;                          // latched opcode
+    reg [7:0]  port_oh;                     // latched one-hot port field
     reg [10:0] target;                      // captured redirect address
 
     // ------------------------------------------------------------------
@@ -167,7 +168,7 @@ module adderless_core (
     // ------------------------------------------------------------------
     reg [3:0]  state_d;
     reg [10:0] pc_d, target_d;
-    reg [7:0]  ir_d;
+    reg [7:0]  ir_d, port_d;
     reg        z_d, c_d, ie_d, saved_z_d, saved_c_d;
     reg        we;          // register file write
     reg [2:0]  waddr;       // 000 = A
@@ -180,6 +181,7 @@ module adderless_core (
         pc_d      = pc;
         target_d  = target;
         ir_d      = ir;
+        port_d    = port_oh;
         z_d       = z;
         c_d       = c;
         ie_d      = ie;
@@ -194,8 +196,9 @@ module adderless_core (
 
         case (state)
             S_FETCH: begin
-                ir_d = prog_data;
-                pc_d = pc_step;
+                ir_d   = prog_data;
+                port_d = 8'h01 << prog_data[2:0];
+                pc_d   = pc_step;
                 if (is_reserved) begin
                     // Halt wins over an eligible IRQ: no retire.
                     state_d = S_HALT;
@@ -395,6 +398,7 @@ module adderless_core (
             irq_s1  <= 1'b0;
             irq_s2  <= 1'b0;
             ir      <= 8'h00;
+            port_oh <= 8'h00;
             target  <= 11'h000;
             sp      <= 3'd0;
             valid   <= 8'h00;
@@ -409,6 +413,7 @@ module adderless_core (
             irq_s1  <= irq;
             irq_s2  <= irq_s1;
             ir      <= ir_d;
+            port_oh <= port_d;
             target  <= target_d;
             if (we && waddr == 3'd0) a <= wdata;
             if (push) begin
@@ -443,13 +448,20 @@ module adderless_core (
     // Pins. select is asserted already in IN cycle 1, decoded from the
     // ROM byte, so the peripheral can sample it at that cycle's closing
     // edge (DR-0003); it then follows the latched port.
+    //
+    // strobe and the cycle-2 select read the port as the one-hot
+    // register latched with the opcode, never as a decode of ir: that
+    // decode shares its gates with the cycle-1 prog_data decode, and
+    // synthesis then rebuilds a prog_data -> strobe path whose nominal
+    // budget is zero (DR-0006: ROM data and strobe are both due at
+    // 3T/4). A register boundary is the only cut synthesis keeps.
     // ------------------------------------------------------------------
     wire sel_fetch = rst_n && state == S_FETCH && is_in;
 
     assign prog_addr = pc;
     assign select    = sel_fetch     ? (8'h01 << prog_data[2:0]) :
-                       state == S_IN ? (8'h01 << ir[2:0])        : 8'h00;
-    assign strobe    = state == S_OUT ? (8'h01 << ir[2:0]) : 8'h00;
+                       state == S_IN ? port_oh                   : 8'h00;
+    assign strobe    = state == S_OUT ? port_oh : 8'h00;
     assign data_o    = a;
     assign data_oe   = state == S_OUT;
     assign ack       = state == S_ACK;

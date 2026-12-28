@@ -12,6 +12,24 @@
  },
  "failed_count": 0,
  "flow": {
+  "hold_repair": {
+   "cells_added": {
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 50
+   },
+   "remaining_violators": [],
+   "views": [
+    "ff_n40C_5v50",
+    "ff_125C_5v50",
+    "tt_025C_5v00",
+    "ss_n40C_4v50",
+    "ss_125C_4v50"
+   ]
+  },
+  "mapped_agreement": {
+   "evidence": "cpu-mapped-agreement.json",
+   "rows_compared": 2053,
+   "tests": 26
+  },
   "reasons": [],
   "request": {
    "constraints": {
@@ -36,7 +54,8 @@
     "../../../../rtl/adderless_cpu.v"
    ]
   },
-  "state_map_sha256": "f5e9529bc8bb43ac92cb1738ef8acc43068c54963c5a6c25b0cee7590de75017",
+  "state_map_from_netlist_sha256": "e62dd0991751ead4a7390646e7e84b68459ba1aba96d8c477d0b03a009d8da84",
+  "state_map_sha256": "c628de5202d7a24e6bbe77a3c894e30772ab22f2b997bb2b9146c3271e59565f",
   "state_register_one_hot": true,
   "step": "sim",
   "tool_versions": {
@@ -46,6 +65,14 @@
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
   "unmapped_flops": [
+   "port_oh[0]",
+   "port_oh[1]",
+   "port_oh[2]",
+   "port_oh[3]",
+   "port_oh[4]",
+   "port_oh[5]",
+   "port_oh[6]",
+   "port_oh[7]",
    "_0010_",
    "_0011_",
    "_0012_",

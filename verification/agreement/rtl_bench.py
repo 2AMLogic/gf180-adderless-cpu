@@ -67,7 +67,7 @@ class TraceBench(cpu_bench.Bench):
             owner = bus = None
             bits = str(d.data.value).lower()
             assert bits == "z" * 8, f"cycle {self.n}: undriven bus reads {bits}"
-        state = self._int(core.state, "state")
+        state = self.state()      # the bench's read: decoded on a mapped core
         pc = self._int(d.prog_addr, "addr")
         assert pc == self._int(core.pc, "pc"), f"cycle {self.n}: prog_addr is not PC"
         snap = cpu_bench.Snapshot(

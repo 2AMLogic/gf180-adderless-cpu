@@ -12,8 +12,27 @@
  },
  "failed_count": 4,
  "flow": {
+  "hold_repair": {
+   "cells_added": {
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 62
+   },
+   "remaining_violators": [],
+   "views": [
+    "ff_n40C_5v50",
+    "ff_125C_5v50",
+    "tt_025C_5v00",
+    "ss_n40C_4v50",
+    "ss_125C_4v50"
+   ]
+  },
+  "mapped_agreement": {
+   "evidence": "cpu-mapped-agreement-control.json",
+   "rows_compared": 1458,
+   "tests": 26
+  },
   "reasons": [
-   "mutant also fails ['dr0005_handler_helper_ret', 'every_defined_opcode']"
+   "mutant also fails ['dr0005_handler_helper_ret', 'every_defined_opcode']",
+   "mutant fails 7 of 26 agreement tests: ['agree_taken_jz', 'agree_helper_ret', 'agree_control_flow', 'agree_wrap_fetch', 'agree_reserved_operand', 'agree_cmp_branch_irq', 'comparator_rejects_altered_traces']"
   ],
   "request": {
    "constraints": {
@@ -41,7 +60,8 @@
     "../../../../rtl/adderless_cpu.v"
    ]
   },
-  "state_map_sha256": "541dcbbafd97031b8ff4ea15b6830025418b755b0af251c3d671fb41f0353fdf",
+  "state_map_from_netlist_sha256": "24009e699211ed6140fd8690fc786bd5d2f0f99b27ce24c684d19339c01aa613",
+  "state_map_sha256": "4bedfe147f6b47172f0209ec3a5ca696627c5067845800f762778339cc886478",
   "state_register_one_hot": true,
   "step": "sim_control",
   "tool_versions": {
@@ -51,6 +71,14 @@
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
   "unmapped_flops": [
+   "port_oh[0]",
+   "port_oh[1]",
+   "port_oh[2]",
+   "port_oh[3]",
+   "port_oh[4]",
+   "port_oh[5]",
+   "port_oh[6]",
+   "port_oh[7]",
    "_0010_",
    "_0011_",
    "_0012_",

@@ -131,22 +131,41 @@ says nothing about DR-0003's routed setup, hold and release limits; the
 source gate is not DR-0001's mapped-netlist adder check; and DR-0004's sweeps
 over all 256 vectors and every request phase are still to be done.
 
-## Mapped CPU suite (issue #81)
+## Mapped CPU suite (issues #81, #85)
 
 `make flow-cpu` (flow/README.md, "CPU flow") also runs
-`verification/test_cpu.py` unchanged against the synthesized core
-(`adderless_core_synth.v`, the PDK's own functional cell models at zero
-delay) inside the RTL `adderless_cpu` wrapper, and records
-`verification/evidence/cpu-mapped.json` (35 of 35 pass). The mapped
-`ADDERLESS_MUTATE` netlist is the control: `cpu-mapped-control.json`
-records it failing both branch cycle-table tests on `cycle table
-differs`. `cpu_bench.py` carries the adaptation: with
-`ADDERLESS_STATE_MAP` set, the architectural registers are the library
-flip-flops the state map names, a register write is a load through the
-flip-flops' `D` pins, and the one-hot `state` register is decoded. The
-bus checks (CPU drive in OUT, high-impedance release, peripheral and
-interrupt-controller reads, the ownership monitor) run on the wrapper's
-`data` exactly as in the RTL suite.
+`verification/test_cpu.py` unchanged against the mapped core (the
+synthesized `adderless_core` after the flow's hold repair, the PDK's own
+functional cell models at zero delay) inside the RTL `adderless_cpu`
+wrapper, and records `verification/evidence/cpu-mapped.json` (35 of 35
+pass). The mapped `ADDERLESS_MUTATE` netlist is the control:
+`cpu-mapped-control.json` records it failing both branch cycle-table
+tests on `cycle table differs`. `cpu_bench.py` carries the adaptation:
+with `ADDERLESS_STATE_MAP` set, the architectural registers are the
+library flip-flops the state map names, a register write is a load
+through the flip-flops' `D` pins, and the one-hot `state` register is
+decoded. The bus checks (CPU drive in OUT, high-impedance release,
+peripheral and interrupt-controller reads, the ownership monitor) run on
+the wrapper's `data` exactly as in the RTL suite.
+
+**Mapped agreement.** The same step then runs the agreement suite
+(`verification/test_agreement.py`, unchanged) on the same repaired
+netlist and the same state map, so the DR-0005 rule -- assembler,
+simulator and core agree cycle for cycle -- is enforced on the netlist
+the timing estimates time, not only on the RTL. `agreement/rtl_bench.py`
+reads every architectural value through the bench, which is what makes
+that file view-independent; the runner writes the simulator's trace
+files into the step's `agreement-traces/` directory, points
+`ADDERLESS_TRACE_DIR` there, and checks the mapped core's traces with
+`agreement.traces.verify` as `tools/agreement.py` does for the RTL:
+`cpu-mapped-agreement.json` records 26 of 26 passing and 2,053 trace rows
+that agree with the simulator's and reproduce the committed RTL traces
+under `verification/agreement/traces/`. Its control,
+`cpu-mapped-agreement-control.json`, records the mapped mutant failing
+the same seven of the 26 tests the RTL mutant fails
+(`agreement-control.json`), each on a comparator report naming the
+cycle. Both records name the netlist simulated, the netlist the state
+map was derived from, the state map, the request and the cell models.
 
 ## Agreement suite (issue #68)
 
