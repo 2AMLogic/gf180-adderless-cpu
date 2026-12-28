@@ -10,6 +10,16 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-28
+
+- **PR #89**: Tell carry logic from opcode decode in the no-adder check and finish every cone (#84)
+- **Issue #84** (closed): Make the no-adder check tell carry logic from opcode decode, and finish the cones it leaves open
+
+### 2026-12-27
+
+- **PR #83**: Synthesize the CPU core to gf180mcu cells and run the no-adder check on the mapped netlist
+- **Issue #81** (closed): Synthesize the CPU to gf180mcu cells and run the no-adder check on the mapped netlist
+
 ### 2026-12-25
 
 - **PR #80**: Add the agreement suite: compare simulator and RTL traces cycle by cycle
