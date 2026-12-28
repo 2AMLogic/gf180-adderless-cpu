@@ -42,9 +42,10 @@ and multipliers and makes no compatibility claim with any historical part.
 The with-adder comparison (DR-0006 row 11) is recorded, as pre-layout
 estimates: against the same core with `ADD A,r`, leaving the adder out
 saves 2.5% of the summed cell area and 5.9% of the estimated power at the
-nominal view, costs nothing on the critical path, and moves the price of
-addition into program bytes and cycles, where only programs that add pay
-it. [Comparison record](measurements/README.md)
+nominal view. The lowest fmax estimates differ by 0.0005 MHz. Both cores
+run the fixed increments in 16 bytes and 20 cycles with INC. Summing
+four input bytes takes 16 cycles with ADD and 83–116 cycles with the
+adderless carry loop. [Comparison record](measurements/README.md)
 
 ## Built agent-native
 

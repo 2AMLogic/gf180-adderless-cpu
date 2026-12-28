@@ -13,11 +13,13 @@ named test_*.py too and need cocotb.)
 
 import copy
 import importlib.util
+import json
 import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -300,9 +302,17 @@ class Workloads(unittest.TestCase):
             ("sum1to10", "fixed", "adder-ref"): (12, 67),
             ("dr0006_cases", "fixed", "adder-ref"): (24, 28),
             ("dr0006_cases", "fixed", "adderless-inc"): (16, 20),
+            ("dr0006_cases", "fixed", "adder-ref-inc"): (16, 20),
         }
         for key, value in want.items():
             self.assertEqual(got[key], value, key)
+
+    def test_fixed_increments_use_identical_source_and_flags(self):
+        workload = next(w for w in workloads.WORKLOADS if w["name"] == "dr0006_cases")
+        self.assertEqual(workload["source"]["adderless-inc"], workload["source"]["adder-ref-inc"])
+        row = next(r for r in workloads.results() if r["workload"] == "dr0006_cases")
+        for key in ("outputs", "a", "z", "c", "bytes", "cycles"):
+            self.assertEqual(row["runs"]["adderless-inc"][key], row["runs"]["adder-ref-inc"][key])
 
     def test_the_control_workload_is_identical_on_both_cores(self):
         row = [r for r in workloads.results() if r["workload"] == "poll"][0]
@@ -362,25 +372,76 @@ class FlowVerdicts(unittest.TestCase):
         self.name = "adder-ref"
         self.assertEqual(self.noadder(0)[1], "FAIL")
         self.assertEqual(self.noadder(1, failures=["unclassified cone: x.D"])[1], "FAIL")
+        self.assertEqual(self.noadder(1, prem=["elaborated cell $add"])[1], "FAIL")
+        self.assertEqual(self.noadder(1, cells={"lib__addf_1": 1})[1], "FAIL")
         self.assertEqual(self.noadder(2, failures=["could not run: budget"])[1], "BLOCKED")
         self.name = "adderless"
         self.assertEqual(self.noadder(1, carries=1)[1], "FAIL")
 
+    def test_an_elaboration_failure_alone_does_not_prove_add(self):
+        fixtures = Path(REPO, "tools/no_adder")
+        design = json.loads((fixtures / "elaborated/incrementer.json").read_text())
+        design["modules"]["incrementer"]["cells"]["u"] = {"type": "unrelated_black_box"}
+        with tempfile.TemporaryDirectory() as tmp:
+            elab = Path(tmp, "elab.json")
+            elab.write_text(json.dumps(design))
+            out = Path(tmp, "out.json")
+            code = self.fc.noadder.main(["--netlist", str(fixtures / "netlists/incrementer.v"),
+                                         "--elaborated", str(elab), "--out", str(out)])
+            result = {"exit": code, "report": json.loads(out.read_text())}
+        summary, status, _ = self.fc.noadder_record(result, "adder-ref")
+        self.assertEqual(status, "FAIL")
+        self.assertEqual(summary["two_word_carries"], 0)
+        self.assertIn("unrelated_black_box", summary["premapping"]["failures"][0])
+
+    def report(self, module, control=False):
+        return {"status": "fail" if control else "pass", "tests": [
+            {"name": n, "status": "failed" if control and n in self.fc.ADD_EXPECTING else "passed"}
+            for n in sorted(self.fc.expected_tests(module))]}
+
     def test_control_requires_exactly_the_add_tests_to_fail(self):
-        ok = {n: "failed" for n in self.fc.ADD_EXPECTING}
-        ok.update({n: "passed" for n in ("reset_state", "dr0005_taken_jz_table")})
-        self.assertEqual(self.fc.control_verdict({"tests": [
-            {"name": n, "status": s} for n, s in ok.items()]})[0], "PASS")
-        ok["add_carries_propagate"] = "passed"
-        status, reasons = self.fc.control_verdict(
-            {"tests": [{"name": n, "status": s} for n, s in ok.items()]})
+        report = self.report("test_adder_ref_cpu", control=True)
+        self.assertEqual(self.fc.control_verdict(report)[0], "PASS")
+        filtered = dict(report, tests=[t for t in report["tests"] if t["status"] == "failed"])
+        self.assertEqual(self.fc.control_verdict(filtered)[0], "FAIL")
+        next(t for t in report["tests"] if t["name"] == "add_carries_propagate")["status"] = "passed"
+        status, reasons = self.fc.control_verdict(report)
         self.assertEqual(status, "FAIL")
         self.assertIn("add_carries_propagate", reasons[0])
         self.assertEqual(self.fc.control_verdict({"tests": []})[0], "BLOCKED")
 
+    def test_every_suite_requires_each_test_once_and_passing(self):
+        for module, total in (("test_cpu", 35), ("test_agreement", 26),
+                              ("test_adder_ref_cpu", 41), ("test_adder_ref_agreement", 32)):
+            with self.subTest(module=module):
+                report = self.report(module)
+                self.assertEqual(len(report["tests"]), total)
+                self.assertEqual(self.fc.suite_verdict(report, module)[0], "PASS")
+                missing = report["tests"].pop()
+                self.assertEqual(self.fc.suite_verdict(report, module)[0], "FAIL")
+                report["tests"].append(report["tests"][0])
+                self.assertEqual(self.fc.suite_verdict(report, module)[0], "FAIL")
+                report["tests"][-1] = dict(missing, status="skipped")
+                self.assertEqual(self.fc.suite_verdict(report, module)[0], "FAIL")
+                report["tests"][-1] = dict(missing, name="unexpected")
+                self.assertEqual(self.fc.suite_verdict(report, module)[0], "FAIL")
+
+    def test_synthesis_requests_must_share_settings(self):
+        docs = self.fc.synthesis_requests()
+        for key, value in (("pdk", {"cell_library": self.fc.fc.LIB, "corner": "ss_125C_4v50"}),
+                           ("latch_map", {})):
+            changed = dict(docs["adder-ref"], **{key: value})
+            with patch.object(Path, "read_text", side_effect=[
+                    json.dumps(docs["adderless"]), json.dumps(changed)]):
+                with self.assertRaises(ValueError):
+                    self.fc.synthesis_requests()
+
     def test_synth_gate_lifts_only_the_adder_exclusion(self):
         resp = {"status": "ok", "structural": {"has_critical": False},
                 "netlist_sha256": "abc", "instance_counts_by_type": {},
+                "provenance": {"pdk": {"name": "gf180mcuC", "version": "test"},
+                               "deck": {"name": f"{self.fc.fc.LIB}__{self.fc.NOMINAL}",
+                                        "content_hash": "abc"}},
                 "cell_exclusions": {"effective": [], "requested": []}}
         s = {"report": resp, "sha": "abc", "request_sha": "r"}
         good = copy.deepcopy(resp)
@@ -389,15 +450,22 @@ class FlowVerdicts(unittest.TestCase):
                                    "requested": ["gf180mcu_fd_sc_mcu7t5v0__addf_*",
                                                  "gf180mcu_fd_sc_mcu7t5v0__addh_*"]}
         summary, reasons = self.fc.synth_record("adderless", dict(s, report=good),
-                                                {"x": 1.0})
+                                                {"x": 1.0}, "abc")
         self.assertEqual(reasons, [])
         self.assertEqual(summary["adder_cells"], {})
         self.name = "adder-ref"
-        summary, reasons = self.fc.synth_record("adder-ref", dict(s, report=good), {"x": 1.0})
+        summary, reasons = self.fc.synth_record("adder-ref", dict(s, report=good), {"x": 1.0}, "abc")
         self.assertTrue(reasons and "effective cell exclusions" in reasons[0])
         bad = copy.deepcopy(resp)
         bad["cell_exclusions"] = {"effective": [], "requested": ["gf180mcu_fd_sc_mcu7t5v0__addf_*"]}
-        self.assertTrue(self.fc.synth_record("adder-ref", dict(s, report=bad), {"x": 1.0})[1])
+        self.assertTrue(self.fc.synth_record("adder-ref", dict(s, report=bad), {"x": 1.0}, "abc")[1])
+
+        for key, value in (("name", f"{self.fc.fc.LIB}__ss_125C_4v50"),
+                           ("content_hash", "other")):
+            bad = copy.deepcopy(resp)
+            bad["provenance"]["deck"][key] = value
+            _, reasons = self.fc.synth_record("adder-ref", dict(s, report=bad), {}, "abc")
+            self.assertIn("unexpected synthesis deck", reasons[0])
 
     def test_summaries_are_signed_and_relative_to_the_reference(self):
         rec = {"adderless": {"synth": {"instance_count": 1000, "cell_area_summed_um2": 30000.0,
@@ -434,9 +502,10 @@ class FlowVerdicts(unittest.TestCase):
         self.assertEqual(s["cells_synth"]["delta"], -250)
         self.assertEqual(s["cells_synth"]["percent"], -20.0)
         self.assertEqual(s["area_um2_hold"]["delta"], -9000.0)
-        self.assertEqual(s["critical_path"]["adderless"]["view"], "ss_n40C_4v50")
-        self.assertEqual(s["critical_path"]["adderless"]["electrical"], "sta-max")
-        self.assertEqual(s["critical_path"]["fmax_mhz"]["delta"], 0.5)
+        self.assertEqual(s["fmax_estimate"]["adderless"]["view"], "ss_n40C_4v50")
+        self.assertNotIn("endpoint_path", s["fmax_estimate"]["adderless"])
+        self.assertEqual(s["fmax_estimate"]["adderless"]["electrical"], "sta-max")
+        self.assertEqual(s["fmax_estimate"]["fmax_mhz"]["delta"], 0.5)
         self.assertEqual(s["power_mw_nominal_max_load"]["percent"], -16.7)
         self.assertAlmostEqual(s["abc_critical_path_ps"]["delta"], -449.01)
 
@@ -450,7 +519,9 @@ class FlowVerdicts(unittest.TestCase):
         corners = [corner("ss_n40C_4v50", 10.0, 1.9), corner("tt_025C_5v00", 11.0, 2.5)]
         rec = {"tool_versions": {"klt": "klt 0.9.2"}, "steps": {}}
         for v, sign in (("adderless", 0), ("adder-ref", 1)):
-            cpu = "test_cpu" if v == "adderless" else "test_adder_ref_cpu"
+            info = {"tests": {m: self.fc.tests_of(self.report(m))
+                              for m, _ in self.fc.VARIANTS[v]["rtl_tests"]},
+                    "rows" if not sign else "shared_rows": 2000, "add_rows": 231}
             rec[v] = {
                 "synth": {"core_sha256": "abcdef" * 8, "netlist_sha256": "1" * 64,
                           "request": f"flow/request-{v}.json", "request_sha256": "2" * 64,
@@ -461,39 +532,97 @@ class FlowVerdicts(unittest.TestCase):
                          "instance_count": 1100 + 200 * sign,
                          "cell_area_summed_um2": 33000.0 + 9000.0 * sign},
                 "noadder": {"verdict": "pass" if not sign else "fail", "exit": sign,
+                            "adder_cell_instances": [],
+                            "carry_witnesses": [{"gate": "g", "net": "x", "sources":
+                                                 ["a[1]", "r6[1]", "a[0]", "r6[0]"]}] if sign else [],
                             "two_word_carries": 7 * sign, "cone_ends": 609,
                             "adder_cells": {}, "premapping": {"failures": ["elaborated cell $add"]} if sign else {"failures": []},
                             "failures_first": ["two-word carry at x (gate g): a[1] ^ r6[1] ^ (a[0] & r6[0])"] if sign else []},
-                "sim-rtl": {"tests": {cpu: 35 if not sign else 41,
-                                      "rows" if not sign else "shared_rows": 2000,
-                                      "add_rows": 231}},
-                "sim": {"info": {cpu: {"tests": 35 if not sign else 41},
-                                 "rows" if not sign else "shared_rows": 2000,
-                                 "add_rows": 231}},
+                "sim-rtl": info, "sim": copy.deepcopy(info),
                 "sta-max": {"corners": corners, "reasons": [], "label": "sta-max"},
                 "sta-min": {"corners": corners, "label": "sta-min",
                             "reasons": ["ff_n40C_5v50: worst_hold_path slack -0.002 ns"]},
             }
-        rec["adder-ref"]["control"] = {"must_fail": list(self.fc.ADD_EXPECTING)}
+        rec["adder-ref"]["control"] = {
+            "tests": self.fc.tests_of(self.report("test_adder_ref_cpu", control=True))}
         rec["workloads"] = {"results": workloads.results()}
         rec["summary"] = self.fc.summarize(rec)
-        rec["steps"] = {"adderless/noadder": {"verdict": "PASS"},
-                        "adder-ref/noadder": {"verdict": "PASS"},
-                        "workloads": {"verdict": "PASS"}}
+        rec["steps"] = {f"{v}/{step}": {"verdict": "PASS"} for v in self.fc.ORDER
+                        for step in ("synth", "hold", "noadder", "sim-rtl", "sim", "sta-max", "sta-min")}
+        rec["steps"]["adder-ref/control"] = {"verdict": "PASS"}
+        rec["steps"]["workloads"] = {"verdict": "PASS"}
+        rec["steps"]["adderless/sta-min"] = {"verdict": "FAIL"}
         return rec
 
-    def test_markdown_says_pre_layout_and_names_the_winners(self):
+    def test_markdown_reports_pre_layout_estimates_and_program_deltas(self):
         text = self.fc.markdown(self.fake_record())
         self.assertIn("These are pre-layout estimates", text)
         self.assertIn("An STA fmax is not a demonstrated clock", text)
         self.assertIn("| Cells, as synthesized | 1000 | 1250 | -250 | -20.0 |", text)
         self.assertIn("4878.91 ps vs 5327.92 ps: -449.01 ps (-8.4%)", text)
-        self.assertIn("Step verdicts: adderless/noadder PASS, adder-ref/noadder PASS", text)
-        self.assertIn("dr0006_cases (fixed), adderless-inc: adderless smaller, faster", text)
+        self.assertIn("8 ADD tests fail, 33 shared tests pass", text)
+        self.assertIn("a[1] ^ r6[1] ^ (a[0] & r6[0])", text)
+        self.assertIn("41 directed, 32 agreement tests pass", text)
+        self.assertNotIn("C=", text)
+        self.assertNotIn("IN opcode", text)
+        self.assertIn("fixed 100 ns period", text)
+        self.assertIn("| dr0006_cases (fixed) | adder-ref-inc | 16 |", text)
         self.assertIn("ff_n40C_5v50: worst_hold_path slack -0.002 ns", text)
         self.assertIn("- adderless sta-min: ff_n40C_5v50: worst_hold_path slack -0.002 ns", text)
         self.assertIn("- adder-ref sta-min: ff_n40C_5v50: worst_hold_path slack -0.002 ns", text)
         self.assertIn("| dr0006_cases (fixed) | adderless-inc | 16 | -8 (-33.3%) | 20 | -8 (-28.6%) |", text)
+
+    def test_missing_estimates_block_summary(self):
+        for i, metric in ((1, "estimated_power_mw"), (0, "fmax_mhz")):
+            rec = self.fake_record()
+            rec["adder-ref"]["sta-max"]["corners"][i][metric] = None
+            with self.assertRaisesRegex(ValueError, metric):
+                self.fc.summarize(rec)
+
+    def test_publication_preserves_both_files_until_complete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            record, table = root / "rec.json", root / "table.md"
+            rec = self.fake_record()
+            with patch.multiple(self.fc, REPO=root, RECORD=record, TABLE=table):
+                self.assertEqual(self.fc.finish(rec, True), 1)
+                before = record.read_text(), table.read_text()
+                self.assertEqual(self.fc.markdown(json.loads(before[0])), before[1])
+                self.assertEqual(self.fc.finish(rec, False), 1)
+                for status in ("BLOCKED", "PASS"):
+                    broken = copy.deepcopy(rec)
+                    del broken["workloads"]
+                    broken["steps"]["workloads"]["verdict"] = status
+                    self.assertEqual(self.fc.finish(broken, True), 2)
+                    self.assertEqual((record.read_text(), table.read_text()), before)
+                broken = copy.deepcopy(rec)
+                broken["workloads"]["results"] = []
+                self.assertEqual(self.fc.finish(broken, True), 2)
+                self.assertEqual((record.read_text(), table.read_text()), before)
+                broken = copy.deepcopy(rec)
+                broken["steps"]["adder-ref/control"]["verdict"] = "FAIL"
+                self.assertEqual(self.fc.finish(broken, True), 1)
+                self.assertEqual((record.read_text(), table.read_text()), before)
+                self.assertTrue((root / self.fc.BUILD / "blocked.json").is_file())
+
+    def test_failed_second_replace_restores_the_table(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            record, table = Path(tmp, "rec.json"), Path(tmp, "table.md")
+            record.write_text("old record")
+            table.write_text("old table")
+            replace = Path.replace
+
+            def fail_record(source, dest):
+                if dest == record:
+                    raise OSError("cannot replace record")
+                return replace(source, dest)
+
+            with patch.multiple(self.fc, RECORD=record, TABLE=table), \
+                    patch.object(Path, "replace", fail_record):
+                with self.assertRaises(OSError):
+                    self.fc.publish("new record", "new table")
+            self.assertEqual(record.read_text(), "old record")
+            self.assertEqual(table.read_text(), "old table")
 
     def test_liberty_areas(self):
         with tempfile.TemporaryDirectory() as tmp:

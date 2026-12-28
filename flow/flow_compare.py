@@ -5,8 +5,10 @@ Measures what leaving the adder out buys: the product core
 `ADD A,r` on the seven SHL-slot aliases; variants/adder_ref/) through the
 same steps, in one run, with the same library, tool versions, mapping
 boundary (`adderless_core`), clock and interface constraints and mapping
-settings.  The only difference in the requests is the product's
-`addf`/`addh` exclusion, which DR-0006 lifts for the baseline.
+settings. The runner checks both requests and the effective Liberty
+decks. It rewrites source paths and output directories under its own
+build tree. The only mapping difference is the product's `addf`/`addh`
+exclusion, which DR-0006 lifts for the baseline.
 
 Steps, per variant unless said:
   synth      klt synthesize from the committed request
@@ -34,7 +36,9 @@ Steps, per variant unless said:
 
 Everything is recorded in measurements/adder-ref-comparison.json and the
 generated measurements/adder-ref-comparison.md.  Check mode (default)
-re-runs and requires both to reproduce; --write regenerates them.  All
+re-runs and requires both to reproduce. --write publishes a complete
+pair after admission and table rendering. A measured timing miss remains
+evidence. Blocked runs keep diagnostics under flow/build/compare/. All
 numbers are pre-layout estimates: summed cell area from the typical
 Liberty view, netlist-estimate timing with zero wire delay and an ideal
 clock, engine-default power activity.  An STA fmax is not a demonstrated
@@ -50,12 +54,15 @@ flow/flow_cpu.py, whose functions this runner reuses.
 from __future__ import annotations
 
 import argparse
+import ast
+import copy
 import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -65,6 +72,9 @@ sys.path.insert(0, str(REPO / "flow"))
 sys.path.insert(0, str(REPO / "variants" / "adder_ref"))
 
 import flow_cpu as fc  # noqa: E402
+import check_no_adder as noadder  # noqa: E402
+import agreement_ref  # noqa: E402
+from agreement import suite, traces  # noqa: E402
 
 EXIT, RANK = fc.EXIT, fc.RANK
 VARIANT = REPO / "variants" / "adder_ref"
@@ -78,14 +88,12 @@ VARIANTS = {
     "adderless": {
         "core": "rtl/adderless_core.v",
         "request": "flow/request-synth-cpu.json",
-        "build": "synth-cpu",
         "rtl_tests": [("test_cpu", "verification"),
                       ("test_agreement", "verification")],
     },
     "adder-ref": {
         "core": "variants/adder_ref/adder_ref_core.v",
         "request": "flow/request-synth-adder-ref.json",
-        "build": "synth-adder-ref",
         "rtl_tests": [("test_adder_ref_cpu", "variants/adder_ref"),
                       ("test_adder_ref_agreement", "variants/adder_ref")],
     },
@@ -101,10 +109,6 @@ ADD_EXPECTING = ADD_TESTS + ("every_defined_opcode", "boundary_values")
 
 
 # --------------------------------------------------------------- helpers
-def load(name, path):
-    return fc.load_module(name, path)
-
-
 def liberty_areas(libs: Path) -> dict:
     """Cell area of the typical Liberty view, from the file itself."""
     text = (libs / "lib" / f"{fc.LIB}__{NOMINAL}.lib").read_text()
@@ -119,26 +123,57 @@ def area_of(counts: dict, areas: dict) -> float:
     return round(sum(areas[c] * n for c, n in counts.items()), 4)
 
 
-def synth_variant(klt: Path, env: dict, name: str) -> dict:
-    """klt synthesize from the variant's committed request -> the
-    response, the netlist, its log and hashes."""
-    v = VARIANTS[name]
-    work = REPO / fc.BUILD_REL / v["build"]
-    request = REPO / v["request"]
+def exclusions(name):
+    return [] if name == "adder-ref" else [f"{fc.LIB}__addf_*", f"{fc.LIB}__addh_*"]
+
+
+def synthesis_requests():
+    """Check every mapping option before running either build. Only the core,
+    adder exclusion and scratch directory may differ."""
+    requests = {}
+    shared = {}
+    for name, variant in VARIANTS.items():
+        path = REPO / variant["request"]
+        requests[name] = json.loads(path.read_text())
+        doc = copy.deepcopy(requests[name])
+        sources = [(path.parent / src).resolve() for src in doc.pop("sources")]
+        if sources != [REPO / variant["core"], REPO / "rtl/adderless_cpu.v"]:
+            raise ValueError(f"{name}: unexpected synthesis sources")
+        if set(doc.pop("outputs")) != {"dir"}:
+            raise ValueError(f"{name}: unexpected synthesis outputs")
+        if doc["constraints"].pop("dont_use") != exclusions(name):
+            raise ValueError(f"{name}: unexpected cell exclusions")
+        if doc["pdk"] != {"cell_library": fc.LIB, "corner": NOMINAL}:
+            raise ValueError(f"{name}: expected {fc.LIB} at {NOMINAL}")
+        if doc["hdl_toplevel"] != "adderless_core" or doc["engine"] != "yosys":
+            raise ValueError(f"{name}: unexpected synthesis boundary or engine")
+        shared[name] = doc
+    if shared["adderless"] != shared["adder-ref"]:
+        raise ValueError("synthesis settings differ between variants")
+    return requests
+
+
+def synth_variant(klt: Path, env: dict, name: str, doc: dict) -> dict:
+    """Rebase sources and isolate outputs from the product's flow-cpu run."""
+    original = REPO / VARIANTS[name]["request"]
+    work = REPO / WORK / name / "synth"
+    request = work.parent / "synth-request.json"
+    doc = dict(doc, sources=[os.path.relpath(original.parent / src, request.parent)
+                             for src in doc["sources"]], outputs={"dir": work.name})
+    fc.dump(request, doc)
     cmd = [str(klt), "synthesize", str(request), "--pdk", fc.PDK_VARIANT,
            "--format", "json"]
-    report, code, why = fc.run(cmd, env)
+    report, _, why = fc.run(cmd, env)
     log = work / "synth_adderless_core.run.log"
     netlist = work / "adderless_core_synth.v"
     if report is None or not log.exists() or not netlist.exists():
-        return {"report": None, "why": why or "synthesis artifacts missing",
-                "cmd": cmd}
-    return {"report": report, "cmd": cmd, "netlist": netlist, "log": log,
-            "sha": fc.sha256(netlist), "request": request,
-            "request_sha": fc.sha256(request)}
+        return {"report": None, "why": why or "synthesis artifacts missing"}
+    return {"report": report, "netlist": netlist, "log": log,
+            "sha": fc.sha256(netlist),
+            "request_sha": fc.sha256(original)}
 
 
-def synth_record(name: str, s: dict, areas: dict) -> tuple:
+def synth_record(name: str, s: dict, areas: dict, deck_hash: str) -> tuple:
     """-> (summary, reasons) of one synthesis; the summary is what the
     record keeps."""
     resp = s["report"]
@@ -149,17 +184,19 @@ def synth_record(name: str, s: dict, areas: dict) -> tuple:
     if resp.get("netlist_sha256") != s["sha"]:
         reasons.append("netlist sha256 differs from the response")
     excl = resp.get("cell_exclusions") or {}
-    want = [] if name == "adder-ref" else [f"{fc.LIB}__addf_*",
-                                            f"{fc.LIB}__addh_*"]
-    if excl.get("effective") != want:
-        reasons.append(f"effective cell exclusions {excl.get('effective')}, "
-                       f"not {want}")
-    if name == "adder-ref" and excl.get("requested") != []:
-        reasons.append("baseline request still names an exclusion")
-    if name == "adderless" and excl.get("requested") != want:
-        reasons.append("product request's exclusions changed")
+    want = exclusions(name)
+    for kind in ("effective", "requested"):
+        if excl.get(kind) != want:
+            reasons.append(f"{kind} cell exclusions {excl.get(kind)}, expected {want}")
+    provenance = resp.get("provenance") or {}
+    deck = provenance.get("deck") or {}
+    pdk = provenance.get("pdk") or {}
+    if deck.get("name") != f"{fc.LIB}__{NOMINAL}" or deck.get("content_hash") != deck_hash:
+        reasons.append(f"unexpected synthesis deck: {deck}")
+    if pdk.get("name") != fc.PDK_VARIANT or not pdk.get("version"):
+        reasons.append(f"unexpected synthesis PDK: {pdk}")
     cells = resp.get("instance_counts_by_type") or {}
-    adders = {c: n for c, n in cells.items() if "__add" in c}
+    adders = {c: n for c, n in cells.items() if noadder.ADDER_CELL_RE.search(c)}
     if name == "adderless" and adders:
         reasons.append(f"adder cells in the product netlist: {adders}")
     summary = {
@@ -168,8 +205,8 @@ def synth_record(name: str, s: dict, areas: dict) -> tuple:
         "core_sha256": fc.sha256(REPO / VARIANTS[name]["core"]),
         "wrapper_sha256": fc.sha256(REPO / "rtl/adderless_cpu.v"),
         "netlist_sha256": resp.get("netlist_sha256"),
-        "cell_library": fc.LIB, "corner": NOMINAL, "pdk": resp.get("provenance", {}).get("pdk"),
-        "deck": resp.get("provenance", {}).get("deck"),
+        "cell_library": fc.LIB, "corner": NOMINAL, "pdk": pdk,
+        "deck": deck,
         "instance_count": resp.get("instance_count"),
         "area_um2": resp.get("area_um2"),
         "sequential_area_um2": resp.get("sequential_area_um2"),
@@ -180,7 +217,7 @@ def synth_record(name: str, s: dict, areas: dict) -> tuple:
 
 
 def hold_record(hr: dict, areas: dict) -> dict:
-    counts = fc.cell_counts(fc_na, hr["netlist"].read_text()) if hr["netlist"] else {}
+    counts = fc.cell_counts(noadder, hr["netlist"].read_text()) if hr["netlist"] else {}
     return {
         "synth_netlist_sha256": hr["synth_sha"], "netlist_sha256": hr["sha"],
         "cells_added": hr["cells_added"], "data_oe_buffers": fc.OE_BUFFERS,
@@ -195,17 +232,18 @@ def hold_record(hr: dict, areas: dict) -> dict:
 
 
 def noadder_record(result: dict, name: str) -> tuple:
-    """-> (summary, verdict, reasons).  The product must pass (exit 0);
-    the baseline must be rejected (exit 1) for adder cells, pre-mapping
-    word arithmetic or two-word carries, with a witness."""
+    """-> (summary, verdict, reasons). The product must pass (exit 0).
+    The baseline requires a mapped adder instance or an A + register
+    carry. Keep elaboration findings as supporting diagnostics."""
     rep = result["report"]
     if result["exit"] == 2:
         return {}, "BLOCKED", ["could not run: " + "; ".join(rep["failures"][:3])]
-    adders = {c: n for c, n in rep["cells"].items() if "__add" in c}
-    prem = (rep.get("premapping") or {}).get("failures", []) if isinstance(
-        rep.get("premapping"), dict) else []
+    adders = {c: n for c, n in rep["cells"].items() if noadder.ADDER_CELL_RE.search(c)}
     carries = [s for s in rep["carry_signatures"]
                if s["verdict"] == "two-word carry"]
+    inserted = [c for c in carries if "a" in c["words"]
+                and any(re.fullmatch(r"r[0-6]", w) for w in c["words"])
+                and c["carry_bit"] < c["bit"]]
     unclassified = [f for f in rep["failures"] if f.startswith("unclassified")]
     incomplete = rep["incomplete"]
     summary = {
@@ -216,7 +254,7 @@ def noadder_record(result: dict, name: str) -> tuple:
         "carry_witnesses": [
             {k: s[k] for k in ("gate", "cell", "net", "sources", "verdict",
                                "bit", "carry_bit", "words") if k in s}
-            for s in carries[:12]],
+            for s in inserted[:12]],
         "excluded_signatures": rep["excluded_signatures"],
         "cone_ends": len(rep["cones"]),
         "cones_by_class": _classes(rep["cones"]),
@@ -226,20 +264,19 @@ def noadder_record(result: dict, name: str) -> tuple:
         "adder_cell_instances": [f for f in rep["failures"]
                                  if f.startswith("adder cell")][:8]}
     if name == "adderless":
-        reasons = [] if result["exit"] == 0 else rep["failures"][:8]
-        return summary, ("PASS" if result["exit"] == 0 else "FAIL"), reasons
-    findings = []
-    if adders:
-        findings.append(f"adder cells: {adders}")
-    if prem:
-        findings.append(f"{len(prem)} pre-mapping word-arithmetic cells")
-    if carries:
-        findings.append(f"{len(carries)} two-word carry signatures")
-    if result["exit"] != 1:
+        if result["exit"] == 0 and rep["verdict"] == "pass" and not carries and not adders:
+            return summary, "PASS", []
+        return summary, "FAIL", rep["failures"][:8]
+    if result["exit"] != 1 or rep["verdict"] != "fail":
         return summary, "FAIL", ["the baseline was not rejected"]
-    if not (adders or prem or carries):
-        return summary, "FAIL", ["rejected for another reason: "
-                                 + "; ".join(rep["failures"][:4])]
+    findings = []
+    if any(f.startswith(f"adder cell {cell} (instance ") for cell in adders
+           for f in summary["adder_cell_instances"]):
+        findings.append(f"adder cells: {adders}")
+    if inserted:
+        findings.append(f"{len(inserted)} A + register two-word carry signatures")
+    if not findings:
+        return summary, "FAIL", ["no mapped ADD witness: " + "; ".join(rep["failures"][:4])]
     summary["rejected_for"] = findings
     return summary, "PASS", []
 
@@ -251,7 +288,7 @@ def _classes(cones):
     return out
 
 
-def fv_request(path, core, netlist, smap, pdk, module, search, traces=None):
+def fv_request(path, core, smap, pdk, module, search, traces=None):
     """A klt functional-verification request: the core (RTL or mapped
     netlist) in rtl/adderless_cpu.v's wrapper through verification/tb_cpu.v
     with the PDK's functional cell models, `module` from `search`, the
@@ -276,29 +313,65 @@ def fv_request(path, core, netlist, smap, pdk, module, search, traces=None):
 def cocotb(klt, env, req, outdir):
     cmd = [str(klt), "functional-verification", str(req), "--outdir",
            str(outdir), "--format", "json"]
-    report, code, why = fc.run(cmd, env)
-    return report, cmd, why
+    report, _, why = fc.run(cmd, env)
+    return report, why
+
+
+def declared_tests(module, search):
+    """Read the decorated tests without importing cocotb or applying its filters."""
+    tree = ast.parse((REPO / search / f"{module}.py").read_text())
+    return {fn.name for fn in tree.body if isinstance(fn, ast.AsyncFunctionDef)
+            and any(isinstance(d, ast.Call) and ast.unparse(d.func) == "cocotb.test"
+                    for d in fn.decorator_list)}
+
+
+def expected_tests(module):
+    """Include the shared CPU tests and the program tests registered at import."""
+    for variant, spec in VARIANTS.items():
+        for name, search in spec["rtl_tests"]:
+            if name != module:
+                continue
+            names = declared_tests(module, search)
+            if module.endswith("agreement"):
+                programs = (suite.Suite() if variant == "adderless"
+                            else agreement_ref.LOADED).programs
+                names.update(f"agree_{program}" for program in programs)
+            elif variant == "adder-ref":
+                names.update(declared_tests("test_cpu", "verification"))
+            return names
+    raise ValueError(f"unknown suite: {module}")
 
 
 def tests_of(report):
     return {t["name"]: t["status"] for t in report.get("tests", [])}
 
 
-def control_verdict(report) -> tuple:
-    """The product RTL through the baseline's CPU suite: the ADD tests
-    fail, every shared test passes."""
+def suite_verdict(report, module, must_fail=()):
+    """Require a complete, unique inventory and the expected result of each test."""
     tests = tests_of(report)
     if not tests:
         return "BLOCKED", ["no tests ran"]
-    missed = {n: tests.get(n) for n in ADD_EXPECTING if tests.get(n) != "failed"}
-    shared = [n for n, s in tests.items()
-              if s != "passed" and n not in ADD_EXPECTING]
+    expected = expected_tests(module)
     reasons = []
-    if missed:
-        reasons.append(f"ADD tests did not fail on the product: {missed}")
-    if shared:
-        reasons.append(f"shared tests failed on the product: {shared}")
-    return ("PASS" if not reasons else "FAIL"), reasons
+    if set(must_fail) - expected:
+        reasons.append(f"missing control targets: {sorted(set(must_fail) - expected)}")
+    if len(tests) != len(report["tests"]):
+        reasons.append("duplicate test names")
+    if expected - tests.keys():
+        reasons.append(f"missing tests: {sorted(expected - tests.keys())}")
+    if tests.keys() - expected:
+        reasons.append(f"unexpected tests: {sorted(tests.keys() - expected)}")
+    for name in sorted(expected & tests.keys()):
+        want = "failed" if name in must_fail else "passed"
+        if tests[name] != want:
+            reasons.append(f"{name}: expected {want}, got {tests[name]}")
+    if report.get("status") != ("fail" if must_fail else "pass"):
+        reasons.append(f"unexpected report status: {report.get('status')}")
+    return ("FAIL" if reasons else "PASS"), reasons
+
+
+def control_verdict(report) -> tuple:
+    return suite_verdict(report, "test_adder_ref_cpu", ADD_EXPECTING)
 
 
 def sta_corner(c: dict) -> dict:
@@ -330,85 +403,102 @@ def sta_record(report: dict, label: str) -> tuple:
     return rec, status, reasons
 
 
-agr = None        # tools/agreement.py, loaded in main (its LOADED suite)
-
-
 def write_sim_traces(v, tdir):
     """The simulator's trace files for the variant's agreement suite."""
-    from agreement import traces as atraces
-    shutil.rmtree(tdir, ignore_errors=True)
-    if v == "adder-ref":
-        import agreement_ref
-        for program in agreement_ref.LOADED.programs.values():
-            atraces.write(tdir, program.name, "sim", agreement_ref.sim_records(program))
-    else:
-        for program in agr.LOADED.programs.values():
-            atraces.write(tdir, program.name, "sim", atraces.sim_records(program))
+    loaded = agreement_ref.LOADED if v == "adder-ref" else suite.Suite()
+    records = agreement_ref.sim_records if v == "adder-ref" else traces.sim_records
+    for program in loaded.programs.values():
+        traces.write(tdir, program.name, "sim", records(program))
 
 
 def trace_verdicts(v, tdir):
-    """The core's trace files against the simulator's and the committed
-    ones: the product reproduces verification/agreement/traces/; the
-    baseline its 23 shared programs there and its ADD programs under
-    variants/adder_ref/traces/.  -> (status, reasons, {row counts})."""
-    from agreement import traces as atraces, suite as asuite
+    """Compare both sides with the committed traces for every program."""
     if v == "adderless":
-        st, reasons, rows = atraces.verify(tdir, asuite.TRACES,
-                                           list(agr.LOADED.programs))
+        st, reasons, rows = traces.verify(tdir, suite.TRACES, list(suite.Suite().programs))
         return ("BLOCKED" if st == "NOT_RUN" else st), reasons, {"rows": rows}
-    import agreement_ref
-    S = agreement_ref.LOADED
-    st1, r1, rows1 = atraces.verify(tdir, asuite.TRACES, S.shared)
-    st2, r2, rows2 = atraces.verify(tdir, agreement_ref.TRACES, S.add)
-    statuses = [("BLOCKED" if s == "NOT_RUN" else s) for s in (st1, st2)]
+    loaded = agreement_ref.LOADED
+    st1, r1, rows1 = traces.verify(tdir, suite.TRACES, loaded.shared)
+    st2, r2, rows2 = traces.verify(tdir, agreement_ref.TRACES, loaded.add)
+    statuses = ["BLOCKED" if s == "NOT_RUN" else s for s in (st1, st2)]
     return fc.worse(*statuses), r1 + r2, {"shared_rows": rows1, "add_rows": rows2}
 
 
-def summarize(records: dict) -> dict:
-    """The deltas: adderless minus adder-ref, absolute and percent of the
-    reference (None when the reference is zero)."""
-    def both(fn):
-        return {v: fn(v) for v in ORDER}
+def simulate(klt, env, v, core, pdk, sdir, smap=None):
+    """Use the same admission gate for RTL and hold-repaired netlists."""
+    sdir.mkdir(parents=True, exist_ok=True)
+    info = {"tests": {}}
+    status, reasons = "PASS", []
+    for module, search in VARIANTS[v]["rtl_tests"]:
+        tdir = None
+        if module.endswith("agreement"):
+            tdir = sdir / "traces"
+            write_sim_traces(v, tdir)
+        req = fv_request(sdir / f"request-{module}.json", core, smap, pdk,
+                         module, REPO / search, tdir)
+        report, why = cocotb(klt, env, req, sdir / f"run-{module}")
+        if report is None:
+            status = "BLOCKED"
+            reasons.append(f"{module}: {why}")
+            continue
+        info["tests"][module] = tests_of(report)
+        verdict, errors = suite_verdict(report, module)
+        status = fc.worse(status, verdict)
+        reasons.extend(f"{module}: {error}" for error in errors)
+    if status == "PASS":
+        status, reasons, rows = trace_verdicts(v, sdir / "traces")
+        info.update(rows)
+    return status, info, reasons
 
+
+def summarize(records: dict) -> dict:
+    """Keep frequency estimates independent of fixed-period setup paths."""
     def delta(a, b):
         d = a - b
         return {"adderless": a, "adder-ref": b, "delta": d,
                 "percent": None if b == 0 else round(100.0 * d / b, 1)}
 
+    def compare(fn):
+        return delta(*(fn(records[v]) for v in ORDER))
+
+    def estimate(corner, metric):
+        value = corner.get(metric)
+        if not fc.number(value):
+            raise ValueError(f"{corner.get('corner', 'ABC')}: missing {metric}")
+        return value
+
     out = {}
     for stage in ("synth", "hold"):
-        out[f"cells_{stage}"] = delta(*both(lambda v: records[v][stage]["instance_count"]).values())
-        out[f"area_um2_{stage}"] = delta(*both(lambda v: records[v][stage]["cell_area_summed_um2"]).values())
-    tt = lambda v: next(c for s in ("sta-max", "sta-min") for c in records[v][s]["corners"] if c["corner"] == NOMINAL)  # noqa: E731
-    out["power_mw_nominal_max_load"] = delta(*both(lambda v: tt(v)["estimated_power_mw"]).values())
+        out[f"cells_{stage}"] = compare(lambda r: r[stage]["instance_count"])
+        out[f"area_um2_{stage}"] = compare(lambda r: r[stage]["cell_area_summed_um2"])
+
+    def power(r):
+        for c in r["sta-max"]["corners"]:
+            if c["corner"] == NOMINAL:
+                return estimate(c, "estimated_power_mw")
+        raise ValueError(f"missing nominal view {NOMINAL}")
+
+    out["power_mw_nominal_max_load"] = compare(power)
+
+    def lowest(v, key):
+        corners = records[v][key]["corners"]
+        c = min(corners, key=lambda c: estimate(c, "fmax_mhz"))
+        return {"view": c["corner"], "electrical": key, "fmax_mhz": c["fmax_mhz"]}
+
+    freq = {}
     for key in ("sta-max", "sta-min"):
-        out[f"fmax_mhz_{key}"] = delta(*both(lambda v, k=key: min(c["fmax_mhz"] for c in records[v][k]["corners"])).values())
-    # the critical path: the lowest fmax over both electrical endpoints
-    def worst(v):
-        best = None
-        for s in ("sta-max", "sta-min"):
-            for c in records[v][s]["corners"]:
-                if best is None or c["fmax_mhz"] < best["fmax_mhz"]:
-                    best = dict(c, endpoint=s)
-        return best
-    w = {v: worst(v) for v in ORDER}
-    out["critical_path"] = {
-        "adderless": _path(w["adderless"]), "adder-ref": _path(w["adder-ref"]),
-        "fmax_mhz": delta(w["adderless"]["fmax_mhz"], w["adder-ref"]["fmax_mhz"])}
-    out["abc_critical_path_ps"] = delta(*both(
-        lambda v: records[v]["synth"]["abc_timing"]["critical_path_ps"]).values())
-    out["hold_slack_ns_min"] = delta(*both(
-        lambda v: min(c["worst_hold_slack_ns"] for s in ("sta-max", "sta-min")
-                      for c in records[v][s]["corners"])).values())
+        views = {v: lowest(v, key) for v in ORDER}
+        out[f"fmax_mhz_{key}"] = delta(*(views[v]["fmax_mhz"] for v in ORDER))
+        for v in ORDER:
+            if v not in freq or views[v]["fmax_mhz"] < freq[v]["fmax_mhz"]:
+                freq[v] = views[v]
+    freq["fmax_mhz"] = delta(*(freq[v]["fmax_mhz"] for v in ORDER))
+    out["fmax_estimate"] = freq
+    out["abc_critical_path_ps"] = compare(
+        lambda r: estimate(r["synth"]["abc_timing"] or {}, "critical_path_ps"))
+    out["hold_slack_ns_min"] = compare(
+        lambda r: min(c["worst_hold_slack_ns"] for key in ("sta-max", "sta-min")
+                      for c in r[key]["corners"]))
     return out
-
-
-def _path(c):
-    p = c["worst_setup_path"]
-    return {"view": c["corner"], "electrical": c["endpoint"],
-            "fmax_mhz": c["fmax_mhz"], "setup_slack_ns": c.get("worst_slack_ns"),
-            "startpoint": p.get("startpoint"), "endpoint_path": p.get("endpoint"),
-            "check_type": p.get("check_type")}
 
 
 def delta_text(d: dict, unit: str = "", digits: int = 4) -> str:
@@ -423,9 +513,8 @@ def markdown(rec: dict) -> str:
          "",
          "Generated by `flow/flow_compare.py` from `adder-ref-comparison.json`;",
          "regenerate with `make compare-write`, check with `make compare`.",
-         "Deltas are **adderless minus adder-ref**: negative means the",
-         "adderless core is smaller, faster or cheaper. Percent is of the",
-         "reference; it is undefined when the reference is zero.",
+         "Deltas are **adderless minus adder-ref**. Percent uses the reference",
+         "value as the denominator and is undefined when that value is zero.",
          "",
          "**These are pre-layout estimates.** Cell area is summed from the",
          "`tt_025C_5v00` Liberty view; timing is `klt sta` netlist estimate with",
@@ -450,20 +539,19 @@ def markdown(rec: dict) -> str:
           "baseline. The baseline's INC/DEC/CMP logic is the product's text;",
           "DR-0006 lets synthesis collapse it onto the adder where it chooses.",
           "", "## Timing and power (netlist estimates at 100 ns)", "",
-          "| Build | Limiting view | Path | fmax (MHz) | Setup slack (ns) | Worst hold slack (ns) | Power at tt, 50 fF (mW) |",
-          "|---|---|---|---:|---:|---:|---:|"]
+          "| Build | Lowest fmax estimate (MHz) | View | Worst hold slack (ns) | Power at tt, 50 fF (mW) |",
+          "|---|---:|---|---:|---:|"]
     for v in ORDER:
-        cp = s["critical_path"][v]
-        L.append(f"| {v} | {cp['view']} ({cp['electrical']}) | {cp['startpoint']} -> {cp['endpoint_path']} | "
-                 f"{cp['fmax_mhz']} | {cp['setup_slack_ns']} | {s['hold_slack_ns_min'][v]} | "
-                 f"{rec[v]['sta-max']['corners'][[c['corner'] for c in rec[v]['sta-max']['corners']].index(NOMINAL)]['estimated_power_mw']} |")
-    L += ["", f"Critical-path fmax: {delta_text(s['critical_path']['fmax_mhz'], ' MHz')}. "
-          "Both builds are limited by the same path: the ROM decode of an IN opcode "
-          "into the select latch, which ADD does not touch.",
+        freq = s["fmax_estimate"][v]
+        L.append(f"| {v} | {freq['fmax_mhz']} | {freq['view']} ({freq['electrical']}) | "
+                 f"{s['hold_slack_ns_min'][v]} | {s['power_mw_nominal_max_load'][v]} |")
+    L += ["", f"Lowest fmax estimate: {delta_text(s['fmax_estimate']['fmax_mhz'], ' MHz')}.",
+          "The setup paths below are the worst paths at the fixed 100 ns period.",
+          "The fmax estimates have no associated path report.",
           f"ABC's own critical-path estimate at synthesis (no constraints, before hold "
           f"repair): {delta_text(s['abc_critical_path_ps'], ' ps')}.",
           f"Power at the nominal view, maximum-load endpoint: {delta_text(s['power_mw_nominal_max_load'], ' mW')}.",
-          "A negative hold or setup slack is a recorded miss, not tuned away:", ""]
+          "Recorded timing misses", ""]
     for v in ORDER:
         for key in ("sta-max", "sta-min"):
             misses = rec[v][key]["reasons"]
@@ -481,63 +569,66 @@ def markdown(rec: dict) -> str:
                 L.append(f"| {v} | {key} | {c['corner']} | {c['fmax_mhz']} | "
                          f"{su.get('startpoint')} -> {su.get('endpoint')} ({su.get('slack_ns')}) | "
                          f"{ho.get('startpoint')} -> {ho.get('endpoint')} ({ho.get('slack_ns')}) | "
-                         f"{c['estimated_power_mw']} |")
-    def rtl_rows(v):
-        i = rec[v]["sim-rtl"]["tests"]
-        if v == "adder-ref":
-            return f"{i['shared_rows']} shared rows reproduce the product's, {i['add_rows']} ADD rows"
-        return f"{i['rows']} rows reproduce the committed traces"
-    mapped_rows = {v: rec[v]["sim"]["info"] for v in ORDER}
+                         f"{c['estimated_power_mw'] if c['estimated_power_mw'] is not None else 'unavailable'} |")
+
+    def suite_counts(v, stage):
+        info = rec[v][stage]
+        directed, agreement = (info["tests"][module] for module, _ in VARIANTS[v]["rtl_tests"])
+        if any(status != "passed" for tests in (directed, agreement) for status in tests.values()):
+            raise ValueError(f"{v}/{stage}: suite did not pass")
+        rows = (f"{info['rows']} rows" if v == "adderless" else
+                f"{info['shared_rows']} shared rows and {info['add_rows']} variant rows")
+        return f"{len(directed)} directed, {len(agreement)} agreement tests pass. {rows} reproduced"
+
     L += ["", "## Admission", "",
           "| Check | adderless | adder-ref |", "|---|---|---|"]
     na = {v: rec[v]["noadder"] for v in ORDER}
     ref_na = na["adder-ref"]
     L += [f"| Structural no-adder check (repaired netlist) | {na['adderless']['verdict'].upper()}, exit {na['adderless']['exit']}: no adder cell, {na['adderless']['two_word_carries']} two-word carries, {na['adderless']['cone_ends']} cone ends classified | "
           f"{'rejected' if ref_na['exit'] == 1 else 'NOT REJECTED'}, exit {ref_na['exit']}: {sum(ref_na['adder_cells'].values())} adder cells, "
-          f"{ref_na['two_word_carries']} two-word carries, {len(ref_na['premapping']['failures']) if ref_na['premapping'] else 0} pre-mapping word-arithmetic cells |",
-          f"| Directed CPU suite on the RTL | {rec['adderless']['sim-rtl']['tests']['test_cpu']} tests pass | {rec['adder-ref']['sim-rtl']['tests']['test_adder_ref_cpu']} tests pass ({len(ADD_TESTS)} ADD tests + 33 shared) |",
-          f"| Agreement suite on the RTL | {rtl_rows('adderless')} | {rtl_rows('adder-ref')} |",
-          f"| Directed CPU suite on the mapped netlist | {mapped_rows['adderless']['test_cpu']['tests']} tests pass | {mapped_rows['adder-ref']['test_adder_ref_cpu']['tests']} tests pass |",
-          f"| Agreement suite on the mapped netlist | {mapped_rows['adderless']['rows']} rows reproduce the committed traces | "
-          f"{mapped_rows['adder-ref']['shared_rows']} shared rows reproduce the product's, {mapped_rows['adder-ref']['add_rows']} ADD rows |",
-          f"| Control: product RTL through the baseline's suite | {len(rec['adder-ref']['control']['must_fail'])} tests fail, as required | - |",
+          f"{ref_na['two_word_carries']} two-word carries, {len(ref_na['premapping']['failures']) if ref_na['premapping'] else 0} pre-mapping findings |",
+          f"| RTL | {suite_counts('adderless', 'sim-rtl')} | {suite_counts('adder-ref', 'sim-rtl')} |",
+          f"| Mapped netlist | {suite_counts('adderless', 'sim')} | {suite_counts('adder-ref', 'sim')} |"]
+    control = rec["adder-ref"]["control"]["tests"]
+    failed = sum(status == "failed" for status in control.values())
+    L += [f"| Control: product RTL through the baseline's suite | {failed} ADD tests fail, "
+          f"{len(control) - failed} shared tests pass | - |",
           "", "## Addition workloads: program bytes and cycles", "",
           "Each program: same inputs, same result (A, Z and the bytes written to",
           "the ports), same final instruction. Cycles run from reset to the edge",
           "that retires the final OUT. Neither adderless loop produces the",
-          "carry-out flag C. `adderless-inc` is DR-0001's `INC` in a loop;",
+          "carry-out flag C. `adderless-inc` uses DR-0001's `INC` replacement.",
           "`adderless-carry` is the XOR/AND/SHL carry-propagation loop.", "",
-          "| Workload (inputs) | Variant | Bytes | vs ref | Cycles | vs ref | Faster / smaller |",
+          "Deltas use the `adder-ref` program as the reference. For `dr0006_cases`,",
+          "both cores also run the same INC program. The ADD program loads a register",
+          "before each sum.", "",
+          "| Workload (inputs) | Variant | Bytes | vs ref | Cycles | vs ref | Size and speed vs ref |",
           "|---|---|---:|---:|---:|---:|---|"]
-    winners = []
-    for row in rec["workloads"]["results"]:
+    workloads = rec["workloads"]["results"]
+    if not workloads:
+        raise ValueError("no workload results")
+    for row in workloads:
         ref = row["runs"]["adder-ref"]
-        for v, r in row["runs"].items():
-            if v == "adder-ref":
-                continue
-            db = _pct(r["bytes"] - ref["bytes"], ref["bytes"])
-            dc = _pct(r["cycles"] - ref["cycles"], ref["cycles"])
-            verdict = []
-            verdict.append("smaller" if r["bytes"] < ref["bytes"] else
-                           "larger" if r["bytes"] > ref["bytes"] else "same size")
-            verdict.append("faster" if r["cycles"] < ref["cycles"] else
-                           "slower" if r["cycles"] > ref["cycles"] else "same speed")
-            if r["cycles"] < ref["cycles"] or r["bytes"] < ref["bytes"]:
-                winners.append(f"{row['workload']} ({row['case']}), {v}: adderless "
-                               f"{', '.join(verdict)} ({r['bytes']} vs {ref['bytes']} bytes, "
-                               f"{r['cycles']} vs {ref['cycles']} cycles)")
-            L.append(f"| {row['workload']} ({row['case']}) | {v} | {r['bytes']} | {r['bytes'] - ref['bytes']:+d} ({db}) | "
-                     f"{r['cycles']} | {r['cycles'] - ref['cycles']:+d} ({dc}) | adderless {', '.join(verdict)} |")
-    L += ["", "Where the adderless core comes out ahead:", ""]
-    L += [f"- {w}" for w in winners] or ["- nothing: every addition workload is slower or larger on the adderless core"]
-    L += ["", "The baseline's rejection, in its own words:", ""]
-    for f in rec["adder-ref"]["noadder"]["failures_first"][:8]:
-        L.append(f"- `{f}`")
-    L += ["", "Workload inputs and outputs (both cores identical):", ""]
-    for row in rec["workloads"]["results"]:
+        for v, r in sorted(row["runs"].items()):
+            db = r["bytes"] - ref["bytes"]
+            dc = r["cycles"] - ref["cycles"]
+            size = "smaller" if db < 0 else "larger" if db > 0 else "same size"
+            speed = "faster" if dc < 0 else "slower" if dc > 0 else "same speed"
+            result = "reference" if v == "adder-ref" else f"{size}, {speed}"
+            L.append(f"| {row['workload']} ({row['case']}) | {v} | {r['bytes']} | "
+                     f"{db:+d} ({_pct(db, ref['bytes'])}) | {r['cycles']} | "
+                     f"{dc:+d} ({_pct(dc, ref['cycles'])}) | {result} |")
+    L += ["", "Mapped ADD witnesses", ""]
+    for instance in ref_na["adder_cell_instances"]:
+        L.append(f"- `{instance}`")
+    for carry in ref_na["carry_witnesses"][:3]:
+        x, y, u, v = carry["sources"]
+        L.append(f"- Gate `{carry['gate']}` on `{carry['net']}` computes `{x} ^ {y} ^ ({u} & {v})`")
+    L += ["", "Shared workload inputs, outputs and final A and Z", ""]
+    for row in workloads:
         ref = row["runs"]["adder-ref"]
         L.append(f"- **{row['workload']}** ({row['case']}): {row['what']}; inputs {ref['inputs']}; "
-                 f"outputs (port, byte) {ref['outputs']}; A=0x{ref['a']:02X} Z={ref['z']} C={ref['c']}")
+                 f"outputs (port, byte) {ref['outputs']}; A=0x{ref['a']:02X} Z={ref['z']}")
     L += ["", "## Provenance", "",
           f"- Source revision: product core `{rec['adderless']['synth']['core_sha256'][:12]}`, "
           f"baseline core (derived by `variants/adder_ref/generate.py`) `{rec['adder-ref']['synth']['core_sha256'][:12]}`",
@@ -547,9 +638,9 @@ def markdown(rec: dict) -> str:
           f"- Requests: `{rec['adderless']['synth']['request']}` (`{rec['adderless']['synth']['request_sha256'][:12]}`), "
           f"`{rec['adder-ref']['synth']['request']}` (`{rec['adder-ref']['synth']['request_sha256'][:12]}`)",
           f"- Library `{fc.LIB}`, PDK {rec['adderless']['synth']['pdk']}; tools: " +
-          ", ".join(f"{k} {v}" for k, v in rec["tool_versions"].items()),
+          ", ".join(f"{k} {v}" for k, v in sorted(rec["tool_versions"].items())),
           "- Step verdicts: " + ", ".join(f"{k} {v['verdict']}"
-                                        for k, v in rec["steps"].items()),
+                                        for k, v in sorted(rec["steps"].items())),
           ""]
     return "\n".join(L)
 
@@ -559,11 +650,7 @@ def _pct(d, ref):
 
 
 # ------------------------------------------------------------------- main
-fc_na = None
-
-
 def main() -> int:
-    global fc_na, agr
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true")
@@ -578,7 +665,7 @@ def main() -> int:
         return 0
     klt = Path(args.venv) / "bin" / "klt"
     env = dict(os.environ, PDK=fc.PDK_VARIANT)
-    pin = load("toolchain_pin", REPO / "layout/toolchain_pin.py")
+    pin = fc.load_module("toolchain_pin", REPO / "layout/toolchain_pin.py")
     try:
         problems = pin.check_pin(klt, pin.load_pin(str(REPO)), needed=[
             "synthesize", "functional-verification", "sta"])
@@ -599,8 +686,11 @@ def main() -> int:
     if gen.returncode:
         print("BLOCKED: " + gen.stdout.strip())
         return EXIT["BLOCKED"]
-    na = fc_na = load("check_no_adder", REPO / "tools/check_no_adder.py")
-    agr = load("agreement_runner", REPO / "tools/agreement.py")
+    try:
+        requests = synthesis_requests()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"BLOCKED: synthesis requests: {exc}")
+        return EXIT["BLOCKED"]
     import workloads
     found = subprocess.run([str(klt), "pdk", "find", "--format", "json",
                             "--pdk", fc.PDK_VARIANT], capture_output=True,
@@ -609,8 +699,7 @@ def main() -> int:
     areas = liberty_areas(pdk)
     models = {n: fc.sha256(pdk / "verilog" / n) for n in
               ("primitives.v", "gf180mcu_fd_sc_mcu7t5v0.v")}
-    for name in ORDER:
-        shutil.rmtree(REPO / fc.BUILD_REL / VARIANTS[name]["build"], ignore_errors=True)
+    deck_hash = "sha256:" + fc.sha256(pdk / "lib" / f"{fc.LIB}__{NOMINAL}.lib")
     shutil.rmtree(REPO / BUILD, ignore_errors=True)
     WORK.mkdir(parents=True)
     vers = fc.versions(klt)
@@ -620,12 +709,10 @@ def main() -> int:
            "library": fc.LIB, "corners": fc.CORNERS,
            "clock_period_ns": fc.CLOCK_NS, "nominal_view": NOMINAL,
            "steps": {}}
-    results = {}
 
     def step(variant, name_, status, summary=None, reasons=()):
         """Record one step's verdict; `variant` None for a step of both."""
         label = name_ if variant is None else f"{variant}/{name_}"
-        results[(variant, name_)] = status
         rec["steps"][label] = {"verdict": status, "reasons": list(reasons)}
         if summary is not None:
             if variant is None:
@@ -636,23 +723,26 @@ def main() -> int:
                                       " -- " + "; ".join(map(str, reasons[:3]))))
 
     def ok(variant, *names):
-        return all(results.get((variant, n)) != "BLOCKED" for n in names)
+        return all(rec["steps"][f"{variant}/{n}"]["verdict"] != "BLOCKED" for n in names)
 
     files = {}
     # synth + hold, both variants
     for v in ORDER:
-        s = synth_variant(klt, env, v)
+        s = synth_variant(klt, env, v, requests[v])
         if s["report"] is None:
             step(v, "synth", "BLOCKED", reasons=[s["why"]])
             continue
-        summary, reasons = synth_record(v, s, areas)
+        summary, reasons = synth_record(v, s, areas, deck_hash)
         step(v, "synth", "PASS" if not reasons else "FAIL", summary, reasons)
         files[v] = s
+    if (all(ok(v, "synth") for v in ORDER)
+            and rec["adderless"]["synth"]["pdk"] != rec["adder-ref"]["synth"]["pdk"]):
+        step("adder-ref", "synth", "FAIL", reasons=["synthesis PDK identities differ"])
     for v in ORDER:
         if not ok(v, "synth"):
             step(v, "hold", "BLOCKED", reasons=["not reached: synthesis BLOCKED"])
             continue
-        hr = fc.hold_repair(na, files[v]["netlist"], pdk, REPO / WORK / v / "hold")
+        hr = fc.hold_repair(noadder, files[v]["netlist"], pdk, REPO / WORK / v / "hold")
         if hr["netlist"] is None:
             step(v, "hold", "BLOCKED", reasons=hr["reasons"])
             continue
@@ -673,47 +763,22 @@ def main() -> int:
             step(v, "noadder", "BLOCKED", reasons=[proc.stderr[-300:]])
             continue
         out = REPO / WORK / v / "no-adder.json"
-        result = fc.noadder(na, files[v]["repaired"], elab, out)
+        result = fc.noadder(noadder, files[v]["repaired"], elab, out)
         summary, status, reasons = noadder_record(result, v)
         summary.update(netlist_sha256=files[v]["sha"], core=VARIANTS[v]["core"],
                        control_words=list(fc.CONTROL_WORDS))
         step(v, "noadder", status, summary, reasons)
-    # sim-rtl: each variant's suites on its RTL; then the control: the
-    # product RTL through the baseline's suite must fail its ADD tests
     for v in ORDER:
         core = REPO / VARIANTS[v]["core"]
-        reports, reasons = {}, []
-        for module, search in VARIANTS[v]["rtl_tests"]:
-            sdir = REPO / WORK / v / f"rtl-{module}"
-            sdir.mkdir(parents=True)
-            tdir = sdir / "traces" if module.endswith("agreement") else None
-            if tdir is not None:
-                write_sim_traces(v, tdir)
-            req = fv_request(sdir / "request.json", core, None, None,
-                             pdk / "verilog", module, REPO / search, tdir)
-            report, cmd, why = cocotb(klt, env, req, sdir / "run")
-            if report is None:
-                reasons.append(f"{module}: {why}")
-                continue
-            reports[module] = report
-            if report.get("status") != "pass":
-                reasons.append(f"{module}: " + ", ".join(
-                    t["name"] for t in report["tests"] if t["status"] != "passed")[:200])
-        info = {m: len(r.get("tests", [])) for m, r in reports.items()}
-        if not reasons:
-            agreement = [m for m, _ in VARIANTS[v]["rtl_tests"]
-                         if m.endswith("agreement")][0]
-            _, r2, rows = trace_verdicts(v, REPO / WORK / v / f"rtl-{agreement}" / "traces")
-            reasons += r2
-            info.update(rows)
-        step(v, "sim-rtl", "PASS" if not reasons else "FAIL", {"tests": info}, reasons)
-    # the control needs only the product RTL
+        step(v, "sim-rtl", *simulate(klt, env, v, core, pdk / "verilog",
+                                      REPO / WORK / v / "rtl"))
+
     sdir = REPO / WORK / "control"
     sdir.mkdir(parents=True)
     core = REPO / VARIANTS["adderless"]["core"]
-    req = fv_request(sdir / "request.json", core, None, None, pdk / "verilog",
+    req = fv_request(sdir / "request.json", core, None, pdk / "verilog",
                      "test_adder_ref_cpu", VARIANT)
-    report, cmd, why = cocotb(klt, env, req, sdir / "run")
+    report, why = cocotb(klt, env, req, sdir / "run")
     if report is None:
         step("adder-ref", "control", "BLOCKED", reasons=[why])
     else:
@@ -722,57 +787,26 @@ def main() -> int:
              {"inserted": "the product RTL (0x71-0x77 are SHL) through the "
                           "baseline's CPU suite", "tests": tests_of(report),
               "must_fail": list(ADD_EXPECTING)}, reasons)
-    # sim: the same suites on the hold-repaired mapped netlists
+
     for v in ORDER:
         if not ok(v, "synth", "hold"):
             step(v, "sim", "BLOCKED", reasons=["not reached"])
             continue
         try:
-            smap = fc.state_map(na, files[v]["netlist"].read_text(),
+            smap = fc.state_map(noadder, files[v]["netlist"].read_text(),
                                 files[v]["log"].read_text())
         except (ValueError, KeyError) as exc:
             step(v, "sim", "BLOCKED", reasons=[f"state map: {exc}"])
             continue
         sdir = REPO / WORK / v / "mapped"
-        sdir.mkdir(parents=True)
         smap_path = sdir / "state-map.json"
         fc.dump(smap_path, smap)
-        reports, reasons, info = {}, [], {
-            "netlist_sha256": files[v]["sha"], "state_map_sha256": fc.sha256(smap_path),
-            "state_map_from_netlist_sha256": fc.sha256(files[v]["netlist"]),
-            "state_register_one_hot": smap["state"]["one_hot"]}
-        for module, search in VARIANTS[v]["rtl_tests"]:
-            tdir = sdir / f"traces-{module}" if module.endswith("agreement") else None
-            if tdir is not None:
-                write_sim_traces(v, tdir)
-            req = fv_request(sdir / f"request-{module}.json", files[v]["repaired"],
-                             None, smap_path, pdk / "verilog", module, REPO / search, tdir)
-            report, cmd, why = cocotb(klt, env, req, sdir / f"run-{module}")
-            if report is None:
-                reasons.append(f"{module}: {why}")
-                continue
-            reports[module] = fc.sim_record(
-                report, vers["klt"], f"the mapped {v} core passes {module}", {},
-                files[v]["sha"], fc.sha256(smap_path),
-                fc.request_identity(req, pdk / "verilog"), models,
-                fc.sha256(files[v]["netlist"]),
-                {"ADDERLESS_STATE_MAP": "<build>/state-map.json",
-                 "ADDERLESS_TRACE_DIR": "<build>/traces"})
-            info[module] = {"tests": len(report.get("tests", [])),
-                            "failed": [t["name"] for t in report.get("tests", [])
-                                       if t["status"] != "passed"]}
-            if report.get("status") != "pass":
-                reasons.append(f"{module}: " + ", ".join(info[module]["failed"])[:200])
-        agreement = [m for m, _ in VARIANTS[v]["rtl_tests"] if m.endswith("agreement")][0]
-        tdir = sdir / f"traces-{agreement}"
-        if len(reports) == len(VARIANTS[v]["rtl_tests"]) and not reasons:
-            _, r2, rows = trace_verdicts(v, tdir)
-            reasons += r2
-            info.update(rows)
-            info["cpu_tests"] = info["test_cpu" if v == "adderless" else "test_adder_ref_cpu"]["tests"]
-        step(v, "sim", "PASS" if not reasons else ("BLOCKED" if any(
-            "no JSON report" in r or r.endswith("not run") for r in reasons) else "FAIL"),
-             {"info": info}, reasons)
+        status, info, reasons = simulate(klt, env, v, files[v]["repaired"],
+                                         pdk / "verilog", sdir, smap_path)
+        info.update(netlist_sha256=files[v]["sha"], state_map_sha256=fc.sha256(smap_path),
+                    state_map_from_netlist_sha256=fc.sha256(files[v]["netlist"]),
+                    state_register_one_hot=smap["state"]["one_hot"])
+        step(v, "sim", status, info, reasons)
     # sta, both endpoints
     for v in ORDER:
         if not ok(v, "synth", "hold"):
@@ -784,7 +818,7 @@ def main() -> int:
             sdir.mkdir(parents=True)
             req = fc.sta_request(sdir / "request.json", files[v]["repaired"], load_pf, slew)
             cmd = [str(klt), "sta", str(req), "--pdk", fc.PDK_VARIANT, "--format", "json"]
-            report, code, why = fc.run(cmd, env)
+            report, _, why = fc.run(cmd, env)
             if report is None:
                 step(v, "sta-" + label, "BLOCKED", reasons=[why])
                 continue
@@ -803,54 +837,82 @@ def main() -> int:
         step(None, "workloads", "PASS", {"results": wl})
     except Exception as exc:  # a disagreement or an assembler error
         step(None, "workloads", "BLOCKED", reasons=[f"{type(exc).__name__}: {exc}"])
-    # summary
-    if all(ok(v, k) for v in ORDER for k in ("synth", "hold", "sta-max", "sta-min")):
-        rec["summary"] = summarize(rec)
-    elif args.write:
-        print("BLOCKED: no summary; nothing written")
-        return EXIT["BLOCKED"]
-    table = None
-    try:
-        table = markdown(rec) if "summary" in rec else None
-    except Exception as exc:  # the record is the measurement; the table can
-        print(f"BLOCKED: table: {type(exc).__name__}: {exc}")  # be regenerated
-    if args.write:
-        RECORD.write_text(json.dumps(_scrub(rec), indent=1, sort_keys=True) + "\n")
-        print(f"WROTE {RECORD.relative_to(REPO)}")
-        if table is None:
-            return EXIT["BLOCKED"]
-        TABLE.write_text(table)
-        print(f"WROTE {RECORD.relative_to(REPO)} and {TABLE.relative_to(REPO)}")
-        worst = max((RANK[s] for s in results.values()), default=2)
-        print("compare: " + [k for k, v in RANK.items() if v == worst][0])
-        return worst
-    return check(rec, table, results)
+    return finish(rec, args.write)
 
 
 def _scrub(rec: dict) -> dict:
     return json.loads(json.dumps(rec).replace(str(REPO) + "/", ""))
 
 
-def check(rec: dict, table, results: dict) -> int:
-    """The committed record and table must reproduce, and an unmet gate
-    is still a failure whatever the evidence says."""
-    worst = max((RANK[s] for s in results.values()), default=2)
-    for path, fresh in ((RECORD, json.dumps(_scrub(rec), indent=1, sort_keys=True) + "\n"),
-                        (TABLE, table)):
-        if not path.exists():
-            print(f"BLOCKED: no committed evidence at {path.relative_to(REPO)}")
-            return 2
+def finish(rec, write):
+    """Publish only a complete comparison. Measured timing misses remain evidence."""
+    steps = rec["steps"]
+    stages = ("synth", "hold", "noadder", "sim-rtl", "sim", "sta-max", "sta-min")
+    required = {f"{v}/{step}" for v in ORDER for step in stages}
+    required.update(("adder-ref/control", "workloads"))
+    try:
+        rank = max((RANK[s["verdict"]] for s in steps.values()), default=EXIT["BLOCKED"])
+        if steps.keys() != required or rank == EXIT["BLOCKED"]:
+            raise ValueError("incomplete comparison")
+        if any(s["verdict"] == "FAIL" and name.split("/")[-1] not in
+               ("hold", "sta-max", "sta-min") for name, s in steps.items()):
+            print("FAIL: admission failed; evidence preserved")
+            fc.dump(REPO / BUILD / "failed.json", _scrub(rec))
+            return EXIT["FAIL"]
+        for v in ORDER:
+            for name in stages:
+                if not rec[v][name]:
+                    raise ValueError(f"missing {v}/{name} record")
+        rec["summary"] = summarize(rec)
+        record = json.dumps(_scrub(rec), indent=1, sort_keys=True, allow_nan=False) + "\n"
+        table = markdown(json.loads(record))
+        if write:
+            publish(record, table)
+            print(f"WROTE {RECORD.relative_to(REPO)} and {TABLE.relative_to(REPO)}")
+        else:
+            rank = check(record, table, rank)
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+        print(f"BLOCKED: {exc}")
+        fc.dump(REPO / BUILD / "blocked.json", _scrub(rec))
+        return EXIT["BLOCKED"]
+    print("compare: " + ["PASS", "FAIL", "BLOCKED"][rank])
+    return rank
+
+
+def publish(record, table):
+    """Stage both files on the destination filesystem before replacing either."""
+    with tempfile.TemporaryDirectory(dir=RECORD.parent) as tmp:
+        staged = Path(tmp)
+        new_record, new_table = staged / RECORD.name, staged / TABLE.name
+        new_record.write_text(record)
+        new_table.write_text(table)
+        old_table = staged / "old-table"
+        if TABLE.exists():
+            shutil.copyfile(TABLE, old_table)
+        new_table.replace(TABLE)
+        try:
+            new_record.replace(RECORD)
+        except OSError:
+            if old_table.exists():
+                old_table.replace(TABLE)
+            else:
+                TABLE.unlink()
+            raise
+
+
+def check(record, table, rank):
+    """Check both committed files against the same fresh record."""
+    for path, fresh in ((RECORD, record), (TABLE, table)):
         committed = path.read_text()
         if committed != fresh:
-            worst = max(worst, 1)
+            rank = max(rank, EXIT["FAIL"])
             if path == RECORD:
                 diffs = fc.diff_paths(json.loads(committed), json.loads(fresh))
                 print(f"{path.name}: committed evidence FAILS to reproduce at "
                       + ", ".join(diffs[:10]))
             else:
                 print(f"{path.name}: committed table FAILS to reproduce")
-    print("compare: " + ["PASS", "FAIL", "BLOCKED"][worst])
-    return worst
+    return rank
 
 
 if __name__ == "__main__":

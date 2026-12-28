@@ -4,7 +4,8 @@ A few small programs that need addition, each written for both cores
 from one specification: the same inputs, the same result and the same
 last instruction (the program's final OUT), so program bytes and
 execution cycles count the same work on both.  On the adder-ref core the
-addition is `ADD A,r`.  On the adderless core it is written two ways,
+addition is `ADD A,r`. For the fixed sums, both cores also run the same
+INC program. On the adderless core addition is written two ways,
 both named by DR-0001's "What the set deliberately omits":
 
 * `adderless-inc` -- `INC` in a loop, once per unit of the addend.  Cheap
@@ -44,6 +45,7 @@ import bench  # noqa: E402
 
 VARIANTS = {
     "adder-ref": (adder_ref_asm, adder_ref_sim.Cpu),
+    "adder-ref-inc": (adder_ref_asm, adder_ref_sim.Cpu),
     "adderless": (adderless_asm, adderless_sim.Cpu),          # the control workload
     "adderless-inc": (adderless_asm, adderless_sim.Cpu),
     "adderless-carry": (adderless_asm, adderless_sim.Cpu),
@@ -92,6 +94,21 @@ POLL = """
         OUT  #6
         IN   #2
         OUT  #5
+"""
+
+FIXED_INC = """
+        LDA  A,#0xFF
+        INC  A
+        OUT  #0
+        LDA  A,#0x01
+        INC  A
+        INC  A
+        OUT  #1
+        LDA  A,#0x00
+        OUT  #2
+        LDA  A,#0x7F
+        INC  A
+        OUT  #3
 """
 
 WORKLOADS = [
@@ -230,20 +247,8 @@ loop:   INC  A
         CALL add
         OUT  #3
 """ + CARRY_SUB,
-            "adderless-inc": """
-        LDA  A,#0xFF
-        INC  A
-        OUT  #0
-        LDA  A,#0x01
-        INC  A
-        INC  A
-        OUT  #1
-        LDA  A,#0x00
-        OUT  #2
-        LDA  A,#0x7F
-        INC  A
-        OUT  #3
-""",
+            "adderless-inc": FIXED_INC,
+            "adder-ref-inc": FIXED_INC,
         },
     },
     {
@@ -339,6 +344,10 @@ def results():
     for workload in WORKLOADS:
         for inputs in workload["inputs"]:
             runs = {v: measure(workload, v, inputs) for v in workload["source"]}
+            if "adder-ref-inc" in runs:
+                for key in ("bytes", "cycles", "c"):
+                    if runs["adder-ref-inc"][key] != runs["adderless-inc"][key]:
+                        raise ValueError(f"shared INC program differs on {key}")
             ref = runs["adder-ref"]
             for v, rec in runs.items():
                 assert (rec["outputs"], rec["a"], rec["z"]) == \

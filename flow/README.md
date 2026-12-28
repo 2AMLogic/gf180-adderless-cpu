@@ -332,18 +332,28 @@ same steps in one run, from committed requests, with the same library,
 mapping boundary (`adderless_core`), tool versions, clock and interface
 constraints and mapping settings. The only difference between the two
 requests is the product's `addf`/`addh` exclusion, which DR-0006 lifts for
-the baseline. `make compare-write` regenerates the record and its table;
-check mode requires both to reproduce. Needs the same hosts as `flow-cpu`.
+the baseline. The runner checks shared request settings and verifies
+each returned PDK and Liberty deck against the installed nominal view.
+It rebases the sources into private synthesis requests under
+`flow/build/compare/`, leaving `flow/build/synth-cpu` available to `flow-cpu`.
+
+`make compare-write` renders the complete pair before publication.
+Blocked runs leave diagnostics in `flow/build/compare/blocked.json` and
+failed admission checks in `failed.json`. A measured timing miss can
+still be recorded. Check mode requires both files to reproduce. To
+regenerate the table from the record alone, run
+`python3 flow/flow_compare.py --table-only`. The full comparison needs
+the same hosts as `flow-cpu`.
 
 | Step | Request | Command | Gate |
 | --- | --- | --- | --- |
 | `synth` | `request-synth-cpu.json`, `request-synth-adder-ref.json` | `klt synthesize` | both `status: "ok"`; the product excludes `addf`/`addh` and has no adder cell, the baseline excludes nothing |
 | `hold` | generated (`sdc()`, 0.01 pF / 0.1 ns) | OpenROAD, as `flow_cpu.py` runs it | every view ran; remaining hold violators are recorded misses |
-| `noadder` | — | `yosys ... proc; write_json`, then `tools/check_no_adder.py` on the repaired netlist | the product passes (exit 0); the baseline is rejected (exit 1) for adder cells, pre-mapping word arithmetic or two-word carries, with its witnesses |
-| `sim-rtl` | generated | `klt functional-verification` | each core's own suites on its RTL; the baseline's traces of the 23 shared programs reproduce the product's committed ones, its ADD programs' traces reproduce `variants/adder_ref/traces/` |
-| `control` | generated | the product RTL through `test_adder_ref_cpu` | exactly the ADD tests fail; every shared test passes |
+| `noadder` | — | `yosys ... proc; write_json`, then `tools/check_no_adder.py` on the repaired netlist | the product passes (exit 0); the baseline is rejected (exit 1) for mapped adder instances or two-word carries involving A and R0–R6. Pre-mapping findings are supporting diagnostics |
+| `sim-rtl` | generated | `klt functional-verification` | every expected test runs once and passes on RTL and mapped netlists, with names and statuses recorded; the baseline's traces of the 23 shared programs reproduce the product's committed ones, its ADD programs' traces reproduce `variants/adder_ref/traces/` |
+| `control` | generated | the product RTL through `test_adder_ref_cpu` | all eight ADD tests fail and all 33 shared tests pass |
 | `sim` | generated | the same suites on the hold-repaired netlists and state maps | both pass, traces as above |
-| `sta-max`, `sta-min` | generated | `klt sta` and the OpenROAD clock-slew and falling `data_oe` readings, as `flow_cpu.py` runs them | `sta_verdict`; a negative slack is a recorded miss for that core |
+| `sta-max`, `sta-min` | generated | `klt sta` and the OpenROAD clock-slew and falling `data_oe` readings, as `flow_cpu.py` runs them | `sta_verdict` plus all fmax estimates and nominal maximum-load power. A negative slack is a recorded miss for that core |
 | `workloads` | — | `variants/adder_ref/workloads.py` | every variant's outputs, A and Z equal the baseline's |
 
 Evidence is `measurements/adder-ref-comparison.json` (per variant: request
