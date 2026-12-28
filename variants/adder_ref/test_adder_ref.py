@@ -772,5 +772,36 @@ class FlowVerdicts(unittest.TestCase):
         self.assertEqual(self.fc._pct(1, 4), "+25.0%")
 
 
+class FlowRequests(unittest.TestCase):
+    """The comparison writes every cocotb request through the CPU flow's
+    one writer, flow_cpu.fv_request (issue #99)."""
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location(
+            "flow_compare", os.path.join(REPO, "flow", "flow_compare.py"))
+        cls.fc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.fc)
+
+    def test_each_suite_hands_its_module_search_path_and_traces_to_the_writer(self):
+        core, smap, pdk = Path("core.v"), Path("map.json"), Path("pdk/verilog")
+        with tempfile.TemporaryDirectory() as tmp:
+            sdir = Path(tmp)
+            with patch.object(self.fc, "write_sim_traces"), \
+                 patch.object(self.fc.fc, "fv_request",
+                              wraps=self.fc.fc.fv_request) as writer, \
+                 patch.object(self.fc, "cocotb", return_value=(None, "no engine")):
+                status, _, _ = self.fc.simulate(None, {}, "adder-ref", core, pdk,
+                                                sdir, smap)
+        self.assertEqual(status, "BLOCKED")
+        search = self.fc.REPO / "variants/adder_ref"
+        self.assertEqual([(c.args, c.kwargs) for c in writer.call_args_list], [
+            ((sdir / "request-test_adder_ref_cpu.json", core, smap, pdk),
+             {"module": "test_adder_ref_cpu", "search": search, "traces": None}),
+            ((sdir / "request-test_adder_ref_agreement.json", core, smap, pdk),
+             {"module": "test_adder_ref_agreement", "search": search,
+              "traces": sdir / "traces"})])
+
+
 if __name__ == "__main__":
     unittest.main()

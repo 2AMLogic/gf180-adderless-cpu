@@ -696,16 +696,101 @@ class Evidence(unittest.TestCase):
         self.assertEqual(self.check({}, {}), 2)
 
     def test_request_identity_ignores_where_the_checkout_is(self):
-        def identity(root):
-            pdk = self.root / "pdk"
+        def identity(root, agreement):
+            pdk, sdir = root / "pdk", root / "flow/build/sim"
+            inputs = ({"module": flow.AGREEMENT_MODULE, "traces": sdir / "traces"}
+                      if agreement else {})
             with mock.patch.object(flow, "REPO", root):
-                req = flow.fv_request(
-                    root / "flow/build/sim/request.json",
-                    root / "flow/build/sim/n.v",
-                    root / "flow/build/sim/map.json", pdk, root)
+                req = flow.fv_request(sdir / "request.json", sdir / "n.v",
+                                      sdir / "map.json", pdk, **inputs)
                 return flow.request_identity(req, pdk)
-        self.assertEqual(identity(self.root / "one"),
-                         identity(self.root / "deeper/two"))
+        for agreement in (False, True):
+            self.assertEqual(identity(self.root / "one", agreement),
+                             identity(self.root / "deeper/two", agreement))
+
+
+class RequestWriter(unittest.TestCase):
+    """The one cocotb request writer, flow.fv_request, serves the mapped
+    CPU suites and every simulation of the with-adder comparison
+    (issue #99): the directed and the agreement suite, with and without a
+    state map, the sources in compile order."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.pdk = self.root / "pdk"
+        patch = mock.patch.object(flow, "REPO", self.root)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def request(self, core, smap, **inputs):
+        sdir = self.root / "flow/build/sim"
+        req = flow.fv_request(sdir / "request.json", core, smap, self.pdk,
+                              **inputs)
+        return json.loads(req.read_text())
+
+    def test_directed_request(self):
+        sdir = self.root / "flow/build/sim"
+        self.assertEqual(
+            self.request(sdir / "hold/adderless_core_hold.v",
+                         sdir / "state-map.json"),
+            {"sources": ["hold/adderless_core_hold.v",
+                         "../../../rtl/adderless_cpu.v",
+                         "../../../verification/tb_cpu.v",
+                         "../../../pdk/primitives.v",
+                         "../../../pdk/gf180mcu_fd_sc_mcu7t5v0.v"],
+             "hdl_toplevel": "tb_cpu", "engine": "icarus",
+             "testbench": {"module": "test_cpu",
+                           "search_path": "../../../verification"},
+             "options": {"random_seed": 1, "defines": {"FUNCTIONAL": None}},
+             "env": {"ADDERLESS_STATE_MAP": str(sdir / "state-map.json")}})
+
+    def test_agreement_request(self):
+        """The directed one, pointed at test_agreement with the trace
+        directory added."""
+        sdir = self.root / "flow/build/sim"
+        netlist = sdir / "hold/adderless_core_hold.v"
+        directed = self.request(netlist, sdir / "state-map.json")
+        doc = self.request(netlist, sdir / "state-map.json",
+                           module=flow.AGREEMENT_MODULE, traces=sdir / "traces")
+        self.assertEqual(doc, {
+            **directed,
+            "testbench": {**directed["testbench"], "module": "test_agreement"},
+            "env": {**directed["env"],
+                    "ADDERLESS_TRACE_DIR": str(sdir / "traces")}})
+
+    def test_rtl_request_has_no_state_map(self):
+        """The comparison's RTL suites and its product-RTL control: a
+        module from another search path, nothing to map."""
+        doc = self.request(self.root / "rtl/adderless_core.v", None,
+                           module="test_adder_ref_cpu",
+                           search=self.root / "variants/adder_ref")
+        self.assertEqual(doc["sources"][:3], ["../../../rtl/adderless_core.v",
+                                              "../../../rtl/adderless_cpu.v",
+                                              "../../../verification/tb_cpu.v"])
+        self.assertEqual(doc["testbench"],
+                         {"module": "test_adder_ref_cpu",
+                          "search_path": "../../../variants/adder_ref"})
+        self.assertEqual(doc["env"], {})
+
+    def test_the_committed_mapped_evidence_ran_these_requests(self):
+        """At the flow's own paths, each request's identity is the one in
+        its committed record's provenance."""
+        for step, names in (
+                ("sim", ("cpu-mapped.json", "cpu-mapped-agreement.json")),
+                ("sim_control", ("cpu-mapped-control.json",
+                                 "cpu-mapped-agreement-control.json"))):
+            sdir = self.root / flow.WORK / step
+            netlist, smap = sdir / "hold/adderless_core_hold.v", sdir / "state-map.json"
+            req = flow.fv_request(sdir / "request.json", netlist, smap, self.pdk)
+            areq = flow.fv_request(sdir / "request-agreement.json", netlist, smap,
+                                   self.pdk, module=flow.AGREEMENT_MODULE,
+                                   traces=sdir / "agreement-traces")
+            for path, name in ((req, names[0]), (areq, names[1])):
+                record = json.loads((REPO / "verification/evidence" / name).read_text())
+                self.assertEqual(flow.request_identity(path, self.pdk),
+                                 record["provenance"]["request_sha256"], name)
 
 
 class MappedAgreementControl(unittest.TestCase):
