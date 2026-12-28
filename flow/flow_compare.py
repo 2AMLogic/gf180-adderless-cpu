@@ -322,28 +322,6 @@ def _classes(cones):
     return out
 
 
-def fv_request(path, core, smap, pdk, module, search, traces=None):
-    """A klt functional-verification request: the core (RTL or mapped
-    netlist) in rtl/adderless_cpu.v's wrapper through verification/tb_cpu.v
-    with the PDK's functional cell models, `module` from `search`, the
-    state map when the core is mapped, and the directory the agreement
-    module writes its traces to."""
-    rel = lambda q: os.path.relpath(q, path.parent)  # noqa: E731
-    doc = {"sources": [rel(core), rel(REPO / "rtl/adderless_cpu.v"),
-                       rel(REPO / "verification/tb_cpu.v"),
-                       rel(pdk / "primitives.v"), rel(pdk / f"{fc.LIB}.v")],
-           "hdl_toplevel": "tb_cpu", "engine": "icarus",
-           "testbench": {"module": module, "search_path": rel(search)},
-           "options": {"random_seed": 1, "defines": {"FUNCTIONAL": None}},
-           "env": {}}
-    if smap is not None:
-        doc["env"]["ADDERLESS_STATE_MAP"] = str(smap)
-    if traces is not None:
-        doc["env"]["ADDERLESS_TRACE_DIR"] = str(traces)
-    fc.dump(path, doc)
-    return path
-
-
 def cocotb(klt, env, req, outdir):
     cmd = [str(klt), "functional-verification", str(req), "--outdir",
            str(outdir), "--format", "json"]
@@ -467,8 +445,8 @@ def simulate(klt, env, v, core, pdk, sdir, smap=None):
         if module.endswith("agreement"):
             tdir = sdir / "traces"
             write_sim_traces(v, tdir)
-        req = fv_request(sdir / f"request-{module}.json", core, smap, pdk,
-                         module, REPO / search, tdir)
+        req = fc.fv_request(sdir / f"request-{module}.json", core, smap, pdk,
+                            module=module, search=REPO / search, traces=tdir)
         report, why = cocotb(klt, env, req, sdir / f"run-{module}")
         if report is None:
             status = "BLOCKED"
@@ -840,8 +818,8 @@ def run_comparison(venv: Path, write: bool) -> int:
     sdir = REPO / WORK / "control"
     sdir.mkdir(parents=True)
     core = REPO / VARIANTS["adderless"]["core"]
-    req = fv_request(sdir / "request.json", core, None, pdk / "verilog",
-                     "test_adder_ref_cpu", VARIANT)
+    req = fc.fv_request(sdir / "request.json", core, None, pdk / "verilog",
+                        module="test_adder_ref_cpu", search=VARIANT)
     report, why = cocotb(klt, env, req, sdir / "run")
     if report is None:
         step("adder-ref", "control", "BLOCKED", reasons=[why])

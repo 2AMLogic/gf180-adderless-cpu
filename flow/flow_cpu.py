@@ -461,18 +461,29 @@ def control_rejected(rep: dict, golden: dict) -> list:
 
 
 # --------------------------------------------------------------- mapped sim
-def fv_request(path: Path, netlist: Path, state_map_path: Path, pdk: Path,
-               outdir: Path) -> Path:
-    rel = lambda p: os.path.relpath(p, path.parent)  # noqa: E731
-    doc = {"sources": [rel(netlist), rel(REPO / "rtl/adderless_cpu.v"),
+def fv_request(path: Path, core: Path, smap: Path | None, pdk: Path, *,
+               module: str = "test_cpu", search: Path | None = None,
+               traces: Path | None = None) -> Path:
+    """The one klt functional-verification request writer, for the mapped
+    CPU suites here and every simulation in flow/flow_compare.py: the
+    core (RTL or mapped netlist) in rtl/adderless_cpu.v's wrapper through
+    verification/tb_cpu.v with the PDK's functional cell models, `module`
+    from `search`, the state map when the core is mapped, and the
+    directory the agreement module writes its traces to."""
+    rel = lambda q: os.path.relpath(q, path.parent)  # noqa: E731
+    doc = {"sources": [rel(core), rel(REPO / "rtl/adderless_cpu.v"),
                        rel(REPO / "verification/tb_cpu.v"),
-                       rel(pdk / "primitives.v"),
-                       rel(pdk / "gf180mcu_fd_sc_mcu7t5v0.v")],
+                       rel(pdk / "primitives.v"), rel(pdk / f"{LIB}.v")],
            "hdl_toplevel": "tb_cpu", "engine": "icarus",
-           "testbench": {"module": "test_cpu",
-                         "search_path": rel(REPO / "verification")},
+           "testbench": {"module": module,
+                         "search_path": rel(search if search is not None
+                                            else REPO / "verification")},
            "options": {"random_seed": 1, "defines": {"FUNCTIONAL": None}},
-           "env": {"ADDERLESS_STATE_MAP": str(state_map_path)}}
+           "env": {}}
+    if smap is not None:
+        doc["env"]["ADDERLESS_STATE_MAP"] = str(smap)
+    if traces is not None:
+        doc["env"]["ADDERLESS_TRACE_DIR"] = str(traces)
     dump(path, doc)
     return path
 
@@ -545,18 +556,6 @@ def sim_verdict(record: dict, control: bool) -> tuple:
 
 # ---------------------------------------------------------- mapped agreement
 AGREEMENT_MODULE = "test_agreement"
-
-
-def agreement_request(path: Path, netlist: Path, state_map_path: Path,
-                      pdk: Path, outdir: Path, trace_dir: Path) -> Path:
-    """fv_request pointed at verification/test_agreement.py, with the
-    directory the module writes its core-side traces to."""
-    fv_request(path, netlist, state_map_path, pdk, outdir)
-    doc = json.loads(path.read_text())
-    doc["testbench"]["module"] = AGREEMENT_MODULE
-    doc["env"]["ADDERLESS_TRACE_DIR"] = str(trace_dir)
-    dump(path, doc)
-    return path
 
 
 def agreement_verdict(report: dict, trace_dir: Path, control: bool,
@@ -1263,7 +1262,7 @@ def main() -> int:
                 rep["reasons"])], cmd=s["cmd"])
             continue
         req = fv_request(sdir / "request.json", rep["netlist"], smap_path,
-                         pdk_models, sdir)
+                         pdk_models)
         cmd = [str(klt), "functional-verification", str(req), "--outdir",
                str(sdir / "run"), "--format", "json"]
         report, code, why = run(cmd, env)
@@ -1286,9 +1285,9 @@ def main() -> int:
         for program in agr.LOADED.programs.values():
             atraces.write(tdir, program.name, "sim",
                           atraces.sim_records(program))
-        areq = agreement_request(sdir / "request-agreement.json",
-                                 rep["netlist"], smap_path, pdk_models, sdir,
-                                 tdir)
+        areq = fv_request(sdir / "request-agreement.json", rep["netlist"],
+                          smap_path, pdk_models, module=AGREEMENT_MODULE,
+                          traces=tdir)
         acmd = [str(klt), "functional-verification", str(areq), "--outdir",
                 str(sdir / "run-agreement"), "--format", "json"]
         areport, code, awhy = run(acmd, env)
