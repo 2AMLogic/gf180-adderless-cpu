@@ -52,8 +52,8 @@ THE TWO-WORD RULE (DR-0001 rule 3, in its terms).  A carry signature
 bits of two different DATA words and u, v are the same lower bit of those
 two words.  A data word is any word DR-0001 rule 3 protects: a register,
 the program counter, a stack entry, the stack index, input data or an
-operand immediate.  The design declares which of its words are control
-(an opcode latch, the cycle state); a decoder may combine bits of those,
+operand immediate.  The design declares which words or fields are control
+(an opcode field, the cycle state); a decoder may combine bits of those,
 and bits of one word with each other, without being an adder.  Each
 source's word comes from the elaborated design's names: the netlist
 source `a[3]` is bit 3 of the elaborated word `a`.  A source that is no
@@ -238,6 +238,7 @@ class BDD:
             stack.append(self.nodes[n][1])
             stack.append(self.nodes[n][2])
         remap = [0] * len(self.nodes)
+        remap[1] = 1  # Terminals keep their ids, including on child edges.
         nodes = [(1 << 30, 0, 0), (1 << 30, 1, 1)]
         for old in range(2, len(self.nodes)):
             if mark[old]:
@@ -347,13 +348,12 @@ class Words:
     A word is a named net of the elaborated top module (a port, a
     register, a wire), or one entry of a memory; its bits are the net's,
     LSB first.  The netlist source `a[3]` is bit 3 of the word `a`.  A
-    word the design declares control (an opcode latch, the cycle state)
-    has role `control`, every other word `data`; a source that is no bit
+    bit in a declared control word or field has role `control`, every
+    other bit `data`; a source that is no bit
     of any word has role `unknown` and excuses nothing.  Without a design
     every source is unknown."""
 
     def __init__(self, design=None, top=None, control=()):
-        self.control = set(control)
         self.width, self.upto = {}, {}
         if design is not None:
             modules = design.get("modules") or {}
@@ -376,6 +376,19 @@ class Words:
                 for i in range(mem["size"]):
                     self._word(f"{name}[{i}]", mem["width"], 0)
         self.top = top
+        self.control = set(control)
+        self.control_fields = set()
+        self.control_bits = set()
+        for field in self.control - self.width.keys():
+            match = re.fullmatch(r"(.+)\[(\d+):(\d+)\]", field)
+            if not match:
+                continue
+            word, high, low = match.groups()
+            high, low = int(high), int(low)
+            if not 0 <= low <= high < self.width.get(word, 0):
+                raise CheckError(f"invalid control field {field}")
+            self.control_fields.add(field)
+            self.control_bits.update((word, i) for i in range(low, high + 1))
 
     def _word(self, name, width, upto):
         self.width[name] = width
@@ -385,6 +398,7 @@ class Words:
         """-> the rule's inputs, for the record."""
         return {"top": self.top, "control_words": sorted(
                     n for n in self.control if n in self.width),
+                "control_fields": sorted(self.control_fields),
                 "words": {n: {"width": w, "role": (
                     "control" if n in self.control else "data")}
                     for n, w in sorted(self.width.items())}}
@@ -400,7 +414,8 @@ class Words:
             bit = None                  # recoded past the declared width
         if bit is not None and self.upto[word]:
             bit = width - 1 - bit
-        role = "control" if word in self.control else "data"
+        role = "control" if word in self.control or \
+            (word, bit) in self.control_bits else "data"
         return (word, bit, role)
 
 
@@ -416,8 +431,7 @@ def frame(x, y, info):
         if role == "unknown":
             return ("loose", None, None)
         if role == "control":
-            return ("excluded", f"operand {{}} is a bit of the control "
-                                f"word {word}", None)
+            return ("excluded", f"operand {{}} is a control bit of {word}", None)
     if X[0] == Y[0]:
         return ("excluded", "operands are two bits of one word", None)
     if X[1] is None or Y[1] is None:
@@ -438,7 +452,7 @@ def judge(witness, info, names):
                           f"elaborated word"), fields
     status, shift, bit = frame(x, y, info)
     if status == "excluded":
-        if "control word" in shift:
+        if "control bit" in shift:
             s = next(s for s in (x, y) if info[s][2] == "control")
             shift = shift.format(names[s])
         return False, shift, fields
@@ -599,6 +613,7 @@ class Classifier:
             raise Budget("mux search budget exhausted")
         if len(self.bdd.nodes) > GC_AT:
             remap = self.bdd.collect(set(self.memo) | set(self.stack) | {f})
+            self.memo = {remap[root]: desc for root, desc in self.memo.items()}
             self.stack = [remap[x] for x in self.stack]
             f, self.cmp_memo = remap[f], {}
         self.stack.append(f)
@@ -1148,6 +1163,8 @@ def check_mapped(text, cells, top_name=None, words=None):
             cone_cells[driver[b][5]] = cone_cells.get(driver[b][5], 0) + 1
         classifier = Classifier(bdd)
         f = values[bit]
+        # Classification can renumber f. Variable numbers stay stable.
+        sources = bdd.support(f)
         reason = None
         try:
             found = classifier.classify(f)
@@ -1158,7 +1175,7 @@ def check_mapped(text, cells, top_name=None, words=None):
         if found is None:
             failures.append(f"unclassified cone: {label}")
             found = {"class": "incomplete" if reason else "unclassified",
-                     "sources": sorted(bdd.support(f))}
+                     "sources": sorted(sources)}
             if reason:
                 found["reason"] = reason
         cones.append({"output": label, **named(found, names),
@@ -1181,6 +1198,8 @@ def check_mapped(text, cells, top_name=None, words=None):
     return failures, {"top": top_name, "cells": histogram,
                       "step_words": step_words(cones[:len(ends)]),
                       "cones": cones, "carry_signatures": carries,
+                      "exclusion_scope": f"gate outputs with at most "
+                                         f"{EXACT_SUPPORT} sources",
                       "excluded_signatures": sum(
                           c["verdict"] == "excluded" for c in carries),
                       "two_word_carries": sum(
@@ -1248,8 +1267,8 @@ def main(argv=None):
     ap.add_argument("--top")
     ap.add_argument("--control-word", action="append", default=[],
                     metavar="NAME",
-                    help="elaborated word whose bits a decoder may combine "
-                         "(an opcode latch, the cycle state); repeatable")
+                    help="control word NAME or field NAME[high:low] whose "
+                         "bits a decoder may combine; repeatable")
     ap.add_argument("--out", required=True, type=Path,
                     help="inventory and verdict (JSON)")
     args = ap.parse_args(argv)

@@ -299,11 +299,9 @@ def register_pins(smap: dict) -> dict:
 
 
 # ------------------------------------------------------------- no-adder
-# Words DR-0001 lets a decoder combine bits of (the checker's two-word
-# rule, issue #84): the latched opcode and the cycle state.  Every other
-# word of the core -- registers, pc, stack, sp, target, valid, flags,
-# data_i, prog_data (an operand immediate in its second cycle) -- is data.
-CONTROL_WORDS = ("ir", "state")
+# The opcode field is control. ir[2:0] supplies the high address bits
+# of a branch or call and stays data.
+CONTROL_WORDS = ("state", "ir[7:3]")
 
 
 def noadder(na, netlist: Path, elab: Path, out: Path) -> dict:
@@ -625,7 +623,8 @@ def main() -> int:
                 rep["incomplete"], "carry_signatures":
                 rep["carry_signatures"], "two_word_carries":
                 rep["two_word_carries"], "excluded_signatures":
-                rep["excluded_signatures"], "words": rep["words"],
+                rep["excluded_signatures"], "exclusion_scope":
+                rep["exclusion_scope"], "words": rep["words"],
                 "step_words": rep["step_words"],
                 "cones": cones, "premapping": rep["premapping"],
                 "inputs": rep["inputs"]}, reasons)
@@ -670,6 +669,7 @@ def main() -> int:
                                 crep["carry_signatures"]),
                             "two_word_carries": crep["two_word_carries"],
                             "excluded_signatures": crep["excluded_signatures"],
+                            "exclusion_scope": crep["exclusion_scope"],
                             "incomplete": crep["incomplete"],
                             "failures": crep["failures"][:40]}, reasons,
                             cs["cmd"])

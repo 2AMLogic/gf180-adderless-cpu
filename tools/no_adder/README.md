@@ -44,10 +44,13 @@ Since issue #84 a carry signature fails a netlist only when it is a
 two-word carry (THE TWO-WORD RULE in the docstring): operands that are
 bits of two data words, carry the same lower bit of both.  The words come
 from the elaborated design, so `--elaborated` now feeds the mapped check
-too, and `--control-word NAME` declares a word a decoder may combine bits
-of (the CPU flow declares `ir` and `state`).  Every signature the rule
-sets aside is in the record under `carry_signatures` with
-`verdict: "excluded"` and its `reason`.  The negative controls 6 to 9
+too.  `--control-word NAME` declares a whole control word and
+`--control-word NAME[high:low]` declares an inclusive field.  The CPU
+flow declares `state` and `ir[7:3]`.  For gate outputs with up to
+24 sources, `carry_signatures` records a discovered exclusion with
+`verdict: "excluded"` and its `reason` when no qualifying carry is found.
+For wider outputs the search tests only candidates the rule can accept.
+The negative controls 6 to 9
 (`carry_select`, `subtract_complement`, `shifted_adder`, `decoder_adder`)
 have no adder cell and are rejected on a two-word carry of `a` and `b`
 for every carry-dependent sum bit; `decode_parity` is the decoder that is

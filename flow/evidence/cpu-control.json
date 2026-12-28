@@ -1,6 +1,7 @@
 {
  "carry_signature_count": 87,
  "excluded_signatures": 5,
+ "exclusion_scope": "gate outputs with at most 24 sources",
  "failures": [
   "unclassified cone: _1950_.D",
   "unclassified cone: _1952_.D",
@@ -20,12 +21,14 @@
   "unclassified cone: _1984_.D",
   "unclassified cone: _1985_.D",
   "unclassified cone: _1986_.D",
+  "unclassified cone: _1995_.D",
   "unclassified cone: _2011_.D",
   "unclassified cone: _2013_.D",
   "unclassified cone: _2015_.D",
   "unclassified cone: _2021_.D",
   "unclassified cone: _2022_.D",
   "unclassified cone: _2023_.D",
+  "unclassified cone: _2067_.D",
   "two-word carry at _0685_ (gate _1204_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
   "two-word carry at _0916_ (gate _1459_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
   "two-word carry at _0917_ (gate _1460_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
@@ -39,9 +42,7 @@
   "two-word carry at _0909_ (gate _1451_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
   "two-word carry at _0102_ (gate _1585_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
   "two-word carry at _0678_ (gate _1197_): r5[3] ^ a[3] ^ (r5[0] & a[0])",
-  "two-word carry at _0893_ (gate _1434_): r5[3] ^ a[3] ^ (r5[0] & a[0])",
-  "two-word carry at _0894_ (gate _1435_): r5[3] ^ a[3] ^ (r5[0] & a[0])",
-  "two-word carry at _0895_ (gate _1436_): r5[3] ^ a[3] ^ (r5[0] & a[0])"
+  "two-word carry at _0893_ (gate _1434_): r5[3] ^ a[3] ^ (r5[0] & a[0])"
  ],
  "flow": {
   "reasons": [],
@@ -147,6 +148,11 @@
   },
   {
    "check": "cone class",
+   "cone": "_1995_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
    "cone": "_2011_.D",
    "reason": "Budget: mux search budget exhausted"
   },
@@ -173,6 +179,11 @@
   {
    "check": "cone class",
    "cone": "_2023_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
+   "cone": "_2067_.D",
    "reason": "Budget: mux search budget exhausted"
   }
  ],

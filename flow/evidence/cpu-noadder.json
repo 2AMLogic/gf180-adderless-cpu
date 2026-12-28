@@ -5596,8 +5596,12 @@
   },
   {
    "branch_classes": {
-    "constant": 2,
-    "mux": 1
+    "bitwise": 70,
+    "comparator": 3024,
+    "constant": 52361,
+    "mux": 112333,
+    "reduction": 56543,
+    "wire": 336
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 5,
@@ -15497,10 +15501,10 @@
   {
    "branch_classes": {
     "bitwise": 54,
-    "comparator": 209,
-    "constant": 3860,
-    "mux": 8673,
-    "reduction": 4550,
+    "comparator": 3024,
+    "constant": 52430,
+    "mux": 111829,
+    "reduction": 56321,
     "wire": 1
    },
    "cells": {
@@ -16189,6 +16193,7 @@
   }
  ],
  "excluded_signatures": 7,
+ "exclusion_scope": "gate outputs with at most 24 sources",
  "failures": [],
  "flow": {
   "reasons": [],
@@ -16244,8 +16249,10 @@
  "two_word_carries": 0,
  "verdict": "pass",
  "words": {
+  "control_fields": [
+   "ir[7:3]"
+  ],
   "control_words": [
-   "ir",
    "state"
   ],
   "top": "adderless_core",
@@ -16323,7 +16330,7 @@
     "width": 8
    },
    "ir": {
-    "role": "control",
+    "role": "data",
     "width": 8
    },
    "ir_d": {

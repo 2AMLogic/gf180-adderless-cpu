@@ -14,6 +14,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 TOOLS = Path(__file__).resolve().parent
 DATA = TOOLS / "no_adder"
@@ -131,6 +132,15 @@ class Passing(unittest.TestCase):
 
 
 class NegativeControls(unittest.TestCase):
+    def test_collection_preserves_classification_and_verdict(self):
+        text = netlist("cla_adder")
+        expected = check(text)
+        # Collect at the reported threshold and at every memo miss.
+        for threshold in (400, 0):
+            with self.subTest(threshold=threshold), \
+                    patch.object(na, "GC_AT", threshold):
+                self.assertEqual(check(text), expected)
+
     def test_two_word_networks_fail_without_adder_cells(self):
         for name in TWO_WORD:
             with self.subTest(name):
@@ -308,8 +318,7 @@ class TwoWordRule(unittest.TestCase):
         # every signature the rule set aside is in the record with why.
         for control, reasons in (((), {"operands are two bits of one word"}),
                                  (("op",), {"operands are two bits of one word",
-                                            "operand op[5] is a bit of the "
-                                            "control word op"})):
+                                            "operand op[5] is a control bit of op"})):
             with self.subTest(control):
                 failures, inventory = check(
                     netlist("decode_parity"), words=words_of("decode_parity",
@@ -382,6 +391,17 @@ class TwoWordRule(unittest.TestCase):
         text, _ = rename(netlist("ripple_adder"))
         failures, inventory = check(text, words=words_of("ripple_adder"))
         self.assertGreaterEqual(len(self.two_word(inventory)), 7)
+
+    def test_control_field_keeps_address_bits_in_the_carry_search(self):
+        words = na.Words(design_of(ir=8, a=8), control=["ir[7:3]"])
+        self.assertEqual(words.describe()["control_fields"], ["ir[7:3]"])
+        for bit in (2, 3, 7):
+            names = [f"ir[{bit}]", f"a[{bit}]", "ir[0]", "a[0]"]
+            info = {i: words.look(name) for i, name in enumerate(names)}
+            carry, _, _ = na.judge((0, 1, 2, 3), info, names)
+            self.assertEqual(carry, bit == 2)
+        with self.assertRaises(na.CheckError):
+            na.Words(design_of(ir=8), control=["ir[8:3]"])
 
     def test_the_words_are_recorded(self):
         inventory = check(netlist("decode_parity"),
