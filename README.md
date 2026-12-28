@@ -39,6 +39,13 @@ rejection of altered traces. [CPU test results](verification/evidence/cpu.json)
 The instruction set is original to this repo. The design excludes adders
 and multipliers and makes no compatibility claim with any historical part.
 
+The with-adder comparison (DR-0006 row 11) is recorded, as pre-layout
+estimates: against the same core with `ADD A,r`, leaving the adder out
+saves 2.5% of the summed cell area and 5.9% of the estimated power at the
+nominal view, costs nothing on the critical path, and moves the price of
+addition into program bytes and cycles, where only programs that add pay
+it. [Comparison record](measurements/README.md)
+
 ## Built agent-native
 
 Every specification, decision record, testbench, and line of documentation in

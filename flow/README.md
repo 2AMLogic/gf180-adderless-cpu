@@ -323,6 +323,42 @@ replaces committed evidence with a BLOCKED record; it goes to
 request and cell-model hashes included. `make flow-cpu` currently
 returns 1 for the `sta-min` hold miss recorded above.
 
+## With-adder comparison (issue #87, DR-0006 row 11)
+
+`make compare` runs `flow/flow_compare.py`: the product core (`adderless`)
+and the DR-0006 baseline `adder-ref` ([variants/adder_ref/](../variants/adder_ref/README.md),
+the same core with `ADD A,r` on the seven SHL-slot aliases) through the
+same steps in one run, from committed requests, with the same library,
+mapping boundary (`adderless_core`), tool versions, clock and interface
+constraints and mapping settings. The only difference between the two
+requests is the product's `addf`/`addh` exclusion, which DR-0006 lifts for
+the baseline. `make compare-write` regenerates the record and its table;
+check mode requires both to reproduce. Needs the same hosts as `flow-cpu`.
+
+| Step | Request | Command | Gate |
+| --- | --- | --- | --- |
+| `synth` | `request-synth-cpu.json`, `request-synth-adder-ref.json` | `klt synthesize` | both `status: "ok"`; the product excludes `addf`/`addh` and has no adder cell, the baseline excludes nothing |
+| `hold` | generated (`sdc()`, 0.01 pF / 0.1 ns) | OpenROAD, as `flow_cpu.py` runs it | every view ran; remaining hold violators are recorded misses |
+| `noadder` | — | `yosys ... proc; write_json`, then `tools/check_no_adder.py` on the repaired netlist | the product passes (exit 0); the baseline is rejected (exit 1) for adder cells, pre-mapping word arithmetic or two-word carries, with its witnesses |
+| `sim-rtl` | generated | `klt functional-verification` | each core's own suites on its RTL; the baseline's traces of the 23 shared programs reproduce the product's committed ones, its ADD programs' traces reproduce `variants/adder_ref/traces/` |
+| `control` | generated | the product RTL through `test_adder_ref_cpu` | exactly the ADD tests fail; every shared test passes |
+| `sim` | generated | the same suites on the hold-repaired netlists and state maps | both pass, traces as above |
+| `sta-max`, `sta-min` | generated | `klt sta` and the OpenROAD clock-slew and falling `data_oe` readings, as `flow_cpu.py` runs them | `sta_verdict`; a negative slack is a recorded miss for that core |
+| `workloads` | — | `variants/adder_ref/workloads.py` | every variant's outputs, A and Z equal the baseline's |
+
+Evidence is `measurements/adder-ref-comparison.json` (per variant: request
+and netlist hashes, cell count, cell histogram, summed cell area from the
+typical Liberty view, the hold repair's views, the structural check's
+findings, the suite results, each view's fmax, setup and hold paths and
+slack, power estimate and basis; then the workloads and the deltas) and
+`measurements/adder-ref-comparison.md`, the table generated from it.
+[measurements/README.md](../measurements/README.md) reads them. The
+baseline's own structural-check record is a summary (findings, witnesses,
+cone classes); the product's full cone inventory stays in
+`evidence/cpu-noadder.json` from `flow-cpu`. The select-transition
+simulation of `flow-cpu` is not part of the comparison: it is a DR-0003
+check of one netlist, not a metric of the ISA feature.
+
 ## Smoke flow (issue #18)
 
 `flow_smoke.py` pushes `rtl/smoke_reg.v` (the 1-bit register from the
