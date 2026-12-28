@@ -343,7 +343,7 @@ host as `make flow-cpu`.
 | `drc` | `request-drc-cpu.json` | `klt drc --deck gf180mcu` | `evidence/cpu-drc.json` | `status: "clean"` |
 | `lvs` | `request-lvs-cpu.json` | `klt lvs`, `reference.form: "gate-level-verilog"`, `options.power_connectivity` | `evidence/cpu-lvs.json` | gate 2: `status` and `power_connectivity.status` both `"match"` |
 | `erc` | `request-erc-cpu.json` | `klt erc` supply read | `evidence/cpu-erc.json` | gate 3: one island per supply, zero `missing_tie`, tie check run |
-| `control` | `request-lvs-cpu.json`, on the severed GDS | `klt lvs` | `evidence/cpu-supply-control.json` | the original LVS matches, the control removes at least one VDD stripe, and LVS reports a split VDD net |
+| `control` | `request-lvs-cpu.json`, on the severed GDS | `klt lvs` | `evidence/cpu-supply-control.json` | the original LVS matches, the control removes at least one VDD stripe, and LVS reports a VDD connectivity error |
 | `area` | — | the routed DEF's `DIEAREA` and placement rows | `evidence/cpu-area.json`, `measurements/cpu-core-area-<date>-<digest>.json` | within 0.05 mm², with `par`, `drc` and `lvs` all PASS for an achieved area |
 | `sta` | generated: `sdc()` at both loads and both slews | `klt sta` (`def` mode, propagated clock) and an OpenROAD clock-slew pass | `evidence/cpu-sta-extracted.json` | max-RC setup and `data_oe` release and min-RC hold slack ≥ 0 at all 20 views, a complete SPEF annotation and no unexplained unconstrained endpoint |
 
@@ -406,7 +406,8 @@ Metal4 straps from a copy of the routed GDS (the five 4.48 µm vertical
 stripes the DEF's VDD `SPECIALNET` names, read back by their x centers)
 after the unmodified layout passes signal and power LVS. The control records
 how many stripes it removed. It passes when it removes at least one and LVS
-reports a power mismatch with `power.inconsistent_pin_net` on VDD. The Make
+reports a power mismatch with a VDD pin split across nets, on an unexpected
+net, or unconnected. The Make
 targets use the pinned klt interpreter for the KLayout (`pya`) GDS edit.
 
 ### Extracted timing

@@ -193,7 +193,8 @@ if cmd == "lvs":
             report["power_connectivity"] = {"status": "unchecked"}
         elif scenario != "control_not_failing":
             report["power_connectivity"] = {"status": "mismatch", "findings": [
-                {"rule": "power.inconsistent_pin_net",
+                {"severity": "error", "rule": ("power.unconnected_pin" if scenario == "control_open"
+                                               else "power.inconsistent_pin_net"),
                  "pin": "VSS" if scenario == "control_wrong_net" else "VDD"}]}
 if cmd == "erc" and scenario == "erc_tie_skipped":
     report["erc_status"] = "clean_partial"
@@ -242,6 +243,12 @@ elif "write_spef" in text:
 for m in re.finditer(r"^report_checks -path_delay (\w+)( -fall_to \[get_ports data_oe\])? -format json > (.+)$", text, re.M):
     mode, fall, dst = m.group(1), m.group(2), m.group(3).strip()
     slack = -0.5e-9 if scenario == "timing_miss" and mode == "max" else 1.0e-9
+    if scenario == "rc_selective":
+        spef = re.search(r"^read_spef (.+)$", text, re.M)[1]
+        model = open(spef).read().strip()
+        bound = {"MIN model": "min", "MAX model": "max"}[model]
+        assert f"__{bound}.tlef" in text, "clock-slew pass read the wrong SPEF"
+        slack = 1.0e-9 if bound == mode else -1.0e-9
     check = {"path_type": mode, "startpoint": "_0000_/Q", "endpoint": "data_oe" if fall else "q",
              "slack": slack, "data_arrival_time": 2e-9, "required_time": 4.5e-9 if fall else 90e-9}
     open(dst, "w").write(json.dumps({"checks": [check]}))
@@ -554,11 +561,16 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
 
     def test_control_requires_a_removed_stripe_and_a_vdd_finding(self):
         for case, reason in (("no_stripes", "removed no VDD"),
-                             ("control_wrong_net", "did not identify a split VDD")):
+                             ("control_wrong_net", "did not identify a VDD")):
             with self.subTest(case=case):
                 result = self.run_flow(case, "--write")
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
                 self.assertIn(reason, self.evidence("control")["flow"]["reasons"][0])
+
+        opened = self.run_flow("control_open", "--write")
+        self.assertEqual(opened.returncode, 0, opened.stdout + opened.stderr)
+        self.assertEqual(self.evidence("control")["flow"]["gates"]["vdd_errors"],
+                         ["power.unconnected_pin"])
 
     def test_signed_off_checks_use_the_applicable_rc_model(self):
         p = self.run_flow("rc_selective", "--write")
@@ -671,6 +683,17 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         p = self.run_flow("clean", "--write")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertNotIn("upstream_issue", self.evidence("par")["flow"])
+
+    def test_make_targets_use_pinned_python_for_gds_edit(self):
+        python = venv_dir(self.tmp) / "bin/python"
+        python.write_text(f"#!{sys.executable}\nimport sys\nprint(' '.join(sys.argv[1:]))\n")
+        python.chmod(0o755)
+        result = subprocess.run(["make", "-s", "--no-print-directory", "-f", str(REPO / "Makefile"),
+                                 "FV_VENV=venv", "flow-cpu-par", "flow-cpu-par-write"],
+                                cwd=self.tmp, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ["flow/flow_physical.py --venv venv",
+                                                     "flow/flow_physical.py --venv venv --write"])
 
     def test_missing_pin_command_blocks_before_any_step(self):
         p = self.run_flow("clean", engines=False)

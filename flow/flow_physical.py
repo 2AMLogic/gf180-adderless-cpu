@@ -30,7 +30,7 @@ that carries one label still grades clean; `klt lvs` with `def_net_names`
 and `power_connectivity` compares the layout's VDD/VSS against the
 gate-level reference and is the read that sees a missing strap.  The
 control starts from matching LVS, deletes one or more VDD Metal4 stripes,
-and requires LVS to identify a split VDD supply.
+and requires LVS to identify a VDD connectivity failure.
 
 Extracted timing uses independent OpenRCX models for minimum and maximum
 interconnect delay. Maximum RC grades setup and data_oe release; minimum
@@ -389,19 +389,22 @@ def judge_par(report: dict, net: dict) -> tuple:
             "PASS" if not reasons else "FAIL"), gates, reasons
 
 
-def judge_control(report: dict, deleted: dict) -> tuple:
+def judge_control(report: dict, deleted: dict, baseline: str) -> tuple:
     """The severed layout must fail the supply gate: the LVS power/ground
     verdict is `mismatch`.  A layout klt could not read is BLOCKED."""
     pc = report.get("power_connectivity") or {}
-    gates = {"status": report.get("status"),
+    gates = {"baseline_lvs": baseline, "status": report.get("status"),
              "power_connectivity": pc.get("status")}
     if not deleted["deleted_vdd_straps"]:
         return "FAIL", gates, ["control removed no VDD Metal4 stripe"]
     if gates["power_connectivity"] == "mismatch":
-        if any(f.get("pin") == "VDD" and f.get("rule") == "power.inconsistent_pin_net"
-               for f in pc.get("findings", [])):
+        rules = {"power.inconsistent_pin_net", "power.unexpected_pin_net", "power.unconnected_pin"}
+        gates["vdd_errors"] = sorted({f["rule"] for f in pc.get("findings", [])
+                                      if f.get("pin") == "VDD" and f.get("severity") == "error"
+                                      and f.get("rule") in rules})
+        if gates["vdd_errors"]:
             return "PASS", gates, []
-        return "FAIL", gates, ["control mismatch did not identify a split VDD net"]
+        return "FAIL", gates, ["control mismatch did not identify a VDD connectivity error"]
     if gates["power_connectivity"] == "match":
         return "FAIL", gates, [f"control did not fail: power_connectivity "
                                f"'match' with {CONTROL_MARK}"]
@@ -1075,10 +1078,10 @@ def run_flow(args, env: dict, versions: dict) -> int:
         # control: the routed GDS with the VDD Metal4 straps deleted
         t0 = time.time()
         flow = fresh("control", more={"control": CONTROL_MARK})
+        baseline = records["lvs"]["flow"]["verdict"]
         if upstream_blocked("control"):
             keep("control", blocked(flow, ["not reached: step par is BLOCKED"]))
-        elif records["lvs"]["flow"]["verdict"] != "PASS":
-            baseline = records["lvs"]["flow"]["verdict"]
+        elif baseline != "PASS":
             keep("control", record(flow, baseline, {"baseline_lvs": baseline}, {},
                                    ["control needs a matching unmodified LVS baseline"]))
         elif not gds_path().exists():
@@ -1107,7 +1110,7 @@ def run_flow(args, env: dict, versions: dict) -> int:
             if report is None:
                 keep("control", blocked(flow, [why]))
             else:
-                verdict, gates, reasons = judge_control(report, deleted)
+                verdict, gates, reasons = judge_control(report, deleted, baseline)
                 keep("control", record(flow, verdict, gates, report, reasons))
 
         utilization = over.get("utilization_pct", par_request()["floorplan"]["utilization_pct"])
