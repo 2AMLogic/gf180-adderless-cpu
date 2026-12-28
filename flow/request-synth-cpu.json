@@ -14,5 +14,10 @@
       "gf180mcu_fd_sc_mcu7t5v0__addh_*"
     ]
   },
+  "latch_map": {
+    "positive": {
+      "cell": "gf180mcu_fd_sc_mcu7t5v0__latq_1", "enable": "E", "data": "D", "q": "Q"
+    }
+  },
   "outputs": { "dir": "build/synth-cpu" }
 }

@@ -159,8 +159,14 @@ class NegativeControls(unittest.TestCase):
         text = small(f"  {LIB}xor2_1 u (.A1(a), .A2(b), .Z(y));")
         self.assertTrue(check(text, cells)[0])
 
-    def test_latch_has_no_function(self):
-        self.assertFalse([c for c in CELLS if "__lat" in c])
+    def test_latch_breaks_the_cone_and_checks_its_inputs(self):
+        failures, inventory = check(small(
+            f"  {LIB}latq_1 u (.D(a), .E(b), .Q(y));"))
+        self.assertEqual(failures, [])
+        cones = {c["output"]: c for c in inventory["cones"]}
+        self.assertEqual(cones["output y"]["sources"], ["y"])
+        self.assertEqual(cones["u.D"]["sources"], ["a"])
+        self.assertEqual(cones["u.E"]["sources"], ["b"])
 
     def test_parity_and_majority_are_unclassified(self):
         xor3 = small(f"  {LIB}xor3_1 u (.A1(a), .A2(b), .A3(c), .Z(y));")

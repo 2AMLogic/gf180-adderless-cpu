@@ -134,7 +134,7 @@ over all 256 vectors and every request phase are still to be done.
 ## Mapped CPU suite (issues #81, #85)
 
 `make flow-cpu` (flow/README.md, "CPU flow") also runs
-`verification/test_cpu.py` unchanged against the mapped core (the
+`verification/test_cpu.py` against the mapped core (the
 synthesized `adderless_core` after the flow's hold repair, the PDK's own
 functional cell models at zero delay) inside the RTL `adderless_cpu`
 wrapper, and records `verification/evidence/cpu-mapped.json` (35 of 35
@@ -166,6 +166,12 @@ the same seven of the 26 tests the RTL mutant fails
 (`agreement-control.json`), each on a comparator report naming the
 cycle. Both records name the netlist simulated, the netlist the state
 map was derived from, the state map, the request and the cell models.
+
+The agreement peripheral model reads the functional select after
+the falling edge, when the clock-low select latch is transparent.
+The mapped timing bench (`tb_select_timing.v`) checks the full DR-0003
+aperture and the gaps between consecutive reads with SDF cell delays.
+Its evidence is in [the CPU flow](../flow/README.md#in-select).
 
 ## Agreement suite (issue #68)
 

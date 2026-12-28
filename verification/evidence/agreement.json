@@ -22,7 +22,7 @@
   "klt_version": "klt 0.9.2",
   "request_sha256": "62b6c1d5302473ffac40470c229e7443ec41cbe8e574465c5bfd39dc30332935",
   "rtl_sha256": {
-   "rtl/adderless_core.v": "2e17dcbb6f2317ce02c2d0d76de009ed0c2c58ac09229d5fbde62db939c5852d",
+   "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
    "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
   }
  },
@@ -34,31 +34,31 @@
  "tests": [
   {
    "name": "agree_taken_jz",
-   "real_time_s": 0.022,
+   "real_time_s": 0.015,
    "sim_time_ns": 861.0,
    "status": "passed"
   },
   {
    "name": "agree_wrapping_call_ret",
-   "real_time_s": 0.007,
+   "real_time_s": 0.008,
    "sim_time_ns": 1161.0,
    "status": "passed"
   },
   {
    "name": "agree_rei",
-   "real_time_s": 0.006,
+   "real_time_s": 0.005,
    "sim_time_ns": 761.0,
    "status": "passed"
   },
   {
    "name": "agree_helper_ret",
-   "real_time_s": 0.012,
+   "real_time_s": 0.009,
    "sim_time_ns": 2960.9999999999995,
    "status": "passed"
   },
   {
    "name": "agree_helper_early_rei",
-   "real_time_s": 0.011,
+   "real_time_s": 0.009,
    "sim_time_ns": 2961.000000000001,
    "status": "passed"
   },
@@ -70,43 +70,43 @@
   },
   {
    "name": "agree_reserved_f8",
-   "real_time_s": 0.006,
+   "real_time_s": 0.005,
    "sim_time_ns": 661.0,
    "status": "passed"
   },
   {
    "name": "agree_reserved_halt",
-   "real_time_s": 0.085,
+   "real_time_s": 0.058,
    "sim_time_ns": 33050.0,
    "status": "passed"
   },
   {
    "name": "agree_reserved_wrap",
-   "real_time_s": 0.1,
+   "real_time_s": 0.066,
    "sim_time_ns": 38050.0,
    "status": "passed"
   },
   {
    "name": "agree_shift_alias",
-   "real_time_s": 0.03,
+   "real_time_s": 0.035,
    "sim_time_ns": 10654.0,
    "status": "passed"
   },
   {
    "name": "agree_halt_vs_irq",
-   "real_time_s": 0.015,
+   "real_time_s": 0.011,
    "sim_time_ns": 4522.0,
    "status": "passed"
   },
   {
    "name": "agree_legal_nop_counterpart",
-   "real_time_s": 0.007,
+   "real_time_s": 0.006,
    "sim_time_ns": 1161.0,
    "status": "passed"
   },
   {
    "name": "agree_unwritten_read",
-   "real_time_s": 0.005,
+   "real_time_s": 0.004,
    "sim_time_ns": 160.0,
    "status": "passed"
   },
@@ -118,73 +118,73 @@
   },
   {
    "name": "agree_first_write",
-   "real_time_s": 0.007,
+   "real_time_s": 0.006,
    "sim_time_ns": 1261.0,
    "status": "passed"
   },
   {
    "name": "agree_opcodes",
-   "real_time_s": 0.092,
+   "real_time_s": 0.068,
    "sim_time_ns": 35661.000000000015,
    "status": "passed"
   },
   {
    "name": "agree_control_flow",
-   "real_time_s": 0.017,
+   "real_time_s": 0.013,
    "sim_time_ns": 6161.0,
    "status": "passed"
   },
   {
    "name": "agree_stack",
-   "real_time_s": 0.028,
+   "real_time_s": 0.021,
    "sim_time_ns": 10522.0,
    "status": "passed"
   },
   {
    "name": "agree_wrap_fetch",
-   "real_time_s": 0.077,
+   "real_time_s": 0.056,
    "sim_time_ns": 34027.0,
    "status": "passed"
   },
   {
    "name": "agree_ports",
-   "real_time_s": 0.021,
+   "real_time_s": 0.016,
    "sim_time_ns": 5361.0,
    "status": "passed"
   },
   {
    "name": "agree_reserved_operand",
-   "real_time_s": 0.036,
+   "real_time_s": 0.027,
    "sim_time_ns": 13061.0,
    "status": "passed"
   },
   {
    "name": "agree_cmp_branch_irq",
-   "real_time_s": 0.013,
+   "real_time_s": 0.01,
    "sim_time_ns": 3161.0,
    "status": "passed"
   },
   {
    "name": "agree_wai",
-   "real_time_s": 0.015,
+   "real_time_s": 0.011,
    "sim_time_ns": 4661.0,
    "status": "passed"
   },
   {
    "name": "agree_wai_masked",
-   "real_time_s": 0.01,
+   "real_time_s": 0.008,
    "sim_time_ns": 2522.0,
    "status": "passed"
   },
   {
    "name": "comparator_rejects_altered_traces",
-   "real_time_s": 0.067,
+   "real_time_s": 0.05,
    "sim_time_ns": 8044.0,
    "status": "passed"
   },
   {
    "name": "suite_covers_every_opcode",
-   "real_time_s": 0.006,
+   "real_time_s": 0.004,
    "sim_time_ns": 0.0,
    "status": "passed"
   }

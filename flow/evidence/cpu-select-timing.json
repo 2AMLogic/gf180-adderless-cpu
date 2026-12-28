@@ -1,0 +1,352 @@
+{
+ "bench_sha256": "f5ee99ec068a134298b386e02c01549f974914707963e904b94e0a84a571fd07",
+ "cell_model_fallback_pairs": 54,
+ "cell_models_sha256": "16c15d3501bf416b6d3599365fa1af3ae791358ecf543d87229cce2d8b1bc784",
+ "clock_period_ns": 100.0,
+ "flow": {
+  "reasons": [],
+  "step": "select-timing",
+  "tool_versions": {
+   "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+   "klt": "klt 0.9.2",
+   "openroad": "26Q3-1510-g6cb3f2b704",
+   "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
+  },
+  "verdict": "PASS"
+ },
+ "netlist_sha256": "e1657267aa3e448e399eaddb7540b9cf1a4cf44a4d91223e3dcacae737b92da5",
+ "primitives_sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92",
+ "views": [
+  {
+   "corner": "ss_n40C_4v50",
+   "input_transition_ns": 1.0,
+   "load_pf": 0.05,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 6.98,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 2.489,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "6bd684ebfb3ca751a24b8e2f2839b9e3f52d2eedf9600ce4f75d9c58e0c09883",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "ss_125C_4v50",
+   "input_transition_ns": 1.0,
+   "load_pf": 0.05,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 4.525,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 4.25,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "227a40d3e5696dad65f685d92e0eaefc4fed9468aaca22a22a402af280528cbe",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "tt_025C_5v00",
+   "input_transition_ns": 1.0,
+   "load_pf": 0.05,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 7.955,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 1.537,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "64bf7dd0ab74bd9affeeed8df50a807fbd6c5e65b94396c0fe9c3a2f448608f8",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "ff_n40C_5v50",
+   "input_transition_ns": 1.0,
+   "load_pf": 0.05,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 9.454,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 0.3473,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "bba360bdec9a7e5c9a1568f7c98ed604abbb083a23bed22e4cf0a2069662a7a6",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "ff_125C_5v50",
+   "input_transition_ns": 1.0,
+   "load_pf": 0.05,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 8.286,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 1.115,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "91940126b416f6a4a508cae1cf50dc5dd15a1982195bc91631be81428f73226f",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "ss_n40C_4v50",
+   "input_transition_ns": 0.1,
+   "load_pf": 0.01,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 7.426,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 2.04,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "449bbeb43d776bf38d392e14309fe83b59bb280be407d679d62289cda3fd28ff",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "ss_125C_4v50",
+   "input_transition_ns": 0.1,
+   "load_pf": 0.01,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 5.103,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 3.703,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "6357c3701d0388012b86732968f0e4ca85b52b8d1915afeeffe83200d92f4fd1",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "tt_025C_5v00",
+   "input_transition_ns": 0.1,
+   "load_pf": 0.01,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 8.286,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 1.197,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "b1af7114b263d8a403228fd2e33171c46a2a628ee5537982efe5eabc93fe379c",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "ff_n40C_5v50",
+   "input_transition_ns": 0.1,
+   "load_pf": 0.01,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 9.675,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 0.1109,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "50765a07c39d49aa05e8447f79664c4ebf1fda8b729331a87ef0117ea29978a1",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "corner": "ff_125C_5v50",
+   "input_transition_ns": 0.1,
+   "load_pf": 0.01,
+   "paths": {
+    "max": {
+     "endpoint": "select[3]",
+     "slack_ns": 8.582,
+     "startpoint": "_2052_/Q"
+    },
+    "min": {
+     "endpoint": "select[0]",
+     "slack_ns": 0.8382,
+     "startpoint": "_2057_/Q"
+    }
+   },
+   "sdf_fallback_arcs_bracketed": 195,
+   "sdf_sha256": "58d50e5ee36ca726c58abbb0e2f6da1fa6fe79d9f4c0f6d306b1ff859d541bcd",
+   "simulation": {
+    "max": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    },
+    "min": {
+     "cases": 72,
+     "examples": [],
+     "read_windows": 136,
+     "violations": 0
+    }
+   }
+  }
+ ],
+ "wire_parasitics": "none"
+}

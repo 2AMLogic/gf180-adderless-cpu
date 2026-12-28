@@ -32,7 +32,7 @@
      "count": 1,
      "reason": null,
      "sample": [
-      "_2042_/D"
+      "_2068_/D"
      ],
      "status": "ok",
      "truncated": false
@@ -40,11 +40,11 @@
    },
    "corner": "ss_n40C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 3.087,
+    "arrival_ns": 3.09,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 1.413,
-    "startpoint": "_2036_/Q",
+    "slack_ns": 1.41,
+    "startpoint": "_2046_/Q",
     "status": "ok",
     "transition": "fall"
    },
@@ -58,8 +58,8 @@
     "released": false
    },
    "electrical_checks": null,
-   "estimated_power_mw": 1.2153,
-   "fmax_mhz": 10.6062,
+   "estimated_power_mw": 1.9188,
+   "fmax_mhz": 10.9382,
    "hold_violation_count": 0,
    "power_basis": {
     "activity": null,
@@ -76,26 +76,33 @@
    "worst_hold_path": {
     "check_type": "hold",
     "consistent_with_aggregate": true,
-    "endpoint": "_1972_/D",
+    "endpoint": "_1930_/D",
     "engine_check_role": "hold",
     "reason": null,
-    "slack_ns": 0.56721,
-    "startpoint": "_1972_/Q",
+    "slack_ns": 0.55174,
+    "startpoint": "_1930_/Q",
     "status": "ok"
    },
-   "worst_hold_slack_ns": 0.56721,
+   "worst_hold_slack_ns": 0.55175,
    "worst_paths_by_group": {
     "hold": [
      {
       "check_type": "hold",
-      "endpoint": "_1972_/D",
+      "endpoint": "_1930_/D",
       "engine_check_role": "hold",
-      "slack_ns": 0.56721,
-      "startpoint": "_1972_/Q"
+      "slack_ns": 0.55174,
+      "startpoint": "_1930_/Q"
+     },
+     {
+      "check_type": "clock_gating_hold",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating hold",
+      "slack_ns": 2.10116,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "removal",
-      "endpoint": "_1912_/RN",
+      "endpoint": "_1922_/RN",
       "engine_check_role": "removal",
       "slack_ns": 49.07103,
       "startpoint": "rst_n"
@@ -104,15 +111,22 @@
     "reason": null,
     "setup": [
      {
-      "check_type": "output_setup",
-      "endpoint": "select[0]",
-      "engine_check_role": "output setup",
-      "slack_ns": 5.71509,
-      "startpoint": "prog_data[0]"
+      "check_type": "latch_setup",
+      "endpoint": "_2052_/D",
+      "engine_check_role": "latch setup",
+      "slack_ns": 0.0,
+      "startpoint": "prog_data[4]"
+     },
+     {
+      "check_type": "clock_gating_setup",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating setup",
+      "slack_ns": 46.7119,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "recovery",
-      "endpoint": "_2027_/SETN",
+      "endpoint": "_2037_/SETN",
       "engine_check_role": "recovery",
       "slack_ns": 49.57062,
       "startpoint": "rst_n"
@@ -121,16 +135,16 @@
     "status": "ok"
    },
    "worst_setup_path": {
-    "check_type": "output_setup",
+    "check_type": "latch_setup",
     "consistent_with_aggregate": true,
-    "endpoint": "select[0]",
-    "engine_check_role": "output setup",
+    "endpoint": "_2052_/D",
+    "engine_check_role": "latch setup",
     "reason": null,
-    "slack_ns": 5.71509,
-    "startpoint": "prog_data[0]",
+    "slack_ns": 0.0,
+    "startpoint": "prog_data[4]",
     "status": "ok"
    },
-   "worst_slack_ns": 5.71509
+   "worst_slack_ns": 0
   },
   {
    "clock_propagation": null,
@@ -149,7 +163,7 @@
      "count": 1,
      "reason": null,
      "sample": [
-      "_2042_/D"
+      "_2068_/D"
      ],
      "status": "ok",
      "truncated": false
@@ -157,11 +171,11 @@
    },
    "corner": "ss_125C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 4.264,
+    "arrival_ns": 4.268,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 0.2357,
-    "startpoint": "_2036_/Q",
+    "slack_ns": 0.2317,
+    "startpoint": "_2046_/Q",
     "status": "ok",
     "transition": "fall"
    },
@@ -175,8 +189,8 @@
     "released": false
    },
    "electrical_checks": null,
-   "estimated_power_mw": 1.257,
-   "fmax_mhz": 10.2842,
+   "estimated_power_mw": 2.0055,
+   "fmax_mhz": 10.748,
    "hold_violation_count": 0,
    "power_basis": {
     "activity": null,
@@ -193,26 +207,33 @@
    "worst_hold_path": {
     "check_type": "hold",
     "consistent_with_aggregate": true,
-    "endpoint": "_1972_/D",
+    "endpoint": "_2000_/D",
     "engine_check_role": "hold",
     "reason": null,
-    "slack_ns": 1.03777,
-    "startpoint": "_1972_/Q",
+    "slack_ns": 0.77958,
+    "startpoint": "prog_data[7]",
     "status": "ok"
    },
-   "worst_hold_slack_ns": 1.03777,
+   "worst_hold_slack_ns": 0.77958,
    "worst_paths_by_group": {
     "hold": [
      {
       "check_type": "hold",
-      "endpoint": "_1972_/D",
+      "endpoint": "_2000_/D",
       "engine_check_role": "hold",
-      "slack_ns": 1.03777,
-      "startpoint": "_1972_/Q"
+      "slack_ns": 0.77958,
+      "startpoint": "prog_data[7]"
+     },
+     {
+      "check_type": "clock_gating_hold",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating hold",
+      "slack_ns": 3.30986,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "removal",
-      "endpoint": "_1912_/RN",
+      "endpoint": "_1922_/RN",
       "engine_check_role": "removal",
       "slack_ns": 48.91136,
       "startpoint": "rst_n"
@@ -221,15 +242,22 @@
     "reason": null,
     "setup": [
      {
-      "check_type": "output_setup",
-      "endpoint": "select[0]",
-      "engine_check_role": "output setup",
-      "slack_ns": 2.76301,
-      "startpoint": "prog_data[0]"
+      "check_type": "latch_setup",
+      "endpoint": "_2052_/D",
+      "engine_check_role": "latch setup",
+      "slack_ns": 0.0,
+      "startpoint": "prog_data[4]"
+     },
+     {
+      "check_type": "clock_gating_setup",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating setup",
+      "slack_ns": 45.47415,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "recovery",
-      "endpoint": "_2027_/SETN",
+      "endpoint": "_2037_/SETN",
       "engine_check_role": "recovery",
       "slack_ns": 49.52629,
       "startpoint": "rst_n"
@@ -238,16 +266,16 @@
     "status": "ok"
    },
    "worst_setup_path": {
-    "check_type": "output_setup",
+    "check_type": "latch_setup",
     "consistent_with_aggregate": true,
-    "endpoint": "select[0]",
-    "engine_check_role": "output setup",
+    "endpoint": "_2052_/D",
+    "engine_check_role": "latch setup",
     "reason": null,
-    "slack_ns": 2.76301,
-    "startpoint": "prog_data[0]",
+    "slack_ns": 0.0,
+    "startpoint": "prog_data[4]",
     "status": "ok"
    },
-   "worst_slack_ns": 2.76301
+   "worst_slack_ns": 0
   },
   {
    "clock_propagation": null,
@@ -266,7 +294,7 @@
      "count": 1,
      "reason": null,
      "sample": [
-      "_2042_/D"
+      "_2068_/D"
      ],
      "status": "ok",
      "truncated": false
@@ -274,11 +302,11 @@
    },
    "corner": "tt_025C_5v00",
    "data_oe_release_path": {
-    "arrival_ns": 2.375,
+    "arrival_ns": 2.378,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.125,
-    "startpoint": "_2036_/Q",
+    "slack_ns": 2.122,
+    "startpoint": "_2046_/Q",
     "status": "ok",
     "transition": "fall"
    },
@@ -292,8 +320,8 @@
     "released": false
    },
    "electrical_checks": null,
-   "estimated_power_mw": 1.5167,
-   "fmax_mhz": 10.7698,
+   "estimated_power_mw": 2.445,
+   "fmax_mhz": 11.0357,
    "hold_violation_count": 0,
    "power_basis": {
     "activity": null,
@@ -310,26 +338,33 @@
    "worst_hold_path": {
     "check_type": "hold",
     "consistent_with_aggregate": true,
-    "endpoint": "_1972_/D",
+    "endpoint": "_1930_/D",
     "engine_check_role": "hold",
     "reason": null,
-    "slack_ns": 0.3196,
-    "startpoint": "_1972_/Q",
+    "slack_ns": 0.30874,
+    "startpoint": "_1930_/Q",
     "status": "ok"
    },
-   "worst_hold_slack_ns": 0.3196,
+   "worst_hold_slack_ns": 0.30874,
    "worst_paths_by_group": {
     "hold": [
      {
       "check_type": "hold",
-      "endpoint": "_1972_/D",
+      "endpoint": "_1930_/D",
       "engine_check_role": "hold",
-      "slack_ns": 0.3196,
-      "startpoint": "_1972_/Q"
+      "slack_ns": 0.30874,
+      "startpoint": "_1930_/Q"
+     },
+     {
+      "check_type": "clock_gating_hold",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating hold",
+      "slack_ns": 1.50897,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "removal",
-      "endpoint": "_1912_/RN",
+      "endpoint": "_1922_/RN",
       "engine_check_role": "removal",
       "slack_ns": 49.1814,
       "startpoint": "rst_n"
@@ -338,15 +373,22 @@
     "reason": null,
     "setup": [
      {
-      "check_type": "output_setup",
-      "endpoint": "select[0]",
-      "engine_check_role": "output setup",
-      "slack_ns": 7.14782,
-      "startpoint": "prog_data[0]"
+      "check_type": "latch_setup",
+      "endpoint": "_2052_/D",
+      "engine_check_role": "latch setup",
+      "slack_ns": 0.0,
+      "startpoint": "prog_data[4]"
+     },
+     {
+      "check_type": "clock_gating_setup",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating setup",
+      "slack_ns": 47.37428,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "recovery",
-      "endpoint": "_2027_/SETN",
+      "endpoint": "_2037_/SETN",
       "engine_check_role": "recovery",
       "slack_ns": 49.51817,
       "startpoint": "rst_n"
@@ -355,16 +397,16 @@
     "status": "ok"
    },
    "worst_setup_path": {
-    "check_type": "output_setup",
+    "check_type": "latch_setup",
     "consistent_with_aggregate": true,
-    "endpoint": "select[0]",
-    "engine_check_role": "output setup",
+    "endpoint": "_2052_/D",
+    "engine_check_role": "latch setup",
     "reason": null,
-    "slack_ns": 7.14782,
-    "startpoint": "prog_data[0]",
+    "slack_ns": 0.0,
+    "startpoint": "prog_data[4]",
     "status": "ok"
    },
-   "worst_slack_ns": 7.14782
+   "worst_slack_ns": 0
   },
   {
    "clock_propagation": null,
@@ -383,7 +425,7 @@
      "count": 1,
      "reason": null,
      "sample": [
-      "_2042_/D"
+      "_2068_/D"
      ],
      "status": "ok",
      "truncated": false
@@ -391,11 +433,11 @@
    },
    "corner": "ff_n40C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 1.532,
+    "arrival_ns": 1.533,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.968,
-    "startpoint": "_2036_/Q",
+    "slack_ns": 2.967,
+    "startpoint": "_2046_/Q",
     "status": "ok",
     "transition": "fall"
    },
@@ -409,8 +451,8 @@
     "released": false
    },
    "electrical_checks": null,
-   "estimated_power_mw": 1.8468,
-   "fmax_mhz": 10.9972,
+   "estimated_power_mw": 3.0032,
+   "fmax_mhz": 11.1651,
    "hold_violation_count": 0,
    "power_basis": {
     "activity": null,
@@ -425,28 +467,35 @@
    "total_negative_hold_slack_ns": 0,
    "total_negative_slack_ns": 0,
    "worst_hold_path": {
-    "check_type": "output_hold",
+    "check_type": "hold",
     "consistent_with_aggregate": true,
-    "endpoint": "prog_addr[1]",
-    "engine_check_role": "output hold",
+    "endpoint": "_1930_/D",
+    "engine_check_role": "hold",
     "reason": null,
-    "slack_ns": 0.00847,
-    "startpoint": "_1913_/Q",
+    "slack_ns": 0.00135,
+    "startpoint": "_1930_/Q",
     "status": "ok"
    },
-   "worst_hold_slack_ns": 0.00847,
+   "worst_hold_slack_ns": 0.00135,
    "worst_paths_by_group": {
     "hold": [
      {
-      "check_type": "output_hold",
-      "endpoint": "prog_addr[1]",
-      "engine_check_role": "output hold",
-      "slack_ns": 0.00847,
-      "startpoint": "_1913_/Q"
+      "check_type": "hold",
+      "endpoint": "_1930_/D",
+      "engine_check_role": "hold",
+      "slack_ns": 0.00135,
+      "startpoint": "_1930_/Q"
+     },
+     {
+      "check_type": "clock_gating_hold",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating hold",
+      "slack_ns": 0.71645,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "removal",
-      "endpoint": "_1912_/RN",
+      "endpoint": "_1922_/RN",
       "engine_check_role": "removal",
       "slack_ns": 49.29516,
       "startpoint": "rst_n"
@@ -455,15 +504,22 @@
     "reason": null,
     "setup": [
      {
-      "check_type": "output_setup",
-      "endpoint": "select[0]",
-      "engine_check_role": "output setup",
-      "slack_ns": 9.06808,
-      "startpoint": "prog_data[0]"
+      "check_type": "latch_setup",
+      "endpoint": "_2052_/D",
+      "engine_check_role": "latch setup",
+      "slack_ns": 0.0,
+      "startpoint": "prog_data[4]"
+     },
+     {
+      "check_type": "clock_gating_setup",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating setup",
+      "slack_ns": 48.21075,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "recovery",
-      "endpoint": "_2027_/SETN",
+      "endpoint": "_2037_/SETN",
       "engine_check_role": "recovery",
       "slack_ns": 49.51817,
       "startpoint": "rst_n"
@@ -472,16 +528,16 @@
     "status": "ok"
    },
    "worst_setup_path": {
-    "check_type": "output_setup",
+    "check_type": "latch_setup",
     "consistent_with_aggregate": true,
-    "endpoint": "select[0]",
-    "engine_check_role": "output setup",
+    "endpoint": "_2052_/D",
+    "engine_check_role": "latch setup",
     "reason": null,
-    "slack_ns": 9.06808,
-    "startpoint": "prog_data[0]",
+    "slack_ns": 0.0,
+    "startpoint": "prog_data[4]",
     "status": "ok"
    },
-   "worst_slack_ns": 9.06808
+   "worst_slack_ns": 0
   },
   {
    "clock_propagation": null,
@@ -500,7 +556,7 @@
      "count": 1,
      "reason": null,
      "sample": [
-      "_2042_/D"
+      "_2068_/D"
      ],
      "status": "ok",
      "truncated": false
@@ -508,11 +564,11 @@
    },
    "corner": "ff_125C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 2.104,
+    "arrival_ns": 2.107,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.396,
-    "startpoint": "_2036_/Q",
+    "slack_ns": 2.393,
+    "startpoint": "_2046_/Q",
     "status": "ok",
     "transition": "fall"
    },
@@ -526,8 +582,8 @@
     "released": false
    },
    "electrical_checks": null,
-   "estimated_power_mw": 1.917,
-   "fmax_mhz": 10.8449,
+   "estimated_power_mw": 3.1525,
+   "fmax_mhz": 11.078,
    "hold_violation_count": 0,
    "power_basis": {
     "activity": null,
@@ -544,26 +600,33 @@
    "worst_hold_path": {
     "check_type": "hold",
     "consistent_with_aggregate": true,
-    "endpoint": "_1972_/D",
+    "endpoint": "_1930_/D",
     "engine_check_role": "hold",
     "reason": null,
-    "slack_ns": 0.19617,
-    "startpoint": "_1972_/Q",
+    "slack_ns": 0.18143,
+    "startpoint": "_1930_/Q",
     "status": "ok"
    },
-   "worst_hold_slack_ns": 0.19617,
+   "worst_hold_slack_ns": 0.18143,
    "worst_paths_by_group": {
     "hold": [
      {
       "check_type": "hold",
-      "endpoint": "_1972_/D",
+      "endpoint": "_1930_/D",
       "engine_check_role": "hold",
-      "slack_ns": 0.19617,
-      "startpoint": "_1972_/Q"
+      "slack_ns": 0.18143,
+      "startpoint": "_1930_/Q"
+     },
+     {
+      "check_type": "clock_gating_hold",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating hold",
+      "slack_ns": 1.22868,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "removal",
-      "endpoint": "_1912_/RN",
+      "endpoint": "_1922_/RN",
       "engine_check_role": "removal",
       "slack_ns": 49.22013,
       "startpoint": "rst_n"
@@ -572,15 +635,22 @@
     "reason": null,
     "setup": [
      {
-      "check_type": "output_setup",
-      "endpoint": "select[0]",
-      "engine_check_role": "output setup",
-      "slack_ns": 7.79072,
-      "startpoint": "prog_data[0]"
+      "check_type": "latch_setup",
+      "endpoint": "_2052_/D",
+      "engine_check_role": "latch setup",
+      "slack_ns": 0.0,
+      "startpoint": "prog_data[4]"
+     },
+     {
+      "check_type": "clock_gating_setup",
+      "endpoint": "_1257_/A1",
+      "engine_check_role": "clock gating setup",
+      "slack_ns": 47.67564,
+      "startpoint": "rst_n"
      },
      {
       "check_type": "recovery",
-      "endpoint": "_2027_/SETN",
+      "endpoint": "_2037_/SETN",
       "engine_check_role": "recovery",
       "slack_ns": 49.48696,
       "startpoint": "rst_n"
@@ -589,16 +659,16 @@
     "status": "ok"
    },
    "worst_setup_path": {
-    "check_type": "output_setup",
+    "check_type": "latch_setup",
     "consistent_with_aggregate": true,
-    "endpoint": "select[0]",
-    "engine_check_role": "output setup",
+    "endpoint": "_2052_/D",
+    "engine_check_role": "latch setup",
     "reason": null,
-    "slack_ns": 7.79072,
-    "startpoint": "prog_data[0]",
+    "slack_ns": 0.0,
+    "startpoint": "prog_data[4]",
     "status": "ok"
    },
-   "worst_slack_ns": 7.79072
+   "worst_slack_ns": 0
   }
  ],
  "def_path": null,
@@ -631,8 +701,8 @@
   "geometry_source": "netlist_estimate",
   "input_transition_ns": 0.1,
   "load_pf": 0.01,
-  "netlist_sha256": "81674100b922728f0ef64cfe28b1bcfed48ad654f88dd35ca8151fe427b1132e",
-  "synth_netlist_sha256": "e62dd0991751ead4a7390646e7e84b68459ba1aba96d8c477d0b03a009d8da84"
+  "netlist_sha256": "e1657267aa3e448e399eaddb7540b9cf1a4cf44a4d91223e3dcacae737b92da5",
+  "synth_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823"
  },
  "geometry_source": "netlist_estimate",
  "hdl_toplevel": "adderless_core",

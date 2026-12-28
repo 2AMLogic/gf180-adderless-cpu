@@ -2,9 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Extract cell pin directions and logic functions from a Liberty file.
 
-Writes the small JSON the hermetic no-adder tests need.  Cells with a
-latch, statetable or three-state output are left out on purpose: the
-checker fails on a cell it has no function for.  Stdlib only.
+Writes the small JSON the hermetic no-adder tests need. Cells with a
+statetable, state bank, or three-state output are excluded. Stdlib only.
 
     python3 -I tools/no_adder/extract_cells.py LIBERTY SOURCE_NOTE > OUT.json
 """
@@ -69,10 +68,10 @@ def main():
         cell = {"inputs": [], "outputs": {}}
         usable = True
         for k, a, attrs, _ in kids:
-            if k in ("latch", "statetable", "latch_bank", "ff_bank"):
+            if k in ("statetable", "latch_bank", "ff_bank"):
                 usable = False
-            elif k == "ff":
-                cell["ff"] = {"state": a, **attrs}
+            elif k in ("ff", "latch"):
+                cell[k] = {"state": a, **attrs}
             elif k == "pin":
                 if "three_state" in attrs:
                     usable = False

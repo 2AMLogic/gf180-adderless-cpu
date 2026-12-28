@@ -123,8 +123,8 @@ no-adder-netlists: $(FV_VENV)/bin/klt
 # the DR-0001 structural no-adder check (with a ripple-adder CPU
 # control), the mapped CPU suite and the mapped agreement suite (each
 # with its mutant control) and the five-view DR-0006 timing estimates,
-# gated on nonnegative setup, hold and OUT release slack.  Check mode: re-run and
-# require flow/evidence/cpu-*.json and verification/evidence/
+# gated on setup, hold, OUT release and mapped IN select continuity.
+# Check mode: re-run and require flow/evidence/cpu-*.json and verification/evidence/
 # cpu-mapped*.json to reproduce.  Needs yosys, openroad and iverilog on
 # PATH, the installed gf180mcu PDK and the pinned venv; flow/README.md
 # says what each step's verdict means.

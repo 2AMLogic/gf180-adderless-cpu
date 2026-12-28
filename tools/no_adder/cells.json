@@ -1144,6 +1144,240 @@
     "ZN": "(!I)"
    }
   },
+  "gf180mcu_fd_sc_mcu7t5v0__latq_1": {
+   "inputs": [
+    "D",
+    "E"
+   ],
+   "latch": {
+    "data_in": "(!D)",
+    "enable": "E",
+    "state": [
+     "IQ1",
+     "IQN1"
+    ]
+   },
+   "outputs": {
+    "Q": "IQN1"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latq_2": {
+   "inputs": [
+    "D",
+    "E"
+   ],
+   "latch": {
+    "data_in": "(!D)",
+    "enable": "E",
+    "state": [
+     "IQ1",
+     "IQN1"
+    ]
+   },
+   "outputs": {
+    "Q": "IQN1"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latq_4": {
+   "inputs": [
+    "D",
+    "E"
+   ],
+   "latch": {
+    "data_in": "(!D)",
+    "enable": "E",
+    "state": [
+     "IQ1",
+     "IQN1"
+    ]
+   },
+   "outputs": {
+    "Q": "IQN1"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latrnq_1": {
+   "inputs": [
+    "D",
+    "E",
+    "RN"
+   ],
+   "latch": {
+    "clear": "(!RN)",
+    "data_in": "D",
+    "enable": "E",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latrnq_2": {
+   "inputs": [
+    "D",
+    "E",
+    "RN"
+   ],
+   "latch": {
+    "clear": "(!RN)",
+    "data_in": "D",
+    "enable": "E",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latrnq_4": {
+   "inputs": [
+    "D",
+    "E",
+    "RN"
+   ],
+   "latch": {
+    "clear": "(!RN)",
+    "data_in": "D",
+    "enable": "E",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latrsnq_1": {
+   "inputs": [
+    "D",
+    "E",
+    "RN",
+    "SETN"
+   ],
+   "latch": {
+    "clear": "(!RN)",
+    "clear_preset_var1": "H",
+    "clear_preset_var2": "L",
+    "data_in": "D",
+    "enable": "E",
+    "preset": "(!SETN)",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latrsnq_2": {
+   "inputs": [
+    "D",
+    "E",
+    "RN",
+    "SETN"
+   ],
+   "latch": {
+    "clear": "(!RN)",
+    "clear_preset_var1": "H",
+    "clear_preset_var2": "L",
+    "data_in": "D",
+    "enable": "E",
+    "preset": "(!SETN)",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latrsnq_4": {
+   "inputs": [
+    "D",
+    "E",
+    "RN",
+    "SETN"
+   ],
+   "latch": {
+    "clear": "(!RN)",
+    "clear_preset_var1": "H",
+    "clear_preset_var2": "L",
+    "data_in": "D",
+    "enable": "E",
+    "preset": "(!SETN)",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latsnq_1": {
+   "inputs": [
+    "D",
+    "E",
+    "SETN"
+   ],
+   "latch": {
+    "data_in": "D",
+    "enable": "E",
+    "preset": "(!SETN)",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latsnq_2": {
+   "inputs": [
+    "D",
+    "E",
+    "SETN"
+   ],
+   "latch": {
+    "data_in": "D",
+    "enable": "E",
+    "preset": "(!SETN)",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
+  "gf180mcu_fd_sc_mcu7t5v0__latsnq_4": {
+   "inputs": [
+    "D",
+    "E",
+    "SETN"
+   ],
+   "latch": {
+    "data_in": "D",
+    "enable": "E",
+    "preset": "(!SETN)",
+    "state": [
+     "IQ2",
+     "IQN2"
+    ]
+   },
+   "outputs": {
+    "Q": "IQ2"
+   }
+  },
   "gf180mcu_fd_sc_mcu7t5v0__mux2_1": {
    "inputs": [
     "I0",

@@ -17,7 +17,7 @@
     "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 61
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 57
    },
    "remaining_violators": [],
    "views": [
@@ -50,6 +50,14 @@
    },
    "engine": "yosys",
    "hdl_toplevel": "adderless_core",
+   "latch_map": {
+    "positive": {
+     "cell": "gf180mcu_fd_sc_mcu7t5v0__latq_1",
+     "data": "D",
+     "enable": "E",
+     "q": "Q"
+    }
+   },
    "outputs": {
     "dir": "synth"
    },
@@ -63,8 +71,8 @@
     "../../../../rtl/adderless_cpu.v"
    ]
   },
-  "state_map_from_netlist_sha256": "24009e699211ed6140fd8690fc786bd5d2f0f99b27ce24c684d19339c01aa613",
-  "state_map_sha256": "4bedfe147f6b47172f0209ec3a5ca696627c5067845800f762778339cc886478",
+  "state_map_from_netlist_sha256": "e361a27f08278c419802bd6b7a94d4e39040cf5e5b996c6205bf464677ac469b",
+  "state_map_sha256": "778333e85ccbcaf1481c84cbbc511d9bf77d55e4dcb221755a38c3fd2f94f61d",
   "state_register_one_hot": true,
   "step": "sim_control",
   "tool_versions": {
@@ -82,10 +90,18 @@
    "port_oh[5]",
    "port_oh[6]",
    "port_oh[7]",
-   "_0010_",
+   "select_keep[0]",
+   "select_keep[1]",
+   "select_keep[2]",
+   "select_keep[3]",
+   "select_keep[4]",
+   "select_keep[5]",
+   "select_keep[6]",
+   "select_keep[7]",
    "_0011_",
    "_0012_",
-   "_0013_"
+   "_0013_",
+   "_0014_"
   ],
   "verdict": "PASS"
  },

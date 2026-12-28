@@ -31,7 +31,8 @@ own report -- the rule tools/agreement.py enforces on the RTL, applied
 to the netlist the timing estimates time.
 
 Steps: synth -> elaborate -> hold -> noadder; control (its own synthesis and
-check); sim and sim_control (each synthesizes its netlist first); sta.
+check); sim and sim_control (each synthesizes its netlist first); sta;
+select-timing.
 A step whose input step is BLOCKED is recorded BLOCKED (not reached).
 
 Hold repair (`hold`).  The DR-0006 budgets ask 1 ns of hold on every
@@ -54,6 +55,10 @@ OUT release (`sta`).  The first hold view buffers data_oe separately to
 meet both hold and the DR-0003 release deadline.  At each electrical
 endpoint, OpenROAD checks the falling enable on the final netlist in
 addition to klt's setup and hold estimates.
+
+Select continuity (`select-timing`). Simulate the repaired netlist with
+OpenROAD's cell delays at each STA view. Check the entire select vector
+through each IN aperture and between consecutive reads.
 
 Statuses and exit codes
   PASS 0      every step reached a verdict, every gate is met and, in
@@ -103,12 +108,13 @@ CLOCK_NS = 100.0
 OUT_RELEASE_NS = 5.0  # DR-0003: release after the OUT capture edge
 OE_BUFFERS = ("clkbuf_1", "buf_20", "buf_1", "buf_20")
 STEP_ORDER = ["synth", "elaborate", "hold", "noadder", "control", "sim",
-              "sim_control", "sta"]
+              "sim_control", "sta", "select-timing"]
 # Hold is worst at the fastest launch: the fast views first, then the
 # typical and slow ones (their flip-flops need longer hold times).
 HOLD_ORDER = ["ff_n40C_5v50", "ff_125C_5v50", "tt_025C_5v00",
               "ss_n40C_4v50", "ss_125C_4v50"]
 HOLD_LOAD_PF, HOLD_SLEW_NS = 0.01, 0.1
+STA_VIEWS = (("max", 0.05, 1.0), ("min", HOLD_LOAD_PF, HOLD_SLEW_NS))
 EXIT = {"PASS": 0, "FAIL": 1, "BLOCKED": 2}
 RANK = {"PASS": 0, "FAIL": 1, "BLOCKED": 2}
 MUST_FAIL = ("dr0005_taken_jz_table", "dr0005_conditional_branch_tables")
@@ -212,13 +218,10 @@ def synth(klt: Path, env: dict, sources: list, top: str, outdir: Path,
     """klt synthesize into outdir (must not exist; the request is
     written beside it).  -> the response."""
     outdir.mkdir(parents=True)
-    request = {"schema": "klt.synthesize.request/1", "engine": "yosys",
-               "sources": [os.path.relpath(Path(p), outdir.parent)
-                           for p in sources], "hdl_toplevel": top,
-               "pdk": {"cell_library": LIB, "corner": "tt_025C_5v00"},
-               "constraints": {"clock_period_ns": None, "dont_use": [
-                   f"{LIB}__addf_*", f"{LIB}__addh_*"]},
-               "outputs": {"dir": outdir.name}}
+    request = json.loads((REPO / "flow/request-synth-cpu.json").read_text())
+    request.update(sources=[os.path.relpath(Path(p), outdir.parent)
+                            for p in sources],
+                   hdl_toplevel=top, outputs={"dir": outdir.name})
     if defines:
         request["defines"] = defines
     path = outdir.parent / f"request-{outdir.name}.json"
@@ -731,6 +734,80 @@ def release_path(corner: str, netlist: Path, libs: Path, work: Path,
         return {"status": "error", "error": str(exc)}
 
 
+def select_timing_view(timing, corner, load, slew, netlist, libs, work):
+    """Use the STA electrical view for the select output paths and SDF."""
+    tag = f"{corner}-{load}"
+    script = work / f"{tag}.tcl"
+    raw_sdf = work / f"{tag}.raw.sdf"
+    paths_json = work / f"{tag}.json"
+    liberty = libs / "lib" / f"{LIB}__{corner}.lib"
+    lines = timing_script(corner, liberty, libs, netlist, sdc(load, slew))
+    lines += [f"write_sdf -digits 5 -no_timestamp -no_version {raw_sdf}",
+              "report_checks -path_delay min_max -to [get_ports {select[*]}] "
+              f"-format json > {paths_json}"]
+    script.write_text("\n".join(lines) + "\n")
+    error = run_openroad(script)
+    if error:
+        raise ValueError(error)
+    paths = {}
+    for check in json.loads(paths_json.read_text())["checks"]:
+        mode, endpoint, slack = check["path_type"], check["endpoint"], check["slack"]
+        if mode not in timing.DELAY_MODES or mode in paths or \
+                not re.fullmatch(r"select\[[0-7]\]", endpoint) or not number(slack):
+            raise ValueError("invalid select output path report")
+        paths[mode] = {"startpoint": check["startpoint"], "endpoint": endpoint,
+                       "slack_ns": round(slack * 1e9, 6)}
+    if paths.keys() != set(timing.DELAY_MODES):
+        raise ValueError("missing select output setup or hold path")
+    sdf, paths_bracketed = timing.cell_only_sdf(raw_sdf.read_text())
+    sdf_path = work / f"{tag}.sdf"
+    sdf_path.write_text(sdf)
+    sims = {mode: timing.simulate(work, sdf_path, mode, KLT_TIMEOUT_S)
+            for mode in timing.DELAY_MODES}
+    return {"paths": paths, "simulation": sims, "sdf_sha256": sha256(sdf_path),
+            "sdf_fallback_arcs_bracketed": paths_bracketed}
+
+
+def select_checks(netlist, pdk, work):
+    timing = load_module("select_timing", REPO / "flow/select_timing.py")
+    bench = REPO / "verification/tb_select_timing.v"
+    work.mkdir(parents=True)
+    report = {"netlist_sha256": sha256(netlist), "bench_sha256": sha256(bench),
+              "clock_period_ns": CLOCK_NS, "wire_parasitics": "none",
+              "views": []}
+    try:
+        model, pairs = timing.compile_benches(
+            bench, netlist, pdk, LIB, work, KLT_TIMEOUT_S)
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        return "BLOCKED", report, [f"select bench: {exc}"]
+    report.update(cell_models_sha256=sha256(model),
+                  cell_model_fallback_pairs=pairs,
+                  primitives_sha256=sha256(pdk / "primitives.v"))
+
+    errors, misses = [], []
+    for _, load, slew in STA_VIEWS:
+        for corner in CORNERS:
+            view = {"corner": corner, "load_pf": load, "input_transition_ns": slew}
+            report["views"].append(view)
+            label = f"{corner} at {load} pF / {slew} ns"
+            try:
+                view.update(select_timing_view(
+                    timing, corner, load, slew, netlist, pdk.parent, work))
+            except (OSError, ValueError, KeyError, TypeError,
+                    subprocess.TimeoutExpired) as exc:
+                errors.append(f"{label}: {exc}")
+                continue
+            for mode in timing.DELAY_MODES:
+                slack = view["paths"][mode]["slack_ns"]
+                if slack < 0:
+                    misses.append(f"{label}: select {mode} slack {slack:.3f} ns")
+                count = view["simulation"][mode]["violations"]
+                if count:
+                    misses.append(f"{label}: select -T{mode} had {count} violations")
+    return ("BLOCKED" if errors else "FAIL" if misses else "PASS",
+            report, errors + misses)
+
+
 def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
                 netlist: Path, out: Path) -> Path:
     """Repair at the hold-worst electrical endpoint, then report the
@@ -1154,7 +1231,7 @@ def main() -> int:
     # five-view timing estimates of the hold-repaired netlist, both
     # electrical endpoints
     if netlist_of("synth") and netlist_of("hold"):
-        for label, load, slew in (("max", 0.05, 1.0), ("min", 0.01, 0.1)):
+        for label, load, slew in STA_VIEWS:
             sdir = REPO / WORK / f"sta-{label}"
             sdir.mkdir(parents=True, exist_ok=True)
             req = sta_request(sdir / "request.json",
@@ -1188,6 +1265,11 @@ def main() -> int:
                 "corners": CORNERS}
             status, reasons = sta_verdict(report)
             record("sta-" + label, status, report, reasons, cmd)
+
+    if netlist_of("synth") and netlist_of("hold"):
+        status, report, reasons = select_checks(
+            files["netlist"], pdk, REPO / WORK / "select-timing")
+        record("select-timing", status, report, reasons)
 
     if args.write:
         write_evidence(records)

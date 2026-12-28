@@ -64,6 +64,72 @@ class Control(unittest.TestCase):
         self.assertFalse(self.rejected(self.GOOD, [swapped]))
 
 
+class SelectTiming(unittest.TestCase):
+    timing = load("select_timing", "flow/select_timing.py")
+    result = "SELECT_TIMING_RESULT cases=72 windows=136 violations=0\n"
+
+    def test_cell_delays_bracket_both_edges_and_drop_only_zero_wires(self):
+        sdf = (
+            ' (CELL\n'
+            '  (CELLTYPE "adderless_core")\n'
+            '  (INSTANCE)\n'
+            '  (DELAY\n'
+            '   (ABSOLUTE\n'
+            '    (INTERCONNECT clk _1_/CLK (0.00000::0.00000))\n'
+            '   )\n'
+            '  )\n'
+            ' )\n'
+            '    (IOPATH S Z (0.50000::0.90000) (0.40000::0.60000))\n'
+            '    (IOPATH S Z (0.60000::0.80000) (0.10000::0.70000))\n'
+        )
+        normalized, pairs = self.timing.cell_only_sdf(sdf)
+        self.assertEqual(pairs, 1)
+        self.assertEqual(normalized,
+                         "    (IOPATH S Z (0.50000::0.90000) (0.10000::0.70000))\n")
+        with self.assertRaisesRegex(ValueError, "expected zero-delay"):
+            self.timing.cell_only_sdf(sdf.replace("::0.00000", "::0.10000"))
+
+    def test_partial_annotation_and_short_runs_block(self):
+        for invalid in ("", self.result.replace("136", "135"),
+                        self.result + "SDF ERROR: sample.sdf: Unable to match ModPath"):
+            with self.assertRaises(ValueError):
+                self.timing.bench_result(invalid)
+
+    def test_measured_dropout_is_distinct_from_a_blocked_view(self):
+        def view(_timing, corner, load, slew, _netlist, _libs, _work):
+            count = int(corner == "ss_125C_4v50" and load == 0.05)
+            result = self.timing.bench_result(
+                self.result.replace("violations=0", f"violations={count}"))
+            return {"paths": {mode: {"slack_ns": 1.0} for mode in ("min", "max")},
+                    "simulation": {"min": result, "max": result}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            netlist = work / "test.v"
+            netlist.touch()
+            pdk = work / "verilog"
+            pdk.mkdir()
+            primitives = pdk / "primitives.v"
+            primitives.touch()
+            with mock.patch.object(flow, "load_module", return_value=self.timing), \
+                    mock.patch.object(self.timing, "compile_benches",
+                                      return_value=(primitives, 1)), \
+                    mock.patch.object(flow, "select_timing_view", side_effect=view):
+                status, report, reasons = flow.select_checks(netlist, pdk, work / "fail")
+            self.assertEqual(status, "FAIL")
+            self.assertEqual(len(report["views"]), 10)
+            self.assertEqual(len(reasons), 2)
+            self.assertTrue(all("select -T" in r and "violations" in r for r in reasons))
+            with mock.patch.object(flow, "load_module", return_value=self.timing), \
+                    mock.patch.object(self.timing, "compile_benches",
+                                      return_value=(primitives, 1)), \
+                    mock.patch.object(flow, "select_timing_view",
+                                      side_effect=ValueError("missing SDF")):
+                status, _, reasons = flow.select_checks(netlist, pdk, work / "blocked")
+            self.assertEqual(status, "BLOCKED")
+            self.assertEqual(len(reasons), 10)
+
+
 class Sta(unittest.TestCase):
     def report(self, setup=0.0, hold=0.0):
         path = {"status": "ok", "slack_ns": setup, "startpoint": "a",

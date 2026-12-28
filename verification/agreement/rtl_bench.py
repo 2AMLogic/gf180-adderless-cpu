@@ -2,7 +2,7 @@
 
 A cpu_bench.Bench (issue #66) whose outside world is the simulator's own
 ``sim/bench.Bench``: every cycle it hands that environment the CPU's pins
-(ACK, strobe, select, settled since the opening edge) and applies the IRQ
+(ACK at T/8, strobe and select after the falling edge) and applies the IRQ
 level and bus drivers it returns.  So the IRQ schedule and the external
 drivers are the same code on both sides, fed each side's own pins.
 
@@ -120,14 +120,16 @@ class TraceBench(cpu_bench.Bench):
         d.per_oe.value = 0
         await Timer(11.5, unit="ns")               # t = 12.5 = T/8
         ack_early = int(d.ack.value)
-        level, drivers = self.env.drive(
-            self.n, ack_early, int(d.strobe.value), int(d.select.value))
         if ack_early:
             d.irq.value = 0                        # the controller withdraws
-        await Timer(12.5, unit="ns")               # t = 25
-        d.irq.value = int(level)
-        await Timer(25, unit="ns")                 # t = 50: falling edge
+        await Timer(37.5, unit="ns")               # t = 50: falling edge
         d.clk.value = 0
+        # This lane has zero-delay cell models. Let the select latch open
+        # before passing the current cycle's vector to the peripheral model.
+        await Timer(1, unit="ps")
+        level, drivers = self.env.drive(
+            self.n, ack_early, int(d.strobe.value), int(d.select.value))
+        d.irq.value = int(level)
         for name, byte in drivers.items():
             if name == "cpu":
                 continue                           # the CPU drives itself
@@ -142,7 +144,7 @@ class TraceBench(cpu_bench.Bench):
             else:                                  # a second driver of any name
                 d.spare_do.value = byte
                 d.spare_oe.value = 1
-        await Timer(25, unit="ns")                 # t = 75: transfer window
+        await Timer(24999, unit="ps")               # t = 75: transfer window
         await ReadOnly()
         snap, regs, entries, saved = self._observe()
         await Timer(24, unit="ns")                 # t = 99

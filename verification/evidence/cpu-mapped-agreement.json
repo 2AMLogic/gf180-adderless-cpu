@@ -26,10 +26,10 @@
   "claim": "the DR-0005 agreement suite on the hold-repaired mapped CPU core: the assembler, the simulator and the mapped core agree cycle for cycle on every program of verification/agreement/suite.json, and the core's traces reproduce the committed RTL traces (verification/agreement/traces/)",
   "defines": {},
   "klt_version": "klt 0.9.2",
-  "netlist_sha256": "81674100b922728f0ef64cfe28b1bcfed48ad654f88dd35ca8151fe427b1132e",
+  "netlist_sha256": "e1657267aa3e448e399eaddb7540b9cf1a4cf44a4d91223e3dcacae737b92da5",
   "request_sha256": "3ea0af0689d2ec6c683c02b3f5c622d595b2d16b4e8b4f4907538e26e7e36ef3",
-  "state_map_derived_from_netlist_sha256": "e62dd0991751ead4a7390646e7e84b68459ba1aba96d8c477d0b03a009d8da84",
-  "state_map_sha256": "c628de5202d7a24e6bbe77a3c894e30772ab22f2b997bb2b9146c3271e59565f"
+  "state_map_derived_from_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
+  "state_map_sha256": "2279a2ab9702cda7b6bef48f00462f5641e10b05069d3d5f8e7cd97796acac74"
  },
  "schema_version": 2,
  "skipped_count": 0,

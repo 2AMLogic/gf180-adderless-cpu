@@ -814,12 +814,11 @@ async def every_in_port_and_turnarounds(dut):
     assert b.writes == [(2, sent[-2]), (2, sent[-1])]
     # Same-port pairs: select never drops between the two reads.
     select_log = [v for _, v in b.monitor.select_changes]
-    for p in range(8):
-        assert select_log.count(1 << p) >= 1
-    first_sixteen = select_log[:select_log.index(1 << 7) + 1]
-    assert first_sixteen == [1 << p for p in range(8)], (
-        "select dropped or glitched across same-port reads: "
-        f"{first_sixteen}")
+    # Zero is allowed between different ports. A drop inside a pair repeats
+    # that port in the nonzero transition log.
+    selected = [value for value in select_log if value]
+    assert selected[:9] == [1 << p for p in (*range(8), ports[16])], (
+        f"select dropped or glitched across same-port reads: {selected}")
 
 
 @cocotb.test()

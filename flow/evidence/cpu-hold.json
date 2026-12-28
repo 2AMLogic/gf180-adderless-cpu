@@ -3,7 +3,7 @@
   "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
   "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-  "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 49
+  "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 54
  },
  "constraints": {
   "clock_period_ns": 100.0,
@@ -262,26 +262,26 @@
   },
   "verdict": "PASS"
  },
- "netlist_sha256": "81674100b922728f0ef64cfe28b1bcfed48ad654f88dd35ca8151fe427b1132e",
+ "netlist_sha256": "e1657267aa3e448e399eaddb7540b9cf1a4cf44a4d91223e3dcacae737b92da5",
  "placement": "none",
- "synth_netlist_sha256": "e62dd0991751ead4a7390646e7e84b68459ba1aba96d8c477d0b03a009d8da84",
+ "synth_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
  "views": [
   {
-   "area_delta": "+7.9%",
+   "area_delta": "+8.4%",
    "corner": "ff_n40C_5v50",
-   "endpoints_openroad_found": 46,
-   "hold_buffers_inserted": 49,
+   "endpoints_openroad_found": 49,
+   "hold_buffers_inserted": 54,
    "input_transition_ns": 0.1,
    "load_pf": 0.01,
    "remaining_after": [],
    "violating_endpoints_after": 0,
-   "violating_endpoints_before": 47,
+   "violating_endpoints_before": 49,
    "worst_before": [
     "prog_addr[2] (-1.0317)",
     "prog_addr[3] (-1.0316)",
     "prog_addr[4] (-1.0316)"
    ],
-   "worst_hold_slack_after_ns": 0.0085
+   "worst_hold_slack_after_ns": 0.0013
   },
   {
    "area_delta": null,
@@ -294,7 +294,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 0.1962
+   "worst_hold_slack_after_ns": 0.1814
   },
   {
    "area_delta": null,
@@ -307,7 +307,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 0.3196
+   "worst_hold_slack_after_ns": 0.3087
   },
   {
    "area_delta": null,
@@ -320,7 +320,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 0.5672
+   "worst_hold_slack_after_ns": 0.5517
   },
   {
    "area_delta": null,
@@ -333,7 +333,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 1.0378
+   "worst_hold_slack_after_ns": 0.7796
   }
  ],
  "wire_parasitics": "none"

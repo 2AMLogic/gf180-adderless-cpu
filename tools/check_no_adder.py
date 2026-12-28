@@ -8,9 +8,9 @@ inventory and a verdict (JSON).  Also reads the elaborated design (Yosys
 METHOD.  Every verdict comes from logic functions (BDDs).  Net, instance,
 port and module names are only copied into the report.
 
-Sources are the module's input bits and the flip-flop outputs.  A cone ends
-at every output bit, every flip-flop input pin and every gate output that
-drives nothing.  Four things fail a netlist:
+Sources are the module's input bits and the flip-flop and latch outputs.
+A cone ends at every output bit, every flip-flop or latch input pin and
+every gate output that drives nothing.  Four things fail a netlist:
 
 1. Any `addf`/`addh` instance of any drive strength (by cell name; this is
    the one test that reads a name, and it is the library's cell name).
@@ -681,7 +681,7 @@ def evaluate(bdd, text, env):
 # ------------------------------------------------------------- mapped check
 def build_cone(driver, root, failures):
     """-> (bdd, values, names): a fresh BDD for one cone, its bits'
-    functions and the sources' names.  A source (input or flip-flop
+    functions and the sources' names.  A source (input or state-cell
     output) is numbered when first met walking the cone from its end,
     so the variable order follows the netlist's shape.  An undriven
     net or a combinational loop is recorded and read as a source."""
@@ -690,7 +690,7 @@ def build_cone(driver, root, failures):
 
     def depends(bit):
         how = driver.get(bit)
-        if how is None or how[0] in ("in", "ff"):
+        if how is None or how[0] in ("in", "state"):
             return []
         return [how[1]] if how[0] == "alias" else list(how[2].values())
 
@@ -710,7 +710,7 @@ def build_cone(driver, root, failures):
             add_source(bit)
             stack.pop()
             continue
-        if how[0] in ("in", "ff"):
+        if how[0] in ("in", "state"):
             add_source(bit)
             stack.pop()
             continue
@@ -751,7 +751,7 @@ def check_mapped(text, cells, top_name=None):
     inputs, outputs, gates, aliases = flatten(mods, mods[top_name])
     failures, incomplete = [], []
 
-    driver = {}                      # bit -> ("in"|"alias"|"gate"|"ff", ...)
+    driver = {}                      # bit -> ("in"|"alias"|"gate"|"state", ...)
 
     def drive(bit, how):
         if bit[0] is None or bit in driver:
@@ -783,13 +783,14 @@ def check_mapped(text, cells, top_name=None):
             continue
         args = {p: pins[p][0] for p in info["inputs"]}
         loads.update(args.values())
+        sequential = "ff" in info or "latch" in info
         for pin, func in info["outputs"].items():
             if pins.get(pin):
-                kind = "ff" if "ff" in info else "gate"
+                kind = "state" if sequential else "gate"
                 drive(pins[pin][0], (kind, func, args, info, inst, cell))
-                if kind == "ff":
+                if sequential:
                     state.append(pins[pin][0])
-        if "ff" in info:
+        if sequential:
             ends.extend((bit, f"{inst}.{pin}") for pin, bit in args.items())
     ends = [(bit, f"output {bit_name(bit)}") for bit in outputs] + ends
     loads.update(b for b, _ in ends)

@@ -14,14 +14,16 @@ and the agreement suite zero-delay on that mapped netlist, after its
 hold repair (`make flow-cpu`, [flow/README.md](../flow/README.md)).
 The structural no-adder check on the mapped core fails on opcode-decode
 carry signatures and leaves the datapath cones unclassified, so #3 F2 is
-not established. `strobe` and the cycle-2 `select` read the port as a
-one-hot register latched with the opcode (`port_oh`), never as a decode
-of `ir`: a decode of `ir` shares gates with the cycle-1 `prog_data`
-decode, and synthesis rebuilds a `prog_data -> strobe` path whose
-nominal budget is zero (DR-0006: ROM data and strobe both due at 3T/4).
-The pre-layout timing estimates meet setup, hold and the DR-0003 OUT
-release deadline at all five DR-0006 views after the flow buffers
-`data_oe` and runs `repair_timing -hold`. These estimates use zero
-wire delay. The core has not been placed, routed
-or timed on extracted parasitics. The tri-state wrapper (`adderless_cpu`)
-is not mapped; it is RTL in every simulation.
+not established. The OUT strobe reads a one-hot port register
+(`port_oh`) latched with the opcode. This keeps the live ROM decode
+out of the strobe path, whose nominal decode budget is zero (DR-0006).
+The IN select uses a clock-low latch to keep a single output driver
+across the fetch-to-IN edge. The IN cycle presents the registered
+port to the latch. A retiring-port mask permits continuous same-port
+reads and clears a departing port before a different port can assert.
+
+The pre-layout flow checks setup, hold, OUT release and IN select
+continuity across five corners at both load/slew pairs. These checks
+use zero wire delay. The tri-state wrapper (`adderless_cpu`) stays
+in RTL for the functional suites. Placement, routing and extracted
+timing are later steps.
