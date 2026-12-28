@@ -5,6 +5,11 @@ silicon characterization after tape-out. Record the DRC-clean, LVS-matched
 CPU core outline and measurement boundary (DR-0006), the with-adder
 comparison results and the supporting flow revisions here.
 
+| Record | What it is |
+| --- | --- |
+| [`adder-ref-comparison.json`](adder-ref-comparison.json), [`adder-ref-comparison.md`](adder-ref-comparison.md) | The with-adder comparison of DR-0006 row 11 (issue #87): the product core and the `adder-ref` baseline through one flow, pre-layout estimates. The table is generated from the record. |
+| [CPU core area](cpu-core-area-2026-12-28.json) | Attempted placement outline for DR-0006 row 10 (issue #86). |
+
 ## CPU placement core
 
 `make flow-cpu-par-write` records the placement outline against DR-0006 row
@@ -18,3 +23,142 @@ route of the identified hold repair, clean DRC and matching LVS.
 The original `cpu-core-area-2026-12-28.json` records an attempted outline.
 Before a new write replaces its latest step files, the runner copies their
 contents into a measurement bundle alongside this original.
+
+## With-adder comparison (DR-0006 row 11, issue #87)
+
+**These are pre-layout estimates.** Cell area is summed from the
+`tt_025C_5v00` Liberty view over the mapped netlist; timing is `klt sta`
+netlist estimate with zero wire delay and an ideal 100 ns clock under the
+DR-0006 interface budgets; power is OpenROAD's estimate at engine-default
+activity and estimate-only parasitics. An STA fmax is not a demonstrated
+clock meeting setup and hold. DR-0006 measures row 10 on the routed
+placement outline and row 8 on extracted timing; neither is claimed here.
+
+The comparison uses the core from `main` `4474df5`: product core `e62f33f73cb4`, baseline core
+derived from it by `variants/adder_ref/generate.py` (`374e2e388b30`), klt
+0.9.2, Yosys 0.67+post `b8e7da6f`, OpenROAD 26Q3-1510, Icarus 13.0,
+open_pdks `f6eeac7d`, library `gf180mcu_fd_sc_mcu7t5v0`. Both cores went
+through the same synthesis, hold repair, five-view timing and power
+estimates in one run of `flow/flow_compare.py`; only the product's
+`addf`/`addh` exclusion was lifted for the baseline. Every number below
+is in `adder-ref-comparison.json` with the netlist, request and tool
+hashes it came from; `make compare` re-runs the flow and requires the
+record and the table to reproduce.
+
+### What leaving the adder out buys
+
+Deltas are adderless minus adder-ref, in percent of the reference.
+
+| Metric (and the netlist it comes from) | adderless | adder-ref | delta |
+| --- | ---: | ---: | ---: |
+| Cells, as synthesized | 1,176 | 1,191 | −15 (−1.3%) |
+| Cells, after hold repair | 1,234 | 1,247 | −13 (−1.0%) |
+| Summed cell area, as synthesized (µm²) | 34,875.1 | 35,759.8 | −884.7 (−2.5%) |
+| Summed cell area, after hold repair (µm²) | 38,137.2 | 38,912.1 | −774.9 (−2.0%) |
+| Lowest `klt sta` fmax estimate, `ss_125C_4v50`, 50 fF / 1.0 ns (repaired netlist) | 10.6757 MHz | 10.6752 MHz | +0.0005 MHz (0.0%) |
+| ABC critical-path estimate at synthesis, no constraints (as synthesized) | 4,878.9 ps | 5,327.9 ps | −449.0 ps (−8.4%) |
+| Estimated power, `tt_025C_5v00`, 50 fF, 100 ns (repaired netlist) | 2.4914 mW | 2.6465 mW | −0.1551 mW (−5.9%) |
+| Worst hold slack, `ff_n40C_5v50`, 10 fF / 0.1 ns, `klt sta` (repaired netlist) | −0.002 ns | −0.002 ns | 0 |
+
+- **Area: 2.5% of the summed cell area, 15 cells**, before hold repair;
+  2.0% and 13 cells after it. The difference is spread over the cell
+  histogram (both histograms are in the record), not a block of adder
+  cells: ABC did not choose the library's `addf`/`addh` cells even with
+  the exclusion lifted and mapped the adder to ordinary gates, and the
+  baseline's INC/DEC/CMP logic is the product's text, which DR-0006 lets
+  synthesis collapse onto the adder only "where the synthesis tool
+  chooses". It did not choose to. A designer who restructured INC, DEC
+  and CMP onto one adder might land below the baseline; this record does
+  not measure that.
+- **Timing.** At the fixed 100 ns period, the worst setup path at
+  `ss_125C_4v50` runs from `prog_data[4]` to the IN select latch on
+  both builds. The latch borrows time, giving a reported input slack
+  of 0.000 ns. The [per-view table](adder-ref-comparison.md#timing-and-power-netlist-estimates-at-100-ns)
+  lists those paths separately from the fmax estimates. KLT supplies
+  no path for the frequency estimate. ABC's unconstrained critical-path
+  estimate at synthesis is 8.4% shorter on the adderless build.
+  The worst OUT-release slack is 0.004 ns (`adderless`, `ss_125C_4v50`)
+  and 0.008 ns (`adder-ref`).
+- **Power: 5.9% less**, as an estimate at engine-default activity on
+  estimate-only parasitics. The power estimate excludes wire and
+  clock-tree power.
+- **One recorded hold miss on each core, the same one**: −0.002 ns at
+  `ff_n40C_5v50`, 10 fF / 0.1 ns, in `klt sta`'s zero-slew reading. This
+  is the product's residual from PR #88 (hold repair runs with the
+  specified 0.1 ns clock slew), reproduced unchanged on the baseline;
+  every reading with the specified clock slew meets hold. Recorded for
+  both. The comparison runner therefore exits 1 even when the record and
+  table reproduce.
+
+### Admission (DR-0006)
+
+- The product's structural no-adder check passes on the repaired
+  netlist (no adder cell, no two-word carry, 609 cone ends classified);
+  the **baseline is rejected** on the mapped netlist. Of 69 two-word
+  carry signatures, 67 involve A and a register and qualify as ADD
+  witnesses. The other two involve A and `prog_data`. Gate `_1236_`
+  (`xor2_1`) has the conditional signature
+  `r6[1] ^ a[1] ^ (r6[0] & a[0])`. The checker finds this pattern with
+  other cone inputs fixed and allows inversions. The signature describes
+  that restricted cone. The pre-mapping `$add` and 17 incomplete cone
+  classifications are supporting diagnostics.
+  The checker also rejects the gate-built ripple-adder control in `flow_cpu.py`.
+- The product's 35 directed tests and 26 agreement tests pass on its RTL
+  and mapped netlist. The baseline's 41 directed tests (the product's 33
+  that never fetch `0x71`-`0x77`, unchanged, plus ADD's own) and 32
+  agreement tests pass on its RTL and mapped netlist; the 23 shared
+  programs' 1,955 trace rows reproduce the product's committed traces
+  byte for byte on the baseline, and its seven ADD programs' 231 rows
+  reproduce `variants/adder_ref/traces/`. 0xFF + 0x01 → 0x00 (C=1, Z=1)
+  and 0x01 + 0x02 → 0x03 (C=0, Z=0) are checked on each of the seven
+  encodings, on RTL and mapped.
+- Control: the product RTL through the baseline's suite fails exactly
+  the eight ADD tests and passes every shared one.
+
+### Programs: cycles and bytes
+
+Each workload uses the same inputs, port outputs, final A and expected
+final Z on both cores. Z indicates a zero result except for `sum1to10`,
+where `DEC R6` sets Z when the loop counter reaches zero. Cycles run from
+reset to the edge that retires the final OUT. The adderless core uses an
+`INC` loop (DR-0001's named replacement, one pass per unit of the addend)
+or an XOR/AND/SHL carry-propagation loop. Neither produces the carry-out
+flag C.
+
+| Workload | adder-ref | adderless, INC loop | adderless, carry loop |
+| --- | --- | --- | --- |
+| `poll`: three bytes between ports, no addition | 6 B, 12 cy | 6 B, 12 cy (same source) | |
+| `dr0006_cases`: 0xFF+0x01, 0x01+0x02, 0x00+0x00, 0x7F+0x01 | ADD: 24 B, 28 cy. INC: 16 B, 20 cy | 16 B, 20 cy | 40 B, 242 cy |
+| `incr5`: a byte plus 5 (zero / nonzero / wraps) | 5 B, 7 cy | 9 B, 31 cy | 15 B, 17 / 17 / 94 cy |
+| `byte_sum4`: sum of four port bytes (no wrap / wraps) | 11 B, 16 cy | 26 B, 1,881 / 1,886 cy | 26 B, 116 / 83 cy |
+| `sum1to10`: 1 + 2 + … + 10 in a loop | 12 B, 67 cy | 26 B, 452 cy | 26 B, 326 cy |
+
+- **Fixed increments.** Both cores run the same INC program in 16 bytes
+  and 20 cycles with identical outputs and final A, Z and C. The explicit
+  ADD program loads a register before each sum and takes 24 bytes and
+  28 cycles. Choosing INC saves 33% of the bytes and 29% of the cycles
+  on either core. The control program (`poll`) also ties.
+- **Variable sums and adding five.** Compared with the measured ADD
+  programs, the adderless implementations cost 80% to 200% more program
+  bytes. The carry loop costs 143% to 1,243% more cycles. The INC loop
+  costs 343% to 11,687% more cycles. For 0xFB + 5, the carry loop needs
+  eight rounds and 94 cycles, the INC loop takes 31 cycles and ADD takes 7.
+  The carry loop finishes sooner than the INC loop on both four-byte
+  sums and on `sum1to10`.
+
+The adderless build saves about 2.5% of summed cell area before hold
+repair and about 6% of estimated power. The lowest frequency estimates
+differ by 0.0005 MHz. The largest cycle penalty comes from the INC loop
+on four input bytes.
+
+### What this record does not establish
+
+- Routed area (row 10) or extracted timing (row 8): no layout of either
+  core exists. The summed cell area is not a placement outline; the fmax
+  is not a clock demonstrated to meet setup and hold.
+- The baseline as a designer would build it: with INC, DEC and CMP
+  restructured onto the adder, or with the adder mapped to `addf`/`addh`
+  by hand. The record measures the baseline as DR-0006 defines it.
+- A power measurement: 5.9% is OpenROAD's estimate under its default
+  activity, with estimate-only parasitics, on the same frequency and
+  constraints for both cores.

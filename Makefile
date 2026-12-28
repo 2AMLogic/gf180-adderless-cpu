@@ -2,7 +2,7 @@
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
-	clean
+	adder-ref-tests compare compare-write clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -153,3 +153,25 @@ flow-cpu-par: $(FV_VENV)/bin/klt
 
 flow-cpu-par-write: $(FV_VENV)/bin/klt
 	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)" --write
+
+# With-adder comparison (issue #87, DR-0006 row 11): the product core and
+# the adder-ref baseline (variants/adder_ref/) through one flow -- both
+# syntheses, both hold repairs, the structural no-adder check (the product
+# must pass, the baseline must be rejected), both variants' RTL and mapped
+# suites, the five-view timing and power estimates and the addition
+# workloads -- writing or checking measurements/adder-ref-comparison.json
+# and the table generated from it.  Same hosts and pins as flow-cpu; every
+# number is a pre-layout estimate (flow/README.md, "With-adder comparison").
+compare: $(FV_VENV)/bin/klt
+	python3 flow/flow_compare.py --venv $(FV_VENV)
+
+compare-write: $(FV_VENV)/bin/klt
+	python3 flow/flow_compare.py --venv $(FV_VENV) --write
+
+# Hermetic tests of the adder-ref variant (issue #87): the committed core
+# is the derivation of the product core, then the assembler, simulator,
+# agreement manifest and traces, workloads and flow verdicts.  Standard
+# library only; no simulator, PDK or cocotb.
+adder-ref-tests:
+	python3 -I -B variants/adder_ref/generate.py
+	python3 -I -B variants/adder_ref/test_adder_ref.py

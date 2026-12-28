@@ -173,6 +173,32 @@ The mapped timing bench (`tb_select_timing.v`) checks the full DR-0003
 aperture and the gaps between consecutive reads with SDF cell delays.
 Its evidence is in [the CPU flow](../flow/README.md#in-select).
 
+## The adder-ref variant's suites (issue #87)
+
+The with-adder baseline of DR-0006 ([variants/adder_ref/](../variants/adder_ref/README.md))
+has its own two cocotb modules, run on its RTL and on its mapped netlist
+by `flow/flow_compare.py` (flow/README.md, "With-adder comparison"), not
+by the product's runners:
+
+- `test_adder_ref_cpu.py` re-registers the 33 product tests that never
+  fetch `0x71`-`0x77` unchanged on the baseline, repeats
+  `every_defined_opcode` and `boundary_values` with ADD where DR-0006
+  puts it, and adds ADD's own cases.  As a control, the product RTL
+  through this module must fail exactly the ADD tests.
+- `test_adder_ref_agreement.py` is `test_agreement.py`'s shape on the
+  baseline's own assembler and simulator (`agreement_ref.py`): the
+  product's 23 canonical programs, whose traces must reproduce the
+  committed ones under `agreement/traces/` byte for byte, plus the ADD
+  programs of `variants/adder_ref/agreement.json` and their committed
+  traces.  The product program `shift_alias` is the one exclusion: it
+  patches `0x71`-`0x77`, which are ADD on the baseline.
+
+`ref_bench.py` adds one scoreboard rule to the product benches: on the
+baseline, `ADD A,r` reads r, so an ADD of a never-written register is
+refused at the same cycle on both sides (DR-0002/0007).  Everything else
+-- `cpu_bench.py`, `tb_cpu.v`, `rtl_bench.py`, `agreement/compare.py`,
+`agreement/traces.py` -- is the product's, unchanged.
+
 ## Agreement suite (issue #68)
 
 ```
