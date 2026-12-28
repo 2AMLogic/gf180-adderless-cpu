@@ -82,8 +82,11 @@ Deltas are adderless minus adder-ref, in percent of the reference.
   the **baseline is rejected** on the mapped netlist. Of 69 two-word
   carry signatures, 67 involve A and a register and qualify as ADD
   witnesses. The other two involve A and `prog_data`. Gate `_1236_`
-  (`xor2_1`) implements `r6[1] ^ a[1] ^ (r6[0] & a[0])`. The pre-mapping
-  `$add` and 17 incomplete cone classifications are supporting diagnostics.
+  (`xor2_1`) has the conditional signature
+  `r6[1] ^ a[1] ^ (r6[0] & a[0])`. The checker finds this pattern with
+  other cone inputs fixed and allows inversions. The signature describes
+  that restricted cone. The pre-mapping `$add` and 17 incomplete cone
+  classifications are supporting diagnostics.
   The checker also rejects the gate-built ripple-adder control in `flow_cpu.py`.
 - The product's 35 directed tests and 26 agreement tests pass on its RTL
   and mapped netlist. The baseline's 41 directed tests (the product's 33
@@ -99,12 +102,12 @@ Deltas are adderless minus adder-ref, in percent of the reference.
 
 ### Programs: cycles and bytes
 
-Each workload is written to one specification for both cores: same
-inputs, same result (A, Z and the bytes written to the ports), same final
-instruction. Cycles run from reset to the edge that retires that final
-OUT. On the adderless core the addition is written two ways: `INC` in a
-loop (DR-0001's named replacement, one pass per unit of the addend) and
-the XOR/AND/SHL carry-propagation loop. Neither produces the carry-out
+Each workload uses the same inputs, port outputs, final A and expected
+final Z on both cores. Z indicates a zero result except for `sum1to10`,
+where `DEC R6` sets Z when the loop counter reaches zero. Cycles run from
+reset to the edge that retires the final OUT. The adderless core uses an
+`INC` loop (DR-0001's named replacement, one pass per unit of the addend)
+or an XOR/AND/SHL carry-propagation loop. Neither produces the carry-out
 flag C.
 
 | Workload | adder-ref | adderless, INC loop | adderless, carry loop |
@@ -121,7 +124,7 @@ flag C.
   28 cycles. Choosing INC saves 33% of the bytes and 29% of the cycles
   on either core. The control program (`poll`) also ties.
 - **Variable sums and adding five.** Compared with the measured ADD
-  programs, the adderless implementations cost 67% to 200% more program
+  programs, the adderless implementations cost 80% to 200% more program
   bytes. The carry loop costs 143% to 1,243% more cycles. The INC loop
   costs 343% to 11,687% more cycles. For 0xFB + 5, the carry loop needs
   eight rounds and 94 cycles, the INC loop takes 31 cycles and ADD takes 7.

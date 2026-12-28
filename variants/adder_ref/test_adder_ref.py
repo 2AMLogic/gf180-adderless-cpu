@@ -18,7 +18,10 @@ import os
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from queue import Queue
+from threading import Event
 from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -326,6 +329,28 @@ class Workloads(unittest.TestCase):
         self.assertEqual(row["runs"]["adder-ref"]["c"], 1)
         self.assertEqual(row["runs"]["adderless-inc"]["c"], 0)
 
+    def test_wrong_output_or_missing_last_out_blocks_measurement(self):
+        for old, new, reason in (("MOV  R0,#5", "MOV  R0,#4", "result .* expected"),
+                                 ("OUT  #0", "forever: JMP forever", "reached 0 of 1 OUTs")):
+            with self.subTest(reason=reason):
+                workload = copy.deepcopy(next(w for w in workloads.WORKLOADS
+                                              if w["name"] == "incr5"))
+                source = workload["source"]["adderless-inc"]
+                workload["source"]["adderless-inc"] = source.replace(old, new)
+                with patch.object(workloads, "WORKLOADS", [workload]):
+                    with self.assertRaisesRegex(ValueError, reason):
+                        workloads.results()
+
+    def test_sum1to10_checks_the_loop_termination_flag(self):
+        row = next(r for r in workloads.results() if r["workload"] == "sum1to10")
+        self.assertEqual({(r["a"], r["z"]) for r in row["runs"].values()}, {(55, 1)})
+        workload = next(w for w in workloads.WORKLOADS if w["name"] == "sum1to10")
+        bad_z = dict(row["runs"]["adder-ref"], z=0)
+        with patch.object(workloads, "WORKLOADS", [workload]), \
+                patch.object(workloads, "measure", return_value=bad_z):
+            with self.assertRaisesRegex(ValueError, r"sum1to10/fixed: .* expected .*'z': 1"):
+                workloads.results()
+
     def test_delta_sign_and_percent(self):
         d = workloads.delta({"cycles": 10}, {"cycles": 12}, "cycles")
         self.assertEqual((d["delta"], d["percent"]), (2, 20.0))
@@ -343,14 +368,14 @@ class FlowVerdicts(unittest.TestCase):
         sys.modules["flow_compare"] = cls.fc
         spec.loader.exec_module(cls.fc)
 
-    def noadder(self, exit_, cells=None, carries=0, prem=None, failures=None):
+    def noadder(self, exit_, cells=None, carries=0, prem=None, failures=None, unlocated=()):
         carries_ = [{"verdict": "two-word carry", "gate": f"_{i}_", "cell": "c",
                      "net": f"n{i}", "sources": ["a[1]", "r6[1]", "a[0]", "r6[0]"],
                      "bit": 1, "carry_bit": 0, "words": ["a", "r6"]}
                     for i in range(carries)]
         rep = {"verdict": "fail" if exit_ else "pass", "cells": cells or {},
                "premapping": {"failures": prem or []},
-               "carry_signatures": carries_, "excluded_signatures": 0,
+               "carry_signatures": carries_ + list(unlocated), "excluded_signatures": 0,
                "cones": [{"class": "step"}], "incomplete": [],
                "failures": failures or [f"two-word carry at n{i}" for i in range(carries)]}
         return self.fc.noadder_record({"report": rep, "exit": exit_}, self.name)
@@ -377,6 +402,24 @@ class FlowVerdicts(unittest.TestCase):
         self.assertEqual(self.noadder(2, failures=["could not run: budget"])[1], "BLOCKED")
         self.name = "adderless"
         self.assertEqual(self.noadder(1, carries=1)[1], "FAIL")
+
+    def test_unlocated_carry_signatures_remain_diagnostics(self):
+        unknown = {"verdict": "two-word carry", "gate": "g", "cell": "c",
+                   "net": "s", "sources": ["a[1]", "r0[1]", "a[0]", "unknown"],
+                   "bit": 1, "words": ["a", "r0"], "reason": "carry position unknown"}
+        reasons = ["two-word carry at s"]
+        for name, verdict in (("adderless", "FAIL"), ("adder-ref", "PASS")):
+            self.name = name
+            summary, status, _ = self.noadder(1, carries=1, failures=reasons,
+                                              unlocated=[unknown])
+            self.assertEqual(status, verdict)
+            self.assertEqual(summary["two_word_carries"], 2)
+            self.assertEqual(summary["unlocated_carry_signatures"], [unknown])
+            self.assertEqual(len(summary["carry_witnesses"]), 1)
+        summary, status, reasons = self.noadder(1, failures=reasons, unlocated=[unknown])
+        self.assertEqual(status, "FAIL")
+        self.assertFalse(summary["carry_witnesses"])
+        self.assertIn("no mapped ADD witness", reasons[0])
 
     def test_an_elaboration_failure_alone_does_not_prove_add(self):
         fixtures = Path(REPO, "tools/no_adder")
@@ -449,9 +492,12 @@ class FlowVerdicts(unittest.TestCase):
                                                  "gf180mcu_fd_sc_mcu7t5v0__addh_*"],
                                    "requested": ["gf180mcu_fd_sc_mcu7t5v0__addf_*",
                                                  "gf180mcu_fd_sc_mcu7t5v0__addh_*"]}
+        good["provenance"]["pdk"].update(source="PDK_ROOT environment variable",
+                                          ambiguous_sources=["search root: ~/.ciel"])
         summary, reasons = self.fc.synth_record("adderless", dict(s, report=good),
                                                 {"x": 1.0}, "abc")
         self.assertEqual(reasons, [])
+        self.assertEqual(summary["pdk"], resp["provenance"]["pdk"])
         self.assertEqual(summary["adder_cells"], {})
         self.name = "adder-ref"
         summary, reasons = self.fc.synth_record("adder-ref", dict(s, report=good), {"x": 1.0}, "abc")
@@ -561,7 +607,10 @@ class FlowVerdicts(unittest.TestCase):
         self.assertIn("| Cells, as synthesized | 1000 | 1250 | -250 | -20.0 |", text)
         self.assertIn("4878.91 ps vs 5327.92 ps: -449.01 ps (-8.4%)", text)
         self.assertIn("8 ADD tests fail, 33 shared tests pass", text)
-        self.assertIn("a[1] ^ r6[1] ^ (a[0] & r6[0])", text)
+        self.assertIn("conditional signature `a[1] ^ r6[1] ^ (a[0] & r6[0])`", text)
+        self.assertIn("pattern allows inversions", text)
+        self.assertNotIn("computes `a[1]", text)
+        self.assertIn("`DEC R6` sets Z", text)
         self.assertIn("41 directed, 32 agreement tests pass", text)
         self.assertNotIn("C=", text)
         self.assertNotIn("IN opcode", text)
@@ -623,6 +672,87 @@ class FlowVerdicts(unittest.TestCase):
                     self.fc.publish("new record", "new table")
             self.assertEqual(record.read_text(), "old record")
             self.assertEqual(table.read_text(), "old table")
+
+    def test_comparison_commands_wait_for_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            record, table = root / "rec.json", root / "table.md"
+            record.write_text('{"build": "old"}')
+            table.write_text("old")
+            first_table_published, resume = Event(), Event()
+            waiting = Queue()
+            flock, replace = self.fc.fcntl.flock, Path.replace
+
+            def observe_lock(fd, mode):
+                try:
+                    flock(fd, mode | self.fc.fcntl.LOCK_NB)
+                except BlockingIOError:
+                    waiting.put(True)
+                    flock(fd, mode)
+
+            def pause_first_writer(source, dest):
+                if dest == record and json.loads(source.read_text())["build"] == "A":
+                    first_table_published.set()
+                    if not resume.wait(10):
+                        raise TimeoutError("first writer was never resumed")
+                return replace(source, dest)
+
+            def compare(venv, write):
+                if write:
+                    build = "A" if venv.name == "writer-a" else "B"
+                    self.fc.publish(json.dumps({"build": build}), build)
+                    return 0
+                committed = record.read_text()
+                return self.fc.check(committed, json.loads(committed)["build"], 0)
+
+            with patch.multiple(self.fc, REPO=root, RECORD=record, TABLE=table,
+                                run_comparison=compare, markdown=lambda rec: rec["build"]), \
+                    patch.object(self.fc.fcntl, "flock", observe_lock), \
+                    patch.object(Path, "replace", pause_first_writer), \
+                    ThreadPoolExecutor(max_workers=4) as pool:
+                first = pool.submit(self.fc.main, ["--write", "--venv", "writer-a"])
+                try:
+                    self.assertTrue(first_table_published.wait(5))
+                    others = [pool.submit(self.fc.main, args)
+                              for args in (["--write"], [], ["--table-only"])]
+                    for _ in others:
+                        waiting.get(timeout=5)
+                    self.assertEqual(json.loads(record.read_text())["build"], "old")
+                    self.assertEqual(table.read_text(), "A")
+                finally:
+                    resume.set()
+                self.assertEqual(first.result(timeout=5), 0)
+                for other in others:
+                    self.assertEqual(other.result(timeout=5), 0)
+            self.assertEqual(json.loads(record.read_text())["build"], "B")
+            self.assertEqual(table.read_text(), "B")
+
+    def test_pdk_library_uses_resolved_assets_for_both_root_layouts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            variant = root / self.fc.fc.PDK_VARIANT
+            libs_ref = variant / "libs.ref"
+            lib = self.fc.fc.LIB
+            library = libs_ref / lib
+            paths = [*(f"lib/{lib}__{corner}.lib" for corner in self.fc.fc.CORNERS),
+                     f"lef/{lib}.lef", f"techlef/{lib}__nom.tlef",
+                     "verilog/primitives.v", f"verilog/{lib}.v"]
+            for path in paths:
+                asset = library / path
+                asset.parent.mkdir(parents=True, exist_ok=True)
+                asset.touch()
+            report = {"assets": {"libs_ref": str(libs_ref)}}
+            for pdk_root in (root, variant):
+                resolved = dict(report, root=str(pdk_root))
+                with patch.object(self.fc.fc, "run", return_value=(resolved, 0, "")):
+                    self.assertEqual(self.fc.pdk_library(Path("klt"), {}), library)
+            (library / "verilog/primitives.v").unlink()
+            with patch.object(self.fc.fc, "run", return_value=(report, 0, "")):
+                with self.assertRaisesRegex(FileNotFoundError, "missing PDK asset"):
+                    self.fc.pdk_library(Path("klt"), {})
+            with patch.object(self.fc.fc, "run", return_value=({"assets": {}}, 0, "")):
+                with self.assertRaisesRegex(ValueError, "libs_ref"):
+                    self.fc.pdk_library(Path("klt"), {})
 
     def test_liberty_areas(self):
         with tempfile.TemporaryDirectory() as tmp:

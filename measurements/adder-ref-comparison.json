@@ -749,6 +749,7 @@
    ],
    "two_word_carries": 69,
    "unclassified": 17,
+   "unlocated_carry_signatures": [],
    "verdict": "fail"
   },
   "sim": {
@@ -1651,7 +1652,6 @@
    "netlist_sha256": "a7eda9c6c328a69100a928f89db430cd9929fbf466f97cf033982a24e28f440d",
    "pdk": {
     "name": "gf180mcuC",
-    "source": "search root: ~/.ciel",
     "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
    },
    "request": "flow/request-synth-adder-ref.json",
@@ -2109,6 +2109,7 @@
    },
    "two_word_carries": 0,
    "unclassified": 0,
+   "unlocated_carry_signatures": [],
    "verdict": "pass"
   },
   "sim": {
@@ -2987,7 +2988,6 @@
    "netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
    "pdk": {
     "name": "gf180mcuC",
-    "source": "search root: ~/.ciel",
     "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
    },
    "request": "flow/request-synth-cpu.json",

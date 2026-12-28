@@ -56,6 +56,7 @@ from __future__ import annotations
 import argparse
 import ast
 import copy
+import fcntl
 import json
 import os
 import re
@@ -121,6 +122,30 @@ def area_of(counts: dict, areas: dict) -> float:
     if missing:
         raise ValueError(f"no Liberty area for {missing[:4]}")
     return round(sum(areas[c] * n for c, n in counts.items()), 4)
+
+
+def pdk_library(klt: Path, env: dict) -> Path:
+    """Use the asset path resolved by KLT for either PDK_ROOT layout."""
+    cmd = [str(klt), "pdk", "find", "--pdk", fc.PDK_VARIANT, "--format", "json"]
+    found, code, why = fc.run(cmd, env)
+    if found is None or code != 0:
+        raise ValueError(why or f"PDK lookup exited with status {code}")
+    assets = found.get("assets")
+    libs_ref = assets.get("libs_ref") if isinstance(assets, dict) else None
+    if not isinstance(libs_ref, str) or not libs_ref:
+        raise ValueError("KLT did not resolve the libs_ref asset")
+    library = Path(libs_ref) / fc.LIB
+    required = [
+        *(library / "lib" / f"{fc.LIB}__{corner}.lib" for corner in fc.CORNERS),
+        library / "lef" / f"{fc.LIB}.lef",
+        library / "techlef" / f"{fc.LIB}__nom.tlef",
+        library / "verilog" / "primitives.v",
+        library / "verilog" / f"{fc.LIB}.v",
+    ]
+    for path in required:
+        if not path.is_file():
+            raise FileNotFoundError(f"missing PDK asset: {path}")
+    return library
 
 
 def exclusions(name):
@@ -190,7 +215,9 @@ def synth_record(name: str, s: dict, areas: dict, deck_hash: str) -> tuple:
             reasons.append(f"{kind} cell exclusions {excl.get(kind)}, expected {want}")
     provenance = resp.get("provenance") or {}
     deck = provenance.get("deck") or {}
-    pdk = provenance.get("pdk") or {}
+    # The install identity is independent of KLT's lookup route.
+    resolved_pdk = provenance.get("pdk") or {}
+    pdk = {key: resolved_pdk.get(key) for key in ("name", "version")}
     if deck.get("name") != f"{fc.LIB}__{NOMINAL}" or deck.get("content_hash") != deck_hash:
         reasons.append(f"unexpected synthesis deck: {deck}")
     if pdk.get("name") != fc.PDK_VARIANT or not pdk.get("version"):
@@ -233,17 +260,23 @@ def hold_record(hr: dict, areas: dict) -> dict:
 
 def noadder_record(result: dict, name: str) -> tuple:
     """-> (summary, verdict, reasons). The product must pass (exit 0).
-    The baseline requires a mapped adder instance or an A + register
-    carry. Keep elaboration findings as supporting diagnostics."""
+    The baseline requires a mapped adder instance or a fully located
+    A + register carry signature. Keep uncertain signatures and elaboration
+    findings as supporting diagnostics."""
     rep = result["report"]
     if result["exit"] == 2:
         return {}, "BLOCKED", ["could not run: " + "; ".join(rep["failures"][:3])]
     adders = {c: n for c, n in rep["cells"].items() if noadder.ADDER_CELL_RE.search(c)}
     carries = [s for s in rep["carry_signatures"]
                if s["verdict"] == "two-word carry"]
-    inserted = [c for c in carries if "a" in c["words"]
-                and any(re.fullmatch(r"r[0-6]", w) for w in c["words"])
-                and c["carry_bit"] < c["bit"]]
+    registers = {f"r{i}" for i in range(7)}
+    inserted, unlocated = [], []
+    for carry in carries:
+        bit, carry_bit = carry.get("bit"), carry.get("carry_bit")
+        if bit is None or carry_bit is None:
+            unlocated.append(carry)
+        elif carry_bit < bit and "a" in carry["words"] and registers.intersection(carry["words"]):
+            inserted.append(carry)
     unclassified = [f for f in rep["failures"] if f.startswith("unclassified")]
     incomplete = rep["incomplete"]
     summary = {
@@ -251,9 +284,10 @@ def noadder_record(result: dict, name: str) -> tuple:
         "premapping": rep.get("premapping"),
         "adder_cells": adders,
         "two_word_carries": len(carries),
+        "unlocated_carry_signatures": unlocated,
         "carry_witnesses": [
             {k: s[k] for k in ("gate", "cell", "net", "sources", "verdict",
-                               "bit", "carry_bit", "words") if k in s}
+                               "bit", "carry_bit", "words")}
             for s in inserted[:12]],
         "excluded_signatures": rep["excluded_signatures"],
         "cone_ends": len(rep["cones"]),
@@ -594,10 +628,11 @@ def markdown(rec: dict) -> str:
     L += [f"| Control: product RTL through the baseline's suite | {failed} ADD tests fail, "
           f"{len(control) - failed} shared tests pass | - |",
           "", "## Addition workloads: program bytes and cycles", "",
-          "Each program: same inputs, same result (A, Z and the bytes written to",
-          "the ports), same final instruction. Cycles run from reset to the edge",
-          "that retires the final OUT. Neither adderless loop produces the",
-          "carry-out flag C. `adderless-inc` uses DR-0001's `INC` replacement.",
+          "Each program uses the same inputs, port outputs, final A, and expected",
+          "final Z. Z indicates a zero result except for `sum1to10`, where",
+          "`DEC R6` sets Z when the loop counter reaches zero. Cycles run from",
+          "reset to the edge that retires the final OUT. Neither adderless loop",
+          "produces the carry-out flag C. `adderless-inc` uses DR-0001's `INC` replacement.",
           "`adderless-carry` is the XOR/AND/SHL carry-propagation loop.", "",
           "Deltas use the `adder-ref` program as the reference. For `dr0006_cases`,",
           "both cores also run the same INC program. The ADD program loads a register",
@@ -619,11 +654,16 @@ def markdown(rec: dict) -> str:
                      f"{db:+d} ({_pct(db, ref['bytes'])}) | {r['cycles']} | "
                      f"{dc:+d} ({_pct(dc, ref['cycles'])}) | {result} |")
     L += ["", "Mapped ADD witnesses", ""]
+    if ref_na["carry_witnesses"]:
+        L += ["The checker finds conditional carry signatures with other cone inputs",
+              "held fixed. The pattern allows inversions and describes the restricted",
+              "Boolean cone independently of instruction execution.", ""]
     for instance in ref_na["adder_cell_instances"]:
         L.append(f"- `{instance}`")
     for carry in ref_na["carry_witnesses"][:3]:
         x, y, u, v = carry["sources"]
-        L.append(f"- Gate `{carry['gate']}` on `{carry['net']}` computes `{x} ^ {y} ^ ({u} & {v})`")
+        L.append(f"- Gate `{carry['gate']}` on `{carry['net']}` has the conditional "
+                 f"signature `{x} ^ {y} ^ ({u} & {v})`.")
     L += ["", "Shared workload inputs, outputs and final A and Z", ""]
     for row in workloads:
         ref = row["runs"]["adder-ref"]
@@ -650,7 +690,7 @@ def _pct(d, ref):
 
 
 # ------------------------------------------------------------------- main
-def main() -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true")
@@ -658,12 +698,35 @@ def main() -> int:
                     help="regenerate the table from the committed record; "
                          "runs nothing")
     ap.add_argument("--venv", default=str(REPO / ".venv-fv"))
-    args = ap.parse_args()
-    if args.table_only:
-        TABLE.write_text(markdown(json.loads(RECORD.read_text())))
-        print(f"WROTE {TABLE.relative_to(REPO)}")
-        return 0
-    klt = Path(args.venv) / "bin" / "klt"
+    args = ap.parse_args(argv)
+    # Lock the checkout directory itself, which survives scratch cleanup.
+    # Hold the lock through both evidence reads/writes and the full build.
+    try:
+        fd = os.open(REPO, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            if args.table_only:
+                return regenerate_table()
+            return run_comparison(Path(args.venv), args.write)
+        finally:
+            os.close(fd)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"BLOCKED: {exc}")
+        return EXIT["BLOCKED"]
+
+
+def regenerate_table() -> int:
+    table = markdown(json.loads(RECORD.read_text()))
+    with tempfile.TemporaryDirectory(dir=TABLE.parent) as tmp:
+        staged = Path(tmp) / TABLE.name
+        staged.write_text(table)
+        staged.replace(TABLE)
+    print(f"WROTE {TABLE.relative_to(REPO)}")
+    return 0
+
+
+def run_comparison(venv: Path, write: bool) -> int:
+    klt = venv / "bin" / "klt"
     env = dict(os.environ, PDK=fc.PDK_VARIANT)
     pin = fc.load_module("toolchain_pin", REPO / "layout/toolchain_pin.py")
     try:
@@ -692,16 +755,17 @@ def main() -> int:
         print(f"BLOCKED: synthesis requests: {exc}")
         return EXIT["BLOCKED"]
     import workloads
-    found = subprocess.run([str(klt), "pdk", "find", "--format", "json",
-                            "--pdk", fc.PDK_VARIANT], capture_output=True,
-                           text=True, env=env, check=True).stdout
-    pdk = Path(json.loads(found)["root"]) / fc.PDK_VARIANT / "libs.ref" / fc.LIB
-    areas = liberty_areas(pdk)
-    models = {n: fc.sha256(pdk / "verilog" / n) for n in
-              ("primitives.v", "gf180mcu_fd_sc_mcu7t5v0.v")}
-    deck_hash = "sha256:" + fc.sha256(pdk / "lib" / f"{fc.LIB}__{NOMINAL}.lib")
+    try:
+        pdk = pdk_library(klt, env)
+        areas = liberty_areas(pdk)
+        models = {n: fc.sha256(pdk / "verilog" / n) for n in
+                  ("primitives.v", f"{fc.LIB}.v")}
+        deck_hash = "sha256:" + fc.sha256(pdk / "lib" / f"{fc.LIB}__{NOMINAL}.lib")
+    except (OSError, ValueError) as exc:
+        print(f"BLOCKED: PDK: {exc}")
+        return EXIT["BLOCKED"]
     shutil.rmtree(REPO / BUILD, ignore_errors=True)
-    WORK.mkdir(parents=True)
+    (REPO / WORK).mkdir(parents=True)
     vers = fc.versions(klt)
     print("toolchain: " + json.dumps(vers))
     rec = {"schema": "gf180-adderless.adder-ref-comparison/1",
@@ -837,7 +901,7 @@ def main() -> int:
         step(None, "workloads", "PASS", {"results": wl})
     except Exception as exc:  # a disagreement or an assembler error
         step(None, "workloads", "BLOCKED", reasons=[f"{type(exc).__name__}: {exc}"])
-    return finish(rec, args.write)
+    return finish(rec, write)
 
 
 def _scrub(rec: dict) -> dict:
@@ -880,7 +944,7 @@ def finish(rec, write):
 
 
 def publish(record, table):
-    """Stage both files on the destination filesystem before replacing either."""
+    """Under the checkout lock, stage both files before replacing either."""
     with tempfile.TemporaryDirectory(dir=RECORD.parent) as tmp:
         staged = Path(tmp)
         new_record, new_table = staged / RECORD.name, staged / TABLE.name

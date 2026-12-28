@@ -339,12 +339,16 @@ It rebases the sources into private synthesis requests under
 `flow/build/compare/`, leaving `flow/build/synth-cpu` available to `flow-cpu`.
 
 `make compare-write` renders the complete pair before publication.
+Check, write and table-only runs share a per-checkout lock across the
+build and evidence operations, so a run waits for an active comparison.
 Blocked runs leave diagnostics in `flow/build/compare/blocked.json` and
 failed admission checks in `failed.json`. A measured timing miss can
 still be recorded. Check mode requires both files to reproduce. To
 regenerate the table from the record alone, run
 `python3 flow/flow_compare.py --table-only`. The full comparison needs
-the same hosts as `flow-cpu`.
+the same hosts as `flow-cpu` and uses KLT's resolved `libs_ref` directory.
+The record identifies the PDK by variant and installed version, with
+hashes for the nominal Liberty deck and simulation models.
 
 | Step | Request | Command | Gate |
 | --- | --- | --- | --- |

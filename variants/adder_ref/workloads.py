@@ -15,10 +15,11 @@ both named by DR-0001's "What the set deliberately omits":
   rounds, independent of the addend's magnitude; needs two scratch
   registers.
 
-Every program leaves the result in A, sets Z = (A == 0) and writes it to
-its ports; the carry-out flag C is recorded but is not part of the
-result, because neither loop can produce it.  `poll` is the control: no
-addition, the same source on both cores.
+Every program leaves the result in A and writes it to its ports. At the
+final OUT, Z indicates a zero result except in `sum1to10`, where it
+indicates that `DEC R6` exhausted the loop counter. The carry-out flag C
+is recorded for each implementation. `poll` is the control: the same
+source on both cores, with no addition.
 
 measure() assembles each variant with its own assembler and runs it on
 its own simulator, from reset to the closing edge that retires the final
@@ -255,6 +256,7 @@ loop:   INC  A
         "name": "sum1to10",
         "what": "1 + 2 + ... + 10 in a loop, to port 0",
         "outs": 1,
+        "final_z": 1,  # DEC R6 sets Z when the loop counter reaches zero.
         "inputs": [{"case": "fixed", "ports": {}}],
         "source": {
             "adder-ref": """
@@ -321,14 +323,17 @@ def measure(workload, variant, inputs):
     ports = {p: list(v) for p, v in inputs["ports"].items()}
     cpu = cpu_class(program.image, bench.Bench(ports=ports))
     writes, cycles = [], None
-    for _ in range(4096):
+    cycle_limit = 4096
+    for _ in range(cycle_limit):
         row = cpu.step()
         if row["strobe"]:
             writes.append((row["strobe"].bit_length() - 1, row["bus"]))
         if len(writes) == workload["outs"]:
             cycles = row["cycle"]          # this edge retires the final OUT
             break
-    assert cycles is not None, f"{name}: the program never wrote its ports"
+    if cycles is None:
+        raise ValueError(f"{name}: reached {len(writes)} of "
+                         f"{workload['outs']} OUTs within {cycle_limit} cycles")
     return {"bytes": image_bytes(program), "cycles": cycles,
             "inputs": {str(p): v for p, v in inputs["ports"].items()},
             "outputs": [list(w) for w in writes],
@@ -339,7 +344,8 @@ def measure(workload, variant, inputs):
 def results():
     """Every workload, input set and variant.  The adder-ref record is
     the reference each adderless record is compared with; a workload's
-    variants must agree on the outputs, A and Z."""
+    variants must match its outputs and A, and satisfy the workload's
+    final Z contract."""
     out = []
     for workload in WORKLOADS:
         for inputs in workload["inputs"]:
@@ -349,11 +355,13 @@ def results():
                     if runs["adder-ref-inc"][key] != runs["adderless-inc"][key]:
                         raise ValueError(f"shared INC program differs on {key}")
             ref = runs["adder-ref"]
+            expected = {"outputs": ref["outputs"], "a": ref["a"],
+                        "z": workload.get("final_z", int(ref["a"] == 0))}
             for v, rec in runs.items():
-                assert (rec["outputs"], rec["a"], rec["z"]) == \
-                    (ref["outputs"], ref["a"], ref["z"]), \
-                    f"{workload['name']}/{inputs['case']}: {v} disagrees " \
-                    f"with adder-ref: {rec} vs {ref}"
+                actual = {key: rec[key] for key in expected}
+                if actual != expected:
+                    raise ValueError(f"{workload['name']}/{inputs['case']}: "
+                                     f"{v} result {actual}, expected {expected}")
             out.append({"workload": workload["name"], "what": workload["what"],
                         "case": inputs["case"], "runs": runs})
     return out

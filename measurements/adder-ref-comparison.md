@@ -79,10 +79,11 @@ Per view:
 
 ## Addition workloads: program bytes and cycles
 
-Each program: same inputs, same result (A, Z and the bytes written to
-the ports), same final instruction. Cycles run from reset to the edge
-that retires the final OUT. Neither adderless loop produces the
-carry-out flag C. `adderless-inc` uses DR-0001's `INC` replacement.
+Each program uses the same inputs, port outputs, final A, and expected
+final Z. Z indicates a zero result except for `sum1to10`, where
+`DEC R6` sets Z when the loop counter reaches zero. Cycles run from
+reset to the edge that retires the final OUT. Neither adderless loop
+produces the carry-out flag C. `adderless-inc` uses DR-0001's `INC` replacement.
 `adderless-carry` is the XOR/AND/SHL carry-propagation loop.
 
 Deltas use the `adder-ref` program as the reference. For `dr0006_cases`,
@@ -118,9 +119,13 @@ before each sum.
 
 Mapped ADD witnesses
 
-- Gate `_1236_` on `_0779_` computes `r6[1] ^ a[1] ^ (r6[0] & a[0])`
-- Gate `_1512_` on `_0279_` computes `r6[1] ^ a[1] ^ (r6[0] & a[0])`
-- Gate `_1513_` on `_0280_` computes `r6[1] ^ a[1] ^ (r6[0] & a[0])`
+The checker finds conditional carry signatures with other cone inputs
+held fixed. The pattern allows inversions and describes the restricted
+Boolean cone independently of instruction execution.
+
+- Gate `_1236_` on `_0779_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
+- Gate `_1512_` on `_0279_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
+- Gate `_1513_` on `_0280_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
 
 Shared workload inputs, outputs and final A and Z
 
@@ -138,5 +143,5 @@ Shared workload inputs, outputs and final A and Z
 - Source revision: product core `e62f33f73cb4`, baseline core (derived by `variants/adder_ref/generate.py`) `374e2e388b30`
 - Netlists, as synthesized / hold-repaired: adderless `06e43afb3a72` / `4c46d59a0072`; adder-ref `a7eda9c6c328` / `424750bc7a4a`
 - Requests: `flow/request-synth-cpu.json` (`586441c23df4`), `flow/request-synth-adder-ref.json` (`ff740deab854`)
-- Library `gf180mcu_fd_sc_mcu7t5v0`, PDK {'name': 'gf180mcuC', 'source': 'search root: ~/.ciel', 'version': 'open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7'}; tools: iverilog Icarus Verilog version 13.0 (stable) (v13_0), klt klt 0.9.2, openroad 26Q3-1510-g6cb3f2b704, yosys Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+- Library `gf180mcu_fd_sc_mcu7t5v0`, PDK {'name': 'gf180mcuC', 'version': 'open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7'}; tools: iverilog Icarus Verilog version 13.0 (stable) (v13_0), klt klt 0.9.2, openroad 26Q3-1510-g6cb3f2b704, yosys Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
 - Step verdicts: adder-ref/control PASS, adder-ref/hold PASS, adder-ref/noadder PASS, adder-ref/sim PASS, adder-ref/sim-rtl PASS, adder-ref/sta-max PASS, adder-ref/sta-min FAIL, adder-ref/synth PASS, adderless/hold PASS, adderless/noadder PASS, adderless/sim PASS, adderless/sim-rtl PASS, adderless/sta-max PASS, adderless/sta-min FAIL, adderless/synth PASS, workloads PASS
