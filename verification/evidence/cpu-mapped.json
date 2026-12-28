@@ -25,7 +25,7 @@
   "claim": "the mapped CPU core passes the directed tests of verification/test_cpu.py under Icarus at zero delay with the PDK's functional cell models, inside the RTL tri-state wrapper",
   "defines": {},
   "klt_version": "klt 0.9.2",
-  "netlist_sha256": "e1657267aa3e448e399eaddb7540b9cf1a4cf44a4d91223e3dcacae737b92da5",
+  "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
   "request_sha256": "4792f4129f109cb0478268a3cf916af38abe782d6b3152c491ef8dc19950d165",
   "state_map_derived_from_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
   "state_map_sha256": "2279a2ab9702cda7b6bef48f00462f5641e10b05069d3d5f8e7cd97796acac74"

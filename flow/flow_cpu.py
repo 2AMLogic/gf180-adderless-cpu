@@ -345,9 +345,16 @@ def register_pins(smap: dict) -> dict:
 
 
 # ------------------------------------------------------------- no-adder
+# The opcode field is control. ir[2:0] supplies the high address bits
+# of a branch or call and stays data.
+CONTROL_WORDS = ("state", "ir[7:3]")
+
+
 def noadder(na, netlist: Path, elab: Path, out: Path) -> dict:
     code = na.main(["--netlist", str(netlist), "--elaborated", str(elab),
-                    "--out", str(out)])
+                    "--out", str(out),
+                    *[w for name in CONTROL_WORDS for w in
+                      ("--control-word", name)]])
     return {"report": json.loads(out.read_text()), "exit": code}
 
 
@@ -379,36 +386,31 @@ def noadder_verdict(result: dict) -> tuple:
 
 
 def control_rejected(rep: dict, golden: dict) -> list:
-    """-> [] when the control is rejected on the inserted adder.  Witnesses
-    are compared with the golden ones by their sources alone: synthesis
-    numbers instances afresh in every run."""
+    """-> [] when the control is rejected on the inserted adder: a
+    two-word carry of A and one register for every carry-dependent sum
+    bit 1 to 7 (bit 0 is a plain XOR), and nothing of the kind on the
+    golden core.  Witnesses are compared by their words and bit, which
+    the checker derives; synthesis numbers instances afresh in every
+    run."""
     reasons = []
     if any("__add" in c for c in rep["cells"]):
         reasons.append("control netlist carries adder cells")
-    known = {roles(s["sources"]) for s in golden["carry_signatures"]}
-    if not [s for s in rep["carry_signatures"]
-            if ripple(s["sources"]) and roles(s["sources"]) not in known]:
+    if golden["two_word_carries"]:
+        reasons.append("golden core already carries two-word carries")
+    inserted = [s for s in rep["carry_signatures"]
+                if s["verdict"] == "two-word carry" and "a" in s["words"]
+                and any(re.fullmatch(r"r[0-6]", w) for w in s["words"])
+                and s["carry_bit"] < s["bit"]]
+    seen = {(w, s["bit"]) for s in inserted for w in s["words"]}
+    missing = [f"r{r}[{b}]" for r in range(7) for b in range(1, 8)
+               if (f"r{r}", b) not in seen]
+    if missing:
+        reasons.append("no two-word carry of A and a register for sum "
+                       "bits " + ", ".join(missing))
+    if not inserted:
         reasons.append("no two-word carry signature of A and a register "
                        "on the inserted adder")
-    return reasons
-
-
-def roles(sources) -> tuple:
-    """(x, y, u, v) as its XOR pair and its AND pair."""
-    return (frozenset(sources[:2]), frozenset(sources[2:]))
-
-
-def ripple(sources) -> bool:
-    """The signature of a ripple sum bit k >= 1 of A + rs, in the order
-    (x, y, u, v) of x^y^(u&v): a[k] and r[n][k] XORed, a[j] and r[n][j]
-    of the same register ANDed, j < k."""
-    found = [re.fullmatch(r"(a|r[0-6])\[(\d+)\]", s) for s in sources]
-    if len(found) != 4 or not all(found):
-        return False
-    x, y, u, v = [(m[1], int(m[2])) for m in found]
-    return x[1] == y[1] and u[1] == v[1] and u[1] < x[1] \
-        and x[0] != y[0] and "a" in (x[0], y[0]) \
-        and {x[0], y[0]} == {u[0], v[0]}
+    return reasons, inserted
 
 
 # --------------------------------------------------------------- mapped sim
@@ -616,7 +618,8 @@ def number(value):
 
 
 def sta_verdict(report: dict) -> tuple:
-    """Require setup, hold and falling data_oe at every view.  Missing
+    """Require setup, hold (klt's, and again with the clock slew) and
+    falling data_oe at every view.  Missing
     measurements block the run.  Measured misses are recorded failures."""
     missing, misses = [], []
     if report.get("status") != "ok":
@@ -629,6 +632,8 @@ def sta_verdict(report: dict) -> tuple:
     for c in corners:
         for key, slack in (("worst_setup_path", "worst_slack_ns"),
                            ("worst_hold_path", "worst_hold_slack_ns"),
+                           ("clock_slew_setup_path", None),
+                           ("clock_slew_hold_path", None),
                            ("data_oe_release_path", None)):
             path = c.get(key) or {}
             value = c.get(slack) if slack else path.get("slack_ns")
@@ -660,6 +665,10 @@ def timing_script(corner: str, liberty: Path, libs: Path, netlist: Path,
          f"read_verilog {netlist}", "link_design adderless_core",
          "set_cmd_units -time ns -capacitance pF",
          f"create_clock -name clk -period {CLOCK_NS} [get_ports clk]",
+         # DR-0006's input slew covers the clock pin; an ideal clock has
+         # zero transition unless told otherwise.
+         f"set_clock_transition {cons['input_transition_ns']} "
+         "[get_clocks clk]",
          f"set_clock_uncertainty -setup {uncertainty} [get_clocks clk]",
          f"set_clock_uncertainty -hold {uncertainty} [get_clocks clk]"]
     for port, d in cons["input_delays"].items():
@@ -699,23 +708,52 @@ def run_openroad(script: Path) -> str:
     return ""
 
 
+def worst_check(output: Path, mode: str) -> dict:
+    """The worst of the checks OpenROAD reported, one per path group."""
+    checks = json.loads(output.read_text())["checks"]
+    if not checks or any(c["path_type"] != mode or not number(c["slack"])
+                         for c in checks):
+        raise ValueError(f"missing or invalid {mode} path timing")
+    worst = min(checks, key=lambda c: c["slack"])
+    return {"status": "ok", "startpoint": worst["startpoint"],
+            "endpoint": worst["endpoint"],
+            "slack_ns": round(worst["slack"] * 1e9, 6)}
+
+
 def release_path(corner: str, netlist: Path, libs: Path, work: Path,
                  load_pf: float, slew_ns: float) -> dict:
-    """Measure the latest falling enable on the final netlist.  OpenSTA
-    emits JSON times in seconds, independent of the Tcl command units."""
+    """Measure setup, hold and the latest falling enable on the final
+    netlist with the clock slew applied, which `klt sta` cannot express.
+    -> the three path readings by their report keys.  OpenSTA emits JSON
+    times in seconds, independent of the Tcl command units."""
     script = work / f"release-{corner}.tcl"
     output = script.with_suffix(".json")
     liberty = libs / "lib" / f"{LIB}__{corner}.lib"
     cons = sdc(load_pf, slew_ns)
     lines = timing_script(corner, liberty, libs, netlist, cons)
-    lines.append("report_checks -path_delay max -fall_to [get_ports data_oe] "
-                 f"-format json > {output}")
+    deadline = lines.pop()  # setup and hold are read without it
+    paths = {mode: work / f"{mode}-{corner}.json" for mode in ("max", "min")}
+    lines += [f"report_checks -path_delay {mode} -format json > {path}"
+              for mode, path in paths.items()]
+    lines += [deadline,
+              "report_checks -path_delay max -fall_to [get_ports data_oe] "
+              f"-format json > {output}"]
     script.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    output.unlink(missing_ok=True)
+    keys = {"clock_slew_setup_path": "max", "clock_slew_hold_path": "min"}
+    for path in (output, *paths.values()):
+        path.unlink(missing_ok=True)
     error = run_openroad(script)
-    if error:
-        return {"status": "error", "error": error}
+    out = {}
+    for key, mode in keys.items():
+        try:
+            if error:
+                raise ValueError(error)
+            out[key] = worst_check(paths[mode], mode)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            out[key] = {"status": "error", "error": str(exc)}
     try:
+        if error:
+            raise ValueError(error)
         check, = json.loads(output.read_text())["checks"]
         if check["path_type"] != "max" or check["endpoint"] != "data_oe":
             raise ValueError("expected a max path to data_oe")
@@ -725,13 +763,14 @@ def release_path(corner: str, netlist: Path, libs: Path, work: Path,
         required = round(check["required_time"] * 1e9, 6)
         if required != OUT_RELEASE_NS - cons["clock_uncertainty_ns"]:
             raise ValueError(f"unexpected data_oe release budget: {required} ns")
-        return {"status": "ok", "startpoint": check["startpoint"],
+        out["data_oe_release_path"] = {"status": "ok", "startpoint": check["startpoint"],
                 "endpoint": check["endpoint"], "transition": "fall",
                 "arrival_ns": round(check["data_arrival_time"] * 1e9, 6),
                 "required_ns": required,
                 "slack_ns": round(check["slack"] * 1e9, 9)}
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        return {"status": "error", "error": str(exc)}
+        out["data_oe_release_path"] = {"status": "error", "error": str(exc)}
+    return out
 
 
 def select_timing_view(timing, corner, load, slew, netlist, libs, work, instances):
@@ -741,6 +780,9 @@ def select_timing_view(timing, corner, load, slew, netlist, libs, work, instance
     raw_sdf = work / f"{tag}.raw.sdf"
     paths_json = work / f"{tag}.json"
     liberty = libs / "lib" / f"{LIB}__{corner}.lib"
+    timing.check_characterization(
+        liberty.read_text(), {cell for cell, paths in instances.values()
+                              if paths})
     lines = timing_script(corner, liberty, libs, netlist, sdc(load, slew))
     lines += [f"write_sdf -digits 5 -no_timestamp -no_version {raw_sdf}",
               "report_checks -path_delay min_max -to [get_ports {select[*]}] "
@@ -1070,7 +1112,11 @@ def main() -> int:
                 "netlist_sha256": files["sha"], "verdict":
                 rep["verdict"], "failures": rep["failures"], "incomplete":
                 rep["incomplete"], "carry_signatures":
-                rep["carry_signatures"], "step_words": rep["step_words"],
+                rep["carry_signatures"], "two_word_carries":
+                rep["two_word_carries"], "excluded_signatures":
+                rep["excluded_signatures"], "exclusion_scope":
+                rep["exclusion_scope"], "words": rep["words"],
+                "step_words": rep["step_words"],
                 "cones": cones, "premapping": rep["premapping"],
                 "inputs": rep["inputs"]}, reasons)
 
@@ -1102,16 +1148,19 @@ def main() -> int:
                     if cstatus == "BLOCKED":
                         record("control", "BLOCKED", reasons=creasons)
                     else:
-                        reasons += control_rejected(crep, rep)
+                        inserted_r, inserted = control_rejected(crep, rep)
+                        reasons += inserted_r
                         reasons += ([] if cres["exit"] == 1 else
                                     ["control check did not fail"])
                         record("control", "PASS" if not reasons else "FAIL", {
                             "netlist_sha256": cs["sha"],
                             "inserted": "INC = A + rs, gate-built ripple adder",
-                            "inserted_signatures": [s for s in crep[
-                                "carry_signatures"] if ripple(s["sources"])],
+                            "inserted_signatures": inserted,
                             "carry_signature_count": len(
                                 crep["carry_signatures"]),
+                            "two_word_carries": crep["two_word_carries"],
+                            "excluded_signatures": crep["excluded_signatures"],
+                            "exclusion_scope": crep["exclusion_scope"],
                             "incomplete": crep["incomplete"],
                             "failures": crep["failures"][:40]}, reasons,
                             cs["cmd"])
@@ -1249,9 +1298,9 @@ def main() -> int:
             for corner in report.get("corners") or []:
                 drop(corner, ["engine_log"])
                 if corner.get("corner") in CORNERS:
-                    corner["data_oe_release_path"] = release_path(
+                    corner.update(release_path(
                         corner["corner"], files["netlist"], pdk.parent,
-                        sdir, load, slew)
+                        sdir, load, slew))
             for path in (["provenance", "klt_version"],
                          ["provenance", "klt_git_commit"],
                          ["provenance", "klt_reinstall_spec"],

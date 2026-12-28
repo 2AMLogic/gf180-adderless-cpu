@@ -262,26 +262,26 @@
   },
   "verdict": "PASS"
  },
- "netlist_sha256": "e1657267aa3e448e399eaddb7540b9cf1a4cf44a4d91223e3dcacae737b92da5",
+ "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
  "placement": "none",
  "synth_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
  "views": [
   {
    "area_delta": "+8.4%",
    "corner": "ff_n40C_5v50",
-   "endpoints_openroad_found": 49,
+   "endpoints_openroad_found": 50,
    "hold_buffers_inserted": 54,
    "input_transition_ns": 0.1,
    "load_pf": 0.01,
    "remaining_after": [],
    "violating_endpoints_after": 0,
-   "violating_endpoints_before": 49,
+   "violating_endpoints_before": 50,
    "worst_before": [
-    "prog_addr[2] (-1.0317)",
-    "prog_addr[3] (-1.0316)",
-    "prog_addr[4] (-1.0316)"
+    "prog_addr[2] (-1.0144)",
+    "prog_addr[3] (-1.0144)",
+    "prog_addr[4] (-1.0144)"
    ],
-   "worst_hold_slack_after_ns": 0.0013
+   "worst_hold_slack_after_ns": 0.0024
   },
   {
    "area_delta": null,
@@ -294,7 +294,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 0.1814
+   "worst_hold_slack_after_ns": 0.2001
   },
   {
    "area_delta": null,
@@ -307,7 +307,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 0.3087
+   "worst_hold_slack_after_ns": 0.3157
   },
   {
    "area_delta": null,
@@ -320,7 +320,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 0.5517
+   "worst_hold_slack_after_ns": 0.5695
   },
   {
    "area_delta": null,
@@ -333,7 +333,7 @@
    "violating_endpoints_after": 0,
    "violating_endpoints_before": 0,
    "worst_before": [],
-   "worst_hold_slack_after_ns": 0.7796
+   "worst_hold_slack_after_ns": 0.7647
   }
  ],
  "wire_parasitics": "none"

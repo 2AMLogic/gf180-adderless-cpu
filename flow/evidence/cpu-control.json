@@ -1,46 +1,48 @@
 {
- "carry_signature_count": 92,
+ "carry_signature_count": 86,
+ "excluded_signatures": 4,
+ "exclusion_scope": "gate outputs with at most 24 sources",
  "failures": [
-  "unclassified cone: _1951_.D",
-  "unclassified cone: _1952_.D",
   "unclassified cone: _1953_.D",
-  "unclassified cone: _1954_.D",
-  "unclassified cone: _1955_.D",
   "unclassified cone: _1956_.D",
   "unclassified cone: _1957_.D",
-  "unclassified cone: _1959_.D",
-  "unclassified cone: _1960_.D",
-  "unclassified cone: _1961_.D",
-  "unclassified cone: _1962_.D",
-  "unclassified cone: _1963_.D",
   "unclassified cone: _1964_.D",
   "unclassified cone: _1965_.D",
-  "unclassified cone: _1967_.D",
-  "unclassified cone: _1968_.D",
   "unclassified cone: _1969_.D",
-  "unclassified cone: _1970_.D",
-  "unclassified cone: _1971_.D",
   "unclassified cone: _1972_.D",
   "unclassified cone: _1973_.D",
-  "unclassified cone: _1975_.D",
-  "unclassified cone: _1976_.D",
   "unclassified cone: _1977_.D",
-  "unclassified cone: _1978_.D",
-  "unclassified cone: _1979_.D",
   "unclassified cone: _1980_.D",
   "unclassified cone: _1981_.D",
   "unclassified cone: _1982_.D",
-  "unclassified cone: _1995_.D",
-  "unclassified cone: _1996_.D",
   "unclassified cone: _1997_.D",
-  "unclassified cone: _1998_.D",
   "unclassified cone: _1999_.D",
   "unclassified cone: _2000_.D",
   "unclassified cone: _2001_.D",
-  "unclassified cone: _2005_.D",
-  "unclassified cone: _2006_.D",
-  "unclassified cone: _2008_.D",
-  "unclassified cone: _2009_.D"
+  "unclassified cone: _2012_.D",
+  "unclassified cone: _2013_.D",
+  "unclassified cone: _2020_.D",
+  "unclassified cone: _2021_.D",
+  "unclassified cone: _2067_.D",
+  "two-word carry at _0738_ (gate _1178_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
+  "two-word carry at _0276_ (gate _1455_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
+  "two-word carry at _0277_ (gate _1456_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0278_ (gate _1457_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0279_ (gate _1458_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0151_ (gate _1724_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0733_ (gate _1173_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0266_ (gate _1444_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0268_ (gate _1446_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0270_ (gate _1448_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0150_ (gate _1723_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0731_ (gate _1171_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0252_ (gate _1429_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0257_ (gate _1434_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0258_ (gate _1435_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0259_ (gate _1436_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0260_ (gate _1437_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0149_ (gate _1722_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0728_ (gate _1168_): r2[4] ^ a[4] ^ (r2[0] & a[0])"
  ],
  "flow": {
   "reasons": [],
@@ -55,131 +57,9 @@
  },
  "incomplete": [
   {
-   "check": "two-word carry",
-   "gate": "_1793_",
-   "net": "_0177_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1789_",
-   "net": "_0176_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1785_",
-   "net": "_0175_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1781_",
-   "net": "_0174_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1777_",
-   "net": "_0173_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1771_",
-   "net": "_0171_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1767_",
-   "net": "_0170_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1763_",
-   "net": "_0169_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1725_",
-   "net": "_0152_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1951_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1439_",
-   "net": "_0261_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1443_",
-   "net": "_0265_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1952_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1430_",
-   "net": "_0253_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1431_",
-   "net": "_0254_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
    "check": "cone class",
    "cone": "_1953_.D",
    "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1417_",
-   "net": "_0241_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1422_",
-   "net": "_0246_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1954_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1407_",
-   "net": "_0232_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1955_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1393_",
-   "net": "_0219_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   },
   {
    "check": "cone class",
@@ -187,51 +67,8 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
-   "check": "two-word carry",
-   "gate": "_1358_",
-   "net": "_0868_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
    "check": "cone class",
    "cone": "_1957_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1718_",
-   "net": "_0145_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1959_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1960_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1961_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1962_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1713_",
-   "net": "_0140_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1963_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -245,34 +82,8 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
-   "check": "two-word carry",
-   "gate": "_1711_",
-   "net": "_0138_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1967_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1968_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
    "check": "cone class",
    "cone": "_1969_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1970_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1971_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -287,27 +98,7 @@
   },
   {
    "check": "cone class",
-   "cone": "_1975_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1976_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
    "cone": "_1977_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1978_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1979_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -321,232 +112,13 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
-   "check": "two-word carry",
-   "gate": "_1184_",
-   "net": "_0744_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1185_",
-   "net": "_0745_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1196_",
-   "net": "_0756_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1197_",
-   "net": "_0757_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1198_",
-   "net": "_0758_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1214_",
-   "net": "_0774_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1215_",
-   "net": "_0775_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1216_",
-   "net": "_0776_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1230_",
-   "net": "z_d",
-   "reason": "Budget: carry search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1509_",
-   "net": "_0099_",
-   "reason": "Budget: carry search budget exhausted"
-  },
-  {
    "check": "cone class",
    "cone": "_1982_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
-   "check": "two-word carry",
-   "gate": "_1695_",
-   "net": "_0461_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1696_",
-   "net": "_0123_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1685_",
-   "net": "_0452_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1686_",
-   "net": "_0122_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1674_",
-   "net": "_0442_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1675_",
-   "net": "_0121_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1660_",
-   "net": "_0429_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1661_",
-   "net": "_0430_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1662_",
-   "net": "_0120_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1649_",
-   "net": "_0419_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1650_",
-   "net": "_0119_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1639_",
-   "net": "_0410_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1640_",
-   "net": "_0118_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1627_",
-   "net": "_0399_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1628_",
-   "net": "_0117_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1616_",
-   "net": "_0389_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1617_",
-   "net": "_0116_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1603_",
-   "net": "_0378_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1604_",
-   "net": "_0114_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1593_",
-   "net": "_0369_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1594_",
-   "net": "_0113_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1555_",
-   "net": "_0344_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1557_",
-   "net": "_0100_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1579_",
-   "net": "_0112_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1995_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1996_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
    "check": "cone class",
    "cone": "_1997_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1998_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -565,102 +137,6 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
-   "check": "two-word carry",
-   "gate": "_1237_",
-   "net": "_0796_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1238_",
-   "net": "_0797_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1239_",
-   "net": "_0798_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1243_",
-   "net": "_0802_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1259_",
-   "net": "_0818_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1260_",
-   "net": "_0819_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1261_",
-   "net": "_0820_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1266_",
-   "net": "_0825_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1267_",
-   "net": "c_d",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1573_",
-   "net": "_0106_",
-   "reason": "Budget: carry search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2005_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1508_",
-   "net": "_0098_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2006_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2008_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2009_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2010_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2011_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
    "check": "cone class",
    "cone": "_2012_.D",
    "reason": "Budget: mux search budget exhausted"
@@ -668,37 +144,6 @@
   {
    "check": "cone class",
    "cone": "_2013_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1483_",
-   "net": "_0083_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2015_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2016_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2017_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2018_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2019_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -712,130 +157,17 @@
    "reason": "Budget: mux search budget exhausted"
   },
   {
-   "check": "two-word carry",
-   "gate": "_1468_",
-   "net": "_0069_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1459_",
-   "net": "_0068_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1449_",
-   "net": "_0067_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2032_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1438_",
-   "net": "_0066_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2033_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1427_",
-   "net": "_0065_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1415_",
-   "net": "_0064_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2035_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1404_",
-   "net": "_0063_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1825_",
-   "net": "_0208_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2037_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1044_",
-   "net": "_0615_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1056_",
-   "net": "_0627_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1063_",
-   "net": "_0634_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1085_",
-   "net": "_0649_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2066_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
    "check": "cone class",
    "cone": "_2067_.D",
    "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1069_",
-   "net": "state_d[1]",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1081_",
-   "net": "_0647_",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
-  },
-  {
-   "check": "two-word carry",
-   "gate": "_1082_",
-   "net": "state_d[3]",
-   "reason": "Budget: carry search not exhaustive: signatures using a split source were not tested"
   }
  ],
  "inserted": "INC = A + rs, gate-built ripple adder",
  "inserted_signatures": [
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
    "gate": "_1178_",
    "net": "_0738_",
@@ -844,10 +176,17 @@
     "a[1]",
     "a[0]",
     "r2[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi211_1",
    "gate": "_1455_",
    "net": "_0276_",
@@ -856,764 +195,1534 @@
     "a[1]",
     "a[0]",
     "r2[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
    "gate": "_1456_",
    "net": "_0277_",
    "sources": [
     "r2[1]",
     "a[1]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
    "gate": "_1457_",
    "net": "_0278_",
    "sources": [
     "r2[1]",
     "a[1]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
    "gate": "_1458_",
    "net": "_0279_",
    "sources": [
     "r2[1]",
     "a[1]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1724_",
    "net": "_0151_",
    "sources": [
     "r2[1]",
     "a[1]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
    "gate": "_1173_",
    "net": "_0733_",
    "sources": [
     "r2[2]",
     "a[2]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
    "gate": "_1444_",
    "net": "_0266_",
    "sources": [
     "r2[2]",
     "a[2]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi21_1",
    "gate": "_1446_",
    "net": "_0268_",
    "sources": [
     "r2[2]",
     "a[2]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
    "gate": "_1448_",
    "net": "_0270_",
    "sources": [
     "r2[2]",
     "a[2]",
-    "a[0]",
-    "r2[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1723_",
    "net": "_0150_",
    "sources": [
+    "r2[2]",
     "a[2]",
-    "r1[2]",
-    "a[0]",
-    "r1[0]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
    "gate": "_1171_",
    "net": "_0731_",
    "sources": [
     "r2[3]",
     "a[3]",
-    "a[2]",
-    "r2[2]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nor2_1",
    "gate": "_1429_",
    "net": "_0252_",
    "sources": [
     "r2[3]",
     "a[3]",
-    "a[2]",
-    "r2[2]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai31_1",
+   "gate": "_1434_",
+   "net": "_0257_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
+   "gate": "_1435_",
+   "net": "_0258_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
+   "gate": "_1436_",
+   "net": "_0259_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
+   "gate": "_1437_",
+   "net": "_0260_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1722_",
    "net": "_0149_",
    "sources": [
+    "r2[3]",
     "a[3]",
-    "r1[3]",
-    "a[2]",
-    "r1[2]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
    "gate": "_1168_",
    "net": "_0728_",
    "sources": [
     "r2[4]",
     "a[4]",
-    "a[3]",
-    "r2[3]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
    "gate": "_1423_",
    "net": "_0247_",
    "sources": [
-    "r1[4]",
+    "r2[4]",
     "a[4]",
-    "a[3]",
-    "r1[3]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
    "gate": "_1424_",
    "net": "_0248_",
    "sources": [
-    "r1[4]",
+    "r2[4]",
     "a[4]",
-    "a[3]",
-    "r1[3]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
    "gate": "_1426_",
    "net": "_0250_",
    "sources": [
-    "r1[4]",
+    "r2[4]",
     "a[4]",
-    "a[3]",
-    "r1[3]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1721_",
    "net": "_0148_",
    "sources": [
-    "r1[4]",
+    "r2[4]",
     "a[4]",
-    "a[3]",
-    "r1[3]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
    "gate": "_1167_",
    "net": "_0727_",
    "sources": [
-    "r1[5]",
+    "r2[5]",
     "a[5]",
-    "a[4]",
-    "r1[4]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi221_1",
+   "gate": "_1411_",
+   "net": "_0236_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
+   "gate": "_1412_",
+   "net": "_0237_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
+   "gate": "_1413_",
+   "net": "_0238_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_2",
    "gate": "_1414_",
    "net": "_0239_",
    "sources": [
-    "r1[5]",
+    "r2[5]",
     "a[5]",
-    "a[4]",
-    "r1[4]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1720_",
    "net": "_0147_",
    "sources": [
-    "r1[5]",
+    "r2[5]",
     "a[5]",
-    "a[4]",
-    "r1[4]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
    "gate": "_1165_",
    "net": "_0725_",
    "sources": [
+    "r2[6]",
     "a[6]",
-    "r1[6]",
-    "r1[5]",
-    "a[5]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
    "gate": "_1397_",
    "net": "_0223_",
    "sources": [
+    "r2[6]",
     "a[6]",
-    "r1[6]",
-    "r1[5]",
-    "a[5]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
+   "gate": "_1398_",
+   "net": "_0224_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
+   "gate": "_1399_",
+   "net": "_0225_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_4",
    "gate": "_1401_",
    "net": "_0227_",
    "sources": [
+    "r2[6]",
     "a[6]",
-    "r1[6]",
-    "r1[5]",
-    "a[5]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1719_",
    "net": "_0146_",
    "sources": [
     "r2[6]",
     "a[6]",
-    "r2[5]",
-    "a[5]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
    "gate": "_1164_",
    "net": "_0724_",
    "sources": [
-    "r1[7]",
+    "r2[7]",
     "a[7]",
-    "a[6]",
-    "r1[6]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
    "gate": "_1359_",
    "net": "_0869_",
    "sources": [
-    "r1[7]",
+    "r2[7]",
     "a[7]",
-    "a[6]",
-    "r1[6]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
    "gate": "_1360_",
    "net": "_0870_",
    "sources": [
-    "r1[7]",
+    "r2[7]",
     "a[7]",
-    "a[6]",
-    "r1[6]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_4",
    "gate": "_1362_",
    "net": "_0872_",
    "sources": [
-    "r1[7]",
+    "r2[7]",
     "a[7]",
-    "a[6]",
-    "r1[6]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1382_",
    "net": "_0059_",
    "sources": [
-    "r1[7]",
+    "r2[7]",
     "a[7]",
-    "a[6]",
-    "r1[6]"
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1717_",
    "net": "_0144_",
    "sources": [
     "r3[1]",
     "a[1]",
-    "a[0]",
-    "r3[0]"
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1716_",
    "net": "_0143_",
    "sources": [
     "r3[2]",
     "a[2]",
-    "a[0]",
-    "r3[0]"
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1715_",
+   "net": "_0142_",
+   "sources": [
+    "r3[3]",
+    "a[3]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1714_",
    "net": "_0141_",
    "sources": [
     "r3[4]",
     "a[4]",
-    "a[3]",
-    "r3[3]"
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1713_",
+   "net": "_0140_",
+   "sources": [
+    "r3[5]",
+    "a[5]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1712_",
+   "net": "_0139_",
+   "sources": [
+    "r3[6]",
+    "a[6]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1385_",
    "net": "_0060_",
    "sources": [
     "r3[7]",
     "a[7]",
-    "a[6]",
-    "r3[6]"
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1710_",
    "net": "_0137_",
    "sources": [
-    "r3[1]",
+    "r4[1]",
     "a[1]",
-    "a[0]",
-    "r3[0]"
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1708_",
    "net": "_0135_",
    "sources": [
     "r4[2]",
     "a[2]",
-    "a[0]",
-    "r4[0]"
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1707_",
    "net": "_0134_",
    "sources": [
-    "r3[3]",
+    "r4[3]",
     "a[3]",
-    "a[2]",
-    "r3[2]"
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1706_",
    "net": "_0133_",
    "sources": [
-    "r3[4]",
+    "r4[4]",
     "a[4]",
-    "a[3]",
-    "r3[3]"
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1705_",
    "net": "_0132_",
    "sources": [
     "r4[5]",
     "a[5]",
-    "a[4]",
-    "r4[4]"
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1704_",
+   "net": "_0131_",
+   "sources": [
+    "r4[6]",
+    "a[6]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1389_",
    "net": "_0061_",
    "sources": [
-    "r3[7]",
+    "r4[7]",
     "a[7]",
-    "a[6]",
-    "r3[6]"
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1702_",
    "net": "_0129_",
    "sources": [
     "r5[1]",
     "a[1]",
-    "a[0]",
-    "r5[0]"
+    "r5[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r5",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1701_",
    "net": "_0128_",
    "sources": [
     "r5[2]",
     "a[2]",
-    "a[0]",
-    "r5[0]"
+    "r5[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r5",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1700_",
    "net": "_0127_",
    "sources": [
-    "r3[3]",
+    "r5[3]",
     "a[3]",
-    "a[2]",
-    "r3[2]"
+    "r5[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r5",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1699_",
    "net": "_0126_",
    "sources": [
-    "r3[4]",
+    "r5[4]",
     "a[4]",
-    "a[3]",
-    "r3[3]"
+    "r5[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r5",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1698_",
    "net": "_0125_",
    "sources": [
     "r5[5]",
     "a[5]",
-    "a[4]",
-    "r5[4]"
+    "r5[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r5",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1697_",
+   "net": "_0124_",
+   "sources": [
+    "r5[6]",
+    "a[6]",
+    "r5[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r5",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1392_",
    "net": "_0062_",
    "sources": [
-    "r3[7]",
+    "r5[7]",
     "a[7]",
-    "a[6]",
-    "r3[6]"
+    "r5[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r5",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1578_",
    "net": "_0111_",
    "sources": [
     "r6[1]",
     "a[1]",
-    "a[0]",
-    "r6[0]"
+    "r6[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r6",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1577_",
    "net": "_0110_",
    "sources": [
     "r6[2]",
     "a[2]",
-    "a[0]",
-    "r6[0]"
+    "r6[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r6",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1576_",
    "net": "_0109_",
    "sources": [
+    "r6[3]",
     "a[3]",
-    "r1[3]",
-    "a[2]",
-    "r1[2]"
+    "r6[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r6",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1575_",
    "net": "_0108_",
    "sources": [
-    "r1[4]",
+    "r6[4]",
     "a[4]",
-    "a[3]",
-    "r1[3]"
+    "r6[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r6",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1574_",
    "net": "_0107_",
    "sources": [
     "r6[5]",
     "a[5]",
-    "a[4]",
-    "r6[4]"
+    "r6[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r6",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1572_",
+   "net": "_0105_",
+   "sources": [
+    "r6[6]",
+    "a[6]",
+    "r6[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r6",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1559_",
    "net": "_0101_",
    "sources": [
-    "r1[7]",
+    "r6[7]",
     "a[7]",
-    "a[6]",
-    "r1[6]"
+    "r6[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r6",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1507_",
    "net": "_0097_",
    "sources": [
     "r1[1]",
     "a[1]",
-    "a[0]",
-    "r1[0]"
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1489_",
    "net": "_0088_",
    "sources": [
     "r1[2]",
     "a[2]",
-    "a[0]",
-    "r1[0]"
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1488_",
+   "net": "_0087_",
+   "sources": [
+    "r1[3]",
+    "a[3]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1487_",
    "net": "_0086_",
    "sources": [
     "r1[4]",
     "a[4]",
-    "a[3]",
-    "r1[3]"
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1486_",
    "net": "_0085_",
    "sources": [
     "r1[5]",
     "a[5]",
-    "a[4]",
-    "r1[4]"
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1485_",
    "net": "_0084_",
    "sources": [
     "r1[6]",
     "a[6]",
-    "r1[5]",
-    "a[5]"
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1605_",
    "net": "_0115_",
    "sources": [
     "r1[7]",
     "a[7]",
-    "a[6]",
-    "r1[6]"
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1482_",
    "net": "_0082_",
    "sources": [
     "r0[1]",
     "a[1]",
-    "a[0]",
-    "r0[0]"
+    "r0[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r0",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1481_",
    "net": "_0081_",
    "sources": [
     "r0[2]",
     "a[2]",
-    "a[0]",
-    "r0[0]"
+    "r0[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r0",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1480_",
+   "net": "_0080_",
+   "sources": [
+    "r0[3]",
+    "a[3]",
+    "r0[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r0",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1479_",
    "net": "_0079_",
    "sources": [
     "r0[4]",
     "a[4]",
-    "a[3]",
-    "r0[3]"
+    "r0[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r0",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1478_",
    "net": "_0078_",
    "sources": [
     "r0[5]",
     "a[5]",
-    "a[4]",
-    "r0[4]"
+    "r0[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r0",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1477_",
    "net": "_0077_",
    "sources": [
     "r0[6]",
     "a[6]",
-    "r0[5]",
-    "a[5]"
+    "r0[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r0",
+    "a"
    ]
   },
   {
    "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
    "gate": "_1709_",
    "net": "_0136_",
    "sources": [
     "r0[7]",
     "a[7]",
-    "a[6]",
-    "r0[6]"
+    "r0[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r0",
+    "a"
    ]
   }
  ],
- "netlist_sha256": "304a2baab1d1e19830da3b2631e810b3c2c69cc1e8a807ad4767a6c499796445"
+ "netlist_sha256": "304a2baab1d1e19830da3b2631e810b3c2c69cc1e8a807ad4767a6c499796445",
+ "two_word_carries": 82
 }

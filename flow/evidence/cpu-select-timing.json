@@ -15,7 +15,7 @@
   "verdict": "PASS"
  },
  "mapped_instances": 1234,
- "netlist_sha256": "e1657267aa3e448e399eaddb7540b9cf1a4cf44a4d91223e3dcacae737b92da5",
+ "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
  "original_cell_models_sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b",
  "primitives_sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92",
  "timed_instances": 1231,
@@ -32,12 +32,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 2.489,
+     "slack_ns": 2.682,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "567bed42525eed9dcc3b2b05839eb88b5ad2c334c6a04893024da1b000fbb2f5",
+   "sdf_sha256": "bf7031eb8179ba251d6c290a11436c112e67adc446f51599c1211613fdefe91b",
    "simulation": {
     "max": {
      "cases": 72,
@@ -60,17 +60,17 @@
    "paths": {
     "max": {
      "endpoint": "select[3]",
-     "slack_ns": 4.525,
+     "slack_ns": 4.526,
      "startpoint": "_2052_/Q"
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 4.25,
+     "slack_ns": 4.452,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "b7efd0d5763c35cf8bb7a5ba3d0bf3e9c6934a0a1b8f4a01fa84635f4dda3203",
+   "sdf_sha256": "720ec2c80bacc94f8c3aebb32e12c00d3c8fa65f1615be96bb0a068da9a38a0e",
    "simulation": {
     "max": {
      "cases": 72,
@@ -98,12 +98,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 1.537,
+     "slack_ns": 1.69,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "c51affbb33eb2dd48f0afffad77c4382b64a2f333ae4b5cfb4ddf467f29f6eff",
+   "sdf_sha256": "2ca2460ffa0b49c9332e752c5940967a0083ae1fca83b5d308252b735ae9e65f",
    "simulation": {
     "max": {
      "cases": 72,
@@ -131,12 +131,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 0.3473,
+     "slack_ns": 0.4689,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "e7336f8b2d8b4c050e642b059a180f477bceafd3aacf7e9b97cf2a1e9e6b5483",
+   "sdf_sha256": "69782e07b52b0510ab4669bb1ef6073a39fe4930b6e3d885f6d1cf207505e34b",
    "simulation": {
     "max": {
      "cases": 72,
@@ -164,12 +164,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 1.115,
+     "slack_ns": 1.243,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "73e3e1c7b091eeadec88fe61e041c8951014e0126dea3309ca6da38b97fe1697",
+   "sdf_sha256": "0e194c8fa1c4135d4aee98676af683d491a23756ede3f4c04ecabd7270996302",
    "simulation": {
     "max": {
      "cases": 72,
@@ -197,12 +197,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 2.04,
+     "slack_ns": 2.061,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "cd03d19e5312f0a715588d7c67a2d011d713417b70e72112fe0ee7be3c01cd26",
+   "sdf_sha256": "c962577936005add6b5490de6703458dc69659d929f0e71606901eb1ef920435",
    "simulation": {
     "max": {
      "cases": 72,
@@ -230,12 +230,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 3.703,
+     "slack_ns": 3.724,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "bff499b2ca6c4ddaf4c8622970fdca300bb3900aad232b4567b41f79266b02a8",
+   "sdf_sha256": "fe42e43932ec99a0fd8173de96d979d421f9779ee35d8dafe7e8fff56c973375",
    "simulation": {
     "max": {
      "cases": 72,
@@ -263,12 +263,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 1.197,
+     "slack_ns": 1.215,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "88709228590f706d62f756bce2a4fb2aacac1c56956dbc2e2bba2e5bda9cacb3",
+   "sdf_sha256": "f0e35f08a3bdb4f824b7e8a6fc40f45b059cdfd7b430c53b70c6cebc14eb3e94",
    "simulation": {
     "max": {
      "cases": 72,
@@ -296,12 +296,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 0.1109,
+     "slack_ns": 0.1278,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "e29f86a5f3b0e2fdbb75956fbb054d673b00012343e53d4a1b945b037645fa2a",
+   "sdf_sha256": "9b686401870ed9845813c2a375a85c5df8209ca8b1fcabeab00f1527d48cd9ac",
    "simulation": {
     "max": {
      "cases": 72,
@@ -329,12 +329,12 @@
     },
     "min": {
      "endpoint": "select[0]",
-     "slack_ns": 0.8382,
+     "slack_ns": 0.8536,
      "startpoint": "_2057_/Q"
     }
    },
    "sdf_arcs_merged_into_envelopes": 4964,
-   "sdf_sha256": "5f90e0d75fe35623bd25d36c88fe1733da04d83ddfcded405ceafbe9d9a462c4",
+   "sdf_sha256": "da1571c1bc14052e1eaec993861e7fbc01a27c5c56c7b456787d6ceacefa948c",
    "simulation": {
     "max": {
      "cases": 72,

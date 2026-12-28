@@ -42,28 +42,60 @@ def load_bench():
 
 
 class Control(unittest.TestCase):
-    GOOD = ["r5[1]", "a[1]", "r5[0]", "a[0]"]
+    """The control gate reads the checker's own two-word verdicts: a
+    carry of A and one register for every register and sum bit 1 to 7 (issue #84)."""
+    GOOD = {"verdict": "two-word carry", "words": ["a", "r5"], "bit": 1,
+            "carry_bit": 0, "sources": ["r5[1]", "a[1]", "r5[0]", "a[0]"]}
 
-    def rejected(self, sources, golden=()):
-        rep = {"cells": {}, "carry_signatures": [
-            {"gate": "_1_", "sources": sources}]}
-        return flow.control_rejected(rep, {"carry_signatures": [
-            {"gate": "_999_", "sources": s} for s in golden]}) == []
+    @staticmethod
+    def signature(bit, carry, words=("a", "r5"), verdict="two-word carry"):
+        return {"verdict": verdict, "words": list(words), "bit": bit,
+                "carry_bit": carry, "sources": ["x"] * 4}
 
-    def test_adder_of_a_and_a_register(self):
-        self.assertTrue(self.rejected(self.GOOD))
+    def reasons(self, signatures, golden_carries=0):
+        rep = {"cells": {}, "carry_signatures": signatures,
+               "two_word_carries": sum(s["verdict"] == "two-word carry"
+                                       for s in signatures)}
+        golden = {"two_word_carries": golden_carries}
+        reasons, inserted = flow.control_rejected(rep, golden)
+        expected = [s for s in signatures if s.get("words", ["", ""])[0] == "a"
+                    and s["words"][1].startswith("r")
+                    and s["verdict"] == "two-word carry"
+                    and s["carry_bit"] < s["bit"]]
+        self.assertEqual(inserted, expected)
+        return reasons
 
-    def test_unrelated_sources_do_not_count(self):
-        for sources in (["r0[6]", "r0[4]", "r0[2]", "r1[0]"],
-                        ["r1[1]", "r2[1]", "r1[0]", "r2[0]"],
-                        ["r5[1]", "a[1]", "r4[0]", "a[0]"],
-                        ["r5[0]", "a[0]", "r5[1]", "a[1]"],
-                        ["r5[1]", "a[0]", "r5[1]", "a[0]"]):
-            self.assertFalse(self.rejected(sources), sources)
+    def test_every_sum_bit_of_a_and_every_register_is_required(self):
+        full = [self.signature(k, k - 1, ("a", f"r{r}"))
+                for r in range(7) for k in range(1, 8)]
+        self.assertEqual(self.reasons(full), [])
+        for drop in range(len(full)):
+            self.assertTrue(self.reasons(full[:drop] + full[drop + 1:]))
+        # One register's witnesses do not stand in for the others'.
+        self.assertTrue(self.reasons(
+            [self.signature(k, k - 1) for k in range(1, 8)]))
+        self.assertTrue(self.reasons([self.signature(k, k) for k in
+                                      range(1, 8)]))      # carry not below
 
-    def test_golden_witness_is_recognised_under_another_instance_name(self):
-        swapped = ["a[1]", "r5[1]", "a[0]", "r5[0]"]
-        self.assertFalse(self.rejected(self.GOOD, [swapped]))
+    def test_unrelated_signatures_do_not_count(self):
+        for words in (["r0", "r1"], ["a", "a"], ["a", "ir"], ["a", "pc"]):
+            self.assertTrue(self.reasons(
+                [self.signature(k, k - 1, words) for k in range(1, 8)]),
+                words)
+        excluded = [self.signature(k, k - 1, verdict="excluded")
+                    for k in range(1, 8)]
+        self.assertTrue(self.reasons(excluded))
+
+    def test_adder_cells_fail_the_control(self):
+        rep = {"cells": {"gf180mcu_fd_sc_mcu7t5v0__addf_1": 1},
+               "carry_signatures": [dict(self.GOOD)],
+               "two_word_carries": 1}
+        reasons, _ = flow.control_rejected(rep, {"two_word_carries": 0})
+        self.assertIn("control netlist carries adder cells", reasons)
+
+    def test_a_golden_core_with_a_carry_is_not_a_control(self):
+        reasons = self.reasons([dict(self.GOOD)], golden_carries=1)
+        self.assertIn("golden core already carries two-word carries", reasons)
 
 
 class SelectTiming(unittest.TestCase):
@@ -222,6 +254,30 @@ endmodule
                 seen.append(re.findall(r"rise ([\d.]+)", proc.stdout))
         self.assertEqual(seen, [["10.900"], ["13.000"]])
 
+    def test_missing_characterization_blocks_but_one_sided_arcs_pass(self):
+        def arc(kind, *tables):
+            body = "".join(f"{t}(x) {{ values(\"1\"); }}\n" for t in tables)
+            return (f'timing() {{ related_pin : "A" ;\n timing_type : {kind} ;'
+                    f"\n{body}}}\n")
+
+        def liberty(*arcs):
+            return ('library(l) { cell("c") { pin("Z") {\n' + "".join(arcs)
+                    + "} } }\n")
+
+        rise = ("cell_rise", "rise_transition")
+        fall = ("cell_fall", "fall_transition")
+        check = self.timing.check_characterization
+        check(liberty(arc("combinational", *rise, *fall), arc("clear", *fall),
+                      arc("preset", *rise), arc("setup_rising")), {"c"})
+        for missing in ("cell_rise", "rise_transition", "cell_fall"):
+            tables = [t for t in rise + fall if t != missing]
+            with self.assertRaisesRegex(ValueError, rf"{missing}: c A -> Z"):
+                check(liberty(arc("combinational", *tables)), {"c"})
+        with self.assertRaisesRegex(ValueError, "unsupported"):
+            check(liberty(arc("mystery")), {"c"})
+        with self.assertRaisesRegex(ValueError, "absent"):
+            check(liberty(), {"d"})
+
     def test_partial_annotation_and_short_runs_block(self):
         for invalid in ("", self.result.replace("136", "135"),
                         self.result + "SDF ERROR: sample.sdf: Unable to match ModPath"):
@@ -274,7 +330,9 @@ class Sta(unittest.TestCase):
         return {"status": "ok", "corners": [
             {"corner": c, "worst_slack_ns": setup, "worst_setup_path": path,
              "worst_hold_slack_ns": hold, "worst_hold_path": hold_path,
-             "data_oe_release_path": release.copy()}
+             "data_oe_release_path": release.copy(),
+             "clock_slew_setup_path": dict(path),
+             "clock_slew_hold_path": dict(hold_path)}
             for c in flow.CORNERS]}
 
     def test_nonnegative_slack_passes_in_both_checks(self):
@@ -282,15 +340,21 @@ class Sta(unittest.TestCase):
             self.assertEqual(flow.sta_verdict(report), ("PASS", []))
 
     def test_negative_slack_is_a_recorded_failure_in_either_check(self):
-        for setup, hold, key in ((-1.0, 0.0, "worst_setup_path"),
-                                 (0.0, -0.001, "worst_hold_path")):
+        for setup, hold, key in ((-1.0, 0.0, "setup_path"),
+                                 (0.0, -0.001, "hold_path")):
             status, reasons = flow.sta_verdict(self.report(setup, hold))
             self.assertEqual(status, "FAIL")
-            self.assertEqual(len(reasons), len(flow.CORNERS), reasons)
+            self.assertEqual(len(reasons), 2 * len(flow.CORNERS), reasons)
             self.assertTrue(all(key in r for r in reasons), reasons)
         status, reasons = flow.sta_verdict(self.report(setup=-1.0, hold=-1.0))
         self.assertEqual(status, "FAIL")
-        self.assertEqual(len(reasons), 2 * len(flow.CORNERS), reasons)
+        self.assertEqual(len(reasons), 4 * len(flow.CORNERS), reasons)
+
+    def test_clock_slew_hold_miss_alone_fails(self):
+        report = self.report(setup=1.0, hold=0.001)
+        report["corners"][3]["clock_slew_hold_path"]["slack_ns"] = -0.004774
+        self.assertEqual(flow.sta_verdict(report), ("FAIL", [
+            "ff_n40C_5v50: clock_slew_hold_path slack -0.005 ns"]))
 
     def test_missing_estimates_are_blocked(self):
         for change in (lambda r: r.update(corners=[]),
@@ -338,15 +402,27 @@ class Sta(unittest.TestCase):
                     "startpoint": "_2036_/Q", "endpoint": "data_oe",
                     "path_type": "max", "data_arrival_time": 5.38e-9,
                     "required_time": 4.5e-9, "slack": -8.8e-10}]})
+                for mode, slacks in (("max", (2e-9, 1e-9)),
+                                     ("min", (3e-9, -4e-12))):
+                    flow.dump(work / f"{mode}-ss_125C_4v50.json", {"checks": [
+                        {"startpoint": "a", "endpoint": "b", "path_type": mode,
+                         "slack": slack} for slack in slacks]})
                 return ""
 
             with mock.patch.object(flow, "run_openroad", side_effect=report) as run:
-                path = flow.release_path("ss_125C_4v50", netlist, work, work,
-                                         0.05, 1.0)
+                paths = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                          0.05, 1.0)
+            path = paths["data_oe_release_path"]
+            self.assertEqual(paths["clock_slew_setup_path"]["slack_ns"], 1.0)
+            self.assertEqual(paths["clock_slew_hold_path"]["slack_ns"], -0.004)
             text = run.call_args[0][0].read_text()
             self.assertIn(f"read_verilog {netlist}", text)
             self.assertIn("set_load 0.05 [all_outputs]", text)
             self.assertIn("set_input_transition 1.0 ", text)
+            self.assertIn("set_clock_transition 1.0 [get_clocks clk]", text)
+            # setup and hold are read before the OUT release deadline
+            self.assertLess(text.index("report_checks -path_delay min"),
+                            text.index("set_output_delay -max -fall"))
             self.assertIn("set_output_delay -min -1.0 -clock clk "
                           "[get_ports {data_oe}]", text)
             self.assertIn("set_output_delay -max 25.0 -clock clk "
@@ -361,9 +437,10 @@ class Sta(unittest.TestCase):
 
             # A new run with no report must never reuse the previous one.
             with mock.patch.object(flow, "run_openroad", return_value=""):
-                path = flow.release_path("ss_125C_4v50", netlist, work, work,
-                                         0.05, 1.0)
-            self.assertEqual(path["status"], "error")
+                paths = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                          0.05, 1.0)
+            self.assertEqual({p["status"] for p in paths.values()}, {"error"})
+            self.assertEqual(len(paths), 3)
 
 
 class Hold(unittest.TestCase):
@@ -427,6 +504,7 @@ Path Type: min
                                    Path("/l/n.v"), Path("/l/out.v"))
             text = tcl.read_text()
         self.assertIn("read_liberty /l/x.lib", text)
+        self.assertIn("set_clock_transition 0.1 [get_clocks clk]", text)
         self.assertIn("read_verilog /l/n.v", text)
         self.assertIn("[get_ports {prog_data[0]}]", text)
         self.assertIn("set_input_delay -min 1.0 -clock clk [get_ports {prog_data[0]}]",

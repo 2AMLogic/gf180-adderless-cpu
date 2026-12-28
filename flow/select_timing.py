@@ -85,6 +85,59 @@ def unconditional_models(text):
     return text, arcs, pairs
 
 
+# The delay and slew tables each Liberty timing type must carry.  Clear and
+# preset move the output one way only; the rest of CONSTRAINTS are checks,
+# not delays.
+RISE = ("cell_rise", "rise_transition")
+FALL = ("cell_fall", "fall_transition")
+DELAY_TABLES = {"combinational": RISE + FALL, "rising_edge": RISE + FALL,
+                "falling_edge": RISE + FALL, "combinational_rise": RISE,
+                "combinational_fall": FALL, "preset": RISE, "clear": FALL}
+CONSTRAINTS = re.compile(
+    r"(non_seq_)?(setup|hold)_(rising|falling)|(recovery|removal)_"
+    r"(rising|falling)|min_pulse_width|minimum_period")
+LIBERTY_TOKEN = re.compile(
+    r"(?P<group>\w+)\s*\((?P<args>[^(){};]*)\)\s*\{|(?P<close>\})"
+    r'|\b(?P<attr>timing_type|related_pin)\s*:\s*"?(?P<value>[^";]+)"?\s*;')
+
+
+def check_characterization(liberty, cells):
+    """Require every delay arc of the cells to carry each table of the
+    transitions it can produce.  OpenROAD writes an absent table as an
+    empty or zero SDF delay, which the SDF alone cannot tell from a real
+    one-sided arc."""
+    stack, seen = [], set()
+    for token in LIBERTY_TOKEN.finditer(re.sub(r"(?s)/\*.*?\*/", "", liberty)):
+        if token["group"]:
+            name = token["args"].strip().strip('"')
+            stack.append((token["group"], name, {}, set()))
+            if token["group"] == "cell":
+                seen.add(name)
+        elif token["attr"]:
+            if stack:
+                stack[-1][2][token["attr"]] = token["value"].strip()
+        elif stack:
+            group, _, attrs, tables = stack.pop()
+            if stack:
+                stack[-1][3].add(group)
+            cell = next((n for g, n, _, _ in stack if g == "cell"), None)
+            if group != "timing" or cell not in cells:
+                continue
+            kind = attrs.get("timing_type", "combinational")
+            if CONSTRAINTS.fullmatch(kind):
+                continue
+            where = (f"{cell} {attrs.get('related_pin')} -> "
+                     f"{stack[-1][1]} ({kind})")
+            if kind not in DELAY_TABLES:
+                raise ValueError(f"unsupported Liberty timing type: {where}")
+            missing = [t for t in DELAY_TABLES[kind] if t not in tables]
+            if missing:
+                raise ValueError("missing Liberty delay table "
+                                 f"{', '.join(missing)}: {where}")
+    if cells - seen:
+        raise ValueError(f"cells absent from Liberty: {sorted(cells - seen)}")
+
+
 def mapped_instances(netlist, arcs, lib):
     """Only the constant tie cells may be absent from the SDF."""
     from check_no_adder import CheckError, Parser

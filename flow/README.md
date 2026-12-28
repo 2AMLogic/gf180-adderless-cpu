@@ -165,23 +165,40 @@ from, its state map and the PDK cell models by SHA-256.
   interconnect and runs `vvp -sdf-warn`. An annotation warning other than
   the unsupported timing checks is `BLOCKED`. OpenROAD handles setup and
   hold. The evidence records hashes for the bench, original and simulation
-  models, and normalized SDFs.
+  models, and normalized SDFs. The SDF cannot show a missing lookup table
+(OpenROAD writes it as an empty or zero delay), so each view also
+requires every delay arc of each used Liberty cell to carry the delay and
+slew tables of the transitions it can produce (clear and preset arcs have
+one).
 
 ### CPU evidence at 10 MHz
 
 The committed run uses klt 0.9.2, Yosys 0.67+post `b8e7da6f`, OpenROAD
 26Q3-1510, Icarus 13.0 and open_pdks `f6eeac7d`. The five DR-0006
 views below use the same 100 ns ideal clock, 0.5 ns uncertainty, delays
-and exceptions as the baseline at `c6ae140d`. There are zero setup or
-hold violations after repair. Slack is in ns.
+and exceptions as the baseline at `c6ae140d`, plus one constraint the
+baseline lacked: DR-0006's input transition also applies to the clock
+pin. `klt sta` cannot set it (it applies the transition to non-clock
+inputs only and its ideal clock has zero slew), so each view is measured
+twice: by `klt sta`, and by the OpenROAD script that also adds
+`set_clock_transition`. The `after` columns below are the second,
+in-specification reading. The `before` columns are `klt sta` readings of
+the baseline, without clock slew. Slack is in ns.
 
 | View | 50 fF / 1.0 ns before | 10 fF / 0.1 ns before | 50 fF / 1.0 ns after | 10 fF / 0.1 ns after |
 | --- | ---: | ---: | ---: | ---: |
-| `ss_n40C_4v50` | −6.31 / −0.21 | −4.69 / −0.52 | 0.000 / +0.552 | 0.000 / +0.552 |
-| `ss_125C_4v50` | −9.18 / +0.28 | −6.66 / −0.12 | 0.000 / +1.018 | 0.000 / +0.780 |
-| `tt_025C_5v00` | −5.26 / −0.51 | −3.82 / −0.76 | 0.000 / +0.309 | 0.000 / +0.309 |
-| `ff_n40C_5v50` | −3.51 / −0.87 | −2.58 / −1.03 | 0.000 / +0.001 | 0.000 / +0.001 |
-| `ff_125C_5v50` | −4.81 / −0.62 | −3.48 / −0.85 | 0.000 / +0.181 | 0.000 / +0.181 |
+| `ss_n40C_4v50` | −6.31 / −0.21 | −4.69 / −0.52 | 0.000 / +0.585 | 0.000 / +0.570 |
+| `ss_125C_4v50` | −9.18 / +0.28 | −6.66 / −0.12 | 0.000 / +0.850 | 0.000 / +0.765 |
+| `tt_025C_5v00` | −5.26 / −0.51 | −3.82 / −0.76 | 0.000 / +0.332 | 0.000 / +0.316 |
+| `ff_n40C_5v50` | −3.51 / −0.87 | −2.58 / −1.03 | 0.000 / +0.024 | 0.000 / +0.002 |
+| `ff_125C_5v50` | −4.81 / −0.62 | −3.48 / −0.85 | 0.000 / +0.212 | 0.000 / +0.200 |
+
+**One recorded miss.** With zero clock slew (`klt sta`), the 10 fF view at
+`ff_n40C_5v50` misses hold by **0.002 ns** on `_2002_/Q -> prog_addr[9]`,
+so `sta-min` is recorded as `FAIL`. Cause: hold repair now runs with the
+specified 0.1 ns clock slew and `-hold_margin 0.0`, so it leaves no slack
+for the zero-slew case, which is outside DR-0006's 0.10-1.00 ns range.
+Every reading with the specified slew meets setup and hold.
 
 The baseline failed setup at all eight `strobe` endpoints. DR-0006
 allows the ROM until 75 ns after launch and requires the strobe by 75 ns
@@ -214,9 +231,9 @@ In the aggregate STA reports, OpenSTA reports zero slack on the input
 of a latch that borrows time. The select pin report follows that time
 through the output path and checks it against the 87.5 ns setup
 deadline and 1 ns hold, with uncertainty. Worst select setup slack is
-**+4.525 ns** at `ss_125C_4v50`, 50 fF / 1.0 ns. Worst select hold slack
-is **+0.111 ns** at `ff_n40C_5v50`, 10 fF / 0.1 ns. The limiting hold
-path overall is the `_1930_` register feedback at +0.00135 ns.
+**+4.526 ns** at `ss_125C_4v50`, 50 fF / 1.0 ns. Worst select hold slack
+is **+0.128 ns** at `ff_n40C_5v50`, 10 fF / 0.1 ns. The limiting hold
+path overall is the `_1940_` register feedback at +0.002 ns.
 
 The mapped bench watches every pin transition from 12.5 ns before the
 fetch edge to 1 ns after the read edge. It keeps watching between
@@ -227,7 +244,8 @@ pairs, for 136 read windows. The ROM stimulus reaches its final byte
 75 ns after launch and can change as early as 1 ns after the fetch
 edge. The repaired netlist has **zero violations**. As a control, the
 same bench on `81674100…` flags 136 violations per maximum-load run
-and 264 per minimum-load run, in both SDF modes. At the slowest
+and 264 per minimum-load run, in both SDF modes. That control was run
+before the clock slew was added and was not repeated. At the slowest
 maximum-load view the isolated port-0 read drops to zero 5.219 ns
 after the fetch edge.
 
@@ -243,40 +261,50 @@ against the 5 ns release deadline with 0.5 ns uncertainty.
 
 | View | 50 fF / 1.0 ns before | 10 fF / 0.1 ns before | 50 fF / 1.0 ns after | 10 fF / 0.1 ns after |
 | --- | ---: | ---: | ---: | ---: |
-| `ss_n40C_4v50` | +0.771 | +1.109 | +1.389 | +1.410 |
-| `ss_125C_4v50` | −0.880 | −0.417 | +0.203 | +0.232 |
-| `tt_025C_5v00` | +1.657 | +1.924 | +2.106 | +2.122 |
-| `ff_n40C_5v50` | +2.773 | +2.946 | +2.956 | +2.967 |
-| `ff_125C_5v50` | +2.041 | +2.284 | +2.378 | +2.393 |
+| `ss_n40C_4v50` | +0.771 | +1.109 | +1.198 | +1.388 |
+| `ss_125C_4v50` | −0.880 | −0.417 | +0.004 | +0.211 |
+| `tt_025C_5v00` | +1.657 | +1.924 | +1.954 | +2.104 |
+| `ff_n40C_5v50` | +2.773 | +2.946 | +2.835 | +2.950 |
+| `ff_125C_5v50` | +2.041 | +2.284 | +2.251 | +2.378 |
+
+The `before` columns have no clock slew; the `after` columns do.
 
 #### Area, structure and functional evidence
 
 - At the typical Liberty view, the `c6ae140d` baseline maps to 1,130
   cells (33,110.2 µm²). The new core maps to **1,176 cells, 34,875.1 µm²**
   before hold repair, including 232 flip-flops and eight latches.
-  OpenROAD adds 54 delay cells and the four release buffers, for
-  **1,234 cells, 38,137.2 µm²**. This exceeds the 35,000 µm² cell
+  OpenROAD adds 54 delay cells and the four release buffers, for 1,234
+  cells (+8.4% area in the repair step). This exceeds the 35,000 µm² cell
   budget at 70% utilization. DR-0006 measures row 10 on the routed
   placement outline.
-- The structural checker reads the netlist twice: with each latch output
-  as a state source, and with each latch as a transparent D-to-Q gate.
-  Latches on more than one enable are reported as incomplete. The
-  transparent reading adds no failure on this netlist. The elaboration uses no word arithmetic,
-  and the mapped netlist has zero `addf`/`addh` cells. The checker
-  reports 21 two-word carry signatures, 40 unclassified cones and 154
-  budget-limited carry searches. The baseline reported 23, 42 and 148,
-  respectively. The inserted ripple-adder control is rejected, with
-  65 signatures attributable to the inserted adder.
-- The RTL and mapped directed suites pass 35/35 tests. The RTL and
-  mapped agreement suites pass 26/26, including all 24 programs
-  with the same 2,053 trace rows. Both mapped branch cycle-table tests
-  detect the branch mutant, and the same seven agreement tests fail
-  in the RTL and mapped mutant runs.
+- `noadder`: **PASS** (issue #84). The pre-mapping check passes (no word
+  arithmetic in the elaborated core). The mapped core has no adder cell
+  and no two-word carry, all 609 cone ends are classified and
+  `incomplete` is empty; 8 carry signatures are excluded, each with its
+  reason in the record. The check applies DR-0001 rule 3 as a two-word
+  rule: a carry signature fails the core only when its operands are bits
+  of two data words and its carry is the same lower bit of both, the
+  words read from the elaborated design (`state` and `ir[7:3]` are
+  control; `ir[2:0]` is data). A sum of one word with a shifted copy of
+  itself, or of two fields of one vector that the design never names
+  separately, falls outside that test. Exclusions cover gate outputs with
+  up to 24 sources; wider outputs are searched exhaustively over the
+  quadruples the rule can accept. The checker reads latches both as state
+  sources and as transparent D-to-Q gates, and reports latches on more
+  than one enable as incomplete.
+- `control`: **PASS** -- the inserted ripple adder is rejected, with 82
+  two-word carries.
+- The RTL and mapped directed suites pass 35/35 tests. The mapped
+  agreement suite passes 26/26, including all 24 programs. Both mapped
+  branch cycle-table tests detect the branch mutant, and seven mapped
+  agreement tests fail on it.
 
 The netlist estimates model zero wire delay and zero clock insertion
-latency. The slowest OUT release has 0.203 ns left for the pad and wire.
-The listed select and CPU hold margins are estimates for the ideal
-clock and netlist. DR-0006 row 8 requires extracted timing with propagated
+latency. The slowest OUT release has **0.004 ns** left, so there is
+effectively no margin for the wire and pad; routed timing must recover it.
+The listed select and CPU hold margins are estimates for the ideal clock
+and netlist. DR-0006 row 8 requires extracted timing with propagated
 clocks and all four electrical combinations at each corner.
 
 ### Statuses (`flow/flow_cpu.py`)
@@ -286,12 +314,12 @@ failure in check mode too, even when the committed evidence reproduces),
 BLOCKED 2 (a tool missing, no report, a state map that cannot be
 derived, a hold repair that did not run at every view, including a timeout,
 a missing committed agreement trace, a missing timing path, or an
-incomplete cell-delay run). `--write` never
+incomplete cell-delay run or missing Liberty delay table). `--write` never
 replaces committed evidence with a BLOCKED record; it goes to
 `flow/build/cpu/blocked-<step>.json`. Check mode also compares the four
 `verification/evidence/cpu-mapped*.json` reports, netlist, state-map,
-request and cell-model hashes included. The CPU flow runner currently
-returns 1 for the structural check, which also fails the Make target.
+request and cell-model hashes included. `make flow-cpu` currently
+returns 1 for the `sta-min` hold miss recorded above.
 
 ## Smoke flow (issue #18)
 
