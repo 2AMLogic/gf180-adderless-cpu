@@ -355,10 +355,12 @@ def control_rejected(rep: dict, golden: dict) -> list:
                 if s["verdict"] == "two-word carry" and "a" in s["words"]
                 and any(re.fullmatch(r"r[0-6]", w) for w in s["words"])
                 and s["carry_bit"] < s["bit"]]
-    bits = sorted({s["bit"] for s in inserted})
-    if bits != list(range(1, 8)):
-        reasons.append(f"two-word carries of A and a register on sum bits "
-                       f"{bits}, not 1 to 7")
+    seen = {(w, s["bit"]) for s in inserted for w in s["words"]}
+    missing = [f"r{r}[{b}]" for r in range(7) for b in range(1, 8)
+               if (f"r{r}", b) not in seen]
+    if missing:
+        reasons.append("no two-word carry of A and a register for sum "
+                       "bits " + ", ".join(missing))
     if not inserted:
         reasons.append("no two-word carry signature of A and a register "
                        "on the inserted adder")

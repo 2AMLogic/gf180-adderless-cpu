@@ -120,7 +120,9 @@ OpenROAD 26Q3-1510, Icarus 13.0, open_pdks `f6eeac7d`)
   treats `ir[2:0]` as data because it supplies the high address bits
   for jumps and calls.
   A sum of one word with a shifted copy of itself, such as
-  `a + (a << 1)`, falls outside the two-word signature test.
+  `a + (a << 1)`, falls outside the two-word signature test, as does a
+  sum of two fields of one vector that the design never names
+  separately.
   The record lists **7 excluded signatures**, each with its
   reason (`prog_data[5] ^ prog_data[0] ^ (prog_data[1] & prog_data[2])`
   and the like, and `sp[1] ^ sp[0] ^ (ack & ir[6])`: two bits of one
@@ -137,8 +139,9 @@ OpenROAD 26Q3-1510, Icarus 13.0, open_pdks `f6eeac7d`)
   rebuilt (`step_words` is empty): the step leaves sit inside the
   register-file and PC mux trees, whose ends are muxes.
   This establishes #3 F2 for the mapped core: every flip-flop `D` cone
-  in the inventory carries the `register` bit it updates and is
-  classified.
+  for an architectural register carries the `register` bit it updates,
+  and all of them are classified (the four recoder copy cones,
+  `_2018_.D`-`_2021_.D`, carry no `register`).
 - `control`: **PASS** -- the control synthesizes with zero adder cells,
   the same check rejects it, and all **82 two-word carries** are the
   inserted adder's: A's bits XORed with one register's and ANDed with

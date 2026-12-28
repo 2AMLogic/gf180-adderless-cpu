@@ -56,8 +56,13 @@ operand immediate.  The design declares which words or fields are control
 (an opcode field, the cycle state); a decoder may combine bits of those,
 and bits of one word with each other, without being an adder.  Each
 source's word comes from the elaborated design's names: the netlist
-source `a[3]` is bit 3 of the elaborated word `a`.  A source that is no
-bit of any elaborated word has an unknown word and excuses nothing.  The
+source `a[3]` is bit 3 of the elaborated word `a`.  A netlist alias of a
+source, and every other elaborated word holding the same bit (a field
+packed into a wider vector), gives it another reading; a signature is set
+aside only if every reading sets it aside.  Two words that each hold both
+operands are not two words.  A source that is no bit of any elaborated
+word, under any of its names, has an unknown word: it excuses nothing and
+may be any carry bit.  The
 positions are compared through one shift: x = X[k] and y = Y[k-d] (an
 operand may be shifted, a + (r << 1)), and the carry must be X[j] and
 Y[j-d] with j < k.  Without an elaborated design no source has a word
@@ -73,7 +78,8 @@ LIMITS.
 * Addition of a constant other than +1/-1 is not a two-word sum.  Some
   such bits fall into the mux class (cofactors that are wires or XORs).
   Neither is a sum of one word with a shifted copy of itself (a * 3): the
-  rule needs two words.
+  rule needs two words.  Likewise two fields of one vector that the
+  design never names separately are read as one word.
 * The classes are strict.  Decode or control logic that DR-0001 does not
   forbid can come out "unclassified".  It also sets unreachable state
   encodings.  Both are failures to look at, not reasons to loosen it.
@@ -348,13 +354,16 @@ class Words:
     A word is a named net of the elaborated top module (a port, a
     register, a wire), or one entry of a memory; its bits are the net's,
     LSB first.  The netlist source `a[3]` is bit 3 of the word `a`.  A
+    source has one view (word, position, role) for every word that holds
+    its elaborated bit under any name the netlist gives it, so a netlist
+    alias or a field packed into a wider vector keeps its identity.  A
     bit in a declared control word or field has role `control`, every
-    other bit `data`; a source that is no bit
-    of any word has role `unknown` and excuses nothing.  Without a design
-    every source is unknown."""
+    other bit `data`; a source that is no bit of any word has no view and
+    excuses nothing.  Without a design every source is unknown."""
 
     def __init__(self, design=None, top=None, control=()):
-        self.width, self.upto = {}, {}
+        self.width, self.upto, self.offset = {}, {}, {}
+        self.bits, self.holders = {}, {}
         if design is not None:
             modules = design.get("modules") or {}
             if top is None:
@@ -371,10 +380,15 @@ class Words:
             for name, net in mod.get("netnames", {}).items():
                 if net.get("hide_name", 0):
                     continue
-                self._word(name, len(net["bits"]), net.get("upto", 0))
+                self._word(name, len(net["bits"]), net.get("upto", 0),
+                           net.get("offset", 0))
+                self.bits[name] = net["bits"]
+                for pos, ident in enumerate(net["bits"]):
+                    if isinstance(ident, int):      # not a constant
+                        self.holders.setdefault(ident, []).append((name, pos))
             for name, mem in mod.get("memories", {}).items():
                 for i in range(mem["size"]):
-                    self._word(f"{name}[{i}]", mem["width"], 0)
+                    self._word(f"{name}[{i}]", mem["width"], 0, 0)
         self.top = top
         self.control = set(control)
         self.control_fields = set()
@@ -390,9 +404,10 @@ class Words:
             self.control_fields.add(field)
             self.control_bits.update((word, i) for i in range(low, high + 1))
 
-    def _word(self, name, width, upto):
+    def _word(self, name, width, upto, offset):
         self.width[name] = width
         self.upto[name] = upto
+        self.offset[name] = offset
 
     def describe(self):
         """-> the rule's inputs, for the record."""
@@ -403,83 +418,132 @@ class Words:
                     "control" if n in self.control else "data")}
                     for n, w in sorted(self.width.items())}}
 
-    def look(self, name):
-        """-> (word, bit or None, role) of a netlist source name."""
+    def _find(self, name):
+        """-> (word, position or None) of a netlist name, or None."""
         found = BIT_RE.fullmatch(name)
         word, bit = (found[1], int(found[2])) if found else (name, None)
         if word not in self.width:
-            return (name, None, "unknown")
+            return None
         width = self.width[word]
-        if bit is not None and bit >= width:
-            bit = None                  # recoded past the declared width
-        if bit is not None and self.upto[word]:
-            bit = width - 1 - bit
-        role = "control" if word in self.control or \
-            (word, bit) in self.control_bits else "data"
-        return (word, bit, role)
+        if bit is None:
+            return (word, 0 if width == 1 else None)
+        bit -= self.offset[word]
+        if not 0 <= bit < width:
+            return (word, None)         # recoded past the declared width
+        return (word, width - 1 - bit if self.upto[word] else bit)
+
+    def look(self, *names):
+        """-> [(word, position or None, role)] of a netlist source, given
+        every name the netlist has for it (its own first).  Empty if no
+        name is a bit of an elaborated word."""
+        views = []
+        for name in names:
+            found = self._find(name)
+            if found is None:
+                continue
+            word, pos = found
+            views.append(found)
+            if pos is not None and word in self.bits:
+                views += self.holders.get(self.bits[word][pos], [])
+        views = list(dict.fromkeys(views))
+        control = any(w in self.control or (w, p) in self.control_bits
+                      for w, p in views)     # the declaration is of the bit
+        return [(w, p, "control" if control else "data") for w, p in views]
 
 
-def frame(x, y, info):
-    """Operands (x, y) under the two-word rule.  info maps a source to
-    (word, bit, role).  -> (status, shift, bit) where status is
-    `excluded` (with the reason as shift), `chain` (positions known:
-    bit k of X against bit k - shift of Y) or `loose` (a position unknown,
-    so no carry pair may be skipped)."""
-    X, Y = info[x], info[y]
+def frames(x, y, info):
+    """Readings of operands (x, y) under the two-word rule.  info maps a
+    source to its views.  -> (readings, reason): each reading is
+    (X, Y, shift, bit), bit `bit` of word X against bit `bit - shift` of
+    word Y; shift and bit are None if a position is unknown, and X and Y
+    too if a source is unknown.  With no reading, reason says why the
+    rule sets the pair aside ({} stands for the operand it names)."""
+    if not info[x] or not info[y]:
+        return [(None, None, None, None)], None
     for s in (x, y):
-        word, _, role = info[s]
-        if role == "unknown":
-            return ("loose", None, None)
+        word, _, role = info[s][0]
         if role == "control":
-            return ("excluded", f"operand {{}} is a control bit of {word}", None)
-    if X[0] == Y[0]:
-        return ("excluded", "operands are two bits of one word", None)
-    if X[1] is None or Y[1] is None:
-        return ("loose", None, None)
-    return ("chain", X[1] - Y[1], X[1])
+            return [], (s, f"operand {{}} is a control bit of {word}")
+    held_x = {w for w, _, _ in info[x]}
+    held_y = {w for w, _, _ in info[y]}
+    out = []
+    for X, i, _ in info[x]:
+        for Y, k, _ in info[y]:
+            # Two words that each hold both bits (a word and a wider view
+            # of it) do not make the bits operands of two words.
+            if X == Y or (Y in held_x and X in held_y):
+                continue
+            if i is None or k is None:
+                out.append((X, Y, None, None))
+            else:
+                out.append((X, Y, i - k, i))
+    return out, None if out else (None, "operands are two bits of one word")
+
+
+def carry_reading(u, v, reading, info, names):
+    """-> (two-word carry?, reason, record fields) of carry sources (u, v)
+    under one reading of the operands.  An unknown source may be any bit,
+    so it excuses nothing."""
+    X, Y, shift, bit = reading
+    fields = {"words": [X, Y]}
+    if bit is None:
+        return True, "operand position unknown", fields
+    fields["bit"] = bit
+
+    def places(s):          # [(word, position in the operands' frame)]
+        if not info[s]:
+            return [(X, None), (Y, None)]
+        return [(w, None if p is None else p + (shift if w == Y else 0))
+                for w, p, _ in info[s] if w in (X, Y)]
+
+    at_u, at_v = places(u), places(v)
+    for s, at in ((u, at_u), (v, at_v)):
+        if not at:
+            return False, (f"carry source {names[s]} is not a bit of "
+                           f"either operand word"), fields
+    pairs = [(p, q) for wp, p in at_u for wq, q in at_v if wp != wq]
+    if not pairs:
+        return False, "carry sources are two bits of one word", fields
+    for p, q in pairs:
+        known = p if q is None else q
+        if p is not None and q is not None and p != q:
+            continue
+        if known is None or known < bit:
+            if known is not None and info[u] and info[v]:
+                if p is None or q is None:
+                    return True, "carry position unknown", fields
+                fields["carry_bit"] = known
+                return True, None, fields
+            return True, "carry position unknown", fields
+    p, q = pairs[0]
+    if p != q:
+        return False, (f"carry sources are bits {p} and {q} of the "
+                       f"operands' frame, not one bit"), fields
+    return False, f"carry bit {p} is not below operand bit {bit}", fields
 
 
 def judge(witness, info, names):
     """-> (two-word carry?, reason, record fields) of a carry signature
-    under the two-word rule.  A signature that the rule does not set
-    aside is a two-word carry."""
+    under the two-word rule.  A signature is set aside only if every
+    reading of its sources sets it aside."""
     x, y, u, v = witness
-    X, Y = info[x][0], info[y][0]
-    fields = {"words": [X, Y]}
+    own = {"words": [info[s][0][0] if info[s] else names[s]
+                     for s in (x, y)]}
     for s in (x, y):
-        if info[s][2] == "unknown":
+        if not info[s]:
             return True, (f"operand {names[s]} is not a bit of any "
-                          f"elaborated word"), fields
-    status, shift, bit = frame(x, y, info)
-    if status == "excluded":
-        if "control bit" in shift:
-            s = next(s for s in (x, y) if info[s][2] == "control")
-            shift = shift.format(names[s])
-        return False, shift, fields
-    if status == "loose":
-        return True, "operand position unknown", fields
-    fields["bit"] = bit
-
-    def at(s):
-        return None if info[s][1] is None else \
-            info[s][1] + (shift if info[s][0] == Y else 0)
-
-    for s in (u, v):
-        if info[s][0] not in (X, Y):
-            return False, (f"carry source {names[s]} is not a bit of "
-                           f"either operand word"), fields
-    if info[u][0] == info[v][0]:
-        return False, "carry sources are two bits of one word", fields
-    if at(u) is None or at(v) is None:
-        return True, "carry position unknown", fields
-    if at(u) != at(v):
-        return False, (f"carry sources are bits {at(u)} and {at(v)} of the "
-                       f"operands' frame, not one bit"), fields
-    if at(u) >= bit:
-        return False, (f"carry bit {at(u)} is not below operand bit "
-                       f"{bit}"), fields
-    fields["carry_bit"] = at(u)
-    return True, None, fields
+                          f"elaborated word"), own
+    readings, reason = frames(x, y, info)
+    if not readings:
+        s, text = reason
+        return False, text if s is None else text.format(names[s]), own
+    results = [carry_reading(u, v, r, info, names) for r in readings]
+    two_word = next((r for r in results if r[0]), None)
+    if two_word:
+        return two_word
+    if own["words"][0] == own["words"][1]:
+        return False, "operands are two bits of one word", own
+    return results[0]
 
 
 def chain_search(bdd, f, info, names):
@@ -503,30 +567,35 @@ def chain_search(bdd, f, info, names):
             deriv[v] = bdd.diff(f, v)
         return deriv[v]
 
-    place = {(info[v][0], info[v][1]): v for v in supp
-             if info[v][1] is not None}
+    place, anywhere = {}, []
+    for v in supp:
+        if not info[v]:
+            anywhere.append(v)          # unknown: may be any bit
+        for word, pos, _ in info[v]:
+            place.setdefault((word, pos), []).append(v)
     for i, x in enumerate(bina):
         for y in bina[i + 1:]:
-            status, shift, bit = frame(x, y, info)
-            if status == "excluded":
+            readings, _ = frames(x, y, info)
+            if not readings:
                 continue
             region = bdd.forall(bdd.forall(
                 bdd.apply("&", d(x), d(y)), x), y)
             if region == 0:
                 continue
-            if status == "chain":
-                X, Y = info[x][0], info[y][0]
-                candidates = []
-                for j in range(bit):
-                    pair = [place.get((X, j)), place.get((Y, j - shift))]
-                    if None in pair or pair[0] == pair[1]:
-                        continue
-                    candidates += [tuple(pair), tuple(reversed(pair))]
+            candidates = []
+            if any(bit is None for *_, bit in readings):
+                candidates = [(u, v) for u in bina for v in bina]
             else:
-                candidates = [(u, v) for a, u in enumerate(bina)
-                              for v in bina[a + 1:]
-                              if u not in (x, y) and v not in (x, y)]
-                candidates += [(v, u) for u, v in candidates]
+                for X, Y, shift, bit in readings:
+                    spare = anywhere + place.get((X, None), []) + \
+                        place.get((Y, None), [])
+                    for j in range(bit):
+                        at_x = place.get((X, j), []) + spare
+                        at_y = place.get((Y, j - shift), []) + spare
+                        candidates += [(u, v) for u in at_x for v in at_y]
+                        candidates += [(v, u) for u in at_x for v in at_y]
+            candidates = [c for c in dict.fromkeys(candidates)
+                          if c[0] != c[1] and not {x, y} & set(c)]
             for u, v in candidates:
                 square = bdd.forall(bdd.forall(region, u), v)
                 if square and bdd.apply("&", square, bdd.diff(d(u), v)):
@@ -1093,9 +1162,16 @@ def check_mapped(text, cells, top_name=None, words=None):
             loads.add(how[1])
             pending.append(how[1])
     public = {}                      # gate output -> names aliasing it
+    synonyms = {}                    # source name -> names aliasing it
     for lhs, rhs in aliases:
         if rhs in driver and driver[rhs][0] == "gate":
             public.setdefault(rhs, []).append(bit_name(lhs))
+        root, seen = rhs, {lhs}
+        while root not in seen and driver.get(root, ("",))[0] == "alias":
+            seen.add(root)
+            root = driver[root][1]
+        if root[0] is not None:
+            synonyms.setdefault(bit_name(root), []).append(bit_name(lhs))
 
     analysed, carries, cones = {}, [], []
     dangling = [(b, f"unused gate output {bit_name(b)}")
@@ -1130,6 +1206,7 @@ def check_mapped(text, cells, top_name=None, words=None):
                 for b in gate_bits:
                     for v in bdd.support(values[b]):
                         fanout[v] = fanout.get(v, 0) + 1
+            aside = None            # a first witness the rule sets aside
             try:
                 if len(bdd.support(f)) > EXACT_SUPPORT:
                     found = None if words is not None else \
@@ -1138,26 +1215,29 @@ def check_mapped(text, cells, top_name=None, words=None):
                     found = carry_region(bdd, f)
                 if words is not None:
                     if info is None:
-                        info = {v: words.look(n) for v, n in enumerate(names)}
+                        info = {v: words.look(n, *synonyms.get(n, []))
+                                for v, n in enumerate(names)}
                     if not (found and judge(found, info, names)[0]):
-                        found = chain_search(bdd, f, info, names) or found
+                        other = chain_search(bdd, f, info, names)
+                        if other:
+                            aside, found = found, other
             except Budget as exc:
                 analysed[g] = None
                 incomplete.append({"gate": driver[g][4], "net": bit_name(g),
                                    "check": "two-word carry",
                                    "reason": f"{type(exc).__name__}: {exc}"})
                 continue
-            if found:
+            for witness in filter(None, (aside, found)):
                 two_word, reason, fields = \
                     (True, None, {}) if words is None else \
-                    judge(found, info, names)
+                    judge(witness, info, names)
                 carries.append({
                     "gate": driver[g][4], "cell": driver[g][5],
                     "net": bit_name(g), "aliases": public.get(g, []),
-                    "sources": [names[v] for v in found],
+                    "sources": [names[v] for v in witness],
                     "verdict": "two-word carry" if two_word else "excluded",
                     **fields, **({"reason": reason} if reason else {})})
-                analysed[g] = found if two_word else None
+                analysed[g] = witness if two_word else None
         cone_cells = {}
         for b in gate_bits:
             cone_cells[driver[b][5]] = cone_cells.get(driver[b][5], 0) + 1

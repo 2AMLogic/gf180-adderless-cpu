@@ -48,10 +48,12 @@ too.  `--control-word NAME` declares a whole control word and
 `--control-word NAME[high:low]` declares an inclusive field.  The CPU
 flow declares `state` and `ir[7:3]`.  For gate outputs with up to
 24 sources, `carry_signatures` records a discovered exclusion with
-`verdict: "excluded"` and its `reason` when no qualifying carry is found.
+`verdict: "excluded"` and its `reason`, alongside a qualifying carry at
+the same gate if there is one.
 For wider outputs the search tests only candidates the rule can accept.
 The negative controls 6 to 9
 (`carry_select`, `subtract_complement`, `shifted_adder`, `decoder_adder`)
 have no adder cell and are rejected on a two-word carry of `a` and `b`
 for every carry-dependent sum bit; `decode_parity` is the decoder that is
-the same function as a sum bit and passes.
+the same function as a sum bit and passes the carry test (its
+parity-shaped cones are still reported as unclassified).

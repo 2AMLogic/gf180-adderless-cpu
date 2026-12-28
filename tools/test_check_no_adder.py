@@ -52,7 +52,8 @@ def words_of(name, control=()):
 def design_of(**widths):
     """An elaborated design of nothing but named words."""
     return {"modules": {"t": {"netnames": {
-        n: {"bits": [0] * w} for n, w in widths.items()}}}}
+        n: {"bits": [f"{n}{i}" for i in range(w)]}
+        for n, w in widths.items()}}}}
 
 
 def small(body, inputs="a, b, c", outputs="y"):
@@ -355,7 +356,10 @@ class TwoWordRule(unittest.TestCase):
                 f"  {LIB}xor2_1 u5 (.A1(d), .A2(s), .Z(y));\nendmodule\n")
         words = na.Words(design_of(a=8, b=8))
         failures, inventory = check(text, words=words)
-        by_source = {tuple(c["sources"]): c for c in inventory["carry_signatures"]}
+        by_source = {tuple(c["sources"]): c
+                     for c in inventory["carry_signatures"]
+                     if c["gate"] == "u5"}
+        # Both dispositions are recorded at the gate that has both.
         parity = by_source[("a[5]", "a[0]", "a[1]", "a[2]")]
         self.assertEqual((parity["verdict"], parity["reason"]),
                          ("excluded", "operands are two bits of one word"))
@@ -365,6 +369,73 @@ class TwoWordRule(unittest.TestCase):
         self.assertIn("two-word carry at y (gate u5): a[1] ^ b[1] ^ "
                       "(a[0] & b[0])", failures)
         self.assertEqual(adder["gate"], "u5")
+
+    # Two registers and s = a + b modulo four, the high sum bit routed to
+    # two enables; q names the nets the flip-flops drive (a0 a1 b0 b1).
+    @staticmethod
+    def registered_adder(q, extra=""):
+        flops = "".join(
+            f"  {LIB}dffq_1 f{i} (.D(d[{i}]), .CLK(clk), .Q({net}));\n"
+            for i, net in enumerate(q))
+        a0, a1, b0, b1 = q
+        wires = "".join(f" wire {n};\n" for n in q if n.startswith("_"))
+        if a0.startswith("pair"):
+            wires += " wire [3:0] pair;\n wire [1:0] a, b;\n"
+        elif b0.startswith("b"):
+            wires += " wire [1:0] a, b;\n"
+        return (f"module t(clk, d, s0, lo, hi);\n input clk;\n"
+                f" input [3:0] d;\n output s0, lo, hi;\n{wires}{extra}"
+                f" wire n, s1, na;\n{flops}"
+                f"  {LIB}xor2_1 g0 (.A1({a0}), .A2({b0}), .Z(s0));\n"
+                f"  {LIB}and2_1 g1 (.A1({a0}), .A2({b0}), .Z(n));\n"
+                f"  {LIB}xor3_1 g2 (.A1({a1}), .A2({b1}), .A3(n), .Z(s1));\n"
+                f"  {LIB}inv_1 g3 (.I({a1}), .ZN(na));\n"
+                f"  {LIB}and2_1 g4 (.A1(s1), .A2(na), .Z(lo));\n"
+                f"  {LIB}and2_1 g5 (.A1(s1), .A2({a1}), .Z(hi));\nendmodule\n")
+
+    def assert_adder_at_s1(self, text, words):
+        failures, inventory = check(text, words=words)
+        self.assertIn("g2", [c["gate"] for c in self.two_word(inventory)])
+        self.assertTrue([f for f in failures
+                         if f.startswith("two-word carry")])
+
+    def test_an_alias_does_not_change_the_verdict(self):
+        words = na.Words(design_of(a=2, b=2))
+        direct = ["a[0]", "a[1]", "b[0]", "b[1]"]
+        self.assert_adder_at_s1(self.registered_adder(direct), words)
+        for i, name in enumerate(direct):
+            with self.subTest(name):
+                q = direct[:i] + ["_q_"] + direct[i + 1:]
+                self.assert_adder_at_s1(self.registered_adder(
+                    q, f" assign {name} = _q_;\n"), words)
+                # With no alias at all the source is unresolved; it stays
+                # in the search.
+                self.assert_adder_at_s1(self.registered_adder(q), words)
+
+    def test_operands_packed_into_one_vector_are_still_two_words(self):
+        design = {"modules": {"t": {"netnames": {
+            "pair": {"bits": [1, 2, 3, 4]}, "a": {"bits": [1, 2]},
+            "b": {"bits": [3, 4]}}}}}
+        packed = ["pair[0]", "pair[1]", "pair[2]", "pair[3]"]
+        for label, extra in (("elaborated views", ""),
+                             ("netlist aliases", " assign a = pair[1:0];\n"
+                              " assign b = pair[3:2];\n")):
+            with self.subTest(label):
+                self.assert_adder_at_s1(
+                    self.registered_adder(packed, extra), na.Words(design))
+
+    def test_a_wider_view_of_one_word_does_not_make_two_words(self):
+        # `t` holds every bit of `op`, as a branch target holds the
+        # instruction byte: two op bits are still bits of one word.
+        design = {"modules": {"t": {"netnames": {
+            "op": {"bits": [1, 2, 3, 4]},
+            "t": {"bits": [1, 2, 3, 4, 5]}}}}}
+        words = na.Words(design)
+        names = ["op[3]", "op[1]", "op[0]", "op[2]"]
+        info = {i: words.look(n) for i, n in enumerate(names)}
+        carry, reason, _ = na.judge((0, 1, 2, 3), info, names)
+        self.assertEqual((carry, reason),
+                         (False, "operands are two bits of one word"))
 
     def test_a_source_of_no_known_word_is_not_excused(self):
         # The rule reads words from the elaborated design.  A design that

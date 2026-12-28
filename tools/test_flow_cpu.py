@@ -40,7 +40,7 @@ def load_bench():
 
 class Control(unittest.TestCase):
     """The control gate reads the checker's own two-word verdicts: a
-    carry of A and one register for every sum bit 1 to 7 (issue #84)."""
+    carry of A and one register for every register and sum bit 1 to 7 (issue #84)."""
     GOOD = {"verdict": "two-word carry", "words": ["a", "r5"], "bit": 1,
             "carry_bit": 0, "sources": ["r5[1]", "a[1]", "r5[0]", "a[0]"]}
 
@@ -55,17 +55,22 @@ class Control(unittest.TestCase):
                                        for s in signatures)}
         golden = {"two_word_carries": golden_carries}
         reasons, inserted = flow.control_rejected(rep, golden)
-        expected = [s for s in signatures if s.get("words") == ["a", "r5"]
+        expected = [s for s in signatures if s.get("words", ["", ""])[0] == "a"
+                    and s["words"][1].startswith("r")
                     and s["verdict"] == "two-word carry"
                     and s["carry_bit"] < s["bit"]]
         self.assertEqual(inserted, expected)
         return reasons
 
-    def test_every_sum_bit_of_a_and_a_register_is_required(self):
-        full = [self.signature(k, k - 1) for k in range(1, 8)]
+    def test_every_sum_bit_of_a_and_every_register_is_required(self):
+        full = [self.signature(k, k - 1, ("a", f"r{r}"))
+                for r in range(7) for k in range(1, 8)]
         self.assertEqual(self.reasons(full), [])
-        for drop in range(7):
+        for drop in range(len(full)):
             self.assertTrue(self.reasons(full[:drop] + full[drop + 1:]))
+        # One register's witnesses do not stand in for the others'.
+        self.assertTrue(self.reasons(
+            [self.signature(k, k - 1) for k in range(1, 8)]))
         self.assertTrue(self.reasons([self.signature(k, k) for k in
                                       range(1, 8)]))      # carry not below
 
