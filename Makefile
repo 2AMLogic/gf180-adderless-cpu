@@ -149,7 +149,7 @@ flow-cpu-write: $(FV_VENV)/bin/klt
 # runs for over an hour when detailed routing does not converge
 # (flow/README.md, "CPU physical flow").
 flow-cpu-par: $(FV_VENV)/bin/klt
-	python3 flow/flow_physical.py --venv $(FV_VENV)
+	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)"
 
 flow-cpu-par-write: $(FV_VENV)/bin/klt
-	python3 flow/flow_physical.py --venv $(FV_VENV) --write
+	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)" --write

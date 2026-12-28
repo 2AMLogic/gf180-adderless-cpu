@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -88,7 +89,7 @@ REPORTS = {
                              "def_path": {"path": "flow/build/par-cpu/x.def",
                                           "scope": "repo"}}},
         "def_path": {"path": "flow/build/par-cpu/adderless_core.def", "scope": "repo"},
-        "provenance": dict(PROV, input={"content_hash": "sha256:netlist",
+        "provenance": dict(PROV, input={"content_hash": "sha256:" + NET_SHA,
                                         "role": "netlist"})},
     "drc": {
         "status": "clean", "violation_count": 0, "rule_counts": {},
@@ -155,7 +156,8 @@ def write(rel, text):
 if cmd == "synthesize":
     if scenario == "synth_fails":
         sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "yosys died"}})); sys.exit(1)
-    write("flow/build/synth-cpu/adderless_core_synth.v", __NETLIST__)
+    netlist = __NETLIST__ + ("// revised netlist\n" if scenario == "changed_netlist" else "")
+    write("flow/build/synth-cpu/adderless_core_synth.v", netlist)
     write("flow/build/synth-cpu/synth_adderless_core.run.log", "log\n")
 if cmd == "place-and-route":
     if scenario == "par_fails":
@@ -163,9 +165,12 @@ if cmd == "place-and-route":
         write("flow/build/par-cpu/adderless_core_cts_metrics.json", '{"design__instance__count__stdcell": 1900}')
         write("flow/build/par-cpu/openroad-logs/abc/stdout.log",
               "[INFO DRT-0195] Start 0th optimization iteration.\n    Completing 100% with 373 violations.\n"
+              "    Completing 100% with 29 violations.\n    Completing 100% with 40 violations.\n"
               "    Completing 100% with 29 violations.\n    Completing 100% with 29 violations.\n")
         sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "openroad 'route' stage failed: [ERROR DRT-0206] checkConnectivity error"}}))
         sys.exit(1)
+    if scenario == "wrong_report_input":
+        report["provenance"]["input"]["content_hash"] = "sha256:" + "f" * 64
     routed_def = __DEF__
     if scenario == "area_miss":
         routed_def = __DEF__.replace("DO 415 BY 1", "DO 2000 BY 150")
@@ -187,7 +192,9 @@ if cmd == "lvs":
         if scenario == "control_unchecked":
             report["power_connectivity"] = {"status": "unchecked"}
         elif scenario != "control_not_failing":
-            report["status"], report["power_connectivity"] = "mismatch", {"status": "mismatch"}
+            report["power_connectivity"] = {"status": "mismatch", "findings": [
+                {"rule": "power.inconsistent_pin_net",
+                 "pin": "VSS" if scenario == "control_wrong_net" else "VDD"}]}
 if cmd == "erc" and scenario == "erc_tie_skipped":
     report["erc_status"] = "clean_partial"
     report["erc_coverage"] = {"skipped": [{"id": "erc.missing_tie:[\"nwell_tie\"]",
@@ -198,6 +205,15 @@ if cmd == "sta" and scenario == "sta_error":
     sys.exit(1)
 if cmd == "sta" and scenario == "timing_incomplete":
     report["corners"][0]["constraint_completeness"] = {"status": "incomplete"}
+if cmd == "sta":
+    from pathlib import Path
+    req = Path(argv[1])
+    view = json.loads(req.read_text())
+    if scenario == "rc_selective":
+        model = (req.parent / view["spef"]).read_text().strip()
+        irrelevant = {"MIN model": "worst_setup_path", "MAX model": "worst_hold_path"}[model]
+        for corner in report["corners"]:
+            corner[irrelevant]["slack_ns"] = -1
 emit(report)
 '''.replace("__REPORTS__", repr(REPORTS)).replace("__NETLIST__", repr(NETLIST)) \
    .replace("__DEF__", repr(DEF))
@@ -217,7 +233,12 @@ elif "write_spef" in text:
         sys.stderr.write("[ERROR ODB-0390] order_wires failed: net net2, shorts to another term at wire point (284480 458520)\n")
         sys.exit(1)
     dst = re.search(r"^write_spef (.+)$", text, re.M)[1].strip()
-    open(dst, "w").write("*SPEF fake\n")
+    rules = re.search(r"^extract_parasitics -ext_model_file (.+)$", text, re.M)
+    model = open(rules[1]).read() if rules else "nominal"
+    if rules:
+        bound = rules[1].split(".")[-1]
+        assert f"__{bound}.tlef" in text, "extraction loaded the wrong tech LEF"
+    open(dst, "w").write(model)
 for m in re.finditer(r"^report_checks -path_delay (\w+)( -fall_to \[get_ports data_oe\])? -format json > (.+)$", text, re.M):
     mode, fall, dst = m.group(1), m.group(2), m.group(3).strip()
     slack = -0.5e-9 if scenario == "timing_miss" and mode == "max" else 1.0e-9
@@ -226,27 +247,34 @@ for m in re.finditer(r"^report_checks -path_delay (\w+)( -fall_to \[get_ports da
     open(dst, "w").write(json.dumps({"checks": [check]}))
 '''.replace("import os, re, shutil, sys", "import json, os, re, shutil, sys")
 
-FAKE_PYA = r'''import shutil
-class _Box:
-    def width(self): return 0
-    def height(self): return 0
+FAKE_PYA = r'''import os
+class _Stripe:
+    # VDD stripe at x=31.92 um, width 4.48 um and length 220 um.
+    left, right, bottom, top = 59360, 68320, 22920, 462920
+    def bbox(self): return self
+    def width(self): return self.right - self.left
+    def height(self): return self.top - self.bottom
 class _Shapes(list):
     def each(self): return iter(self)
     def erase(self, shape): self.remove(shape)
 class _Cell:
-    def shapes(self, layer): return _Shapes()
+    def __init__(self):
+        self.metal4 = _Shapes([] if os.getenv("FLOW_TEST_SCENARIO") == "no_stripes"
+                              else [_Stripe()])
+    def shapes(self, layer): return self.metal4
 class Layout:
     dbu = 0.0005
     def layer(self, info): return info
-    def read(self, path): self.src = path
-    def top_cell(self): return _Cell()
-    def write(self, path): shutil.copyfile(self.src, path)
+    def read(self, path): self.cell = _Cell()
+    def top_cell(self): return self.cell
+    def write(self, path):
+        with open(path, "w") as gds: gds.write(str(len(self.cell.metal4)))
 class LayerInfo:
     def __init__(self, a, b): self.a, self.b = a, b
 '''
 
 COMMANDS = ["pdk", "synthesize", "place-and-route", "drc", "lvs", "erc", "lvs",
-            "sta", "sta", "sta", "sta"]
+            "sta", "sta", "sta", "sta"] + ["sta"] * 4
 
 
 class FlowPhysicalExitCodeTests(unittest.TestCase):
@@ -281,6 +309,11 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         (techlef / "gf180mcu_fd_sc_mcu7t5v0__nom.tlef").write_text(
             "SITE GF018hv5v_mcu_sc7\n  CLASS core ;\n  SIZE 0.56 BY 3.92 ;\n"
             "END GF018hv5v_mcu_sc7\n", encoding="utf-8")
+        self.rules_dir = self.tmp / "gf180mcuC/libs.tech/librelane"
+        self.rules_dir.mkdir(parents=True)
+        for bound in ("min", "max"):
+            (techlef / f"gf180mcu_fd_sc_mcu7t5v0__{bound}.tlef").write_text(bound)
+            (self.rules_dir / f"rules.openrcx.gf180mcuC.{bound}").write_text(f"{bound.upper()} model")
         self.log = self.tmp / "calls.log"
 
     def tearDown(self):
@@ -329,6 +362,7 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(self.evidence("erc")["flow"]["gates"]["gate3_erc"], True)
         control = self.evidence("control")
         self.assertEqual(control["flow"]["gates"]["power_connectivity"], "mismatch")
+        self.assertEqual(control["flow"]["deleted"]["deleted_vdd_straps"], 1)
         self.assertIn("VDD Metal4 straps", control["flow"]["control"])
         # klt resolves a request's paths against the request's directory
         req = self.tmp / "flow" / "build" / "physical" / "request-lvs-control.json"
@@ -341,7 +375,8 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(area["flow"]["gates"]["core_area_mm2"], 0.000911)
         self.assertTrue(area["flow"]["gates"]["establishes_achieved_area"])
         sta = self.evidence("sta")
-        self.assertEqual(len(sta["views"]), 4)
+        for condition in sta["rc_conditions"].values():
+            self.assertEqual(len(condition["views"]), 4)
         self.assertEqual(sta["geometry_source"], "routed")
         self.assertEqual(sta["clock_mode"], "propagated")
         measurements = list((self.tmp / "measurements").glob("cpu-core-area-*.json"))
@@ -377,6 +412,8 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         reasons = self.evidence("par")["flow"]["reasons"]
         self.assertTrue(any("29 routing DRC violations" in r for r in reasons), reasons)
         self.assertTrue(any("2 nets with no routed wire" in r for r in reasons))
+        self.assertFalse(self.evidence("area")["flow"]["gates"]["establishes_achieved_area"])
+        self.assertEqual(self.evidence("drc")["flow"]["verdict"], "PASS")
 
     def test_a_netlist_that_is_not_the_committed_hold_repair_fails_par(self):
         path = self.tmp / "flow" / "evidence" / "cpu-hold.json"
@@ -387,6 +424,15 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
         reasons = self.evidence("par")["flow"]["reasons"]
         self.assertTrue(any("not the one committed cpu-hold.json names" in r for r in reasons))
+        self.assertFalse(self.evidence("area")["flow"]["gates"]["establishes_achieved_area"])
+
+    def test_par_report_must_identify_the_actual_input(self):
+        p = self.run_flow("wrong_report_input", "--write")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        par = self.evidence("par")["flow"]
+        self.assertFalse(par["gates"]["netlist_is_committed_hold_repair"])
+        self.assertIn("P&R report names a different input", " ".join(par["reasons"]))
+        self.assertFalse(self.evidence("area")["flow"]["gates"]["establishes_achieved_area"])
 
     def test_drc_violations_lvs_mismatch_and_skipped_tie(self):
         for scenario, code, step, verdict in (("drc_violations", 1, "drc", "FAIL"),
@@ -398,6 +444,9 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
                 self.assertEqual(p.returncode, code, p.stdout + p.stderr)
                 rec = self.evidence(step)
                 self.assertEqual(rec["flow"]["verdict"], verdict)
+                if scenario == "lvs_mismatch":
+                    self.assertEqual(self.evidence("control")["flow"]["verdict"], "FAIL")
+                    self.assertEqual(self.calls().count("lvs"), 1)
                 if scenario == "drc_violations":
                     self.assertIn("2 DRC violations", json.dumps(rec["flow"]["reasons"]))
 
@@ -419,18 +468,19 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.log.unlink()
         p = self.run_flow("sta_error", "--write")
         self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
-        self.assertEqual(self.calls().count("sta"), 1)
+        self.assertEqual(self.calls().count("sta"), 3)
 
     def test_shorts_in_the_route_leave_estimates_and_a_recorded_failure(self):
         p = self.run_flow("extraction_fails", "--write")
         self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
         sta = self.evidence("sta")
         self.assertEqual(sta["flow"]["verdict"], "FAIL")
-        self.assertEqual(sta["parasitics"], "estimate_only")
-        self.assertIsNone(sta["spef_sha256"])
-        self.assertEqual(len(sta["views"]), 4)
+        for rc in sta["rc_conditions"].values():
+            self.assertEqual(rc["parasitics"], "estimate_only")
+            self.assertIsNone(rc["spef_sha256"])
+            self.assertEqual(len(rc["views"]), 4)
+            self.assertIn("order_wires", json.dumps(rc["reasons"]))
         self.assertIn("no extracted parasitics", json.dumps(sta["flow"]["reasons"]))
-        self.assertIn("order_wires", sta["extraction_error"])
 
     def test_incomplete_constraints_block_the_view(self):
         p = self.run_flow("timing_incomplete", "--write")
@@ -445,10 +495,10 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
         par = self.evidence("par")
         self.assertEqual(par["flow"]["verdict"], "BLOCKED")
-        self.assertEqual(par["flow"]["route"]["iterations"], [[0, 373], [1, 29]])
-        self.assertEqual(par["flow"]["route"]["plateau_since_iteration"], 1)
-        self.assertEqual(par["flow"]["route"]["iterations_observed"], 3)
-        self.assertIn("plateaued at 29 violations from optimization iteration 1",
+        self.assertEqual(par["flow"]["route"]["iterations"], [[0, 373], [1, 29], [2, 40], [3, 29], [4, 29]])
+        self.assertEqual(par["flow"]["route"]["plateau_since_iteration"], 3)
+        self.assertEqual(par["flow"]["route"]["iterations_observed"], 5)
+        self.assertIn("plateaued at 29 violations from optimization iteration 3",
                       json.dumps(par["flow"]["reasons"]))
         self.assertIn("DRT-0206", par["flow"]["stop_cause"])
         self.assertEqual(par["flow"]["attempted_outline"]["core_width_um"], 232.4)
@@ -465,6 +515,157 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         rec = json.loads(next((self.tmp / "measurements").glob("cpu-core-area-*.json")).read_text())
         self.assertFalse(rec["establishes_achieved_area"])
         self.assertIn("adderless_core.cts.def", rec["reasons"][0])
+
+    def test_replay_rejects_changed_request_netlist_or_artifacts(self):
+        p = self.run_flow("clean", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        original = self.evidence("par")
+        fresh = self.run_flow("clean", "--from-par")
+        self.assertEqual(fresh.returncode, 0, fresh.stdout + fresh.stderr)
+        for scenario, flags in (("clean", ["--utilization", "80"]), ("changed_netlist", [])):
+            replay = self.run_flow(scenario, "--from-par", "--write", *flags)
+            self.assertEqual(replay.returncode, 2, replay.stdout + replay.stderr)
+            self.assertIn("saved route inputs or artifacts differ", replay.stdout)
+            self.assertEqual(self.evidence("par"), original)
+        gds = self.tmp / "flow/build/par-cpu/adderless_core.gds"
+        gds.write_text("a different layout")
+        replay = self.run_flow("clean", "--from-par", "--write")
+        self.assertEqual(replay.returncode, 2, replay.stdout + replay.stderr)
+        self.assertEqual(self.evidence("par"), original)
+        self.assertEqual(self.calls().count("place-and-route"), 1)
+
+    def test_failed_fresh_route_supersedes_clean_cache(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        failed = self.run_flow("par_fails", "--write", "--utilization", "75")
+        self.assertEqual(failed.returncode, 2, failed.stdout + failed.stderr)
+        self.assertEqual(self.evidence("area")["requested_utilization_pct"], 75)
+        self.log.unlink()
+        replay = self.run_flow("clean", "--from-par", "--write", "--utilization", "75")
+        self.assertEqual(replay.returncode, 2, replay.stdout + replay.stderr)
+        self.assertEqual(self.evidence("par")["flow"]["verdict"], "BLOCKED")
+        self.assertEqual(self.calls(), ["pdk", "synthesize"])
+        self.assertFalse(self.evidence("area")["flow"]["gates"]["establishes_achieved_area"])
+
+    def test_replay_without_a_manifest_does_not_start_or_grade_a_route(self):
+        p = self.run_flow("clean", "--from-par")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("no saved route observation", p.stdout)
+        self.assertEqual(self.calls(), ["pdk", "synthesize"])
+
+    def test_control_requires_a_removed_stripe_and_a_vdd_finding(self):
+        for case, reason in (("no_stripes", "removed no VDD"),
+                             ("control_wrong_net", "did not identify a split VDD")):
+            with self.subTest(case=case):
+                result = self.run_flow(case, "--write")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn(reason, self.evidence("control")["flow"]["reasons"][0])
+
+    def test_signed_off_checks_use_the_applicable_rc_model(self):
+        p = self.run_flow("rc_selective", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        rc = self.evidence("sta")["rc_conditions"]
+        for bound, checks in (("min", ["hold"]), ("max", ["setup", "data_oe_release"])):
+            result = rc[bound]
+            self.assertEqual(result["checks"], checks)
+            self.assertEqual(result["rules_sha256"],
+                             hashlib.sha256(f"{bound.upper()} model".encode()).hexdigest())
+            self.assertEqual(result["spef_sha256"], result["rules_sha256"])
+            self.assertEqual(len(result["views"]), 4)
+            self.assertTrue(all(len(v["clock_slew_pass"]) == 5 for v in result["views"]))
+
+    def test_nominal_and_single_bound_cannot_close_missing_checks(self):
+        for bounds in ((), ("min",), ("max",)):
+            with self.subTest(bounds=bounds):
+                for bound in ("min", "max"):
+                    path = self.rules_dir / f"rules.openrcx.gf180mcuC.{bound}"
+                    if bound in bounds:
+                        path.write_text(f"{bound.upper()} model")
+                    else:
+                        path.unlink(missing_ok=True)
+                p = self.run_flow("clean", "--write")
+                self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+                rc = self.evidence("sta")["rc_conditions"]
+                self.assertEqual(rc["nominal"]["verdict"], "PASS")
+                for bound in ("min", "max"):
+                    self.assertEqual(rc[bound]["verdict"], "PASS" if bound in bounds else "BLOCKED")
+        (self.rules_dir / "rules.openrcx.gf180mcuC.min").write_text("MAX model")
+        identical = self.run_flow("clean", "--write")
+        self.assertEqual(identical.returncode, 2, identical.stdout + identical.stderr)
+        self.assertIn("RC rules are identical", identical.stdout)
+
+    def test_blocked_physical_result_and_evidence_drift_are_independent(self):
+        self.assertEqual(self.run_flow("par_fails", "--write").returncode, 2)
+        reproduced = self.run_flow("par_fails", "--from-par")
+        self.assertEqual(reproduced.returncode, 2, reproduced.stdout + reproduced.stderr)
+        self.assertIn("committed evidence reproduces", reproduced.stdout)
+        par = self.evidence("par")
+        par["flow"]["route"]["plateau_violations"] = 999
+        (self.tmp / "flow/evidence/cpu-par.json").write_text(json.dumps(par))
+        result = self.run_flow("par_fails", "--from-par")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("flow-physical: BLOCKED", result.stdout)
+        self.assertIn("evidence drift:", result.stdout)
+        self.assertIn("/flow/route/plateau_violations", result.stdout)
+
+    def test_same_day_measurements_keep_their_step_records(self):
+        self.assertEqual(self.run_flow("par_fails", "--write").returncode, 2)
+        old = self.tmp / self.evidence("area")["flow"]["measurement"]
+        saved = old.read_bytes()
+        p = self.run_flow("clean", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        new = self.tmp / self.evidence("area")["flow"]["measurement"]
+        self.assertNotEqual(old, new)
+        self.assertEqual(saved, old.read_bytes())
+        for path, verdict in ((old, "BLOCKED"), (new, "PASS")):
+            measurement = json.loads(path.read_bytes())
+            self.assertEqual(measurement["evidence"]["par"]["flow"]["verdict"], verdict)
+            self.assertEqual(set(measurement["evidence"]),
+                             {"par", "area", "drc", "lvs", "erc", "control", "sta"})
+        doc = json.loads(new.read_text())
+        doc["core_width_um"] += 1
+        new.write_text(json.dumps(doc))
+        drift = self.run_flow("clean", "--from-par")
+        self.assertEqual(drift.returncode, 1, drift.stdout + drift.stderr)
+        self.assertIn("/core_width_um", drift.stdout)
+        new.unlink()
+        drift = self.run_flow("clean", "--from-par")
+        self.assertEqual(drift.returncode, 1, drift.stdout + drift.stderr)
+        self.assertIn("missing measurement", drift.stdout)
+
+    def test_legacy_measurement_keeps_support_when_latest_is_replaced(self):
+        measurements = self.tmp / "measurements"
+        shutil.copytree(REPO / "measurements", measurements)
+        old = measurements / "cpu-core-area-2026-12-28.json"
+        saved = old.read_bytes()
+        par = self.evidence("par")
+        p = self.run_flow("clean", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(saved, old.read_bytes())
+        previous, = [json.loads(path.read_text()) for path in measurements.glob("cpu-core-area-*.json")
+                     if path != old and path != self.tmp / self.evidence("area")["flow"]["measurement"]]
+        self.assertEqual(previous["evidence"]["par"], par)
+        self.assertEqual(previous["core_area_mm2"], json.loads(saved)["core_area_mm2"])
+
+    def test_timeout_stops_engine_with_redirected_output(self):
+        sys.path.insert(0, str(REPO / "flow"))
+        try:
+            from flow_physical import run_klt
+        finally:
+            sys.path.pop(0)
+        ready = self.tmp / "started"
+        artifact = self.tmp / "late.def"
+        worker = ("import sys,time; from pathlib import Path; "
+                  "Path(sys.argv[1]).touch(); time.sleep(1.3); Path(sys.argv[2]).touch()")
+        parent = ("import subprocess,sys,time; "
+                  "subprocess.Popen(sys.argv[1:], stdout=subprocess.DEVNULL, "
+                  "stderr=subprocess.DEVNULL); time.sleep(10)")
+        result = run_klt([sys.executable, "-c", parent, sys.executable, "-c", worker,
+                          str(ready), str(artifact)], dict(os.environ), 1)
+        self.assertTrue(ready.is_file())
+        self.assertIsNone(result[0])
+        self.assertIn("within 1s", result[2])
+        time.sleep(0.5)
+        self.assertFalse(artifact.exists())
 
     def test_a_clean_run_needs_no_upstream_issue(self):
         p = self.run_flow("clean", "--write")

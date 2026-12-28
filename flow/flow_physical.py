@@ -29,17 +29,14 @@ Supply control.  `klt erc` counts *labelled* islands, so a severed net
 that carries one label still grades clean; `klt lvs` with `def_net_names`
 and `power_connectivity` compares the layout's VDD/VSS against the
 gate-level reference and is the read that sees a missing strap.  The
-control deletes the VDD Metal4 straps from the routed GDS and requires
-that LVS power verdict to be `mismatch`.
+control starts from matching LVS, deletes one or more VDD Metal4 stripes,
+and requires LVS to identify a split VDD supply.
 
-Extracted timing.  OpenROAD extracts the routed geometry to SPEF
-(`extract_parasitics` with the tech-LEF layer RC: open_pdks gf180mcuC
-ships no RCX rules file).  `klt sta` times that DEF and SPEF at the five
-views with `propagated_clock`, and an OpenROAD pass adds the clock-pin
-slew DR-0006 also specifies and the falling `data_oe` release deadline,
-as flow_cpu.py does for the netlist estimates, at both load and both
-slew endpoints (four electrical views per corner).  A miss is recorded;
-a missing measurement blocks.
+Extracted timing uses independent OpenRCX models for minimum and maximum
+interconnect delay. Maximum RC grades setup and data_oe release; minimum
+RC grades hold. Each is timed at all five Liberty views and all four
+load/slew combinations. Missing sign-off models block their checks; the
+nominal extraction remains available for diagnosis.
 
 Statuses and exit codes: as flow_smoke.py (PASS 0, FAIL 1, BLOCKED 2).
 The place-and-route step stops at OpenROAD's 64th detailed-route
@@ -56,14 +53,18 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime
+import fcntl
 import hashlib
 import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import tempfile
 import time
+from itertools import product
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -90,10 +91,6 @@ RANK = smoke.RANK
 ERC_DECK = smoke.ERC_DECK
 CONTROL_MARK = "VDD Metal4 straps deleted from the routed GDS"
 SHORT_IN_ROUTE = re.compile(r"order_wires|shorts to another term")
-EXTRACTOR = ("openroad extract_parasitics over the routed DEF with the "
-             "tech-LEF layer RC of gf180mcu_fd_sc_mcu7t5v0__nom.tlef (open_pdks "
-             "gf180mcuC ships no RCX rules file)")
-
 CLAIM = ("the hold-repaired adderless_core is placed and routed with its "
          "power grid on gf180mcuC, 7-track, and read by klt for DRC, "
          "gate-level LVS with power connectivity, supply ERC, the DR-0006 "
@@ -130,12 +127,14 @@ SCRUB = {
 }
 # How a non-converging route was stopped (a timeout, a tool error, a run
 # cut short) is not a property of the design; the plateau it reached is.
-VOLATILE_EXTRA = [["flow", "stop_cause"], ["flow", "route_iterations_observed"]]
+VOLATILE_EXTRA = [["flow", "stop_cause"], ["flow", "upstream_issue"],
+                  ["flow", "measurement"]]
 
 
 # ----------------------------------------------------------------- helpers
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def rtl_hashes() -> dict:
@@ -148,7 +147,15 @@ def load_json(path: Path):
 
 def dump(path: Path, doc: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     delete=False) as out:
+        try:
+            json.dump(doc, out, indent=2)
+            out.write("\n")
+            out.close()
+            os.replace(out.name, path)
+        finally:
+            Path(out.name).unlink(missing_ok=True)
 
 
 def committed_sha(step: str):
@@ -176,6 +183,15 @@ def comparable(command: str, record: dict) -> dict:
     out = scrub(command, record)
     for path in smoke.VOLATILE + VOLATILE_EXTRA:
         smoke.drop(out, path)
+    route = out.get("flow", {}).get("route")
+    if route and route.get("iterations"):
+        # Compare the path to the final count. The timeout can leave more
+        # repetitions of that count; retain all of them in the raw record.
+        samples = route["iterations"]
+        while len(samples) > 1 and samples[-2][1] == samples[-1][1]:
+            samples.pop()
+        route.pop("iterations_observed", None)
+        smoke.drop(out, ["flow", "klt_exit"])
     return out
 
 
@@ -239,18 +255,42 @@ def describe(name: str, rec: dict) -> None:
           + ("" if not f["reasons"] else " -- " + "; ".join(f["reasons"])))
 
 
+def stop_process_group(proc: subprocess.Popen) -> None:
+    """Stop klt and its engine before inspecting or replacing route artifacts."""
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.communicate()
+    # An orphan may have redirected its output and outlived communicate().
+    # A zombie has already closed its files and cannot write to the route.
+    while True:
+        table = subprocess.check_output(["ps", "-A", "-o", "pgid=,stat="],
+                                        env={"PATH": os.defpath}, text=True)
+        if not any(group == str(proc.pid) and not state.startswith("Z")
+                   for group, state in (line.split() for line in table.splitlines())):
+            return
+        time.sleep(0.05)
+
+
 def run_klt(cmd: list, env: dict, timeout: int):
     """-> (report | None, exit | None, why-not); as smoke.run_klt with a
     caller-given timeout."""
     try:
-        proc = subprocess.run(cmd, cwd=str(REPO), env=env, capture_output=True,
-                              text=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return None, None, f"klt did not complete within {timeout}s"
+        with subprocess.Popen(cmd, cwd=REPO, env=env, start_new_session=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              text=True) as proc:
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout)
+            except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
+                stop_process_group(proc)
+                if isinstance(exc, KeyboardInterrupt):
+                    raise
+                return None, None, f"klt did not complete within {timeout}s"
     except OSError as exc:
         return None, None, f"cannot run klt: {exc}"
     report = None
-    for stream in (proc.stdout, proc.stderr):
+    for stream in (stdout, stderr):
         try:
             report = json.loads(stream)
             break
@@ -259,7 +299,7 @@ def run_klt(cmd: list, env: dict, timeout: int):
     if not isinstance(report, dict):
         return None, proc.returncode, (
             f"klt exit {proc.returncode} with no JSON report: "
-            f"{smoke.tail(proc.stdout[-600:] + proc.stderr[-600:])}")
+            f"{smoke.tail(stdout[-600:] + stderr[-600:])}")
     if "error" in report:
         err = report["error"]
         msg = err.get("message") if isinstance(err, dict) else err
@@ -325,13 +365,16 @@ def identity_reasons(net: dict) -> list:
 
 
 # ------------------------------------------------------------ judges
-def judge_par(report: dict, identity: list) -> tuple:
+def judge_par(report: dict, net: dict) -> tuple:
     """Gate 1 as the smoke flow reads it, plus: the route must be complete
     (no unrouted net, no routing DRC violation) and the netlist must be the
     committed hold repair."""
     verdict, gates, reasons = smoke.judge(BY_NAME["par"], report)
     cong = report.get("congestion") or {}
     completeness = cong.get("completeness") or {}
+    identity = identity_reasons(net)
+    if smoke.get(report, "provenance", "input", "content_hash") != "sha256:" + net["sha"]:
+        identity.append("P&R report names a different input from the repaired netlist")
     gates["route_drc_violations"] = report.get("route_drc_violation_count")
     gates["unrouted_nets"] = completeness.get("unrouted_net_count")
     gates["netlist_is_committed_hold_repair"] = not identity
@@ -346,14 +389,19 @@ def judge_par(report: dict, identity: list) -> tuple:
             "PASS" if not reasons else "FAIL"), gates, reasons
 
 
-def judge_control(report: dict) -> tuple:
+def judge_control(report: dict, deleted: dict) -> tuple:
     """The severed layout must fail the supply gate: the LVS power/ground
     verdict is `mismatch`.  A layout klt could not read is BLOCKED."""
     pc = report.get("power_connectivity") or {}
     gates = {"status": report.get("status"),
              "power_connectivity": pc.get("status")}
+    if not deleted["deleted_vdd_straps"]:
+        return "FAIL", gates, ["control removed no VDD Metal4 stripe"]
     if gates["power_connectivity"] == "mismatch":
-        return "PASS", gates, []
+        if any(f.get("pin") == "VDD" and f.get("rule") == "power.inconsistent_pin_net"
+               for f in pc.get("findings", [])):
+            return "PASS", gates, []
+        return "FAIL", gates, ["control mismatch did not identify a split VDD net"]
     if gates["power_connectivity"] == "match":
         return "FAIL", gates, [f"control did not fail: power_connectivity "
                                f"'match' with {CONTROL_MARK}"]
@@ -401,13 +449,13 @@ def core_outline(path: Path, techlef: Path) -> dict:
             "row_count": len(rows), "site_height_um": heights}
 
 
-def area_verdict(par: dict, outline: dict, drc: str, lvs: str) -> tuple:
+def area_verdict(par: dict, outline: dict, par_verdict: str, drc: str, lvs: str) -> tuple:
     """DR-0006 row 10: the placement core outline against the target, the
     fallback and the stretch.  Only a DRC-clean, LVS-matched layout
     establishes an achieved area; otherwise the outline is the attempted
     one and that is a failure."""
     mm2 = outline["core_width_um"] * outline["core_height_um"] / 1e6
-    clean = drc == "PASS" and lvs == "PASS" and outline.get("routed", True)
+    clean = par_verdict == drc == lvs == "PASS"
     gates = {"core_area_mm2": round(mm2, 6),
              "klt_core_area_um2": par.get("core_area_um2"),
              "klt_die_area_um2": par.get("die_area_um2"),
@@ -417,8 +465,9 @@ def area_verdict(par: dict, outline: dict, drc: str, lvs: str) -> tuple:
              "establishes_achieved_area": clean}
     reasons = []
     if not clean:
-        reasons.append("attempted outline only: drc "
-                       f"{drc}, lvs {lvs}; no achieved area")
+        route_reason = f"par {par_verdict}, " if par_verdict == "FAIL" else ""
+        reasons.append(f"attempted outline only: {route_reason}drc {drc}, "
+                       f"lvs {lvs}; no achieved area")
     if not gates["within_target"]:
         reasons.append(f"row 10 target missed: {mm2:.6f} mm² > "
                        f"{TARGET_MM2['target']} mm² (within fallback: "
@@ -482,7 +531,8 @@ def strip_vdd_straps(src: Path, dst: Path) -> dict:
     top = layout.top_cell()
     metal4 = layout.layer(pya.LayerInfo(46, 0))
     deleted, kept = [], 0
-    for shape in list(top.shapes(metal4).each()):
+    shapes = top.shapes(metal4)
+    for shape in list(shapes.each()):
         box = shape.bbox()
         w, h = box.width() * layout.dbu, box.height() * layout.dbu
         if STRAP_WIDTH_UM[0] < w < STRAP_WIDTH_UM[1] and h > STRAP_MIN_HEIGHT_UM:
@@ -490,7 +540,7 @@ def strip_vdd_straps(src: Path, dst: Path) -> dict:
             if any(abs(cx - x) < 0.01 for x in vdd_x):
                 deleted.append([round(v * layout.dbu, 3) for v in
                                 (box.left, box.bottom, box.right, box.top)])
-                top.shapes(metal4).erase(shape)
+                shapes.erase(shape)
             else:
                 kept += 1
     layout.write(str(dst))
@@ -521,14 +571,16 @@ def vdd_strap_x(def_path: Path) -> list:
 
 
 # ------------------------------------------------------------ timing
-def extraction_script(path: Path) -> list:
+def extraction_script(path: Path, techlef: Path, rules: Path | None) -> list:
     libs = PDK_LIBS
     return [f"read_liberty {libs / 'lib' / (LIB + '__tt_025C_5v00.lib')}",
-            f"read_lef {libs / 'techlef' / (LIB + '__nom.tlef')}",
+            f"read_lef {techlef}",
             f"read_lef {libs / 'lef' / (LIB + '.lef')}",
             f"read_def {par_file(TOP + '.def')}",
-            "define_process_corner -ext_model_index 0 lef_rc",
-            "extract_parasitics", f"write_spef {path}"]
+            "define_process_corner -ext_model_index 0 rc",
+            ("extract_parasitics" if rules is None else
+             f"extract_parasitics -ext_model_file {rules}"),
+            f"write_spef {path}"]
 
 
 def sta_request(path: Path, spef, load_pf: float, slew_ns: float) -> Path:
@@ -548,7 +600,7 @@ def sta_request(path: Path, spef, load_pf: float, slew_ns: float) -> Path:
     return path
 
 
-def routed_script(corner: str, spef, load_pf: float, slew_ns: float) -> list:
+def routed_script(corner: str, spef, load_pf: float, slew_ns: float, techlef: Path) -> list:
     """flow_cpu.timing_script's constraints over the routed DEF (with the
     extracted SPEF when there is one), a propagated clock and the
     clock-pin slew."""
@@ -556,7 +608,7 @@ def routed_script(corner: str, spef, load_pf: float, slew_ns: float) -> list:
     return [
         f"# view {corner}",
         f"read_liberty {PDK_LIBS / 'lib' / (LIB + '__' + corner + '.lib')}",
-        f"read_lef {PDK_LIBS / 'techlef' / (LIB + '__nom.tlef')}",
+        f"read_lef {techlef}",
         f"read_lef {PDK_LIBS / 'lef' / (LIB + '.lef')}",
         f"read_def {par_file(TOP + '.def')}",
         *([f"read_spef {spef}"] if spef is not None else []),
@@ -577,67 +629,62 @@ def routed_script(corner: str, spef, load_pf: float, slew_ns: float) -> list:
         "set_false_path -from [get_ports irq]"]
 
 
-def routed_views(spef: Path, work: Path) -> dict:
-    """The OpenROAD clock-slew pass: worst setup, worst hold and the
-    falling data_oe release per corner at each electrical view, keyed
-    '<corner>|<load>-<slew>'."""
+def routed_views(spef: Path | None, work: Path, load: float, slew: float, techlef: Path) -> dict:
+    """Measure setup, hold and falling data_oe release at this load and slew."""
     out = {}
-    for load in LOADS_PF:
-        for slew in SLEWS_NS:
-            for corner in CORNERS:
-                sdir = work / f"view-{corner}-{load}-{slew}"
-                sdir.mkdir(parents=True, exist_ok=True)
-                script = sdir / "view.tcl"
-                lines = routed_script(corner, spef, load, slew)
-                paths = {mode: sdir / f"{mode}.json" for mode in ("max", "min")}
-                release = sdir / "release.json"
-                lines += [f"report_checks -path_delay {mode} -format json > {path}"
-                          for mode, path in paths.items()]
-                lines += [
-                    f"set_output_delay -max -fall {cpu.CLOCK_NS - cpu.OUT_RELEASE_NS} "
-                    "-clock clk [get_ports data_oe]",
-                    "report_checks -path_delay max -fall_to [get_ports data_oe] "
-                    f"-format json > {release}"]
-                script.write_text("\n".join(lines) + "\n", encoding="utf-8")
-                for path in (release, *paths.values()):
-                    path.unlink(missing_ok=True)
-                error = cpu.run_openroad(script)
-                if error:
-                    out[f"{corner}|{load}-{slew}"] = {"status": "error", "error": error}
-                    continue
-                view = {"status": "ok"}
-                for mode, path in paths.items():
-                    try:
-                        view[mode] = cpu.worst_check(path, mode)
-                    except (OSError, ValueError, KeyError, TypeError) as exc:
-                        view[mode] = {"status": "error", "error": str(exc)}
-                try:
-                    check, = json.loads(release.read_text())["checks"]
-                    if check["path_type"] != "max" or check["endpoint"] != "data_oe" \
-                            or not all(cpu.number(check[f]) for f in
-                                       ("data_arrival_time", "required_time", "slack")):
-                        raise ValueError("missing or invalid data_oe release timing")
-                    view["data_oe_release"] = {
-                        "status": "ok", "startpoint": check["startpoint"],
-                        "arrival_ns": round(check["data_arrival_time"] * 1e9, 6),
-                        "required_ns": round(check["required_time"] * 1e9, 6),
-                        "slack_ns": round(check["slack"] * 1e9, 9)}
-                except (OSError, ValueError, KeyError, TypeError) as exc:
-                    view["data_oe_release"] = {"status": "error", "error": str(exc)}
-                out[f"{corner}|{load}-{slew}"] = view
+    for corner in CORNERS:
+        sdir = work / f"view-{corner}-{load}-{slew}"
+        sdir.mkdir(parents=True, exist_ok=True)
+        script = sdir / "view.tcl"
+        lines = routed_script(corner, spef, load, slew, techlef)
+        paths = {mode: sdir / f"{mode}.json" for mode in ("max", "min")}
+        release = sdir / "release.json"
+        lines += [f"report_checks -path_delay {mode} -format json > {path}"
+                  for mode, path in paths.items()]
+        lines += [
+            f"set_output_delay -max -fall {cpu.CLOCK_NS - cpu.OUT_RELEASE_NS} "
+            "-clock clk [get_ports data_oe]",
+            "report_checks -path_delay max -fall_to [get_ports data_oe] "
+            f"-format json > {release}"]
+        script.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        for path in (release, *paths.values()):
+            path.unlink(missing_ok=True)
+        error = cpu.run_openroad(script)
+        if error:
+            out[corner] = {"status": "error", "error": error}
+            continue
+        view = {"status": "ok"}
+        for mode, path in paths.items():
+            try:
+                view[mode] = cpu.worst_check(path, mode)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                view[mode] = {"status": "error", "error": str(exc)}
+        try:
+            check, = json.loads(release.read_text())["checks"]
+            if check["path_type"] != "max" or check["endpoint"] != "data_oe" \
+                    or not all(cpu.number(check[f]) for f in
+                               ("data_arrival_time", "required_time", "slack")):
+                raise ValueError("missing or invalid data_oe release timing")
+            view["data_oe_release"] = {
+                "status": "ok", "startpoint": check["startpoint"],
+                "arrival_ns": round(check["data_arrival_time"] * 1e9, 6),
+                "required_ns": round(check["required_time"] * 1e9, 6),
+                "slack_ns": round(check["slack"] * 1e9, 9)}
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            view["data_oe_release"] = {"status": "error", "error": str(exc)}
+        out[corner] = view
     return out
 
 
-def judge_sta(report: dict, views: dict, label: str, extracted: bool) -> tuple:
-    """Every view must carry a setup and a hold reading with propagated
-    clocks, no unexplained unconstrained endpoint and, when the parasitics
-    are extracted, a complete SPEF annotation; and the clock-slew pass
-    its three readings.  Misses are failures, missing readings block."""
+def judge_sta(report: dict, views: dict, condition: str, extracted: bool) -> tuple:
+    """Grade applicable checks at each corner. Missing coverage blocks the view."""
     missing, misses = [], []
     if report.get("status") != "ok":
         missing.append(f"status {report.get('status')!r}")
     if report.get("clock_mode") != "propagated":
         missing.append(f"clock_mode {report.get('clock_mode')!r}")
+    if report.get("geometry_source") != "routed":
+        missing.append("missing routed geometry")
     corners = report.get("corners") or []
     if sorted(c.get("corner") for c in corners) != sorted(CORNERS):
         missing.append(f"views returned {[c.get('corner') for c in corners]}")
@@ -653,7 +700,9 @@ def judge_sta(report: dict, views: dict, label: str, extracted: bool) -> tuple:
             sample = json.dumps((comp.get("unconstrained_endpoints") or {}).get("sample"))
             missing.append(f"{corner}: constraint completeness "
                            f"{comp.get('status')}: {sample}")
-        for key in ("worst_setup_path", "worst_hold_path"):
+        for mode, key in (("max", "worst_setup_path"), ("min", "worst_hold_path")):
+            if condition not in (mode, "nominal"):
+                continue
             path = c.get(key) or {}
             value = path.get("slack_ns")
             if path.get("status") != "ok" or not cpu.number(value):
@@ -661,10 +710,13 @@ def judge_sta(report: dict, views: dict, label: str, extracted: bool) -> tuple:
             elif value < 0:
                 misses.append(f"{corner}: {key} {path.get('startpoint')} -> "
                               f"{path.get('endpoint')} slack {value:.3f} ns")
-        view = views.get(f"{corner}|{label}") or {}
+        view = views.get(corner) or {}
         if view.get("status") == "error":
             missing.append(f"{corner}: clock-slew pass: {view.get('error')}")
         for key, name in (("max", "setup"), ("min", "hold"), ("data_oe_release", "data_oe release")):
+            applicable = "min" if key == "min" else "max"
+            if condition not in (applicable, "nominal"):
+                continue
             path = view.get(key) or {}
             value = path.get("slack_ns")
             if path.get("status") != "ok" or not cpu.number(value):
@@ -676,14 +728,87 @@ def judge_sta(report: dict, views: dict, label: str, extracted: bool) -> tuple:
     return ("BLOCKED" if missing else "FAIL" if misses else "PASS"), missing + misses
 
 
+def time_condition(condition: str, env: dict) -> dict:
+    """Extract once for this RC condition and use its SPEF at every Liberty view."""
+    result = {"checks": {"min": ["hold"], "max": ["setup", "data_oe_release"],
+                         "nominal": ["diagnostic"]}[condition],
+              "views": [], "reasons": [], "verdict": "BLOCKED"}
+    work = REPO / WORK / condition
+    work.mkdir()
+    # open_pdks libs.tech/librelane/config.tcl pairs these process models
+    # (model index zero) with the selected standard-cell library's tech LEF.
+    suffix = "nom" if condition == "nominal" else condition
+    techlef = PDK_LIBS / "techlef" / f"{LIB}__{suffix}.tlef"
+    rules = PDK_LIBS.parents[1] / "libs.tech/librelane" / f"rules.openrcx.{PDK_VARIANT}.{suffix}"
+    if not techlef.is_file():
+        result["reasons"].append(f"missing {techlef.name}")
+        return result
+    result.update(tech_lef=techlef.name, tech_lef_sha256=sha256(techlef))
+    if rules.is_file():
+        result.update(rules=rules.name, rules_sha256=sha256(rules), model_index=0)
+    elif condition == "nominal":
+        rules = None  # nominal tech-LEF diagnostic on installations lacking RCX models
+    else:
+        result["reasons"].append(f"missing {condition} OpenRCX rules ({rules.name})")
+        return result
+    spef = work / f"{TOP}.spef"
+    script = work / "extract.tcl"
+    script.write_text("\n".join(extraction_script(spef, techlef, rules)) + "\n", encoding="utf-8")
+    error = cpu.run_openroad(script)
+    if error or not spef.is_file() or spef.stat().st_size == 0:
+        result["reasons"].append(error or "extraction produced no SPEF")
+        if not SHORT_IN_ROUTE.search(error):
+            return result
+        # Preserve diagnostic estimates, without crediting the missing extraction.
+        result["reasons"].append("no extracted parasitics: routed DEF contains shorts")
+        spef = None
+    result.update(spef_sha256=sha256(spef) if spef else None,
+                  parasitics="extracted" if spef else "estimate_only")
+    verdict = "PASS" if spef else "FAIL"
+    for load, slew in product(LOADS_PF, SLEWS_NS):
+        directory = work / f"sta-{load}-{slew}"
+        req = sta_request(directory / "request.json", spef, load, slew)
+        report, _, why = run_klt(klt_command("sta", str(req.relative_to(REPO))),
+                                 env, smoke.KLT_TIMEOUT_S)
+        view = {"load_pf": load, "input_transition_ns": slew,
+                "constraints": load_json(req)["constraints"]}
+        result["views"].append(view)
+        if report is None:
+            view.update(verdict="BLOCKED", reasons=[why])
+            result["reasons"].append(f"{load}-{slew}: {why}")
+            return result
+        views = routed_views(spef, directory, load, slew, techlef)
+        status, reasons = judge_sta(report, views, condition, spef is not None)
+        view.update(klt_sta=scrub("sta", report), clock_slew_pass=views, verdict=status)
+        result["reasons"].extend(f"{load}-{slew}: {r}" for r in reasons)
+        verdict = cpu.worse(verdict, status)
+    result["verdict"] = verdict
+    return result
+
+
+def extracted_timing(flow: dict, env: dict) -> dict:
+    conditions = {name: time_condition(name, env) for name in ("min", "max")}
+    if (conditions["min"].get("rules_sha256") and
+            conditions["min"]["rules_sha256"] == conditions["max"].get("rules_sha256")):
+        for result in conditions.values():
+            result["verdict"] = "BLOCKED"
+            result["reasons"].append("the min and max RC rules are identical")
+    reasons = [f"{kind}: {why}" for kind, result in conditions.items()
+               for why in result["reasons"]]
+    verdict = cpu.worse(conditions["min"]["verdict"], conditions["max"]["verdict"])
+    if verdict == "BLOCKED":
+        # Retain the nominal observation separately from the sign-off verdict.
+        conditions["nominal"] = time_condition("nominal", env)
+    timing = {"geometry_source": "routed", "clock_mode": "propagated",
+              "clock_period_ns": cpu.CLOCK_NS, "clock_uncertainty_ns": 0.5,
+              "rc_conditions": conditions}
+    return record(flow, verdict, {k: r["verdict"] for k, r in conditions.items()},
+                  timing, reasons)
+
+
 # ------------------------------------------------------------ diagnostics
 def route_plateau(par_dir: Path) -> dict:
-    """The detailed-route optimization iterations from the route stage's
-    OpenROAD log, cut at the first iteration that reached the last count
-    seen: {iterations: [[i, violations]...], plateau_since_iteration,
-    plateau_violations, iterations_observed}.  The iterations up to the
-    plateau are the design's; how long the router was left at the plateau
-    is the run's."""
+    """Keep all observed counts and locate the final consecutive run."""
     for log in sorted(par_dir.glob("openroad-logs/*/stdout.log")):
         text = log.read_text(encoding="utf-8", errors="replace")
         if "DRT-0195" not in text:
@@ -693,8 +818,10 @@ def route_plateau(par_dir: Path) -> dict:
         if not counts:
             return {}
         last = counts[-1]
-        since = counts.index(last)
-        return {"iterations": [[i, n] for i, n in enumerate(counts[:since + 1])],
+        since = len(counts) - 1
+        while since > 0 and counts[since - 1] == last:
+            since -= 1
+        return {"iterations": list(map(list, enumerate(counts))),
                 "plateau_since_iteration": since, "plateau_violations": last,
                 "iterations_observed": len(counts)}
     return {}
@@ -715,6 +842,38 @@ def attempted_outline(par_dir: Path) -> dict:
             out["source"] = name
             return out
     raise ValueError("no stage DEF under the par outputs.dir")
+
+
+def measure_area(flow: dict, records: dict, par_report: dict | None, utilization) -> dict:
+    """Measure the outline even if sign-off failed, preserving its eligibility."""
+    route = records["par"]["flow"]
+    if par_report is None:
+        outline = route["attempted_outline"]
+        if "error" in outline:
+            return blocked(flow, ["not reached: no layout outline: " + outline["error"]])
+        metrics = route["floorplan_stage_metrics"]
+        util = metrics.get("design__instance__utilization")
+        par = {"utilization_pct": round(util * 100, 4) if util is not None else None}
+        placed = {"components": metrics.get("design__instance__count__stdcell")}
+    else:
+        par = par_report
+        placed = (par.get("power") or {}).get("placed", {})
+        path = par_file(f"{TOP}.def")
+        try:
+            outline = core_outline(path, PDK_LIBS / "techlef" / f"{LIB}__nom.tlef")
+        except (OSError, ValueError, KeyError) as exc:
+            return blocked(flow, [f"no core outline: {exc}"])
+        outline["source"] = path.name
+    verdict, gates, reasons = area_verdict(par, outline, route["verdict"],
+                                           records["drc"]["flow"]["verdict"],
+                                           records["lvs"]["flow"]["verdict"])
+    if par_report is None:
+        reasons.insert(0, "no routed layout: the outline is the one the floorplan set, "
+                       f"read from klt's {outline['source']}")
+    result = dict(outline, routed=route["verdict"] == "PASS",
+                  requested_utilization_pct=utilization, utilization_pct=par.get("utilization_pct"),
+                  instance_count=placed.get("components"), tapcells=placed.get("tapcells"))
+    return record(flow, verdict, gates, result, reasons)
 
 
 # ------------------------------------------------------------ main
@@ -739,8 +898,58 @@ def effective_par_request(over: dict) -> str:
     return str(eff)
 
 
+def json_digest(doc: dict) -> str:
+    data = json.dumps(doc, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(data).hexdigest()
+
+
+def route_artifacts(par_dir: Path) -> dict:
+    """Every route output used by sign-off or the blocked-run diagnostics."""
+    paths = [par_dir / f"{TOP}.{suffix}" for suffix in
+             ("gds", "def", "v", "cts.def", "place.def")]
+    paths += [par_dir / f"{TOP}_{stage}_metrics.json" for stage in ("floorplan", "cts")]
+    paths.extend(par_dir.glob("openroad-logs/*/stdout.log"))
+    return {str(p.relative_to(par_dir)): sha256(p) for p in paths if p.is_file()}
+
+
+def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, replay: bool):
+    """Reuse the report (including a failed attempt) only with its own artifacts."""
+    directory = REPO / PAR_DIR
+    saved = directory / "observation.json"
+    req_path = REPO / request
+    req = load_json(req_path)
+    if (req_path.parent / req["outputs"]["dir"]).resolve() != directory:
+        raise ValueError("route output directory differs from the downstream requests")
+    input_sha = sha256(req_path.parent / req["netlist"])
+    if input_sha != net["sha"]:
+        raise ValueError("route request does not read the regenerated hold repair")
+    inputs = {"request_sha256": sha256(req_path), "repaired_netlist_sha256": input_sha,
+              "synth_netlist_sha256": net["synth_sha"], "engines": versions}
+    if replay:
+        if not saved.is_file():
+            raise ValueError("no saved route observation for --from-par")
+        wrapper = load_json(saved)
+        run = wrapper["run"]
+        if wrapper["sha256"] != json_digest(run):
+            raise ValueError("saved route observation checksum differs")
+        if run["inputs"] != inputs or run["artifacts"] != route_artifacts(directory):
+            raise ValueError("saved route inputs or artifacts differ from this run")
+    else:
+        report, code, why = run_klt(cmd, env, PAR_TIMEOUT_S)
+        artifacts = route_artifacts(directory)
+        if report is not None:
+            missing = [f"{TOP}.{ext}" for ext in ("def", "v", "gds")
+                       if f"{TOP}.{ext}" not in artifacts]
+            if missing:
+                report, why = None, "missing route outputs: " + ", ".join(missing)
+        run = {"inputs": inputs, "artifacts": artifacts, "report": report,
+               "code": code, "why": why}
+        dump(saved, {"sha256": json_digest(run), "run": run})
+    return run["report"], run["code"], run["why"]
+
+
 def main() -> int:
-    global KLT, PDK_LIBS
+    global KLT, ISSUE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true",
                     help="write the committed evidence from this run")
@@ -755,7 +964,6 @@ def main() -> int:
                     help="reuse the artifacts already under the par outputs.dir "
                          "instead of running place-and-route")
     args = ap.parse_args()
-    global ISSUE
     KLT = Path(args.venv) / "bin" / "klt"
     ISSUE = args.blocked_issue
     env = dict(os.environ, PDK=PDK_VARIANT)
@@ -778,12 +986,23 @@ def main() -> int:
     versions = engine_versions(KLT)
     print(f"toolchain: {versions['klt']}, PDK variant {PDK_VARIANT}")
 
+    (REPO / BUILD_REL).mkdir(parents=True, exist_ok=True)
+    with (REPO / BUILD_REL / "physical.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return run_flow(args, env, versions)
+
+
+def run_flow(args, env: dict, versions: dict) -> int:
+    if not args.from_par:
+        (REPO / BUILD_REL / "par-report.json").unlink(missing_ok=True)  # legacy cache
+    if not args.from_par and (REPO / PAR_DIR).exists():
+        # Invalidate the previous attempt even if synthesis or the router fails.
+        shutil.rmtree(REPO / PAR_DIR)
     over = {"utilization_pct": args.utilization} if args.utilization is not None else {}
     shutil.rmtree(REPO / WORK, ignore_errors=True)
     (REPO / WORK).mkdir(parents=True)
 
     net = prepare_netlist(KLT, env)
-    identity = identity_reasons(net) if net["netlist"] else []
     extra = {"synth_netlist_sha256": net.get("synth_sha"),
              "netlist_sha256": net.get("sha"), "hold_cells_added": net.get("cells_added"),
              "request_overrides": over}
@@ -809,25 +1028,14 @@ def main() -> int:
         # par
         t0 = time.time()
         par_req = effective_par_request(over)
-        saved = REPO / BUILD_REL / "par-report.json"
-        if args.from_par and (REPO / PAR_DIR).exists():
-            # a saved run's artifacts (and report, when it produced one)
-            # reused as this step's, instead of running place-and-route
-            cmd = klt_command("par", par_req)
-            if saved.exists():
-                report, code, why = load_json(saved), 0, ""
-            else:
-                report, code, why = None, None, (
-                    "klt place-and-route produced no report (saved run ended "
-                    "without one)")
-        else:
-            shutil.rmtree(REPO / PAR_DIR, ignore_errors=True)
-            cmd = klt_command("par", par_req)
-            report, code, why = run_klt(cmd, env, PAR_TIMEOUT_S)
-            if report is not None:
-                dump(saved, report)
+        cmd = klt_command("par", par_req)
+        try:
+            par_report, code, why = route_run(par_req, net, cmd, env, versions, args.from_par)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            print(f"BLOCKED: cannot use route observation: {exc}")
+            return EXIT["BLOCKED"]
         flow = fresh("par", cmd, code, time.time() - t0)
-        if report is None:
+        if par_report is None:
             plateau, outline = route_plateau(REPO / PAR_DIR), None
             try:
                 outline = attempted_outline(REPO / PAR_DIR)
@@ -837,15 +1045,15 @@ def main() -> int:
                         cts_stage_metrics=stage_metrics(REPO / PAR_DIR, "cts"),
                         floorplan_stage_metrics=stage_metrics(REPO / PAR_DIR, "floorplan"),
                         stop_cause=why)
-            if plateau:
+            if plateau and plateau["plateau_since_iteration"] < plateau["iterations_observed"] - 1:
                 why = (f"route stage produced no report: detailed routing "
                        f"plateaued at {plateau['plateau_violations']} violations "
                        f"from optimization iteration "
                        f"{plateau['plateau_since_iteration']}")
             keep("par", blocked(flow, [why]))
         else:
-            verdict, gates, reasons = judge_par(report, identity)
-            keep("par", record(flow, verdict, gates, report, reasons))
+            verdict, gates, reasons = judge_par(par_report, net)
+            keep("par", record(flow, verdict, gates, par_report, reasons))
 
         # drc, lvs, erc, in the smoke flow's order
         for name in ("drc", "lvs", "erc"):
@@ -869,6 +1077,10 @@ def main() -> int:
         flow = fresh("control", more={"control": CONTROL_MARK})
         if upstream_blocked("control"):
             keep("control", blocked(flow, ["not reached: step par is BLOCKED"]))
+        elif records["lvs"]["flow"]["verdict"] != "PASS":
+            baseline = records["lvs"]["flow"]["verdict"]
+            keep("control", record(flow, baseline, {"baseline_lvs": baseline}, {},
+                                   ["control needs a matching unmodified LVS baseline"]))
         elif not gds_path().exists():
             keep("control", blocked(flow, [f"no routed GDS at {gds_path().relative_to(REPO)}"]))
         else:
@@ -895,137 +1107,81 @@ def main() -> int:
             if report is None:
                 keep("control", blocked(flow, [why]))
             else:
-                verdict, gates, reasons = judge_control(report)
+                verdict, gates, reasons = judge_control(report, deleted)
                 keep("control", record(flow, verdict, gates, report, reasons))
 
-        # area: the DR-0006 row-10 core outline.  With a routed DEF it is
-        # the routed placement core; when the route did not complete it is
-        # the attempted outline, from the last stage DEF klt wrote (the
-        # outline is fixed at floorplan), and it establishes nothing.
-        flow = fresh("area")
-        if records["par"]["flow"]["verdict"] == "BLOCKED" \
-                and "error" in (records["par"]["flow"].get("attempted_outline") or {}):
-            keep("area", blocked(flow, ["not reached: no layout outline: "
-                                        + records["par"]["flow"]["attempted_outline"]["error"]]))
-        else:
-            try:
-                if records["par"]["flow"]["verdict"] != "BLOCKED":
-                    par = load_json(REPO / BUILD_REL / "par-report.json")
-                    outline = core_outline(par_file(f"{TOP}.def"),
-                                           PDK_LIBS / "techlef" / f"{LIB}__nom.tlef")
-                    outline["source"] = f"{TOP}.def"
-                    routed = True
-                else:
-                    fp = stage_metrics(REPO / PAR_DIR, "floorplan")
-                    util = fp.get("design__instance__utilization")
-                    par = {"utilization_pct": round(util * 100, 4) if util else None,
-                           "power": {"placed": {"components": fp.get(
-                               "design__instance__count__stdcell")}}}
-                    outline = attempted_outline(REPO / PAR_DIR)
-                    routed = False
-                placed = (par.get("power") or {}).get("placed", {})
-                extra_area = {}
-                if not routed:
-                    extra_area = {"requested_utilization_pct": par_request()[
-                        "floorplan"]["utilization_pct"]}
-                verdict, gates, reasons = area_verdict(
-                    par, outline, records["drc"]["flow"]["verdict"],
-                    records["lvs"]["flow"]["verdict"])
-                if not routed:
-                    reasons.insert(0, "no routed layout: the outline is the one "
-                                 "the floorplan set, read from klt's "
-                                 f"{outline['source']}")
-                    verdict = "FAIL"
-                keep("area", record(flow, verdict, gates,
-                                    dict(outline, routed=routed,
-                                         utilization_pct=par.get("utilization_pct"),
-                                         instance_count=placed.get("components"),
-                                         tapcells=placed.get("tapcells"),
-                                         **extra_area),
-                                    reasons))
-            except (OSError, ValueError, KeyError) as exc:
-                keep("area", blocked(flow, [f"no core outline: {exc}"]))
+        utilization = over.get("utilization_pct", par_request()["floorplan"]["utilization_pct"])
+        keep("area", measure_area(fresh("area"), records, par_report, utilization))
 
         # extracted timing: SPEF from the routed geometry, then klt sta per view
         flow = fresh("sta")
         if upstream_blocked("sta"):
             keep("sta", blocked(flow, ["not reached: step par is BLOCKED"]))
         else:
-            spef = REPO / WORK / f"{TOP}.spef"
-            script = REPO / WORK / "extract.tcl"
-            script.write_text("\n".join(extraction_script(spef)) + "\n", encoding="utf-8")
-            spef.unlink(missing_ok=True)
-            error = cpu.run_openroad(script)
-            if error and not SHORT_IN_ROUTE.search(error):
-                keep("sta", blocked(flow, [f"extraction: {error}"]))
-            elif not error and not spef.exists():
-                keep("sta", blocked(flow, ["extraction: no SPEF written"]))
-            else:
-                # OpenRCX orders each net's wires before it extracts, and
-                # refuses a DEF whose nets short: the readings below are
-                # then propagated-clock estimates over the routed DEF, and
-                # the step records that there are no extracted ones.
-                extracted = error == ""
-                if not extracted:
-                    spef = None
-                    print(f"  extraction failed on the routed DEF: {error.strip()[:160]}")
-                timing = {"spef_sha256": sha256(spef) if extracted else None,
-                          "geometry_source": "routed",
-                          "clock_mode": "propagated", "clock_period_ns": cpu.CLOCK_NS,
-                          "clock_uncertainty_ns": 0.5, "extraction": EXTRACTOR,
-                          "parasitics": "extracted" if extracted else "estimate_only",
-                          "extraction_error": None if extracted else error.strip()[-400:],
-                          "views": []}
-                reasons = [] if extracted else [
-                    "no extracted parasitics: the routed DEF's shorts stop "
-                    "OpenRCX (order_wires); the readings are propagated-clock "
-                    "estimates over the routed DEF"]
-                failed = False
-                for load in LOADS_PF:
-                    if failed:
-                        break
-                    for slew in SLEWS_NS:
-                        sdir = REPO / WORK / f"sta-{load}-{slew}"
-                        req = sta_request(sdir / "request.json", spef, load, slew)
-                        cmd = [str(KLT), "sta", str(req), "--pdk", PDK_VARIANT, "--format", "json"]
-                        report, code, why = run_klt(cmd, env, smoke.KLT_TIMEOUT_S)
-                        label = f"{load}-{slew}"
-                        if report is None:
-                            reasons.append(f"{label}: {why}")
-                            timing["views"].append({"load_pf": load, "input_transition_ns": slew,
-                                                    "verdict": "BLOCKED", "reasons": [why]})
-                            failed = True
-                            break
-                        for corner in report.get("corners") or []:
-                            smoke.drop(corner, ["engine_log"])
-                        views = routed_views(spef, sdir)
-                        verdict, why = judge_sta(report, views, label, extracted)
-                        reasons += [f"{label}: {r}" for r in why]
-                        timing["views"].append({"load_pf": load, "input_transition_ns": slew,
-                                                "klt_sta": report, "clock_slew_pass": views,
-                                                "verdict": verdict})
-                        print(f"  sta {label}: {verdict} " + "; ".join(why[:3]))
-                verdict = ("BLOCKED" if any(v.get("verdict") == "BLOCKED" for v in timing["views"])
-                           else "FAIL" if reasons else "PASS")
-                keep("sta", record(flow, verdict,
-                                   {"views": len(timing["views"]), "misses": len(reasons)},
-                                   timing, reasons))
+            keep("sta", extracted_timing(flow, env))
 
     if args.write:
-        return write(records)
+        try:
+            return write(records)
+        except (ValueError, OSError, KeyError) as exc:
+            print(f"cannot publish physical evidence: {exc}", file=sys.stderr)
+            return EXIT["FAIL"]
     return check(records)
 
 
+def legacy_measurement(area: dict) -> Path:
+    day = area["flow"]["generated_at"][:10]
+    return REPO / "measurements" / f"cpu-core-area-{day}.json"
+
+
+def measurement_bundle(records: dict) -> tuple[Path, dict]:
+    """A self-contained observation. Latest per-step files may change later."""
+    doc = measurement_doc(records["area"])
+    doc.update(schema="gf180-adderless-cpu/measurements.core-area/2", evidence=records,
+               drc_lvs_clean=all(records[n]["flow"]["verdict"] == "PASS" for n in ("drc", "lvs")))
+    name = f"cpu-core-area-{doc['recorded_at']}-{json_digest(doc)}.json"
+    return REPO / "measurements" / name, doc
+
+
+def archive_measurement(records: dict) -> Path:
+    path, doc = measurement_bundle(records)
+    if not path.exists():
+        dump(path, doc)
+    elif load_json(path) != doc:
+        raise ValueError(f"existing measurement differs at {path.name}")
+    return path
+
+
+def preserve_legacy_measurement() -> None:
+    # The first version linked a date-only measurement to the mutable latest
+    # files. Snapshot its supporting observations before replacing any of them.
+    area_file = EVID / EVIDENCE["area"]
+    if not area_file.exists():
+        return
+    area = load_json(area_file)
+    if area["flow"].get("measurement") or area["flow"]["verdict"] == "BLOCKED":
+        return
+    legacy = legacy_measurement(area)
+    if legacy.is_file():
+        if load_json(legacy) != measurement_doc(area):
+            raise ValueError(f"legacy measurement differs at {legacy.name}")
+        archive_measurement({name: load_json(EVID / file) for name, file in EVIDENCE.items()})
+
+
 def write(records: dict) -> int:
-    EVID.mkdir(parents=True, exist_ok=True)
-    for name, rec in records.items():
+    preserve_legacy_measurement()
+    area = records["area"]
+    if area["flow"]["verdict"] != "BLOCKED":
+        path = archive_measurement(records).relative_to(REPO)
+        area["flow"]["measurement"] = str(path)
+        print(f"WROTE {path}")
+    # Publish the area pointer first. After an interrupted write, check()
+    # detects mixed generations and a retry can replace the remaining aliases.
+    for name in ("area", *(n for n in records if n != "area")):
+        rec = records[name]
         path = EVID / EVIDENCE[name]
         dump(path, rec)
         print(f"WROTE {path.relative_to(REPO)} verdict={rec['flow']['verdict']}")
-    if records["area"]["flow"]["verdict"] != "BLOCKED":
-        path = REPO / "measurements" / f"cpu-core-area-{records['area']['flow']['generated_at'][:10]}.json"
-        dump(path, measurement_doc(records["area"]))
-        print(f"WROTE {path.relative_to(REPO)}")
     rank = worst(records)
     print("flow-physical: " + ["PASS", "FAIL", "BLOCKED"][rank])
     return rank
@@ -1035,35 +1191,53 @@ def worst(records: dict) -> int:
     return max((RANK[r["flow"]["verdict"]] for r in records.values()), default=2)
 
 
+def verify_measurement(committed: dict) -> list:
+    area = committed["area"]
+    if area["flow"]["verdict"] == "BLOCKED":
+        return []
+    link = area["flow"].get("measurement")
+    if link is None:
+        path, expected = legacy_measurement(area), measurement_doc(area)
+    else:
+        snapshot = copy.deepcopy(committed)
+        del snapshot["area"]["flow"]["measurement"]
+        path, expected = measurement_bundle(snapshot)
+        if link != str(path.relative_to(REPO)):
+            return ["area measurement does not identify the committed step records"]
+    if not path.exists():
+        return [f"missing measurement at {path.relative_to(REPO)}"]
+    return [f"{path.name}{p}" for p in smoke.diff_paths(expected, load_json(path))]
+
+
 def check(records: dict) -> int:
-    """Check mode: every committed record must reproduce; an unmet gate is
-    still a failure whatever the evidence says."""
-    rank = worst(records)
+    """Report physical status separately. Evidence drift always exits FAIL."""
+    drift, committed = [], {}
     for name, rec in records.items():
-        if rec["flow"]["verdict"] == "BLOCKED":
-            continue
         path = EVID / EVIDENCE[name]
-        if not path.exists():
-            print(f"BLOCKED: no committed evidence at {path.relative_to(REPO)} (run with --write)")
-            return EXIT["BLOCKED"]
-        committed = load_json(path)
-        old = committed.get("flow") or {}
-        if old.get("rtl_sha256") != rtl_hashes():
-            rank = max(rank, 1)
-            print(f"{name}: committed evidence names different RTL")
-            continue
-        if old.get("verdict") == "BLOCKED":
-            rank = max(rank, 1)
-            print(f"{name}: committed evidence is BLOCKED but the step now reaches "
-                  f"{rec['flow']['verdict']}; regenerate it")
-            continue
-        paths = smoke.diff_paths(comparable(COMMAND[name], committed),
-                                 comparable(COMMAND[name], rec))
-        if paths:
-            rank = max(rank, 1)
-            shown = ", ".join(paths[:smoke.DIFF_SHOWN])
-            print(f"{name}: committed evidence FAILS to reproduce at {shown}")
+        try:
+            old = load_json(path)
+            if not isinstance(old, dict) or not isinstance(old.get("flow"), dict):
+                raise ValueError("missing flow record")
+            committed[name] = old
+            paths = smoke.diff_paths(comparable(COMMAND[name], old),
+                                     comparable(COMMAND[name], rec))
+            if paths:
+                drift.append(f"{name}: committed evidence FAILS to reproduce at "
+                             + ", ".join(paths[:smoke.DIFF_SHOWN]))
+        except (ValueError, OSError, TypeError, KeyError, IndexError) as exc:
+            drift.append(f"cannot check {path.name}: {exc}")
+    if len(committed) == len(records):
+        try:
+            drift.extend(verify_measurement(committed))
+        except (ValueError, OSError, TypeError, KeyError) as exc:
+            drift.append(f"cannot verify measurement: {exc}")
+    rank = worst(records)
     print("flow-physical: " + ["PASS", "FAIL", "BLOCKED"][rank])
+    if drift:
+        for reason in drift:
+            print(f"evidence drift: {reason}")
+        return EXIT["FAIL"]
+    print("committed evidence reproduces")
     return rank
 
 
