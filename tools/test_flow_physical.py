@@ -24,6 +24,7 @@ pin that names a command the install lacks (BLOCKED before any step).
 Run: python3 tools/test_flow_physical.py
 """
 
+import fcntl
 import hashlib
 import json
 import os
@@ -120,6 +121,8 @@ REPORTS = {
                                          "design_nets_annotated": 10,
                                          "design_nets_total": 10},
                      "constraint_completeness": {"status": "complete"},
+                     "clock_propagation": {"clock_sinks": 1,
+                                           "max_network_latency_ns": 0.1},
                      "worst_setup_path": {"status": "ok", "check_type": "setup",
                                           "startpoint": "_0000_/Q", "endpoint": "q",
                                           "slack_ns": 40.0},
@@ -147,6 +150,8 @@ cmd = argv[0]
 with open(os.environ["FLOW_TEST_LOG"], "a") as fh:
     fh.write(cmd + "\n")
 if cmd == "pdk":
+    if scenario == "pdk_fails":
+        sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "no PDK installed"}})); sys.exit(2)
     emit({"root": os.environ["FLOW_TEST_TMP"]})
 report = json.loads(json.dumps(__REPORTS__[cmd]))
 repo = os.environ["FLOW_TEST_REPO"]
@@ -206,12 +211,16 @@ if cmd == "sta" and scenario == "sta_error":
     sys.exit(1)
 if cmd == "sta" and scenario == "timing_incomplete":
     report["corners"][0]["constraint_completeness"] = {"status": "incomplete"}
+if cmd == "sta" and scenario in ("no_clock_sinks", "no_clock_latency"):
+    for corner in report["corners"]:
+        corner["clock_propagation"] = ({"clock_sinks": 0, "max_network_latency_ns": None}
+                                       if scenario == "no_clock_sinks" else None)
 if cmd == "sta":
     from pathlib import Path
     req = Path(argv[1])
     view = json.loads(req.read_text())
     if scenario == "rc_selective":
-        model = (req.parent / view["spef"]).read_text().strip()
+        model = (req.parent / view["spef"]).read_text().splitlines()[-1]
         irrelevant = {"MIN model": "worst_setup_path", "MAX model": "worst_hold_path"}[model]
         for corner in report["corners"]:
             corner[irrelevant]["slack_ns"] = -1
@@ -239,20 +248,21 @@ elif "write_spef" in text:
     if rules:
         bound = rules[1].split(".")[-1]
         assert f"__{bound}.tlef" in text, "extraction loaded the wrong tech LEF"
-    open(dst, "w").write(model)
+    # as OpenRCX: every extraction stamps its own date
+    open(dst, "w").write(f'*DATE "{time.time_ns()}"\n{model}')
 for m in re.finditer(r"^report_checks -path_delay (\w+)( -fall_to \[get_ports data_oe\])? -format json > (.+)$", text, re.M):
     mode, fall, dst = m.group(1), m.group(2), m.group(3).strip()
     slack = -0.5e-9 if scenario == "timing_miss" and mode == "max" else 1.0e-9
     if scenario == "rc_selective":
         spef = re.search(r"^read_spef (.+)$", text, re.M)[1]
-        model = open(spef).read().strip()
+        model = open(spef).read().splitlines()[-1]
         bound = {"MIN model": "min", "MAX model": "max"}[model]
         assert f"__{bound}.tlef" in text, "clock-slew pass read the wrong SPEF"
         slack = 1.0e-9 if bound == mode else -1.0e-9
     check = {"path_type": mode, "startpoint": "_0000_/Q", "endpoint": "data_oe" if fall else "q",
              "slack": slack, "data_arrival_time": 2e-9, "required_time": 4.5e-9 if fall else 90e-9}
     open(dst, "w").write(json.dumps({"checks": [check]}))
-'''.replace("import os, re, shutil, sys", "import json, os, re, shutil, sys")
+'''.replace("import os, re, shutil, sys", "import json, os, re, shutil, sys, time")
 
 FAKE_PYA = r'''import os
 class _Stripe:
@@ -326,7 +336,7 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def run_flow(self, scenario="clean", *flags, engines=True):
+    def run_flow(self, scenario="clean", *flags, engines=True, timeout=300):
         env = dict(os.environ)
         empty = self.tmp / "emptybin"
         empty.mkdir(exist_ok=True)
@@ -339,7 +349,7 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         return subprocess.run(
             [sys.executable, "-B", str(self.tmp / "flow" / "flow_physical.py"),
              "--venv", str(venv_dir(self.tmp)), *flags],
-            cwd=str(self.tmp), capture_output=True, text=True, env=env, timeout=300)
+            cwd=str(self.tmp), capture_output=True, text=True, env=env, timeout=timeout)
 
     def evidence(self, name):
         path = self.tmp / "flow" / "evidence" / {
@@ -581,7 +591,7 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
             self.assertEqual(result["checks"], checks)
             self.assertEqual(result["rules_sha256"],
                              hashlib.sha256(f"{bound.upper()} model".encode()).hexdigest())
-            self.assertEqual(result["spef_sha256"], result["rules_sha256"])
+            self.assertEqual(result["spef_content_sha256"], result["rules_sha256"])
             self.assertEqual(len(result["views"]), 4)
             self.assertTrue(all(len(v["clock_slew_pass"]) == 5 for v in result["views"]))
 
@@ -604,6 +614,75 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         identical = self.run_flow("clean", "--write")
         self.assertEqual(identical.returncode, 2, identical.stdout + identical.stderr)
         self.assertIn("RC rules are identical", identical.stdout)
+
+    def test_clock_slew_pass_applies_each_slew_to_the_clock_port(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        for slew in (0.1, 1.0):
+            scripts = list(self.tmp.glob(f"flow/build/physical/*/sta-*-{slew}/view-*/view.tcl"))
+            self.assertEqual(len(scripts), 20)
+            for script in scripts:
+                lines = script.read_text().splitlines()
+                self.assertEqual([l for l in lines if l.startswith("set_input_transition")],
+                                 [f"set_input_transition {slew} [all_inputs]"])
+                self.assertIn("set_propagated_clock [get_clocks clk]", lines)
+
+    def test_a_clock_that_reaches_no_sink_blocks_timing(self):
+        for scenario in ("no_clock_sinks", "no_clock_latency"):
+            with self.subTest(scenario=scenario):
+                p = self.run_flow(scenario, "--write")
+                self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+                sta = self.evidence("sta")["flow"]
+                self.assertEqual(sta["verdict"], "BLOCKED")
+                self.assertIn("clock propagation not observed", " ".join(sta["reasons"]))
+
+    def test_an_ineligible_route_cannot_pass_timing(self):
+        for scenario in ("wrong_report_input", "par_violations"):
+            with self.subTest(scenario=scenario):
+                p = self.run_flow(scenario, "--write")
+                self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+                sta = self.evidence("sta")
+                self.assertEqual(sta["flow"]["verdict"], "FAIL")
+                self.assertFalse(sta["flow"]["gates"]["eligible_route"])
+                self.assertEqual(len(sta["rc_conditions"]["max"]["views"]), 4)
+
+    def test_spef_date_is_not_drift_but_changed_parasitics_are(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        again = self.run_flow()
+        self.assertEqual(again.returncode, 0, again.stdout + again.stderr)
+        (self.rules_dir / "rules.openrcx.gf180mcuC.max").write_text("changed\nMAX model")
+        path = self.tmp / "flow" / "evidence" / "cpu-sta-extracted.json"
+        doc = json.loads(path.read_text())
+        doc["rc_conditions"]["max"]["spef_content_sha256"] = "0" * 64
+        path.write_text(json.dumps(doc))
+        changed = self.run_flow()
+        self.assertEqual(changed.returncode, 1, changed.stdout + changed.stderr)
+        self.assertIn("spef_content_sha256", changed.stdout)
+
+    def test_replay_rejects_changed_physical_inputs(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        tlef = (self.tmp / "gf180mcuC/libs.ref/gf180mcu_fd_sc_mcu7t5v0/techlef"
+                / "gf180mcu_fd_sc_mcu7t5v0__nom.tlef")
+        tlef.write_text(tlef.read_text().replace("BY 3.92", "BY 4.92"))
+        p = self.run_flow("clean", "--from-par", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("saved route inputs or artifacts differ", p.stdout)
+        self.assertEqual(self.calls().count("place-and-route"), 1)
+
+    def test_failed_pdk_discovery_is_blocked(self):
+        p = self.run_flow("pdk_fails")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("PDK discovery failed", p.stdout)
+        self.assertIn("no PDK installed", p.stdout)
+        self.assertNotIn("Traceback", p.stderr)
+
+    def test_waits_for_the_shared_cpu_build_lock(self):
+        (self.tmp / "flow" / "build").mkdir(exist_ok=True)
+        with (self.tmp / "flow" / "build" / "cpu.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            with self.assertRaises(subprocess.TimeoutExpired):
+                self.run_flow("clean", "--write", timeout=5)
+            self.assertNotIn("synthesize", self.calls())
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
 
     def test_blocked_physical_result_and_evidence_drift_are_independent(self):
         self.assertEqual(self.run_flow("par_fails", "--write").returncode, 2)

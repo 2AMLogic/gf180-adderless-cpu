@@ -421,8 +421,13 @@ and readings at all five Liberty corners for each load (10 or 50 fF) and input
 slew (0.1 or 1.0 ns). Both the klt STA pass and the OpenROAD clock-slew pass
 use the condition's SPEF, propagated clocks and 0.5 ns of uncertainty.
 Maximum RC grades setup and the falling `data_oe` release. Minimum RC grades
-hold. Missing readings, incomplete annotation or unconstrained endpoints
-block that condition.
+hold. The OpenROAD pass applies the input slew to every input port, `clk`
+included, so the propagated clock starts with it. Missing readings, incomplete
+annotation, unconstrained endpoints or a view in which klt observed no clock
+sink or network latency block that condition. A route whose `par` verdict is
+not PASS is still timed for diagnosis, but timing cannot pass on it.
+`spef_sha256` identifies the raw file; check mode compares
+`spef_content_sha256`, which omits the `*DATE` line.
 
 If an installation lacks a required model or tech LEF, its sign-off check
 is BLOCKED. The runner also records nominal timing for diagnosis, using the
@@ -443,10 +448,15 @@ BLOCKED. With matching evidence, PASS exits 0, FAIL exits 1 and BLOCKED exits 2.
 
 A fresh physical run clears the previous route before synthesizing. It stores
 the report or failure in `flow/build/par-cpu/observation.json` together with
-the effective request, netlist and artifact hashes. `--from-par` requires
-these identities to match before using the saved observation. Run
+the effective request, netlist and artifact hashes, the resolved PDK root and
+the hashes of its standard-cell LEF, GDS and Liberty files and RCX models.
+`--from-par` requires these identities to match before using the saved observation. Run
 `.venv-fv/bin/python flow/flow_physical.py --from-par` to check the
 downstream steps again on that route.
+
+This runner and `flow_cpu.py` share the synthesis and hold-repair
+directories, so each holds `flow/build/cpu.lock` while it runs; the second
+one waits. A failed `klt pdk find` is BLOCKED (exit 2).
 
 A route timeout stops klt and its engine before sampling partial outputs.
 The record keeps the entire observed violation trace and the start of its

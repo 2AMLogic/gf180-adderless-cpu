@@ -53,7 +53,6 @@ from __future__ import annotations
 import argparse
 import copy
 import datetime
-import fcntl
 import hashlib
 import json
 import os
@@ -128,13 +127,22 @@ SCRUB = {
 # How a non-converging route was stopped (a timeout, a tool error, a run
 # cut short) is not a property of the design; the plateau it reached is.
 VOLATILE_EXTRA = [["flow", "stop_cause"], ["flow", "upstream_issue"],
-                  ["flow", "measurement"]]
+                  ["flow", "measurement"],
+                  # raw SPEF hashes carry the extraction date;
+                  # spef_content_sha256 is what reproduces
+                  *(["rc_conditions", c, "spef_sha256"] for c in ("min", "max", "nominal"))]
 
 
 # ----------------------------------------------------------------- helpers
 def sha256(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def spef_digest(path: Path) -> str:
+    """sha256 of a SPEF without its *DATE header, the one line that differs
+    between two extractions of the same geometry and model."""
+    return hashlib.sha256(re.sub(rb"(?m)^\*DATE\b.*\n", b"", path.read_bytes())).hexdigest()
 
 
 def rtl_hashes() -> dict:
@@ -323,9 +331,8 @@ def klt_command(name: str, request: str, gds: Path | None = None) -> list:
 def prepare_netlist(klt: Path, env: dict) -> dict:
     """klt synthesize + flow_cpu.hold_repair -> the netlist request-par.json
     reads, with both sha256 values; `why` is set when there is no netlist."""
-    global PDK_LIBS
     na = cpu.load_module("check_no_adder", REPO / "tools/check_no_adder.py")
-    PDK_LIBS = pdk = pdk_libs(klt, env)
+    pdk = PDK_LIBS
     work = REPO / BUILD_REL / "synth-cpu"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
@@ -345,10 +352,17 @@ def prepare_netlist(klt: Path, env: dict) -> dict:
 
 
 def pdk_libs(klt: Path, env: dict) -> Path:
-    found = subprocess.run(
+    """The PDK's standard-cell directory; ValueError with klt's diagnostic."""
+    proc = subprocess.run(
         [str(klt), "pdk", "find", "--format", "json", "--pdk", PDK_VARIANT],
-        capture_output=True, text=True, env=env, check=True).stdout
-    return Path(json.loads(found)["root"]) / PDK_VARIANT / "libs.ref" / LIB
+        capture_output=True, text=True, env=env)
+    try:
+        if proc.returncode:
+            raise ValueError
+        return Path(json.loads(proc.stdout)["root"]) / PDK_VARIANT / "libs.ref" / LIB
+    except (ValueError, KeyError, TypeError):
+        raise ValueError(f"klt pdk find exit {proc.returncode}: "
+                         f"{smoke.tail((proc.stderr or proc.stdout)[-600:])}") from None
 
 
 def identity_reasons(net: dict) -> list:
@@ -606,7 +620,7 @@ def sta_request(path: Path, spef, load_pf: float, slew_ns: float) -> Path:
 def routed_script(corner: str, spef, load_pf: float, slew_ns: float, techlef: Path) -> list:
     """flow_cpu.timing_script's constraints over the routed DEF (with the
     extracted SPEF when there is one), a propagated clock and the
-    clock-pin slew."""
+    requested slew at every input port, the clock's included."""
     cons = cpu.sdc(load_pf, slew_ns)
     return [
         f"# view {corner}",
@@ -618,16 +632,15 @@ def routed_script(corner: str, spef, load_pf: float, slew_ns: float, techlef: Pa
         "set_cmd_units -time ns -capacitance pF",
         f"create_clock -name clk -period {cpu.CLOCK_NS} [get_ports clk]",
         "set_propagated_clock [get_clocks clk]",
-        f"set_clock_transition {cons['input_transition_ns']} [get_clocks clk]",
         f"set_clock_uncertainty -setup {cons['clock_uncertainty_ns']} [get_clocks clk]",
         f"set_clock_uncertainty -hold {cons['clock_uncertainty_ns']} [get_clocks clk]",
         *[f"set_input_delay -{b} {d[b + '_ns']} -clock clk [get_ports {{{p}}}]"
           for p, d in cons["input_delays"].items() for b in ("min", "max")],
         *[f"set_output_delay -{b} {d[b + '_ns']} -clock clk [get_ports {{{p}}}]"
           for p, d in cons["output_delays"].items() for b in ("min", "max")],
-        "set_input_transition "
-        f"{cons['input_transition_ns']} [lsearch -inline -all -not "
-        "-exact [all_inputs] [get_ports clk]]",
+        # includes clk: a propagated clock takes its slew from the port,
+        # not from set_clock_transition
+        f"set_input_transition {cons['input_transition_ns']} [all_inputs]",
         f"set_load {cons['output_load_pf']} [all_outputs]",
         "set_false_path -from [get_ports irq]"]
 
@@ -693,6 +706,11 @@ def judge_sta(report: dict, views: dict, condition: str, extracted: bool) -> tup
         missing.append(f"views returned {[c.get('corner') for c in corners]}")
     for c in corners:
         corner = c.get("corner")
+        clock = c.get("clock_propagation") or {}
+        sinks, latency = clock.get("clock_sinks"), clock.get("max_network_latency_ns")
+        if not (cpu.number(sinks) and sinks > 0 and cpu.number(latency)):
+            missing.append(f"{corner}: clock propagation not observed (clock_sinks "
+                           f"{sinks}, max_network_latency_ns {latency})")
         ann = c.get("spef_annotation") or {}
         if extracted and ann.get("annotation_complete") is not True:
             missing.append(f"{corner}: SPEF annotation incomplete "
@@ -766,6 +784,7 @@ def time_condition(condition: str, env: dict) -> dict:
         result["reasons"].append("no extracted parasitics: routed DEF contains shorts")
         spef = None
     result.update(spef_sha256=sha256(spef) if spef else None,
+                  spef_content_sha256=spef_digest(spef) if spef else None,
                   parasitics="extracted" if spef else "estimate_only")
     verdict = "PASS" if spef else "FAIL"
     for load, slew in product(LOADS_PF, SLEWS_NS):
@@ -789,7 +808,7 @@ def time_condition(condition: str, env: dict) -> dict:
     return result
 
 
-def extracted_timing(flow: dict, env: dict) -> dict:
+def extracted_timing(flow: dict, env: dict, par_verdict: str) -> dict:
     conditions = {name: time_condition(name, env) for name in ("min", "max")}
     if (conditions["min"].get("rules_sha256") and
             conditions["min"]["rules_sha256"] == conditions["max"].get("rules_sha256")):
@@ -802,11 +821,17 @@ def extracted_timing(flow: dict, env: dict) -> dict:
     if verdict == "BLOCKED":
         # Retain the nominal observation separately from the sign-off verdict.
         conditions["nominal"] = time_condition("nominal", env)
+    gates = {k: r["verdict"] for k, r in conditions.items()}
+    # A route that is incomplete, or not of the committed netlist, is still
+    # timed for diagnosis but can never pass.
+    gates["eligible_route"] = par_verdict == "PASS"
+    if not gates["eligible_route"]:
+        verdict = cpu.worse(verdict, "FAIL")
+        reasons.append(f"diagnostic timing only: par {par_verdict}")
     timing = {"geometry_source": "routed", "clock_mode": "propagated",
               "clock_period_ns": cpu.CLOCK_NS, "clock_uncertainty_ns": 0.5,
               "rc_conditions": conditions}
-    return record(flow, verdict, {k: r["verdict"] for k, r in conditions.items()},
-                  timing, reasons)
+    return record(flow, verdict, gates, timing, reasons)
 
 
 # ------------------------------------------------------------ diagnostics
@@ -915,6 +940,18 @@ def route_artifacts(par_dir: Path) -> dict:
     return {str(p.relative_to(par_dir)): sha256(p) for p in paths if p.is_file()}
 
 
+def physical_inputs() -> dict:
+    """The resolved PDK standard-cell library and every file of it, and of the
+    extraction models, that the route and its sign-off read."""
+    root = PDK_LIBS.parents[1]
+    paths = [p for sub in ("techlef", "lef", "gds") for p in PDK_LIBS.glob(f"{sub}/*")]
+    paths += [PDK_LIBS / "lib" / f"{LIB}__{c}.lib" for c in CORNERS]
+    paths += root.glob("libs.tech/librelane/rules.openrcx.*")
+    return {"pdk_root": str(root.resolve()),
+            "files": {str(p.relative_to(root)): sha256(p)
+                      for p in sorted(paths) if p.is_file()}}
+
+
 def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, replay: bool):
     """Reuse the report (including a failed attempt) only with its own artifacts."""
     directory = REPO / PAR_DIR
@@ -927,7 +964,8 @@ def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, rep
     if input_sha != net["sha"]:
         raise ValueError("route request does not read the regenerated hold repair")
     inputs = {"request_sha256": sha256(req_path), "repaired_netlist_sha256": input_sha,
-              "synth_netlist_sha256": net["synth_sha"], "engines": versions}
+              "synth_netlist_sha256": net["synth_sha"], "engines": versions,
+              "physical": physical_inputs()}
     if replay:
         if not saved.is_file():
             raise ValueError("no saved route observation for --from-par")
@@ -952,7 +990,7 @@ def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, rep
 
 
 def main() -> int:
-    global KLT, ISSUE
+    global KLT, ISSUE, PDK_LIBS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true",
                     help="write the committed evidence from this run")
@@ -986,12 +1024,17 @@ def main() -> int:
     if missing:
         print(f"BLOCKED: host engine(s) not on PATH: {', '.join(missing)}")
         return EXIT["BLOCKED"]
+    try:
+        PDK_LIBS = pdk_libs(KLT, env)
+    except (ValueError, OSError) as exc:
+        print(f"BLOCKED: PDK discovery failed: {exc}")
+        return EXIT["BLOCKED"]
     versions = engine_versions(KLT)
     print(f"toolchain: {versions['klt']}, PDK variant {PDK_VARIANT}")
 
-    (REPO / BUILD_REL).mkdir(parents=True, exist_ok=True)
-    with (REPO / BUILD_REL / "physical.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    # flow_cpu clears the synthesis and hold-repair directories this run
+    # writes and routes from: both runners hold the same lock.
+    with cpu.build_lock():
         return run_flow(args, env, versions)
 
 
@@ -1121,7 +1164,7 @@ def run_flow(args, env: dict, versions: dict) -> int:
         if upstream_blocked("sta"):
             keep("sta", blocked(flow, ["not reached: step par is BLOCKED"]))
         else:
-            keep("sta", extracted_timing(flow, env))
+            keep("sta", extracted_timing(flow, env, records["par"]["flow"]["verdict"]))
 
     if args.write:
         try:

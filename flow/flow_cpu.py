@@ -74,6 +74,7 @@ Statuses and exit codes
 from __future__ import annotations
 
 import argparse
+import fcntl
 import copy
 import datetime
 import hashlib
@@ -967,6 +968,15 @@ def worse(a: str, b: str) -> str:
     return a if RANK[a] >= RANK[b] else b
 
 
+def build_lock():
+    """Exclusive lock on the CPU synthesis and hold-repair directories under
+    flow/build/, shared with flow_physical.py.  Held until closed."""
+    (REPO / BUILD_REL).mkdir(parents=True, exist_ok=True)
+    handle = (REPO / BUILD_REL / "cpu.lock").open("a")
+    fcntl.flock(handle, fcntl.LOCK_EX)
+    return handle
+
+
 def cell_counts(na, text: str) -> dict:
     """Instance count by cell type of a mapped netlist."""
     top = na.Parser(text).modules()["adderless_core"]
@@ -1011,6 +1021,7 @@ def main() -> int:
         "libs.ref" / LIB / "verilog"
     models = {n: sha256(pdk / n) for n in
               ("primitives.v", "gf180mcu_fd_sc_mcu7t5v0.v")}
+    lock = build_lock()  # noqa: F841 -- held until main returns
     shutil.rmtree(REPO / BUILD_REL / "synth-cpu", ignore_errors=True)
     shutil.rmtree(REPO / WORK, ignore_errors=True)
     (REPO / WORK).mkdir(parents=True)
