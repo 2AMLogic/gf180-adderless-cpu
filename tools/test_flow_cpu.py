@@ -6,6 +6,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import types
@@ -68,9 +69,12 @@ class Sta(unittest.TestCase):
         path = {"status": "ok", "slack_ns": setup, "startpoint": "a",
                 "endpoint": "b"}
         hold_path = dict(path, slack_ns=hold)
+        release = dict(path, endpoint="data_oe", slack_ns=0.0,
+                       transition="fall", arrival_ns=4.5, required_ns=4.5)
         return {"status": "ok", "corners": [
             {"corner": c, "worst_slack_ns": setup, "worst_setup_path": path,
-             "worst_hold_slack_ns": hold, "worst_hold_path": hold_path}
+             "worst_hold_slack_ns": hold, "worst_hold_path": hold_path,
+             "data_oe_release_path": release.copy()}
             for c in flow.CORNERS]}
 
     def test_nonnegative_slack_passes_in_both_checks(self):
@@ -93,6 +97,9 @@ class Sta(unittest.TestCase):
                        lambda r: r.update(status="error"),
                        lambda r: r["corners"].pop(),
                        lambda r: r["corners"][0].pop("worst_hold_path"),
+                       lambda r: r["corners"][0].pop("data_oe_release_path"),
+                       lambda r: r["corners"][0]["data_oe_release_path"].update(
+                           slack_ns=None),
                        lambda r: r["corners"][0].update(worst_slack_ns=None)):
             # alone, and beside a measured miss: no result either way
             for slack in (0.0, -1.0):
@@ -102,13 +109,61 @@ class Sta(unittest.TestCase):
                 self.assertEqual(status, "BLOCKED")
                 self.assertTrue(reasons)
 
-    def test_measured_miss_is_written_to_the_evidence_tree(self):
-        status, reasons = flow.sta_verdict(self.report(setup=-1.0))
-        rec = {"flow": {"verdict": status}, "reasons": reasons}
-        with mock.patch.object(flow, "dump") as dump, \
+    def test_release_miss_alone_is_written_to_the_evidence_tree(self):
+        report = self.report(setup=1.23, hold=1.04)
+        report["corners"][1]["data_oe_release_path"].update(
+            arrival_ns=5.38, slack_ns=-0.88)
+        status, reasons = flow.sta_verdict(report)
+        self.assertEqual(status, "FAIL")
+        self.assertEqual(reasons, [
+            "ss_125C_4v50: data_oe_release_path slack -0.880 ns"])
+        rec = flow.finish({}, status, report, reasons)
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.multiple(flow, REPO=Path(tmp), EVID=Path(tmp)), \
                 contextlib.redirect_stdout(io.StringIO()):
             flow.write_evidence({"sta-max": rec})
-        self.assertEqual(dump.call_args[0][0], flow.EVID / "cpu-sta-max.json")
+            saved = json.loads((flow.EVID / "cpu-sta-max.json").read_text())
+            self.assertEqual(saved["flow"]["verdict"], "FAIL")
+            self.assertEqual(saved["corners"][1]["data_oe_release_path"]["slack_ns"],
+                             -0.88)
+            self.assertEqual(flow.check({"sta-max": rec}, {"sta-max": status}, {}), 1)
+
+    def test_release_measures_falling_enable_on_the_final_netlist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            netlist = work / "repaired.v"
+
+            def report(script):
+                flow.dump(script.with_suffix(".json"), {"checks": [{
+                    "startpoint": "_2036_/Q", "endpoint": "data_oe",
+                    "path_type": "max", "data_arrival_time": 5.38e-9,
+                    "required_time": 4.5e-9, "slack": -8.8e-10}]})
+                return ""
+
+            with mock.patch.object(flow, "run_openroad", side_effect=report) as run:
+                path = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                         0.05, 1.0)
+            text = run.call_args[0][0].read_text()
+            self.assertIn(f"read_verilog {netlist}", text)
+            self.assertIn("set_load 0.05 [all_outputs]", text)
+            self.assertIn("set_input_transition 1.0 ", text)
+            self.assertIn("set_output_delay -min -1.0 -clock clk "
+                          "[get_ports {data_oe}]", text)
+            self.assertIn("set_output_delay -max 25.0 -clock clk "
+                          "[get_ports {data_oe}]", text)
+            self.assertIn("set_output_delay -max -fall 95.0 -clock clk "
+                          "[get_ports data_oe]", text)
+            self.assertIn("report_checks -path_delay max -fall_to "
+                          "[get_ports data_oe]", text)
+            self.assertEqual(path["arrival_ns"], 5.38)
+            self.assertEqual(path["required_ns"], 4.5)
+            self.assertAlmostEqual(path["slack_ns"], -0.88)
+
+            # A new run with no report must never reuse the previous one.
+            with mock.patch.object(flow, "run_openroad", return_value=""):
+                path = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                         0.05, 1.0)
+            self.assertEqual(path["status"], "error")
 
 
 class Hold(unittest.TestCase):
@@ -190,6 +245,8 @@ Path Type: min
         self.assertIn("set_load 0.01 [all_outputs]", text)
         self.assertIn("set_false_path -from [get_ports irq]", text)
         self.assertEqual(text.count("repair_timing -hold"), 1)
+        self.assertEqual(text.count("insert_buffer -net [get_nets data_oe]"), 4)
+        self.assertLess(text.index("insert_buffer"), text.index("repair_timing"))
         self.assertIn("write_verilog /l/out.v", text)
         self.assertNotIn("set_input_delay", text.split("set_false_path")[1])
 
@@ -202,6 +259,9 @@ Path Type: min
             req = flow.sta_request(tmp / "r.json", tmp / "src" / "n.v",
                                    0.01, 0.1)
             cons = json.loads(req.read_text())["constraints"]
+            later = flow.hold_script(tmp / "later.tcl", "ss_125C_4v50",
+                                     tmp / "x.lib", tmp, tmp / "n.v", tmp / "out.v")
+            self.assertNotIn("insert_buffer", later.read_text())
         self.assertEqual(cons, flow.sdc(flow.HOLD_LOAD_PF, flow.HOLD_SLEW_NS))
 
 
@@ -226,6 +286,28 @@ class Evidence(unittest.TestCase):
             flow.write_evidence({"sim": flow.finish({}, "BLOCKED")})
         self.assertEqual(json.loads(kept.read_text()), {"old": True})
         self.assertTrue((self.root / flow.WORK / "blocked-sim.json").exists())
+
+    def test_hold_timeout_blocks_the_view_and_preserves_evidence(self):
+        kept = flow.EVID / "cpu-hold.json"
+        flow.dump(kept, {"old": True})
+        netlist = self.root / "synth.v"
+        netlist.write_text("module adderless_core(); endmodule\n")
+        timeout = subprocess.TimeoutExpired("openroad", flow.KLT_TIMEOUT_S)
+        with mock.patch.object(subprocess, "run", side_effect=timeout):
+            result = flow.hold_repair(None, netlist, self.root,
+                                      self.root / flow.WORK / "hold")
+        self.assertIsNone(result["netlist"])
+        self.assertEqual(result["status"], "BLOCKED")
+        record = flow.finish({}, result["status"], reasons=result["reasons"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            flow.write_evidence({"hold": record})
+        self.assertEqual(json.loads(kept.read_text()), {"old": True})
+        blocked = self.root / flow.WORK / "blocked-hold.json"
+        saved = json.loads(blocked.read_text())["flow"]
+        self.assertEqual(saved["verdict"], "BLOCKED")
+        self.assertEqual(saved["reasons"], [
+            f"{flow.HOLD_ORDER[0]}: OpenROAD did not complete within "
+            f"{flow.KLT_TIMEOUT_S}s"])
 
     def test_published_report_is_checked(self):
         path = self.root / "cpu-mapped.json"

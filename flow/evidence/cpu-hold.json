@@ -1,6 +1,9 @@
 {
  "cells_added": {
-  "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 50
+  "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+  "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+  "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+  "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 49
  },
  "constraints": {
   "clock_period_ns": 100.0,
@@ -240,6 +243,13 @@
   },
   "output_load_pf": 0.01
  },
+ "data_oe_buffers": [
+  "clkbuf_1",
+  "buf_20",
+  "buf_1",
+  "buf_20"
+ ],
+ "data_oe_release_deadline_ns": 5.0,
  "engine": "openroad repair_timing -hold -hold_margin 0.0",
  "flow": {
   "reasons": [],
@@ -252,15 +262,15 @@
   },
   "verdict": "PASS"
  },
- "netlist_sha256": "171939285a5cc696a65168e8003fc4402db7896c618c1145f499aa820c40ccc0",
+ "netlist_sha256": "81674100b922728f0ef64cfe28b1bcfed48ad654f88dd35ca8151fe427b1132e",
  "placement": "none",
  "synth_netlist_sha256": "e62dd0991751ead4a7390646e7e84b68459ba1aba96d8c477d0b03a009d8da84",
  "views": [
   {
-   "area_delta": "+8.1%",
+   "area_delta": "+7.9%",
    "corner": "ff_n40C_5v50",
-   "endpoints_openroad_found": 47,
-   "hold_buffers_inserted": 50,
+   "endpoints_openroad_found": 46,
+   "hold_buffers_inserted": 49,
    "input_transition_ns": 0.1,
    "load_pf": 0.01,
    "remaining_after": [],

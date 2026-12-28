@@ -50,6 +50,11 @@ renames the nets it splits, so each state map is still derived from the
 netlist as synthesized (same flip-flop instances, their names intact)
 and names that netlist's sha256.
 
+OUT release (`sta`).  The first hold view buffers data_oe separately to
+meet both hold and the DR-0003 release deadline.  At each electrical
+endpoint, OpenROAD checks the falling enable on the final netlist in
+addition to klt's setup and hold estimates.
+
 Statuses and exit codes
   PASS 0      every step reached a verdict, every gate is met and, in
               check mode, the committed evidence reproduces
@@ -69,6 +74,7 @@ import datetime
 import hashlib
 import importlib.util
 import json
+import math
 import os
 import re
 import shutil
@@ -94,6 +100,8 @@ RTL = ["rtl/adderless_core.v", "rtl/adderless_cpu.v"]
 CORNERS = ["ss_n40C_4v50", "ss_125C_4v50", "tt_025C_5v00",
            "ff_n40C_5v50", "ff_125C_5v50"]
 CLOCK_NS = 100.0
+OUT_RELEASE_NS = 5.0  # DR-0003: release after the OUT capture edge
+OE_BUFFERS = ("clkbuf_1", "buf_20", "buf_1", "buf_20")
 STEP_ORDER = ["synth", "elaborate", "hold", "noadder", "control", "sim",
               "sim_control", "sta"]
 # Hold is worst at the fastest launch: the fast views first, then the
@@ -596,11 +604,14 @@ def sta_request(path: Path, netlist: Path, load_pf: float, slew_ns: float):
     return path
 
 
+def number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) \
+        and math.isfinite(value)
+
+
 def sta_verdict(report: dict) -> tuple:
-    """-> (status, reasons).  PASS when the response holds all five views,
-    each with its setup and hold slack and limiting path, both
-    nonnegative.  A missing measurement is BLOCKED (no result).  A measured
-    negative slack is FAIL: a result, so it is recorded and compared."""
+    """Require setup, hold and falling data_oe at every view.  Missing
+    measurements block the run.  Measured misses are recorded failures."""
     missing, misses = [], []
     if report.get("status") != "ok":
         missing.append(f"status {report.get('status')!r}")
@@ -609,41 +620,42 @@ def sta_verdict(report: dict) -> tuple:
     if sorted(map(str, got)) != sorted(CORNERS):
         missing.append(f"views returned {got}, not the five requested")
 
-    def number(value):
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
-
     for c in corners:
-        for slack, key in (("worst_slack_ns", "worst_setup_path"),
-                           ("worst_hold_slack_ns", "worst_hold_path")):
+        for key, slack in (("worst_setup_path", "worst_slack_ns"),
+                           ("worst_hold_path", "worst_hold_slack_ns"),
+                           ("data_oe_release_path", None)):
             path = c.get(key) or {}
-            if not number(c.get(slack)) or path.get("status") != "ok" or \
+            value = c.get(slack) if slack else path.get("slack_ns")
+            if not number(value) or path.get("status") != "ok" or \
                     not number(path.get("slack_ns")) or \
                     not path.get("startpoint") or not path.get("endpoint"):
-                missing.append(f"{c.get('corner')}: no {key} measurement")
-            elif c[slack] < 0:
+                reason = f"{c.get('corner')}: no {key} measurement"
+                if path.get("error"):
+                    reason += f": {path['error']}"
+                missing.append(reason)
+            elif value < 0:
                 misses.append(f"{c.get('corner')}: {key} slack "
-                              f"{c[slack]:.3f} ns")
+                              f"{value:.3f} ns")
     status = "BLOCKED" if missing else "FAIL" if misses else "PASS"
     return status, missing + misses
 
 
-# ------------------------------------------------------------- hold repair
-def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
-                netlist: Path, out: Path) -> Path:
-    """OpenROAD Tcl for one view: the sta constraints at the hold-worst
-    electrical endpoint, the hold violators before and after
-    `repair_timing -hold`, the worst hold path after it, and the
-    repaired netlist.  Same commands klt sta issues, in its order."""
-    cons = sdc(HOLD_LOAD_PF, HOLD_SLEW_NS)
-    L = [f"# hold repair at view {corner}",
+# -------------------------------------------- OpenROAD timing and repair
+def timing_script(corner: str, liberty: Path, libs: Path, netlist: Path,
+                  cons: dict) -> list:
+    """Use the klt STA constraints plus DR-0003's falling-edge deadline.
+    klt's per-port delays apply to both transitions, so the separate
+    OpenROAD check tightens only the falling max, leaving hold intact."""
+    uncertainty = cons["clock_uncertainty_ns"]
+    L = [f"# view {corner}",
          f"read_liberty {liberty}",
          f"read_lef {libs / 'techlef' / (LIB + '__nom.tlef')}",
          f"read_lef {libs / 'lef' / (LIB + '.lef')}",
          f"read_verilog {netlist}", "link_design adderless_core",
          "set_cmd_units -time ns -capacitance pF",
          f"create_clock -name clk -period {CLOCK_NS} [get_ports clk]",
-         "set_clock_uncertainty -setup 0.5 [get_clocks clk]",
-         "set_clock_uncertainty -hold 0.5 [get_clocks clk]"]
+         f"set_clock_uncertainty -setup {uncertainty} [get_clocks clk]",
+         f"set_clock_uncertainty -hold {uncertainty} [get_clocks clk]"]
     for port, d in cons["input_delays"].items():
         L += [f"set_input_delay -min {d['min_ns']} -clock clk "
               f"[get_ports {{{port}}}]",
@@ -659,9 +671,80 @@ def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
           "-exact [all_inputs] [get_ports clk]]",
           f"set_load {cons['output_load_pf']} [all_outputs]",
           "set_false_path -from [get_ports irq]",
-          'puts "=== HOLD BEFORE ==="',
-          "report_check_types -min_delay -violators -format end -digits 4",
-          "repair_timing -hold -hold_margin 0.0",
+          f"set_output_delay -max -fall {CLOCK_NS - OUT_RELEASE_NS} "
+          "-clock clk [get_ports data_oe]"]
+    return L
+
+
+def run_openroad(script: Path) -> str:
+    """Save the log and return a diagnostic if the view could not run."""
+    try:
+        proc = subprocess.run(["openroad", "-exit", "-no_init", str(script)],
+                              cwd=REPO, capture_output=True, text=True,
+                              timeout=KLT_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        return f"OpenROAD did not complete within {KLT_TIMEOUT_S}s"
+    except OSError as exc:
+        return f"cannot run OpenROAD: {exc}"
+    script.with_suffix(".log").write_text(proc.stdout + proc.stderr,
+                                         encoding="utf-8")
+    if proc.returncode:
+        return (proc.stderr or proc.stdout)[-400:] or f"exit {proc.returncode}"
+    return ""
+
+
+def release_path(corner: str, netlist: Path, libs: Path, work: Path,
+                 load_pf: float, slew_ns: float) -> dict:
+    """Measure the latest falling enable on the final netlist.  OpenSTA
+    emits JSON times in seconds, independent of the Tcl command units."""
+    script = work / f"release-{corner}.tcl"
+    output = script.with_suffix(".json")
+    liberty = libs / "lib" / f"{LIB}__{corner}.lib"
+    cons = sdc(load_pf, slew_ns)
+    lines = timing_script(corner, liberty, libs, netlist, cons)
+    lines.append("report_checks -path_delay max -fall_to [get_ports data_oe] "
+                 f"-format json > {output}")
+    script.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    output.unlink(missing_ok=True)
+    error = run_openroad(script)
+    if error:
+        return {"status": "error", "error": error}
+    try:
+        check, = json.loads(output.read_text())["checks"]
+        if check["path_type"] != "max" or check["endpoint"] != "data_oe":
+            raise ValueError("expected a max path to data_oe")
+        if not all(number(check[field]) for field in
+                   ("data_arrival_time", "required_time", "slack")):
+            raise ValueError("missing or invalid release timing")
+        required = round(check["required_time"] * 1e9, 6)
+        if required != OUT_RELEASE_NS - cons["clock_uncertainty_ns"]:
+            raise ValueError(f"unexpected data_oe release budget: {required} ns")
+        return {"status": "ok", "startpoint": check["startpoint"],
+                "endpoint": check["endpoint"], "transition": "fall",
+                "arrival_ns": round(check["data_arrival_time"] * 1e9, 6),
+                "required_ns": required,
+                "slack_ns": round(check["slack"] * 1e9, 9)}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return {"status": "error", "error": str(exc)}
+
+
+def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
+                netlist: Path, out: Path) -> Path:
+    """Repair at the hold-worst electrical endpoint, then report the
+    remaining violators and the worst hold path."""
+    L = timing_script(corner, liberty, libs, netlist,
+                      sdc(HOLD_LOAD_PF, HOLD_SLEW_NS))
+    L += ['puts "=== HOLD BEFORE ==="',
+          "report_check_types -min_delay -violators -format end -digits 4"]
+    # The generic dlyc_1 holds data_oe but releases late at ss_125C.
+    # Buffer this output once, before the first repair.  The strong final
+    # driver sees the pin load and the strobe fanout.
+    if corner == HOLD_ORDER[0]:
+        for i, cell in enumerate(OE_BUFFERS, 1):
+            L.append(f"insert_buffer -net [get_nets data_oe] "
+                     f"-buffer_cell {LIB}__{cell} "
+                     f"-buffer_name oe_buf{i} -net_name oe_net{i}")
+    L += ["repair_timing -hold -hold_margin 0.0",
           'puts "=== HOLD AFTER ==="',
           "report_check_types -min_delay -violators -format end -digits 4",
           "report_checks -path_delay min -format full_clock_expanded "
@@ -683,20 +766,17 @@ def hold_violators(log: str, section: str) -> list:
 
 
 def hold_view(corner: str, netlist: Path, libs: Path, out: Path) -> dict:
-    """One `repair_timing -hold` run at one view.  -> the run's readings,
-    or `error` when it produced no repaired netlist.  OpenROAD is a
-    container on this host and sees only the checkout, so every path
-    is inside it and the run's working directory is the checkout."""
+    """One `repair_timing -hold` run at one view.  Return the readings
+    or an error when the view produced no repaired netlist."""
     script = hold_script(out.with_suffix(".tcl"), corner,
                          libs / "lib" / f"{LIB}__{corner}.lib", libs,
                          netlist, out)
-    proc = subprocess.run(["openroad", "-exit", "-no_init", str(script)],
-                          cwd=REPO, capture_output=True, text=True,
-                          timeout=KLT_TIMEOUT_S)
-    log = proc.stdout + proc.stderr
-    out.with_suffix(".log").write_text(log, encoding="utf-8")
-    if proc.returncode or not out.exists() or "=== HOLD AFTER ===" not in log:
-        return {"error": (proc.stderr or proc.stdout)[-400:]}
+    error = run_openroad(script)
+    if error:
+        return {"error": error}
+    log = script.with_suffix(".log").read_text()
+    if not out.exists() or "=== HOLD AFTER ===" not in log:
+        return {"error": "missing repaired netlist or hold report"}
     found = re.search(r"Found (\d+) endpoints with hold violations", log)
     inserted = re.search(r"Inserted (\d+) hold buffers", log)
     buffers = int(inserted[1]) if inserted else (
@@ -744,7 +824,8 @@ def hold_repair(na, netlist: Path, libs: Path, work: Path) -> dict:
             reasons.append(f"{corner}: {v['violating_endpoints_after']} hold "
                            "violators remain after repair")
     if len(views) < len(HOLD_ORDER):
-        return {"netlist": None, "sha": None, "synth_sha": sha256(netlist),
+        return {"status": "BLOCKED", "netlist": None, "sha": None,
+                "synth_sha": sha256(netlist),
                 "views": views, "cells_added": None, "reasons": reasons}
     final = work / "adderless_core_hold.v"
     shutil.copyfile(cur, final)
@@ -752,7 +833,8 @@ def hold_repair(na, netlist: Path, libs: Path, work: Path) -> dict:
     after = cell_counts(na, final.read_text())
     added = {c: n - before.get(c, 0) for c, n in after.items()
              if n > before.get(c, 0)}
-    return {"netlist": final, "sha": sha256(final),
+    return {"status": "FAIL" if reasons else "PASS",
+            "netlist": final, "sha": sha256(final),
             "synth_sha": sha256(netlist), "views": views,
             "cells_added": added, "reasons": reasons}
 
@@ -858,12 +940,11 @@ def main() -> int:
 
         # hold repair of the synthesized netlist (module docstring)
         hr = hold_repair(na, netlist, pdk.parent, REPO / WORK / "hold")
-        status = "PASS" if not hr["reasons"] else "FAIL"
-        if hr["netlist"] is None:
-            status = "BLOCKED"      # a view did not run: no result
-        record("hold", status, {
+        record("hold", hr["status"], {
             "synth_netlist_sha256": hr["synth_sha"],
             "netlist_sha256": hr["sha"], "cells_added": hr["cells_added"],
+            "data_oe_buffers": OE_BUFFERS,
+            "data_oe_release_deadline_ns": OUT_RELEASE_NS,
             "views": hr["views"],
             "constraints": sdc(HOLD_LOAD_PF, HOLD_SLEW_NS),
             "placement": "none", "wire_parasitics": "none",
@@ -1083,6 +1164,10 @@ def main() -> int:
                 break
             for corner in report.get("corners") or []:
                 drop(corner, ["engine_log"])
+                if corner.get("corner") in CORNERS:
+                    corner["data_oe_release_path"] = release_path(
+                        corner["corner"], files["netlist"], pdk.parent,
+                        sdir, load, slew)
             for path in (["provenance", "klt_version"],
                          ["provenance", "klt_git_commit"],
                          ["provenance", "klt_reinstall_spec"],
@@ -1093,6 +1178,7 @@ def main() -> int:
                 drop(report, path)
             report["flow_estimates"] = {
                 "load_pf": load, "input_transition_ns": slew,
+                "data_oe_release_deadline_ns": OUT_RELEASE_NS,
                 "clock_period_ns": CLOCK_NS, "geometry_source":
                 "netlist_estimate", "netlist_sha256": files["sha"],
                 "synth_netlist_sha256": files["synth_sha"],

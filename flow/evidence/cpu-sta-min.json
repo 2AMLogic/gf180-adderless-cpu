@@ -39,6 +39,15 @@
     }
    },
    "corner": "ss_n40C_4v50",
+   "data_oe_release_path": {
+    "arrival_ns": 3.087,
+    "endpoint": "data_oe",
+    "required_ns": 4.5,
+    "slack_ns": 1.413,
+    "startpoint": "_2036_/Q",
+    "status": "ok",
+    "transition": "fall"
+   },
    "deck": {
     "content_hash": "sha256:d1c2695498b2b0aec8520e9090799b5597fef0f6be992b0f23aa899c7163df76",
     "name": "gf180mcu_fd_sc_mcu7t5v0__ss_n40C_4v50",
@@ -147,6 +156,15 @@
     }
    },
    "corner": "ss_125C_4v50",
+   "data_oe_release_path": {
+    "arrival_ns": 4.264,
+    "endpoint": "data_oe",
+    "required_ns": 4.5,
+    "slack_ns": 0.2357,
+    "startpoint": "_2036_/Q",
+    "status": "ok",
+    "transition": "fall"
+   },
    "deck": {
     "content_hash": "sha256:4c2657ae12581bc18ed408f3fda0accd10b855118b9993070dbb360dfa3aa874",
     "name": "gf180mcu_fd_sc_mcu7t5v0__ss_125C_4v50",
@@ -255,6 +273,15 @@
     }
    },
    "corner": "tt_025C_5v00",
+   "data_oe_release_path": {
+    "arrival_ns": 2.375,
+    "endpoint": "data_oe",
+    "required_ns": 4.5,
+    "slack_ns": 2.125,
+    "startpoint": "_2036_/Q",
+    "status": "ok",
+    "transition": "fall"
+   },
    "deck": {
     "content_hash": "sha256:330aa9439255e3870ad7adfb987cd4d7bcfa7b6f9fb0cd0a712400e9bd80e38a",
     "name": "gf180mcu_fd_sc_mcu7t5v0__tt_025C_5v00",
@@ -363,6 +390,15 @@
     }
    },
    "corner": "ff_n40C_5v50",
+   "data_oe_release_path": {
+    "arrival_ns": 1.532,
+    "endpoint": "data_oe",
+    "required_ns": 4.5,
+    "slack_ns": 2.968,
+    "startpoint": "_2036_/Q",
+    "status": "ok",
+    "transition": "fall"
+   },
    "deck": {
     "content_hash": "sha256:6e04fbedf4279c89a73d6caebe55de27bd760f1aa7c24a4c015489724e4c2439",
     "name": "gf180mcu_fd_sc_mcu7t5v0__ff_n40C_5v50",
@@ -471,6 +507,15 @@
     }
    },
    "corner": "ff_125C_5v50",
+   "data_oe_release_path": {
+    "arrival_ns": 2.104,
+    "endpoint": "data_oe",
+    "required_ns": 4.5,
+    "slack_ns": 2.396,
+    "startpoint": "_2036_/Q",
+    "status": "ok",
+    "transition": "fall"
+   },
    "deck": {
     "content_hash": "sha256:ed16198843afb3b0c4abbcdc109b55861273a773ba7eeaf01d9efe4059c43efe",
     "name": "gf180mcu_fd_sc_mcu7t5v0__ff_125C_5v50",
@@ -481,7 +526,7 @@
     "released": false
    },
    "electrical_checks": null,
-   "estimated_power_mw": 1.9169,
+   "estimated_power_mw": 1.917,
    "fmax_mhz": 10.8449,
    "hold_violation_count": 0,
    "power_basis": {
@@ -582,10 +627,11 @@
    "ff_n40C_5v50",
    "ff_125C_5v50"
   ],
+  "data_oe_release_deadline_ns": 5.0,
   "geometry_source": "netlist_estimate",
   "input_transition_ns": 0.1,
   "load_pf": 0.01,
-  "netlist_sha256": "171939285a5cc696a65168e8003fc4402db7896c618c1145f499aa820c40ccc0",
+  "netlist_sha256": "81674100b922728f0ef64cfe28b1bcfed48ad654f88dd35ca8151fe427b1132e",
   "synth_netlist_sha256": "e62dd0991751ead4a7390646e7e84b68459ba1aba96d8c477d0b03a009d8da84"
  },
  "geometry_source": "netlist_estimate",
