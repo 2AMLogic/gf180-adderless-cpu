@@ -70,6 +70,7 @@ module adderless_core (
     // Sequencing state.
     reg [3:0]  state;
     reg [7:0]  ir;                          // latched opcode
+    reg [7:0]  port_oh;                     // latched one-hot port field
     reg [10:0] target;                      // captured redirect address
 
     // ------------------------------------------------------------------
@@ -148,6 +149,7 @@ module adderless_core (
                                        &prog_data[2:1]))           // E6..EF
         || (prog_data[7:3] == 5'b11111);                           // F8..FF
     wire is_in = prog_data[7:3] == 5'b11011;
+    wire [7:0] decoded_port = 8'h01 << prog_data[2:0];
 
     // Branch condition of the latched opcode (reserved values never
     // reach S_OPND).
@@ -167,7 +169,7 @@ module adderless_core (
     // ------------------------------------------------------------------
     reg [3:0]  state_d;
     reg [10:0] pc_d, target_d;
-    reg [7:0]  ir_d;
+    reg [7:0]  ir_d, port_d;
     reg        z_d, c_d, ie_d, saved_z_d, saved_c_d;
     reg        we;          // register file write
     reg [2:0]  waddr;       // 000 = A
@@ -180,6 +182,7 @@ module adderless_core (
         pc_d      = pc;
         target_d  = target;
         ir_d      = ir;
+        port_d    = port_oh;
         z_d       = z;
         c_d       = c;
         ie_d      = ie;
@@ -194,8 +197,9 @@ module adderless_core (
 
         case (state)
             S_FETCH: begin
-                ir_d = prog_data;
-                pc_d = pc_step;
+                ir_d   = prog_data;
+                port_d = decoded_port;
+                pc_d   = pc_step;
                 if (is_reserved) begin
                     // Halt wins over an eligible IRQ: no retire.
                     state_d = S_HALT;
@@ -395,6 +399,7 @@ module adderless_core (
             irq_s1  <= 1'b0;
             irq_s2  <= 1'b0;
             ir      <= 8'h00;
+            port_oh <= 8'h00;
             target  <= 11'h000;
             sp      <= 3'd0;
             valid   <= 8'h00;
@@ -409,6 +414,7 @@ module adderless_core (
             irq_s1  <= irq;
             irq_s2  <= irq_s1;
             ir      <= ir_d;
+            port_oh <= port_d;
             target  <= target_d;
             if (we && waddr == 3'd0) a <= wdata;
             if (push) begin
@@ -440,16 +446,37 @@ module adderless_core (
     end
 
     // ------------------------------------------------------------------
-    // Pins. select is asserted already in IN cycle 1, decoded from the
-    // ROM byte, so the peripheral can sample it at that cycle's closing
-    // edge (DR-0003); it then follows the latched port.
-    // ------------------------------------------------------------------
-    wire sel_fetch = rst_n && state == S_FETCH && is_in;
+    // DR-0003 select. The latch closes at the fetch edge and holds the
+    // already driven one-hot value while the ROM address and state change.
+    // When it next opens, the registered IN port presents the same value.
+    wire sel_fetch = state == S_FETCH && is_in;
+    wire sel_in = state == S_IN;
+    wire [7:0] select_d = ({8{rst_n && sel_fetch}} & decoded_port) |
+                          ({8{rst_n && sel_in}} & port_oh);
+    wire select_open = !clk || !rst_n;
+    reg [7:0] select_latched;
+    always @* begin
+        if (select_open) select_latched = select_d;
+    end
+
+    // At IN retirement the ROM has had the entire transfer cycle to
+    // settle at the next address. Drop a departing port during the high
+    // half-cycle, before the latch can present a different port. A repeated
+    // port stays enabled throughout. An accepted interrupt ends the read.
+    reg [7:0] select_keep;
+    wire next_is_in = is_in && !(irq_s2 && ie);
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) select_keep <= 8'hff;
+        else if (sel_in)
+            select_keep <= ~port_oh | ({8{next_is_in}} & decoded_port);
+        else select_keep <= 8'hff;
+    end
 
     assign prog_addr = pc;
-    assign select    = sel_fetch     ? (8'h01 << prog_data[2:0]) :
-                       state == S_IN ? (8'h01 << ir[2:0])        : 8'h00;
-    assign strobe    = state == S_OUT ? (8'h01 << ir[2:0]) : 8'h00;
+    assign select    = {8{rst_n}} & select_keep & select_latched;
+    // A register boundary keeps the live ROM decode out of OUT strobe's
+    // zero-budget combinational path (DR-0006).
+    assign strobe    = state == S_OUT ? port_oh : 8'h00;
     assign data_o    = a;
     assign data_oe   = state == S_OUT;
     assign ack       = state == S_ACK;

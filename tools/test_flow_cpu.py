@@ -6,6 +6,9 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import types
@@ -95,26 +98,527 @@ class Control(unittest.TestCase):
         self.assertIn("golden core already carries two-word carries", reasons)
 
 
+class SelectTiming(unittest.TestCase):
+    timing = load("select_timing", "flow/select_timing.py")
+    result = "SELECT_TIMING_RESULT cases=72 windows=136 violations=0\n"
+
+    MODELS = """`timescale 1ns/1ps
+module cell_a(A, B, Z);
+  input A, B;
+  output Z;
+  buf (Z, A);
+  specify
+    if(B===1'b1)
+    // comb arc A --> Z
+     (A => Z) = (1.0,1.0);
+    if(B===1'b0)
+     (A => Z) = (1.0,1.0);
+    ifnone
+    // comb arc A --> Z
+     (A => Z) = (1.0,1.0);
+  endspecify
+endmodule
+"""
+
+    NETLIST = """module adderless_core(a, z);
+ input a;
+ output z;
+ wire b;
+ lib__tieh tie (.Z(b));
+ cell_a u (.A(a), .B(b), .Z(z));
+endmodule
+"""
+
+    def models_and_instances(self):
+        models, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        return models, self.timing.mapped_instances(self.NETLIST, arcs, "lib")
+
+    @staticmethod
+    def sdf_with_paths(kind, paths, wire="0.00000"):
+        return (
+            '(DELAYFILE\n (SDFVERSION "3.0")\n (TIMESCALE 1ns)\n'
+            ' (CELL\n  (CELLTYPE "adderless_core")\n  (INSTANCE)\n'
+            '  (DELAY\n   (ABSOLUTE\n'
+            f'    (INTERCONNECT a u/A ({wire}::{wire}))\n'
+            '   )\n  )\n )\n'
+            f' (CELL\n  (CELLTYPE "{kind}")\n  (INSTANCE u)\n'
+            f'  (DELAY\n   (ABSOLUTE\n{paths}'
+            '   )\n  )\n'
+            '  (TIMINGCHECK\n'
+            '    (HOLD (COND EN === 1\'b1 (posedge A)) (posedge B) (0.1::0.1))\n'
+            '  )\n )\n)\n')
+
+    def sdf(self, conditional, wire="0.00000"):
+        paths = (
+            "    (IOPATH A Z (0.60000::0.50000) (0.55000::0.40000))\n"
+            "    (COND B===1'b1\n"
+            f"     (IOPATH A Z ({conditional}::{conditional}) (0.30000::0.20000)))\n"
+            "    (COND B===1'b0\n"
+            "     (IOPATH A Z (0.55000::0.55000)))\n")
+        return self.sdf_with_paths("cell_a", paths, wire)
+
+    def test_conditional_arcs_join_one_envelope_per_pin_pair(self):
+        models, instances = self.models_and_instances()
+        self.assertNotIn("if", models.replace("specify", "").replace("endif", ""))
+        normalized, merged = self.timing.cell_only_sdf(self.sdf("0.90000"), instances)
+        self.assertEqual(merged, 2)
+        self.assertNotIn("(COND B", normalized)
+        self.assertIn("(IOPATH A Z (0.50000::0.90000) (0.20000::0.55000))",
+                      normalized)
+        with self.assertRaisesRegex(ValueError, "expected zero-delay"):
+            self.timing.cell_only_sdf(self.sdf("0.9", "0.10000"), instances)
+
+    def test_missing_mapped_instance_blocks_even_if_other_instances_match(self):
+        _, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        netlist = self.NETLIST.replace("endmodule", "cell_a v (.A(a), .B(b)); endmodule")
+        instances = self.timing.mapped_instances(netlist, arcs, "lib")
+        with self.assertRaisesRegex(ValueError, r"missing SDF instance v \(cell_a\)"):
+            self.timing.cell_only_sdf(self.sdf("0.9"), instances)
+
+    def test_only_known_constant_ties_can_lack_model_paths(self):
+        _, arcs, _ = self.timing.unconditional_models(self.MODELS)
+        with self.assertRaisesRegex(ValueError, r"no model paths for tie \(buffer\)"):
+            self.timing.mapped_instances(self.NETLIST.replace("lib__tieh", "buffer"),
+                                         arcs, "lib")
+
+    def test_missing_pin_pair_in_present_instance(self):
+        model = self.MODELS.replace("  endspecify", "    (B => Z) = (1,1);\n  endspecify")
+        _, arcs, _ = self.timing.unconditional_models(model)
+        instances = self.timing.mapped_instances(self.NETLIST, arcs, "lib")
+        with self.assertRaisesRegex(ValueError, r"missing SDF arc for u \(cell_a\): B -> Z"):
+            self.timing.cell_only_sdf(self.sdf("0.9"), instances)
+
+    def test_missing_conditional_arc_blocks_even_if_pin_pair_is_present(self):
+        _, instances = self.models_and_instances()
+        sdf = self.sdf("0.9")
+        missing = "    (COND B===1'b0\n     (IOPATH A Z (0.55000::0.55000)))\n"
+        for replacement in ("", missing.replace("1'b0", "1'b1")):
+            with self.subTest(replacement=replacement), self.assertRaisesRegex(
+                    ValueError, r"missing SDF arc for u \(cell_a\): A -> Z if B===1'b0"):
+                self.timing.cell_only_sdf(sdf.replace(missing, replacement), instances)
+
+    def test_empty_transition_does_not_widen_the_envelope(self):
+        self.assertEqual(self.timing.delay_envelope(["()", "(0.3::0.2)"]),
+                         "(0.20000::0.30000)")
+        self.assertEqual(self.timing.delay_envelope(["()"]), "()")
+
+    def test_paired_input_edges_require_two_unqualified_sdf_arcs(self):
+        models = """module edge_cell(A, Z);
+  specify
+    ifnone // comb arc posedge A
+     (posedge A => (Z:A)) = (1.0,1.0);
+    ifnone // comb arc negedge A
+     (negedge A => (Z:A)) = (1.0,1.0);
+  endspecify
+endmodule
+"""
+        _, arcs, pairs = self.timing.unconditional_models(models)
+        self.assertEqual(pairs, 1)
+        instances = {"u": ("edge_cell", arcs["edge_cell"])}
+        line = "    (IOPATH A Z (0.60000::0.50000) (0.55000::0.40000))\n"
+        with self.assertRaisesRegex(ValueError, r"missing SDF arc for u \(edge_cell\): A -> Z"):
+            self.timing.cell_only_sdf(self.sdf_with_paths("edge_cell", line), instances)
+        sdf = self.sdf_with_paths("edge_cell", line * 2)
+        _, merged = self.timing.cell_only_sdf(sdf, instances)
+        self.assertEqual(merged, 1)
+
+    @unittest.skipUnless(shutil.which("iverilog"), "needs Icarus")
+    def test_a_conditional_delay_change_moves_the_waveform(self):
+        models, instances = self.models_and_instances()
+        bench = """`timescale 1ns/1ps
+module core(input a, output z);
+  cell_a u(a, 1'b1, z);
+endmodule
+module tb;
+  reg a = 0;
+  wire z;
+  core c(a, z);
+  initial begin $sdf_annotate("t.sdf", c); #10 a = 1; #30 $finish; end
+  always @(posedge z) $display("rise %0.3f", $realtime);
+endmodule
+"""
+        seen = []
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "t.v").write_text(models + bench)
+            subprocess.run(["iverilog", "-gspecify", "-Tmax", "-s", "tb",
+                            "-o", "t.vvp", "t.v"], cwd=work, check=True)
+            for delay in ("0.90000", "3.00000"):
+                sdf, _ = self.timing.cell_only_sdf(self.sdf(delay), instances)
+                (work / "t.sdf").write_text(sdf)
+                proc = subprocess.run(["vvp", "t.vvp", "-sdf-warn"], cwd=work,
+                                      capture_output=True, text=True, check=True)
+                for line in (proc.stdout + proc.stderr).splitlines():
+                    if "SDF WARNING" in line:
+                        self.assertIn("TIMINGCHECK not supported", line)
+                seen.append(re.findall(r"rise ([\d.]+)", proc.stdout))
+        self.assertEqual(seen, [["10.900"], ["13.000"]])
+
+    def test_missing_characterization_blocks_but_one_sided_arcs_pass(self):
+        def arc(kind, *tables):
+            body = "".join(f"{t}(x) {{ values(\"1\"); }}\n" for t in tables)
+            return (f'timing() {{ related_pin : "A" ;\n timing_type : {kind} ;'
+                    f"\n{body}}}\n")
+
+        def liberty(*arcs):
+            return ('library(l) { cell("c") { pin("Z") {\n' + "".join(arcs)
+                    + "} } }\n")
+
+        rise = ("cell_rise", "rise_transition")
+        fall = ("cell_fall", "fall_transition")
+        check = self.timing.check_characterization
+        check(liberty(arc("combinational", *rise, *fall), arc("clear", *fall),
+                      arc("preset", *rise), arc("setup_rising")), {"c"})
+        for missing in ("cell_rise", "rise_transition", "cell_fall"):
+            tables = [t for t in rise + fall if t != missing]
+            with self.assertRaisesRegex(ValueError, rf"{missing}: c A -> Z"):
+                check(liberty(arc("combinational", *tables)), {"c"})
+        with self.assertRaisesRegex(ValueError, "unsupported"):
+            check(liberty(arc("mystery")), {"c"})
+        with self.assertRaisesRegex(ValueError, "absent"):
+            check(liberty(), {"d"})
+
+    @unittest.skipUnless(shutil.which("openroad"), "needs OpenROAD")
+    def test_unreadable_liberty_table_blocks_select_and_release(self):
+        values = 'values("1, 2", "2, 3");'
+        tables = "\n".join(
+            f'{table}(delay) {{ index_1("0.1, 0.2"); index_2("0.01, 0.05"); {values} }}'
+            for table in self.timing.RISE + self.timing.FALL)
+        liberty = f"""library(test) {{
+          delay_model : table_lookup;
+          time_unit : "1ns";
+          capacitive_load_unit(1, pf);
+          lu_table_template(delay) {{
+            variable_1 : input_net_transition;
+            variable_2 : total_output_net_capacitance;
+            index_1("0.1, 0.2");
+            index_2("0.01, 0.05");
+          }}
+          cell(buffer) {{
+            pin(A) {{ direction : input; }}
+            pin(Z) {{
+              direction : output;
+              function : "A";
+              timing() {{
+                related_pin : "A";
+                timing_sense : positive_unate;
+                timing_type : combinational;
+                {tables}
+              }}
+            }}
+          }}
+        }}"""
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            corner = "ss_125C_4v50"
+            deck = work / "lib" / f"{flow.LIB}__{corner}.lib"
+            deck.parent.mkdir()
+            deck.write_text(liberty)
+            read = f"read_liberty {deck}"
+            script = work / "read.tcl"
+            script.write_text(read + "\n")
+            self.assertEqual(flow.run_openroad(script), "")
+
+            deck.write_text(liberty.replace(values, "", 1))
+            # Isolate the real Liberty read from the PDK-dependent commands.
+            with mock.patch.object(flow, "timing_script",
+                                   return_value=[read, "exit", "# release deadline"]):
+                paths = flow.release_path(corner, work / "core.v", work, work,
+                                          0.05, 1.0)
+            release = paths["data_oe_release_path"]
+            self.assertEqual(release["status"], "error")
+            self.assertRegex(release["error"], r"STA-1257.*cell_rise is missing values")
+
+            instances = {"u": ("buffer", {("A", "Z", ""): 1})}
+            with mock.patch.object(flow, "timing_script", return_value=[read, "exit"]):
+                with self.assertRaisesRegex(ValueError,
+                                            r"STA-1257.*cell_rise is missing values"):
+                    flow.select_timing_view(self.timing, corner, 0.05, 1.0,
+                                            work / "core.v", work, work, instances)
+
+    def test_partial_annotation_and_short_runs_block(self):
+        for invalid in ("", self.result.replace("136", "135"),
+                        self.result + "SDF ERROR: sample.sdf: Unable to match ModPath"):
+            with self.assertRaises(ValueError):
+                self.timing.bench_result(invalid)
+
+    def test_measured_dropout_is_distinct_from_a_blocked_view(self):
+        def view(_timing, corner, load, slew, _netlist, _libs, _work, _instances):
+            count = int(corner == "ss_125C_4v50" and load == 0.05)
+            result = self.timing.bench_result(
+                self.result.replace("violations=0", f"violations={count}"))
+            return {"paths": {mode: {"slack_ns": 1.0} for mode in ("min", "max")},
+                    "simulation": {"min": result, "max": result}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            netlist = work / "test.v"
+            netlist.touch()
+            pdk = work / "verilog"
+            pdk.mkdir()
+            (pdk / f"{flow.LIB}.v").write_text(self.MODELS)
+            primitives = pdk / "primitives.v"
+            primitives.touch()
+            with mock.patch.object(flow, "load_module", return_value=self.timing), \
+                    mock.patch.object(self.timing, "compile_benches",
+                                      return_value=(primitives, 1, {})), \
+                    mock.patch.object(flow, "select_timing_view", side_effect=view):
+                status, report, reasons = flow.select_checks(netlist, pdk, work / "fail")
+            self.assertEqual(status, "FAIL")
+            self.assertEqual(len(report["views"]), 10)
+            self.assertEqual(len(reasons), 2)
+            self.assertTrue(all("select -T" in r and "violations" in r for r in reasons))
+            with mock.patch.object(flow, "load_module", return_value=self.timing), \
+                    mock.patch.object(self.timing, "compile_benches",
+                                      return_value=(primitives, 1, {})), \
+                    mock.patch.object(flow, "select_timing_view",
+                                      side_effect=ValueError("missing SDF")):
+                status, _, reasons = flow.select_checks(netlist, pdk, work / "blocked")
+            self.assertEqual(status, "BLOCKED")
+            self.assertEqual(len(reasons), 10)
+
+
 class Sta(unittest.TestCase):
-    def report(self):
-        path = {"status": "ok", "slack_ns": -1.0, "startpoint": "a",
+    def report(self, setup=0.0, hold=0.0):
+        path = {"status": "ok", "slack_ns": setup, "startpoint": "a",
                 "endpoint": "b"}
+        hold_path = dict(path, slack_ns=hold)
+        release = dict(path, endpoint="data_oe", slack_ns=0.0,
+                       transition="fall", arrival_ns=4.5, required_ns=4.5)
         return {"status": "ok", "corners": [
-            {"corner": c, "worst_slack_ns": -1.0, "worst_setup_path": path,
-             "worst_hold_slack_ns": -1.0, "worst_hold_path": path}
+            {"corner": c, "worst_slack_ns": setup, "worst_setup_path": path,
+             "worst_hold_slack_ns": hold, "worst_hold_path": hold_path,
+             "data_oe_release_path": release.copy(),
+             "clock_slew_setup_path": dict(path),
+             "clock_slew_hold_path": dict(hold_path)}
             for c in flow.CORNERS]}
 
-    def test_negative_slack_is_a_complete_estimate(self):
-        self.assertEqual(flow.sta_gate(self.report()), [])
+    def test_nonnegative_slack_passes_in_both_checks(self):
+        for report in (self.report(), self.report(setup=0.25, hold=0.01)):
+            self.assertEqual(flow.sta_verdict(report), ("PASS", []))
 
-    def test_missing_estimates(self):
+    def test_negative_slack_is_a_recorded_failure_in_either_check(self):
+        for setup, hold, key in ((-1.0, 0.0, "setup_path"),
+                                 (0.0, -0.001, "hold_path")):
+            status, reasons = flow.sta_verdict(self.report(setup, hold))
+            self.assertEqual(status, "FAIL")
+            self.assertEqual(len(reasons), 2 * len(flow.CORNERS), reasons)
+            self.assertTrue(all(key in r for r in reasons), reasons)
+        status, reasons = flow.sta_verdict(self.report(setup=-1.0, hold=-1.0))
+        self.assertEqual(status, "FAIL")
+        self.assertEqual(len(reasons), 4 * len(flow.CORNERS), reasons)
+
+    def test_clock_slew_hold_miss_alone_fails(self):
+        report = self.report(setup=1.0, hold=0.001)
+        report["corners"][3]["clock_slew_hold_path"]["slack_ns"] = -0.004774
+        self.assertEqual(flow.sta_verdict(report), ("FAIL", [
+            "ff_n40C_5v50: clock_slew_hold_path slack -0.005 ns"]))
+
+    def test_missing_estimates_are_blocked(self):
         for change in (lambda r: r.update(corners=[]),
+                       lambda r: r.update(status="error"),
                        lambda r: r["corners"].pop(),
                        lambda r: r["corners"][0].pop("worst_hold_path"),
+                       lambda r: r["corners"][0].pop("data_oe_release_path"),
+                       lambda r: r["corners"][0]["data_oe_release_path"].update(
+                           slack_ns=None),
                        lambda r: r["corners"][0].update(worst_slack_ns=None)):
-            report = self.report()
-            change(report)
-            self.assertTrue(flow.sta_gate(report))
+            # alone, and beside a measured miss: no result either way
+            for slack in (0.0, -1.0):
+                report = self.report(setup=slack)
+                change(report)
+                status, reasons = flow.sta_verdict(report)
+                self.assertEqual(status, "BLOCKED")
+                self.assertTrue(reasons)
+
+    def test_release_miss_alone_is_written_to_the_evidence_tree(self):
+        report = self.report(setup=1.23, hold=1.04)
+        report["corners"][1]["data_oe_release_path"].update(
+            arrival_ns=5.38, slack_ns=-0.88)
+        status, reasons = flow.sta_verdict(report)
+        self.assertEqual(status, "FAIL")
+        self.assertEqual(reasons, [
+            "ss_125C_4v50: data_oe_release_path slack -0.880 ns"])
+        rec = flow.finish({}, status, report, reasons)
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.multiple(flow, REPO=Path(tmp), EVID=Path(tmp)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            flow.write_evidence({"sta-max": rec})
+            saved = json.loads((flow.EVID / "cpu-sta-max.json").read_text())
+            self.assertEqual(saved["flow"]["verdict"], "FAIL")
+            self.assertEqual(saved["corners"][1]["data_oe_release_path"]["slack_ns"],
+                             -0.88)
+            self.assertEqual(flow.check({"sta-max": rec}, {"sta-max": status}, {}), 1)
+
+    def test_release_measures_falling_enable_on_the_final_netlist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            netlist = work / "repaired.v"
+
+            def report(script, arrival=5.38e-9, hold=-4e-12):
+                flow.dump(script.with_suffix(".json"), {"checks": [{
+                    "startpoint": "_2036_/Q", "endpoint": "data_oe",
+                    "path_type": "max", "data_arrival_time": arrival,
+                    "required_time": 4.5e-9, "slack": 4.5e-9 - arrival}]})
+                for mode, slacks in (("max", (2e-9, 1e-9)),
+                                     ("min", (3e-9, hold))):
+                    flow.dump(work / f"{mode}-ss_125C_4v50.json", {"checks": [
+                        {"startpoint": "a", "endpoint": "b", "path_type": mode,
+                         "slack": slack} for slack in slacks]})
+                return ""
+
+            with mock.patch.object(flow, "run_openroad", side_effect=report) as run:
+                paths = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                          0.05, 1.0)
+            path = paths["data_oe_release_path"]
+            self.assertEqual(paths["clock_slew_setup_path"]["slack_ns"], 1.0)
+            self.assertEqual(paths["clock_slew_hold_path"]["slack_ns"], -0.004)
+            text = run.call_args[0][0].read_text()
+            self.assertIn(f"read_verilog {netlist}", text)
+            self.assertIn("set_load 0.05 [all_outputs]", text)
+            self.assertIn("set_input_transition 1.0 ", text)
+            self.assertIn("set_clock_transition 1.0 [get_clocks clk]", text)
+            # setup and hold are read before the OUT release deadline
+            self.assertLess(text.index("report_checks -path_delay min"),
+                            text.index("set_output_delay -max -fall"))
+            self.assertIn("set_output_delay -min -1.0 -clock clk "
+                          "[get_ports {data_oe}]", text)
+            self.assertIn("set_output_delay -max 25.0 -clock clk "
+                          "[get_ports {data_oe}]", text)
+            self.assertIn("set_output_delay -max -fall 95.0 -clock clk "
+                          "[get_ports data_oe]", text)
+            self.assertIn("report_checks -path_delay max -fall_to "
+                          "[get_ports data_oe]", text)
+            self.assertEqual(path["arrival_ns"], 5.38)
+            self.assertEqual(path["required_ns"], 4.5)
+            self.assertAlmostEqual(path["slack_ns"], -0.88)
+
+            def engine_result(cmd, **kwargs):
+                report(Path(cmd[-1]), arrival=3.456e-9, hold=4e-12)
+                return subprocess.CompletedProcess(
+                    cmd, 0, "[WARNING ODB-0220] obsolete LEF statement\n", stderr)
+
+            liberty_warning = ("[WARNING STA-1257] slow.lib line 42, "
+                               "cell_fall is missing values.\n")
+            for stderr, expected in (("", "PASS"), (liberty_warning, "BLOCKED")):
+                with self.subTest(expected=expected):
+                    with mock.patch.object(subprocess, "run", side_effect=engine_result):
+                        paths = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                                  0.05, 1.0)
+                    sta_report = self.report()
+                    sta_report["corners"][1].update(paths)
+                    status, reasons = flow.sta_verdict(sta_report)
+                    self.assertEqual(status, expected)
+                    if stderr:
+                        self.assertEqual({p["status"] for p in paths.values()}, {"error"})
+                        self.assertIn("cell_fall is missing values", "\n".join(reasons))
+
+            # A new run with no report must never reuse the previous one.
+            with mock.patch.object(flow, "run_openroad", return_value=""):
+                paths = flow.release_path("ss_125C_4v50", netlist, work, work,
+                                          0.05, 1.0)
+            self.assertEqual({p["status"] for p in paths.values()}, {"error"})
+            self.assertEqual(len(paths), 3)
+
+
+class Hold(unittest.TestCase):
+    """The hold repair's log readings, on OpenROAD's own report format."""
+
+    LOG = """=== HOLD BEFORE ===
+min_delay/hold group clk
+                                      Required    Actual
+Endpoint                                 Delay     Delay     Slack
+------------------------------------------------------------------
+prog_addr[2] (output)                   1.5000    0.4683   -1.0317 (VIOLATED)
+_2043_/D (gf180mcu_fd_sc_mcu7t5v0__dffrnq_1)    0.5794    0.4078   -0.1717 (VIOLATED)
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0046] Found 2 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -1.032 | -1.204 | prog_addr[2]
+    final |       0 |       2 |            0 |    +8.1% |   0.009 |   0.000 | prog_addr[1]
+----------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 2 hold buffers.
+[INFO RSZ-0506] Runtime: 0.22s
+=== HOLD AFTER ===
+No paths found.
+
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _1912_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+                                49.2952   slack (MET)
+
+Startpoint: _1913_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: prog_addr[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+                                 0.0085   slack (MET)
+
+Startpoint: prog_data[1] (input port clocked by clk)
+Endpoint: select[1] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+                                 0.0200   slack (MET)
+"""
+
+    def test_violators_are_read_per_section(self):
+        self.assertEqual(flow.hold_violators(self.LOG, "BEFORE"),
+                         ["prog_addr[2] (-1.0317)", "_2043_/D (-0.1717)"])
+        self.assertEqual(flow.hold_violators(self.LOG, "AFTER"), [])
+
+    def test_clean_view_reports_no_violators(self):
+        clean = self.LOG.replace(self.LOG[self.LOG.index(
+            "min_delay/hold group clk"):self.LOG.index(
+            "[WARNING EST-0027]")], "No paths found.\n")
+        self.assertEqual(flow.hold_violators(clean, "BEFORE"), [])
+
+    def test_the_script_constraints_are_the_sta_ones(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            tcl = flow.hold_script(tmp / "h.tcl", "ff_n40C_5v50",
+                                   Path("/l/x.lib"), Path("/l"),
+                                   Path("/l/n.v"), Path("/l/out.v"))
+            text = tcl.read_text()
+        self.assertIn("read_liberty /l/x.lib", text)
+        self.assertIn("set_clock_transition 0.1 [get_clocks clk]", text)
+        self.assertIn("read_verilog /l/n.v", text)
+        self.assertIn("[get_ports {prog_data[0]}]", text)
+        self.assertIn("set_input_delay -min 1.0 -clock clk [get_ports {prog_data[0]}]",
+                      text)
+        self.assertIn("set_input_delay -max 75.0 -clock clk [get_ports {prog_data[0]}]",
+                      text)
+        self.assertIn("set_output_delay -min -1.0 -clock clk [get_ports {strobe[7]}]",
+                      text)
+        self.assertIn("set_output_delay -max 25.0 -clock clk [get_ports {strobe[7]}]",
+                      text)
+        self.assertIn("set_output_delay -max 12.5 -clock clk [get_ports {select[7]}]",
+                      text)
+        self.assertIn("set_output_delay -max 87.5 -clock clk [get_ports {ack}]",
+                      text)
+        self.assertIn("set_input_transition 0.1 ", text)
+        self.assertIn("set_load 0.01 [all_outputs]", text)
+        self.assertIn("set_false_path -from [get_ports irq]", text)
+        self.assertEqual(text.count("repair_timing -hold"), 1)
+        self.assertEqual(text.count("insert_buffer -net [get_nets data_oe]"), 4)
+        self.assertLess(text.index("insert_buffer"), text.index("repair_timing"))
+        self.assertIn("write_verilog /l/out.v", text)
+        self.assertNotIn("set_input_delay", text.split("set_false_path")[1])
+
+    def test_hold_repair_reads_the_same_constraints_as_sta(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "src").mkdir()
+            (tmp / "src" / "n.v").write_text(
+                "module adderless_core(); endmodule\n")
+            req = flow.sta_request(tmp / "r.json", tmp / "src" / "n.v",
+                                   0.01, 0.1)
+            cons = json.loads(req.read_text())["constraints"]
+            later = flow.hold_script(tmp / "later.tcl", "ss_125C_4v50",
+                                     tmp / "x.lib", tmp, tmp / "n.v", tmp / "out.v")
+            self.assertNotIn("insert_buffer", later.read_text())
+        self.assertEqual(cons, flow.sdc(flow.HOLD_LOAD_PF, flow.HOLD_SLEW_NS))
 
 
 class Evidence(unittest.TestCase):
@@ -138,6 +642,43 @@ class Evidence(unittest.TestCase):
             flow.write_evidence({"sim": flow.finish({}, "BLOCKED")})
         self.assertEqual(json.loads(kept.read_text()), {"old": True})
         self.assertTrue((self.root / flow.WORK / "blocked-sim.json").exists())
+
+    def test_hold_timeout_blocks_the_view_and_preserves_evidence(self):
+        kept = flow.EVID / "cpu-hold.json"
+        flow.dump(kept, {"old": True})
+        netlist = self.root / "synth.v"
+        netlist.write_text("module adderless_core(); endmodule\n")
+        timeout = subprocess.TimeoutExpired("openroad", flow.KLT_TIMEOUT_S)
+        with mock.patch.object(subprocess, "run", side_effect=timeout):
+            result = flow.hold_repair(None, netlist, self.root,
+                                      self.root / flow.WORK / "hold")
+        self.assertIsNone(result["netlist"])
+        self.assertEqual(result["status"], "BLOCKED")
+        record = flow.finish({}, result["status"], reasons=result["reasons"])
+        with contextlib.redirect_stdout(io.StringIO()):
+            flow.write_evidence({"hold": record})
+        self.assertEqual(json.loads(kept.read_text()), {"old": True})
+        blocked = self.root / flow.WORK / "blocked-hold.json"
+        saved = json.loads(blocked.read_text())["flow"]
+        self.assertEqual(saved["verdict"], "BLOCKED")
+        self.assertEqual(saved["reasons"], [
+            f"{flow.HOLD_ORDER[0]}: OpenROAD did not complete within "
+            f"{flow.KLT_TIMEOUT_S}s"])
+
+    def test_missing_reference_trace_blocks_the_mapped_agreement(self):
+        programs = ["taken_jz"]
+        runner = types.SimpleNamespace(
+            LOADED=types.SimpleNamespace(programs=dict.fromkeys(programs)))
+        report = {"status": "pass", "tests": [
+            {"name": f"t{i}", "status": "passed"}
+            for i in range(len(programs) + 2)]}
+        from agreement import suite
+        with mock.patch.object(suite, "TRACES", self.root / "committed"):
+            status, reasons, rows = flow.agreement_verdict(
+                report, self.root / "fresh", False, runner)
+        self.assertEqual((status, rows), ("BLOCKED", 0))
+        self.assertIn("taken_jz", reasons[0])
+        self.assertEqual(flow.worse("PASS", status), "BLOCKED")
 
     def test_published_report_is_checked(self):
         path = self.root / "cpu-mapped.json"

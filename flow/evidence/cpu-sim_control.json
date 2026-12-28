@@ -12,8 +12,30 @@
  },
  "failed_count": 4,
  "flow": {
+  "hold_repair": {
+   "cells_added": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 52
+   },
+   "remaining_violators": [],
+   "views": [
+    "ff_n40C_5v50",
+    "ff_125C_5v50",
+    "tt_025C_5v00",
+    "ss_n40C_4v50",
+    "ss_125C_4v50"
+   ]
+  },
+  "mapped_agreement": {
+   "evidence": "cpu-mapped-agreement-control.json",
+   "rows_compared": 1458,
+   "tests": 26
+  },
   "reasons": [
-   "mutant also fails ['dr0005_handler_helper_ret', 'every_defined_opcode']"
+   "mutant also fails ['dr0005_handler_helper_ret', 'every_defined_opcode']",
+   "mutant fails 7 of 26 agreement tests: ['agree_taken_jz', 'agree_helper_ret', 'agree_control_flow', 'agree_wrap_fetch', 'agree_reserved_operand', 'agree_cmp_branch_irq', 'comparator_rejects_altered_traces']"
   ],
   "request": {
    "constraints": {
@@ -28,6 +50,14 @@
    },
    "engine": "yosys",
    "hdl_toplevel": "adderless_core",
+   "latch_map": {
+    "positive": {
+     "cell": "gf180mcu_fd_sc_mcu7t5v0__latq_1",
+     "data": "D",
+     "enable": "E",
+     "q": "Q"
+    }
+   },
    "outputs": {
     "dir": "synth"
    },
@@ -41,7 +71,8 @@
     "../../../../rtl/adderless_cpu.v"
    ]
   },
-  "state_map_sha256": "541dcbbafd97031b8ff4ea15b6830025418b755b0af251c3d671fb41f0353fdf",
+  "state_map_from_netlist_sha256": "e361a27f08278c419802bd6b7a94d4e39040cf5e5b996c6205bf464677ac469b",
+  "state_map_sha256": "778333e85ccbcaf1481c84cbbc511d9bf77d55e4dcb221755a38c3fd2f94f61d",
   "state_register_one_hot": true,
   "step": "sim_control",
   "tool_versions": {
@@ -51,10 +82,26 @@
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
   "unmapped_flops": [
-   "_0010_",
+   "port_oh[0]",
+   "port_oh[1]",
+   "port_oh[2]",
+   "port_oh[3]",
+   "port_oh[4]",
+   "port_oh[5]",
+   "port_oh[6]",
+   "port_oh[7]",
+   "select_keep[0]",
+   "select_keep[1]",
+   "select_keep[2]",
+   "select_keep[3]",
+   "select_keep[4]",
+   "select_keep[5]",
+   "select_keep[6]",
+   "select_keep[7]",
    "_0011_",
    "_0012_",
-   "_0013_"
+   "_0013_",
+   "_0014_"
   ],
   "verdict": "PASS"
  },

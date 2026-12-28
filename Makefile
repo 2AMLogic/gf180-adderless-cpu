@@ -117,14 +117,17 @@ no-adder-tests:
 no-adder-netlists: $(FV_VENV)/bin/klt
 	python3 -I -B tools/no_adder/generate.py $(FV_VENV)/bin/klt
 
-# CPU implementation flow (issue #81): synthesis of rtl/adderless_core.v
-# to the DR-0006 library from flow/request-synth-cpu.json, the DR-0001
-# structural no-adder check (with a ripple-adder CPU control), the mapped
-# CPU suite (with its mutant control) and the five-view DR-0006 timing
-# estimates.  Check mode: re-run and require flow/evidence/cpu-*.json and
-# verification/evidence/cpu-mapped*.json to reproduce.  Needs yosys,
-# openroad and iverilog on PATH, the installed gf180mcu PDK and the
-# pinned venv; flow/README.md says what each step's verdict means.
+# CPU implementation flow (issues #81, #85): synthesis of
+# rtl/adderless_core.v to the DR-0006 library from
+# flow/request-synth-cpu.json, OpenROAD's hold repair of that netlist,
+# the DR-0001 structural no-adder check (with a ripple-adder CPU
+# control), the mapped CPU suite and the mapped agreement suite (each
+# with its mutant control) and the five-view DR-0006 timing estimates,
+# gated on setup, hold, OUT release and mapped IN select continuity.
+# Check mode: re-run and require flow/evidence/cpu-*.json and verification/evidence/
+# cpu-mapped*.json to reproduce.  Needs yosys, openroad and iverilog on
+# PATH, the installed gf180mcu PDK and the pinned venv; flow/README.md
+# says what each step's verdict means.
 flow-cpu: $(FV_VENV)/bin/klt
 	python3 flow/flow_cpu.py --venv $(FV_VENV)
 

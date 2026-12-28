@@ -1,0 +1,172 @@
+{
+ "coverage": null,
+ "engine": "icarus",
+ "environment": {
+  "cocotb_version": "2.1.0",
+  "engine": "icarus",
+  "engine_version": "13.0",
+  "env": {
+   "ADDERLESS_STATE_MAP": "<build>/state map",
+   "ADDERLESS_TRACE_DIR": "<build>/agreement-traces"
+  },
+  "initial_state": null,
+  "random_seed": 1,
+  "sdf": null,
+  "source_defines": {},
+  "tools": []
+ },
+ "failed_count": 0,
+ "hdl_toplevel": "tb_cpu",
+ "passed_count": 26,
+ "provenance": {
+  "cell_models_sha256": {
+   "gf180mcu_fd_sc_mcu7t5v0.v": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b",
+   "primitives.v": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+  },
+  "claim": "the DR-0005 agreement suite on the hold-repaired mapped CPU core: the assembler, the simulator and the mapped core agree cycle for cycle on every program of verification/agreement/suite.json, and the core's traces reproduce the committed RTL traces (verification/agreement/traces/)",
+  "defines": {},
+  "klt_version": "klt 0.9.2",
+  "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
+  "request_sha256": "3ea0af0689d2ec6c683c02b3f5c622d595b2d16b4e8b4f4907538e26e7e36ef3",
+  "state_map_derived_from_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
+  "state_map_sha256": "2279a2ab9702cda7b6bef48f00462f5641e10b05069d3d5f8e7cd97796acac74"
+ },
+ "schema_version": 2,
+ "skipped_count": 0,
+ "status": "pass",
+ "test_count": 26,
+ "testbench": "test_agreement",
+ "tests": [
+  {
+   "name": "agree_taken_jz",
+   "sim_time_ns": 865.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wrapping_call_ret",
+   "sim_time_ns": 1165.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_rei",
+   "sim_time_ns": 765.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_helper_ret",
+   "sim_time_ns": 2964.9999999999995,
+   "status": "passed"
+  },
+  {
+   "name": "agree_helper_early_rei",
+   "sim_time_ns": 2965.000000000001,
+   "status": "passed"
+  },
+  {
+   "name": "agree_out_in",
+   "sim_time_ns": 765.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_f8",
+   "sim_time_ns": 665.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_halt",
+   "sim_time_ns": 33250.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_wrap",
+   "sim_time_ns": 38250.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_shift_alias",
+   "sim_time_ns": 10710.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_halt_vs_irq",
+   "sim_time_ns": 4530.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_legal_nop_counterpart",
+   "sim_time_ns": 1165.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_unwritten_read",
+   "sim_time_ns": 164.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_unwritten_read_alu",
+   "sim_time_ns": 164.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_first_write",
+   "sim_time_ns": 1265.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_opcodes",
+   "sim_time_ns": 35665.000000000015,
+   "status": "passed"
+  },
+  {
+   "name": "agree_control_flow",
+   "sim_time_ns": 6165.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_stack",
+   "sim_time_ns": 10530.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wrap_fetch",
+   "sim_time_ns": 34055.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_ports",
+   "sim_time_ns": 5365.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_reserved_operand",
+   "sim_time_ns": 13065.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_cmp_branch_irq",
+   "sim_time_ns": 3165.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wai",
+   "sim_time_ns": 4665.0,
+   "status": "passed"
+  },
+  {
+   "name": "agree_wai_masked",
+   "sim_time_ns": 2530.0,
+   "status": "passed"
+  },
+  {
+   "name": "comparator_rejects_altered_traces",
+   "sim_time_ns": 8060.0,
+   "status": "passed"
+  },
+  {
+   "name": "suite_covers_every_opcode",
+   "sim_time_ns": 0.0,
+   "status": "passed"
+  }
+ ],
+ "trace": null
+}

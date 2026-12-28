@@ -6,6 +6,13 @@ run in the simulator ([`sim/`](../../sim/README.md)) and on the RTL
 ([`tb_cpu.v`](../tb_cpu.v), driven by [`rtl_bench.py`](rtl_bench.py)), and
 the two traces are compared on every field of every cycle.
 
+The same module also runs on the mapped core: `make flow-cpu` points it
+at the hold-repaired netlist with `ADDERLESS_STATE_MAP` set, and the
+mapped core's traces must agree with the simulator's and reproduce these
+committed ones ([`../README.md`](../README.md), "Mapped agreement";
+issue #85). `rtl_bench.py` reads the core through `cpu_bench.Bench` for
+that reason, never a hierarchy path of its own.
+
 ```sh
 make agreement          # exit 0 = PASS: the traces agree and the committed
                         # traces and report reproduce

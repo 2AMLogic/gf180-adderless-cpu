@@ -12,6 +12,27 @@
  },
  "failed_count": 0,
  "flow": {
+  "hold_repair": {
+   "cells_added": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 54
+   },
+   "remaining_violators": [],
+   "views": [
+    "ff_n40C_5v50",
+    "ff_125C_5v50",
+    "tt_025C_5v00",
+    "ss_n40C_4v50",
+    "ss_125C_4v50"
+   ]
+  },
+  "mapped_agreement": {
+   "evidence": "cpu-mapped-agreement.json",
+   "rows_compared": 2053,
+   "tests": 26
+  },
   "reasons": [],
   "request": {
    "constraints": {
@@ -23,6 +44,14 @@
    },
    "engine": "yosys",
    "hdl_toplevel": "adderless_core",
+   "latch_map": {
+    "positive": {
+     "cell": "gf180mcu_fd_sc_mcu7t5v0__latq_1",
+     "data": "D",
+     "enable": "E",
+     "q": "Q"
+    }
+   },
    "outputs": {
     "dir": "synth"
    },
@@ -36,7 +65,8 @@
     "../../../../rtl/adderless_cpu.v"
    ]
   },
-  "state_map_sha256": "f5e9529bc8bb43ac92cb1738ef8acc43068c54963c5a6c25b0cee7590de75017",
+  "state_map_from_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
+  "state_map_sha256": "2279a2ab9702cda7b6bef48f00462f5641e10b05069d3d5f8e7cd97796acac74",
   "state_register_one_hot": true,
   "step": "sim",
   "tool_versions": {
@@ -46,10 +76,26 @@
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
   "unmapped_flops": [
-   "_0010_",
+   "port_oh[0]",
+   "port_oh[1]",
+   "port_oh[2]",
+   "port_oh[3]",
+   "port_oh[4]",
+   "port_oh[5]",
+   "port_oh[6]",
+   "port_oh[7]",
+   "select_keep[0]",
+   "select_keep[1]",
+   "select_keep[2]",
+   "select_keep[3]",
+   "select_keep[4]",
+   "select_keep[5]",
+   "select_keep[6]",
+   "select_keep[7]",
    "_0011_",
    "_0012_",
-   "_0013_"
+   "_0013_",
+   "_0014_"
   ],
   "verdict": "PASS"
  },

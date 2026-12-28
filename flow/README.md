@@ -47,13 +47,14 @@ Gates 2 and 3 require a routed CPU layout with a `klt lvs` request using
 `reference.form: "gate-level-verilog"` and `options.power_connectivity`,
 and a `klt erc` supply spec.
 
-## CPU flow (issue #81)
+## CPU flow (issues #81, #85)
 
 `make flow-cpu` runs `flow/flow_cpu.py`: the CPU core through synthesis,
-the DR-0001 structural no-adder check (with a CPU control), the mapped
-CPU suite (with its mutant control) and the five-view DR-0006 timing
-estimates, from the committed requests, writing or checking one record
-per step under `evidence/`. `make flow-cpu-write` regenerates them.
+a hold repair of the mapped netlist, the DR-0001 structural no-adder
+check (with a CPU control), the mapped CPU suite and the mapped agreement
+suite (each with its mutant control), the five-view DR-0003/0006 timing
+estimates and the mapped select-transition simulation. The flow writes
+or checks one record per step under `evidence/`. `make flow-cpu-write` regenerates them.
 Needs the pinned venv, `yosys`, `openroad` and `iverilog` on `PATH` and
 an installed gf180mcu PDK (`--pdk gf180mcuC`), like the smoke flow.
 
@@ -61,17 +62,21 @@ an installed gf180mcu PDK (`--pdk gf180mcuC`), like the smoke flow.
 | --- | --- | --- | --- | --- |
 | `synth` | `request-synth-cpu.json` | `klt synthesize` | `evidence/cpu-synth.json` | `status: "ok"`, no structural finding, `addf`/`addh` excluded by `constraints.dont_use` and absent from the netlist |
 | `elaborate` | — | `yosys ... proc; write_json` | `evidence/cpu-elaborate.json` | the pre-mapping check's input |
-| `noadder` | — | `tools/check_no_adder.py` on the `synth` netlist | `evidence/cpu-noadder.json` | exit 0: no word arithmetic before mapping, no adder cell, no two-word carry signature, every cone classified |
+| `hold` | generated (`sdc()`, 0.01 pF / 0.1 ns) | OpenROAD buffers `data_oe` once, then runs `repair_timing -hold` at each of the five views | `evidence/cpu-hold.json` | every view ran and reports no hold violator after its repair |
+| `noadder` | — | `tools/check_no_adder.py` on the repaired netlist | `evidence/cpu-noadder.json` | exit 0: no word arithmetic before mapping, no adder cell, no two-word carry signature, every cone classified |
 | `control` | generated from `rtl/adderless_core.v` | `klt synthesize`, then the same check | `evidence/cpu-control.json` | the control (INC computing `A + rs` with a gate-built ripple adder, zero adder cells) is rejected for a carry signature `x[k] ^ y[k] ^ (x[j] & y[j])` between A and a register |
-| `sim` | generated | `klt functional-verification` | `verification/evidence/cpu-mapped.json` | all 35 tests of `verification/test_cpu.py` pass on the mapped core |
-| `sim_control` | generated, `defines: ADDERLESS_MUTATE` | `klt functional-verification` | `verification/evidence/cpu-mapped-control.json` | the mapped mutant fails both branch cycle-table tests on an `AssertionError` naming the cycle table |
-| `sta-max`, `sta-min` | generated | `klt sta` (`verilog` mode, five corners) | `evidence/cpu-sta-max.json`, `cpu-sta-min.json` | none: the estimates are recorded |
+| `sim` | generated | `klt functional-verification` (`test_cpu`, then `test_agreement`) | `verification/evidence/cpu-mapped.json`, `cpu-mapped-agreement.json` | all 35 tests of `verification/test_cpu.py` and all 26 of `verification/test_agreement.py` pass on the repaired core; its traces agree with the simulator's and reproduce the committed RTL traces |
+| `sim_control` | generated, `defines: ADDERLESS_MUTATE` | the same two runs | `verification/evidence/cpu-mapped-control.json`, `cpu-mapped-agreement-control.json` | the mapped mutant fails both branch cycle-table tests on an `AssertionError` naming the cycle table, and every agreement program with a taken conditional branch on a comparator report |
+| `sta-max`, `sta-min` | generated | `klt sta` (`verilog` mode) and OpenROAD's falling `data_oe` check on the repaired netlist | `evidence/cpu-sta-max.json`, `cpu-sta-min.json` | all five views present and setup, hold and OUT release slack ≥ 0 at each |
+| `select-timing` | generated | OpenROAD select pin STA and cell-delay SDF, then Icarus `tb_select_timing` | `evidence/cpu-select-timing.json` | both load/slew pairs at all five corners, nonnegative select pin slack, zero invalid select transitions in both SDF delay modes |
 
-Every record names the RTL and request hashes and the netlist SHA-256
-(`netlist_sha256`) of the artifact it consumed; the structural check,
-the control and the timing estimates read the `synth` netlist byte for
-byte, and each simulation record names its own netlist (the mutant's
-differs), its state map and the PDK cell models by SHA-256.
+The synthesis record names the RTL and request hashes and the SHA-256
+(`netlist_sha256`) of the mapped artifact. `synth` names the
+netlist as synthesized; `hold` names that netlist and the repaired one
+(`synth_netlist_sha256`, `netlist_sha256`), and every later step names
+the repaired one. Each simulation record names its own netlist (the
+mutant's differs), the synthesized netlist its state map was derived
+from, its state map and the PDK cell models by SHA-256.
 
 ### Boundaries
 
@@ -82,104 +87,241 @@ differs), its state map and the PDK cell models by SHA-256.
   `data` to `data_o` unconditionally and leaves `data_oe` unread
   (klayout-tools issue #11416). The core keeps `data_i`, `data_o` and
   `data_oe` as ports; the structural check and the timing estimates see
-  those; every simulation, RTL and mapped, resolves the bus in the RTL
-  `adderless_cpu`.
+  those. The functional suites resolve the bus in the RTL
+  `adderless_cpu`. The select-transition bench connects directly to the core.
+- **Hold-repair boundary: the `hold` step.** DR-0006 asks 1 ns of hold
+  on every output pin under 0.5 ns of uncertainty, 1.5 ns at the pin,
+  and a bare `gf180mcu_fd_sc_mcu7t5v0` flip-flop launches in 0.4-1.0 ns:
+  no RTL change holds a pin that is a register output. The first view
+  inserts four buffers on `data_oe` to meet both hold and release. Then
+  `openroad repair_timing -hold -hold_margin 0.0` runs once per view,
+  worst view first, each run reading the previous netlist, under the
+  same constraints the `sta` step times against (`sdc()` and the falling
+  `data_oe` deadline). The repair uses the minimum load and transition
+  for the fastest launch, with no placement or wire parasitics. The
+  `hold` record lists each view's violators before and after, the buffers
+  inserted and the area change during `repair_timing` alone. The structural
+  check, both simulations and the timing estimates read the repaired
+  netlist. The runner keeps every generated path inside the checkout
+  for OpenROAD installations that run in a container. OpenROAD
+  renames the nets it splits, so each state map is still derived from the
+  netlist as synthesized (same flip-flop instances, their names intact)
+  and names that netlist's SHA-256.
+- **OUT release.** The wrapper drives the bus while `data_oe` is high.
+  DR-0003 requires release within 5 ns of capture. The per-port delay in
+  `klt sta` applies to both edges, so the runner also times the falling
+  edge directly in OpenROAD. The generated `release-<corner>.tcl` in
+  each `flow/build/cpu/sta-*` directory uses the same clock, constraints,
+  load, transition and final netlist. It adds
+  `set_output_delay -max -fall 95 -clock clk [get_ports data_oe]` and
+  reports the latest falling path with `report_checks -path_delay max
+  -fall_to [get_ports data_oe] -format json`. Each corner records the
+  startpoint, endpoint, arrival, required time and slack in
+  `data_oe_release_path`. With 0.5 ns uncertainty the falling edge
+  must arrive by 4.5 ns, the rising edge by 74.5 ns and both edges
+  must hold for 1.5 ns.
 - **Simulation boundary: the state map.** The mapped core has no
   architectural registers, only library flip-flops, and Yosys recodes
   `state` to a one-hot register whose bit order is not the RTL's. The
   runner writes `flow/build/cpu/<step>/state-map.json` from the netlist
-  and the FSM recoding table of that netlist's own Yosys log: the
-  flip-flops of `a`, `r0`-`r6`, `pc`, `ir`, `target`, `valid`, `sp`,
-  `stack`, the flags and the interrupt state, and `state`'s encoding.
-  `verification/cpu_bench.py` reads it through `ADDERLESS_STATE_MAP`;
-  `test_cpu.py` is the same file for both views. A register write is a
-  load: every flip-flop's `D` is forced to its own `Q`, the written
-  ones to the new bit, one clock edge, then released (the PDK cell
-  models keep their state in UDPs, which VPI cannot write). A missing
-  register in the map is BLOCKED, never a pass.
-- **Cell models.** The simulations compile the PDK's own Verilog models
-  (`gf180mcu_fd_sc_mcu7t5v0.v`, `primitives.v`, `-DFUNCTIONAL`, zero
-  delay) from the installed `gf180mcuC`; their SHA-256 is in each record.
+  as synthesized and the FSM recoding table of that netlist's own Yosys
+  log: the flip-flops of `a`, `r0`-`r6`, `pc`, `ir`, `target`, `valid`,
+  `sp`, `stack`, the flags and the interrupt state, and `state`'s
+  encoding (the latched one-hot port field of #85 is not architectural
+  and is listed under `unmapped`). `verification/cpu_bench.py` reads it
+  through `ADDERLESS_STATE_MAP`; `test_cpu.py` and `test_agreement.py`
+  are the same files for both views. A register write is a load: every
+  flip-flop's `D` is forced to its own `Q`, the written ones to the new
+  bit, one clock edge, then released (the PDK cell models keep their
+  state in UDPs, which VPI cannot write). A missing register in the map
+  is BLOCKED, never a pass.
+- **Mapped agreement.** The agreement suite runs unchanged on the
+  repaired netlist and state map (`verification/README.md`, "Mapped
+  CPU suite"): `verification/agreement/rtl_bench.py` reads the state
+  register through the bench (`cpu_bench.Bench.state()`), which decodes
+  the one-hot register on a mapped core and reads the RTL wire on the
+  RTL. The runner writes the simulator's trace files into the step's
+  `agreement-traces/` directory, points `ADDERLESS_TRACE_DIR` there, and
+  `agreement.traces.verify` checks the mapped core's traces against the
+  simulator's and the committed RTL ones, as `tools/agreement.py` does
+  for the RTL. The control applies `tools/agreement.py`'s own
+  `MUST_FAIL` list and report pattern to the mapped mutant.
+- **Cell models.** The functional suites compile the installed PDK's
+  `gf180mcu_fd_sc_mcu7t5v0.v` and `primitives.v` with `-DFUNCTIONAL`
+  (zero delay). The select-transition bench enables `specify` and runs
+  both `-Tmin` and `-Tmax` for each SDF. Icarus ignores SDF `COND` arcs
+  and cannot represent the PDK's edge-sensitive combinational `ifnone`
+  fallback paths. Before combining delays, the flow matches each SDF
+  instance to its name and cell type in the repaired netlist. Only constant
+  ties may be absent. For each timed instance it checks the input, output,
+  condition and number of occurrences of every IOPATH against the original
+  PDK `specify` paths. A missing instance or arc makes the view `BLOCKED`.
+  The repaired core has 1,231 timed instances and three ties.
 
-### What the committed evidence says (klt 0.9.2, Yosys 0.67+post `b8e7da6f`,
-OpenROAD 26Q3-1510, Icarus 13.0, open_pdks `f6eeac7d`)
+  Each pin pair then gets one unconditional model path. Its SDF delay
+  envelope takes the smallest and largest value in **either** column of
+  every arc, separately for rising and falling outputs. `-Tmin` and
+  `-Tmax` simulate those two extremes. The flow strips zero-delay
+  interconnect and runs `vvp -sdf-warn`. An annotation warning other than
+  the unsupported timing checks is `BLOCKED`. OpenROAD handles setup and
+  hold. The evidence records hashes for the bench, original and simulation
+  models, and normalized SDFs. The SDF cannot show a missing lookup table
+(OpenROAD writes it as an empty or zero delay), so each view also
+requires every delay arc of each used Liberty cell to carry the delay and
+slew tables of the transitions it can produce (clear and preset arcs have
+  one). Hold repair, setup/hold, OUT release and select timing also reject
+  OpenSTA's Liberty read diagnostics. A table with missing values can
+  otherwise yield numeric delays even when OpenROAD exits successfully.
 
-- `synth`: **1130 cells, 33,110.2 µm²**, of which 14,545.4 µm² is
-  sequential (216 flip-flops: 144 `dffq_1` without reset, 71 `dffrnq_1`,
-  1 `dffsnq_1`); zero `addf`/`addh`; netlist SHA-256
-  `187f6dfa…`. The RTL `state` register became a 12-bit one-hot
-  register plus a 4-bit binary copy the datapath reads.
-- `noadder`: **PASS** (issue #84). The pre-mapping check passes (no
-  word arithmetic in the elaborated core). On the mapped core: no adder
-  cell; **no two-word carry**; all 545 cone ends classified (314 wires,
-  228 muxes, 3 constants) and `incomplete` empty. The check now applies
-  DR-0001 rule 3 as a two-word rule: a carry signature fails the core
-  only when its operands are bits of two data words and its carry is the
-  same lower bit of both, the words read from the elaborated design
-  (`state` and the opcode field `ir[7:3]` are control). The checker
-  treats `ir[2:0]` as data because it supplies the high address bits
-  for jumps and calls.
-  A sum of one word with a shifted copy of itself, such as
-  `a + (a << 1)`, falls outside the two-word signature test, as does a
-  sum of two fields of one vector that the design never names
-  separately.
-  The record lists **7 excluded signatures**, each with its
-  reason (`prog_data[5] ^ prog_data[0] ^ (prog_data[1] & prog_data[2])`
-  and the like, and `sp[1] ^ sp[0] ^ (ack & ir[6])`: two bits of one
-  word, the opcode or the stack index decoded). These exclusions cover
-  gate outputs with up to 24 sources. For wider outputs the checker
-  skips excluded candidates and searches exhaustively over the
-  quadruples the rule can accept. The mux search tries the select that
-  splits a leaf off first and reads a
-  decode (two branches over the same sources) as a mux, so the 42
-  formerly incomplete cones and 148 unproved gate tests are finished.
-  The four flip-flops of the FSM recoder's binary state copy
-  (`_0010_`-`_0013_`) are no bit of any elaborated word; nothing about
-  them excuses a signature, and none was needed. No step word is
-  rebuilt (`step_words` is empty): the step leaves sit inside the
-  register-file and PC mux trees, whose ends are muxes.
-  This establishes #3 F2 for the mapped core: every flip-flop `D` cone
-  for an architectural register carries the `register` bit it updates,
-  and all of them are classified (the four recoder copy cones,
-  `_2018_.D`-`_2021_.D`, carry no `register`).
-- `control`: **PASS** -- the control synthesizes with zero adder cells,
-  the same check rejects it, and all **82 two-word carries** are the
-  inserted adder's: A's bits XORed with one register's and ANDed with
-  the same register's lower bits (`r5[1] ^ a[1] ^ (r5[0] & a[0])` and so
-  on), with a signature for every carry-dependent sum bit 1 to 7 for
-  every register `r0`-`r6` (bit 0 is a plain XOR). Its 5 decode
-  signatures are set aside by the rule like the golden ones. The mux
-  search reaches its budget on 26 control cones.
-- `sim`: **PASS**, 35 of 35. `sim_control`: **PASS** -- the mapped
-  mutant fails `dr0005_taken_jz_table` and
-  `dr0005_conditional_branch_tables` on `cycle table differs`.
-- `sta-max` / `sta-min` (**estimates**: netlist mode, no placement, no
-  extracted parasitics; 100 ns clock, 0.5 ns uncertainty, ideal clock,
-  50 % duty; 50 fF / 1.0 ns and 10 fF / 0.1 ns output load / input
-  transition; DR-0006 budgets as `prog_data` input delay 1-75 ns,
-  `data_i` 50-75 ns, `rst_n` released at 50 ns, outputs valid at
-  T/4 (`prog_addr`, `halt`), 3T/4 (`strobe`, `data_o`, `data_oe`),
-  7T/8 (`select`) and T/8 (`ack`) with 1 ns hold; `irq` a false path
-  into the first synchronizer stage, which is therefore the one
-  unconstrained endpoint): **setup slack -2.6 to -9.2 ns and hold slack
-  -0.1 to -1.0 ns at every view**, `fmax` 9.2-9.7 MHz. The limiting
-  setup path is the cycle-1 decode `prog_data -> strobe`/`select`
-  (output setup, against the 3T/4 ROM envelope); the limiting hold path
-  is the `pc` flip-flop to `prog_addr` (output hold, 1 ns required).
-  Rows 8 and 10 need extracted timing and a measured layout; the mixed
-  electrical corners, the 6 MHz fallback and the 25 MHz stretch are not
-  run.
+### CPU evidence at 10 MHz
+
+The committed run uses klt 0.9.2, Yosys 0.67+post `b8e7da6f`, OpenROAD
+26Q3-1510, Icarus 13.0 and open_pdks `f6eeac7d`. The five DR-0006
+views below use the same 100 ns ideal clock, 0.5 ns uncertainty, delays
+and exceptions as the baseline at `c6ae140d`, plus one constraint the
+baseline lacked: DR-0006's input transition also applies to the clock
+pin. `klt sta` cannot set it (it applies the transition to non-clock
+inputs only and its ideal clock has zero slew), so each view is measured
+twice: by `klt sta`, and by the OpenROAD script that also adds
+`set_clock_transition`. The `after` columns below are the second,
+in-specification reading. The `before` columns are `klt sta` readings of
+the baseline, without clock slew. Slack is in ns.
+
+| View | 50 fF / 1.0 ns before | 10 fF / 0.1 ns before | 50 fF / 1.0 ns after | 10 fF / 0.1 ns after |
+| --- | ---: | ---: | ---: | ---: |
+| `ss_n40C_4v50` | −6.31 / −0.21 | −4.69 / −0.52 | 0.000 / +0.585 | 0.000 / +0.570 |
+| `ss_125C_4v50` | −9.18 / +0.28 | −6.66 / −0.12 | 0.000 / +0.850 | 0.000 / +0.765 |
+| `tt_025C_5v00` | −5.26 / −0.51 | −3.82 / −0.76 | 0.000 / +0.332 | 0.000 / +0.316 |
+| `ff_n40C_5v50` | −3.51 / −0.87 | −2.58 / −1.03 | 0.000 / +0.024 | 0.000 / +0.002 |
+| `ff_125C_5v50` | −4.81 / −0.62 | −3.48 / −0.85 | 0.000 / +0.212 | 0.000 / +0.200 |
+
+**One recorded miss.** With zero clock slew (`klt sta`), the 10 fF view at
+`ff_n40C_5v50` misses hold by **0.002 ns** on `_2002_/Q -> prog_addr[9]`,
+so `sta-min` is recorded as `FAIL`. Cause: hold repair now runs with the
+specified 0.1 ns clock slew and `-hold_margin 0.0`, so it leaves no slack
+for the zero-slew case, which is outside DR-0006's 0.10-1.00 ns range.
+Every reading with the specified slew meets setup and hold.
+
+The baseline failed setup at all eight `strobe` endpoints. DR-0006
+allows the ROM until 75 ns after launch and requires the strobe by 75 ns
+in cycle 2. Synthesis had shared the decode of `ir[2:0]` with the decode
+of live ROM data, introducing a nine-gate `prog_data -> strobe` path into
+a zero-ns budget. A registered one-hot port field (`port_oh`) removes
+that path. Before repair, hold misses also affected the 22 directly
+registered pins, the strobe and select outputs, and eight register
+inputs.
+
+#### IN select
+
+The first repair used a mux to switch `select` from the live decode to
+the registered port at the end of fetch. The two legs settled at
+different times. The reviewed netlist `81674100…` had dropouts at
+all ten electrical views and brief overlapping selects at the five
+minimum-load views. Both sampling edges could still read the right port.
+
+The eight mapped `latq_1` latches drive the select vector across both
+cycles. They open in the low clock phase and close on the rising edge,
+holding the already driven select while the ROM and the sequencer
+change. During the second low phase their input is the registered port.
+At IN retirement the ROM has already had the full transfer cycle to
+settle at the next address. If the next port differs, a per-bit register
+disables the old port during the high phase before the latch can present
+the new one. The old port stays enabled between same-port reads. Hold
+repair delays the retiring-port mask so it meets the capture hold time.
+
+In the aggregate STA reports, OpenSTA reports zero slack on the input
+of a latch that borrows time. The select pin report follows that time
+through the output path and checks it against the 87.5 ns setup
+deadline and 1 ns hold, with uncertainty. Worst select setup slack is
+**+4.526 ns** at `ss_125C_4v50`, 50 fF / 1.0 ns. Worst select hold slack
+is **+0.128 ns** at `ff_n40C_5v50`, 10 fF / 0.1 ns. The limiting hold
+path overall is the `_1940_` register feedback at +0.002 ns.
+
+The mapped bench watches every pin transition from 12.5 ns before the
+fetch edge to 1 ns after the read edge. It keeps watching between
+consecutive same-port reads and checks that different-port handoffs
+select only the departing port, the arriving port, or neither. For
+each of 20 simulations it checks 8 isolated reads and all 64 ordered
+pairs, for 136 read windows. The ROM stimulus reaches its final byte
+75 ns after launch and can change as early as 1 ns after the fetch
+edge. The repaired netlist has **zero violations**. As a control, the
+same bench on `81674100…` flags 136 violations per maximum-load run
+and 264 per minimum-load run, in both SDF modes. That control was run
+before the clock slew was added and was not repeated. At the slowest
+maximum-load view the isolated port-0 read drops to zero 5.219 ns
+after the fetch edge.
+
+#### OUT release
+
+At `46703b9`, the generic hold repair on netlist `17193928…` inserted
+one `dlyc_1` on `data_oe`. At `ss_125C_4v50` the enable fell 5.380 ns
+after capture at maximum load and 4.917 ns at minimum load. The four
+stages now driving it are `clkbuf_1 → buf_20 → buf_1 → buf_20`. The
+weaker stages give hold delay and the strong final stage drives the pin
+and strobe fanout. The same falling-edge check measures this slack
+against the 5 ns release deadline with 0.5 ns uncertainty.
+
+| View | 50 fF / 1.0 ns before | 10 fF / 0.1 ns before | 50 fF / 1.0 ns after | 10 fF / 0.1 ns after |
+| --- | ---: | ---: | ---: | ---: |
+| `ss_n40C_4v50` | +0.771 | +1.109 | +1.198 | +1.388 |
+| `ss_125C_4v50` | −0.880 | −0.417 | +0.004 | +0.211 |
+| `tt_025C_5v00` | +1.657 | +1.924 | +1.954 | +2.104 |
+| `ff_n40C_5v50` | +2.773 | +2.946 | +2.835 | +2.950 |
+| `ff_125C_5v50` | +2.041 | +2.284 | +2.251 | +2.378 |
+
+The `before` columns have no clock slew; the `after` columns do.
+
+#### Area, structure and functional evidence
+
+- At the typical Liberty view, the `c6ae140d` baseline maps to 1,130
+  cells (33,110.2 µm²). The new core maps to **1,176 cells, 34,875.1 µm²**
+  before hold repair, including 232 flip-flops and eight latches.
+  OpenROAD adds 54 delay cells and the four release buffers. The repaired
+  netlist has **1,234 cells, 38,137.2 µm²**, summed from the same typical
+  Liberty view. This exceeds the 35,000 µm² cell budget at 70% utilization.
+  DR-0006 measures row 10 on the routed placement outline.
+- `noadder`: **PASS** (issue #84). The pre-mapping check passes (no word
+  arithmetic in the elaborated core). The mapped core has no adder cell
+  and no two-word carry, all 609 cone ends are classified and
+  `incomplete` is empty; 8 carry signatures are excluded, each with its
+  reason in the record. The check applies DR-0001 rule 3 as a two-word
+  rule: a carry signature fails the core only when its operands are bits
+  of two data words and its carry is the same lower bit of both, the
+  words read from the elaborated design (`state` and `ir[7:3]` are
+  control; `ir[2:0]` is data). A sum of one word with a shifted copy of
+  itself, or of two fields of one vector that the design never names
+  separately, falls outside that test. Exclusions cover gate outputs with
+  up to 24 sources; wider outputs are searched exhaustively over the
+  quadruples the rule can accept. The checker reads latches both as state
+  sources and as transparent D-to-Q gates, and reports latches on more
+  than one enable as incomplete.
+- `control`: **PASS** -- the inserted ripple adder is rejected, with 82
+  two-word carries.
+- The RTL and mapped directed suites pass 35/35 tests. The mapped
+  agreement suite passes 26/26, including all 24 programs. Both mapped
+  branch cycle-table tests detect the branch mutant, and seven mapped
+  agreement tests fail on it.
+
+The netlist estimates model zero wire delay and zero clock insertion
+latency. The slowest OUT release has **0.004 ns** left, so there is
+effectively no margin for the wire and pad; routed timing must recover it.
+The listed select and CPU hold margins are estimates for the ideal clock
+and netlist. DR-0006 row 8 requires extracted timing with propagated
+clocks and all four electrical combinations at each corner.
 
 ### Statuses (`flow/flow_cpu.py`)
 
 Same convention as the smoke flow: PASS 0, FAIL 1 (an unmet gate is a
 failure in check mode too, even when the committed evidence reproduces),
 BLOCKED 2 (a tool missing, no report, a state map that cannot be
-derived, a timing response without all five views' setup and hold
-paths). `--write` never replaces committed evidence with a BLOCKED
-record; it goes to `flow/build/cpu/blocked-<step>.json`. Check mode
-also compares the two `verification/evidence/cpu-mapped*.json` reports,
-netlist, state-map, request and cell-model hashes included. `make flow-cpu` exits 0: every step passes and the committed evidence reproduces.
+derived, a hold repair that did not run at every view, including a timeout,
+a missing committed agreement trace, a missing timing path, or an
+incomplete cell-delay run or missing Liberty delay table). `--write` never
+replaces committed evidence with a BLOCKED record; it goes to
+`flow/build/cpu/blocked-<step>.json`. Check mode also compares the four
+`verification/evidence/cpu-mapped*.json` reports, netlist, state-map,
+request and cell-model hashes included. `make flow-cpu` currently
+returns 1 for the `sta-min` hold miss recorded above.
 
 ## Smoke flow (issue #18)
 

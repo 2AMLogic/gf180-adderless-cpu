@@ -1,48 +1,48 @@
 {
- "carry_signature_count": 87,
- "excluded_signatures": 5,
+ "carry_signature_count": 86,
+ "excluded_signatures": 4,
  "exclusion_scope": "gate outputs with at most 24 sources",
  "failures": [
-  "unclassified cone: _1950_.D",
-  "unclassified cone: _1952_.D",
   "unclassified cone: _1953_.D",
-  "unclassified cone: _1954_.D",
-  "unclassified cone: _1958_.D",
-  "unclassified cone: _1960_.D",
-  "unclassified cone: _1961_.D",
-  "unclassified cone: _1962_.D",
-  "unclassified cone: _1968_.D",
+  "unclassified cone: _1956_.D",
+  "unclassified cone: _1957_.D",
+  "unclassified cone: _1964_.D",
+  "unclassified cone: _1965_.D",
   "unclassified cone: _1969_.D",
-  "unclassified cone: _1970_.D",
-  "unclassified cone: _1974_.D",
-  "unclassified cone: _1976_.D",
+  "unclassified cone: _1972_.D",
+  "unclassified cone: _1973_.D",
   "unclassified cone: _1977_.D",
-  "unclassified cone: _1978_.D",
-  "unclassified cone: _1984_.D",
-  "unclassified cone: _1985_.D",
-  "unclassified cone: _1986_.D",
-  "unclassified cone: _1995_.D",
-  "unclassified cone: _2011_.D",
+  "unclassified cone: _1980_.D",
+  "unclassified cone: _1981_.D",
+  "unclassified cone: _1982_.D",
+  "unclassified cone: _1997_.D",
+  "unclassified cone: _1999_.D",
+  "unclassified cone: _2000_.D",
+  "unclassified cone: _2001_.D",
+  "unclassified cone: _2012_.D",
   "unclassified cone: _2013_.D",
-  "unclassified cone: _2015_.D",
+  "unclassified cone: _2020_.D",
   "unclassified cone: _2021_.D",
-  "unclassified cone: _2022_.D",
-  "unclassified cone: _2023_.D",
   "unclassified cone: _2067_.D",
-  "two-word carry at _0685_ (gate _1204_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
-  "two-word carry at _0916_ (gate _1459_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
-  "two-word carry at _0917_ (gate _1460_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
-  "two-word carry at _0210_ (gate _1462_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
-  "two-word carry at _0103_ (gate _1586_): r5[1] ^ a[1] ^ (r5[0] & a[0])",
-  "two-word carry at _0681_ (gate _1200_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
-  "two-word carry at _0898_ (gate _1440_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
-  "two-word carry at _0906_ (gate _1448_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
-  "two-word carry at _0907_ (gate _1449_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
-  "two-word carry at _0908_ (gate _1450_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
-  "two-word carry at _0909_ (gate _1451_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
-  "two-word carry at _0102_ (gate _1585_): r5[2] ^ a[2] ^ (r5[0] & a[0])",
-  "two-word carry at _0678_ (gate _1197_): r5[3] ^ a[3] ^ (r5[0] & a[0])",
-  "two-word carry at _0893_ (gate _1434_): r5[3] ^ a[3] ^ (r5[0] & a[0])"
+  "two-word carry at _0738_ (gate _1178_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
+  "two-word carry at _0276_ (gate _1455_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
+  "two-word carry at _0277_ (gate _1456_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0278_ (gate _1457_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0279_ (gate _1458_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0151_ (gate _1724_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0733_ (gate _1173_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0266_ (gate _1444_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0268_ (gate _1446_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0270_ (gate _1448_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0150_ (gate _1723_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0731_ (gate _1171_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0252_ (gate _1429_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0257_ (gate _1434_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0258_ (gate _1435_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0259_ (gate _1436_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0260_ (gate _1437_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0149_ (gate _1722_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0728_ (gate _1168_): r2[4] ^ a[4] ^ (r2[0] & a[0])"
  ],
  "flow": {
   "reasons": [],
@@ -58,47 +58,27 @@
  "incomplete": [
   {
    "check": "cone class",
-   "cone": "_1950_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1952_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
    "cone": "_1953_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1954_.D",
+   "cone": "_1956_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1958_.D",
+   "cone": "_1957_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1960_.D",
+   "cone": "_1964_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1961_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1962_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1968_.D",
+   "cone": "_1965_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -108,17 +88,12 @@
   },
   {
    "check": "cone class",
-   "cone": "_1970_.D",
+   "cone": "_1972_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1974_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1976_.D",
+   "cone": "_1973_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -128,32 +103,42 @@
   },
   {
    "check": "cone class",
-   "cone": "_1978_.D",
+   "cone": "_1980_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1984_.D",
+   "cone": "_1981_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1985_.D",
+   "cone": "_1982_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1986_.D",
+   "cone": "_1997_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1995_.D",
+   "cone": "_1999_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_2011_.D",
+   "cone": "_2000_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
+   "cone": "_2001_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
+   "cone": "_2012_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -163,22 +148,12 @@
   },
   {
    "check": "cone class",
-   "cone": "_2015_.D",
+   "cone": "_2020_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
    "cone": "_2021_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2022_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2023_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -194,264 +169,207 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
-   "gate": "_1204_",
-   "net": "_0685_",
+   "gate": "_1178_",
+   "net": "_0738_",
    "sources": [
-    "r5[1]",
+    "r2[1]",
     "a[1]",
-    "r5[0]",
-    "a[0]"
+    "a[0]",
+    "r2[0]"
    ],
    "verdict": "two-word carry",
    "words": [
-    "r5",
+    "r2",
     "a"
    ]
   },
   {
    "aliases": [],
    "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_1",
-   "gate": "_1459_",
-   "net": "_0916_",
-   "sources": [
-    "r5[1]",
-    "a[1]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1460_",
-   "net": "_0917_",
-   "sources": [
-    "r5[1]",
-    "a[1]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
-   "gate": "_1462_",
-   "net": "_0210_",
-   "sources": [
-    "r5[1]",
-    "a[1]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1586_",
-   "net": "_0103_",
-   "sources": [
-    "r5[1]",
-    "a[1]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
-   "gate": "_1200_",
-   "net": "_0681_",
-   "sources": [
-    "r5[2]",
-    "a[2]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__nor2_1",
-   "gate": "_1440_",
-   "net": "_0898_",
-   "sources": [
-    "r5[2]",
-    "a[2]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__nor3_1",
-   "gate": "_1448_",
-   "net": "_0906_",
-   "sources": [
-    "r5[2]",
-    "a[2]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
-   "gate": "_1449_",
-   "net": "_0907_",
-   "sources": [
-    "r5[2]",
-    "a[2]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1450_",
-   "net": "_0908_",
-   "sources": [
-    "r5[2]",
-    "a[2]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
-   "gate": "_1451_",
-   "net": "_0909_",
-   "sources": [
-    "r5[2]",
-    "a[2]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1585_",
-   "net": "_0102_",
-   "sources": [
-    "r5[2]",
-    "a[2]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 3,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
-   "gate": "_1197_",
-   "net": "_0678_",
-   "sources": [
-    "r5[3]",
-    "a[3]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi211_1",
-   "gate": "_1434_",
-   "net": "_0893_",
+   "gate": "_1455_",
+   "net": "_0276_",
    "sources": [
-    "r5[3]",
-    "a[3]",
-    "r5[0]",
+    "r2[1]",
+    "a[1]",
+    "a[0]",
+    "r2[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
+   "gate": "_1456_",
+   "net": "_0277_",
+   "sources": [
+    "r2[1]",
+    "a[1]",
+    "r2[0]",
     "a[0]"
    ],
    "verdict": "two-word carry",
    "words": [
-    "r5",
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
+   "gate": "_1457_",
+   "net": "_0278_",
+   "sources": [
+    "r2[1]",
+    "a[1]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
+   "gate": "_1458_",
+   "net": "_0279_",
+   "sources": [
+    "r2[1]",
+    "a[1]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1724_",
+   "net": "_0151_",
+   "sources": [
+    "r2[1]",
+    "a[1]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
+   "gate": "_1173_",
+   "net": "_0733_",
+   "sources": [
+    "r2[2]",
+    "a[2]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
+   "gate": "_1444_",
+   "net": "_0266_",
+   "sources": [
+    "r2[2]",
+    "a[2]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi21_1",
+   "gate": "_1446_",
+   "net": "_0268_",
+   "sources": [
+    "r2[2]",
+    "a[2]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
+   "gate": "_1448_",
+   "net": "_0270_",
+   "sources": [
+    "r2[2]",
+    "a[2]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1723_",
+   "net": "_0150_",
+   "sources": [
+    "r2[2]",
+    "a[2]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
     "a"
    ]
   },
@@ -459,18 +377,75 @@
    "aliases": [],
    "bit": 3,
    "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
-   "gate": "_1435_",
-   "net": "_0894_",
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
+   "gate": "_1171_",
+   "net": "_0731_",
    "sources": [
-    "r5[3]",
+    "r2[3]",
     "a[3]",
-    "r5[0]",
+    "r2[0]",
     "a[0]"
    ],
    "verdict": "two-word carry",
    "words": [
-    "r5",
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__nor2_1",
+   "gate": "_1429_",
+   "net": "_0252_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai31_1",
+   "gate": "_1434_",
+   "net": "_0257_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
+   "gate": "_1435_",
+   "net": "_0258_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
     "a"
    ]
   },
@@ -480,10 +455,751 @@
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
    "gate": "_1436_",
-   "net": "_0895_",
+   "net": "_0259_",
    "sources": [
-    "r5[3]",
+    "r2[3]",
     "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
+   "gate": "_1437_",
+   "net": "_0260_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1722_",
+   "net": "_0149_",
+   "sources": [
+    "r2[3]",
+    "a[3]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
+   "gate": "_1168_",
+   "net": "_0728_",
+   "sources": [
+    "r2[4]",
+    "a[4]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
+   "gate": "_1423_",
+   "net": "_0247_",
+   "sources": [
+    "r2[4]",
+    "a[4]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
+   "gate": "_1424_",
+   "net": "_0248_",
+   "sources": [
+    "r2[4]",
+    "a[4]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
+   "gate": "_1426_",
+   "net": "_0250_",
+   "sources": [
+    "r2[4]",
+    "a[4]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1721_",
+   "net": "_0148_",
+   "sources": [
+    "r2[4]",
+    "a[4]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
+   "gate": "_1167_",
+   "net": "_0727_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi221_1",
+   "gate": "_1411_",
+   "net": "_0236_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
+   "gate": "_1412_",
+   "net": "_0237_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
+   "gate": "_1413_",
+   "net": "_0238_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_2",
+   "gate": "_1414_",
+   "net": "_0239_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1720_",
+   "net": "_0147_",
+   "sources": [
+    "r2[5]",
+    "a[5]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
+   "gate": "_1165_",
+   "net": "_0725_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
+   "gate": "_1397_",
+   "net": "_0223_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
+   "gate": "_1398_",
+   "net": "_0224_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
+   "gate": "_1399_",
+   "net": "_0225_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_4",
+   "gate": "_1401_",
+   "net": "_0227_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1719_",
+   "net": "_0146_",
+   "sources": [
+    "r2[6]",
+    "a[6]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
+   "gate": "_1164_",
+   "net": "_0724_",
+   "sources": [
+    "r2[7]",
+    "a[7]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
+   "gate": "_1359_",
+   "net": "_0869_",
+   "sources": [
+    "r2[7]",
+    "a[7]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
+   "gate": "_1360_",
+   "net": "_0870_",
+   "sources": [
+    "r2[7]",
+    "a[7]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_4",
+   "gate": "_1362_",
+   "net": "_0872_",
+   "sources": [
+    "r2[7]",
+    "a[7]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1382_",
+   "net": "_0059_",
+   "sources": [
+    "r2[7]",
+    "a[7]",
+    "r2[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r2",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1717_",
+   "net": "_0144_",
+   "sources": [
+    "r3[1]",
+    "a[1]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1716_",
+   "net": "_0143_",
+   "sources": [
+    "r3[2]",
+    "a[2]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1715_",
+   "net": "_0142_",
+   "sources": [
+    "r3[3]",
+    "a[3]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1714_",
+   "net": "_0141_",
+   "sources": [
+    "r3[4]",
+    "a[4]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1713_",
+   "net": "_0140_",
+   "sources": [
+    "r3[5]",
+    "a[5]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1712_",
+   "net": "_0139_",
+   "sources": [
+    "r3[6]",
+    "a[6]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1385_",
+   "net": "_0060_",
+   "sources": [
+    "r3[7]",
+    "a[7]",
+    "r3[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r3",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1710_",
+   "net": "_0137_",
+   "sources": [
+    "r4[1]",
+    "a[1]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1708_",
+   "net": "_0135_",
+   "sources": [
+    "r4[2]",
+    "a[2]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1707_",
+   "net": "_0134_",
+   "sources": [
+    "r4[3]",
+    "a[3]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1706_",
+   "net": "_0133_",
+   "sources": [
+    "r4[4]",
+    "a[4]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1705_",
+   "net": "_0132_",
+   "sources": [
+    "r4[5]",
+    "a[5]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1704_",
+   "net": "_0131_",
+   "sources": [
+    "r4[6]",
+    "a[6]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1389_",
+   "net": "_0061_",
+   "sources": [
+    "r4[7]",
+    "a[7]",
+    "r4[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r4",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1702_",
+   "net": "_0129_",
+   "sources": [
+    "r5[1]",
+    "a[1]",
     "r5[0]",
     "a[0]"
    ],
@@ -495,14 +1211,14 @@
   },
   {
    "aliases": [],
-   "bit": 3,
+   "bit": 2,
    "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
-   "gate": "_1437_",
-   "net": "_0896_",
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1701_",
+   "net": "_0128_",
    "sources": [
-    "r5[3]",
-    "a[3]",
+    "r5[2]",
+    "a[2]",
     "r5[0]",
     "a[0]"
    ],
@@ -517,8 +1233,8 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1584_",
-   "net": "_0101_",
+   "gate": "_1700_",
+   "net": "_0127_",
    "sources": [
     "r5[3]",
     "a[3]",
@@ -535,183 +1251,12 @@
    "aliases": [],
    "bit": 4,
    "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
-   "gate": "_1196_",
-   "net": "_0677_",
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1699_",
+   "net": "_0126_",
    "sources": [
     "r5[4]",
     "a[4]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi221_1",
-   "gate": "_1423_",
-   "net": "_0883_",
-   "sources": [
-    "r5[4]",
-    "a[4]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
-   "gate": "_1424_",
-   "net": "_0884_",
-   "sources": [
-    "r5[4]",
-    "a[4]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1425_",
-   "net": "_0885_",
-   "sources": [
-    "r5[4]",
-    "a[4]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_2",
-   "gate": "_1426_",
-   "net": "_0886_",
-   "sources": [
-    "r5[4]",
-    "a[4]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1583_",
-   "net": "_0100_",
-   "sources": [
-    "r5[4]",
-    "a[4]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
-   "gate": "_1195_",
-   "net": "_0676_",
-   "sources": [
-    "r5[5]",
-    "a[5]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
-   "gate": "_1413_",
-   "net": "_0874_",
-   "sources": [
-    "r5[5]",
-    "a[5]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
-   "gate": "_1414_",
-   "net": "_0875_",
-   "sources": [
-    "r5[5]",
-    "a[5]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_2",
-   "gate": "_1416_",
-   "net": "_0877_",
-   "sources": [
-    "r5[5]",
-    "a[5]",
     "r5[0]",
     "a[0]"
    ],
@@ -726,8 +1271,8 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1582_",
-   "net": "_0099_",
+   "gate": "_1698_",
+   "net": "_0125_",
    "sources": [
     "r5[5]",
     "a[5]",
@@ -744,183 +1289,12 @@
    "aliases": [],
    "bit": 6,
    "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
-   "gate": "_1193_",
-   "net": "_0674_",
-   "sources": [
-    "r5[6]",
-    "a[6]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi21_1",
-   "gate": "_1387_",
-   "net": "_0849_",
-   "sources": [
-    "r5[6]",
-    "a[6]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_2",
-   "gate": "_1388_",
-   "net": "_0850_",
-   "sources": [
-    "r5[6]",
-    "a[6]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
-   "gate": "_1389_",
-   "net": "_0851_",
-   "sources": [
-    "r5[6]",
-    "a[6]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_4",
-   "gate": "_1390_",
-   "net": "_0852_",
-   "sources": [
-    "r5[6]",
-    "a[6]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1581_",
-   "net": "_0098_",
+   "gate": "_1697_",
+   "net": "_0124_",
    "sources": [
     "r5[6]",
     "a[6]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
-   "gate": "_1189_",
-   "net": "_0670_",
-   "sources": [
-    "r5[7]",
-    "a[7]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
-   "gate": "_1491_",
-   "net": "_0225_",
-   "sources": [
-    "r5[7]",
-    "a[7]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
-   "gate": "_1492_",
-   "net": "_0226_",
-   "sources": [
-    "r5[7]",
-    "a[7]",
-    "r5[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r5",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_4",
-   "gate": "_1494_",
-   "net": "_0228_",
-   "sources": [
-    "r5[7]",
-    "a[7]",
     "r5[0]",
     "a[0]"
    ],
@@ -935,8 +1309,8 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1802_",
-   "net": "_0167_",
+   "gate": "_1392_",
+   "net": "_0062_",
    "sources": [
     "r5[7]",
     "a[7]",
@@ -955,539 +1329,7 @@
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
    "gate": "_1578_",
-   "net": "_0096_",
-   "sources": [
-    "r4[1]",
-    "a[1]",
-    "r4[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r4",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1577_",
-   "net": "_0095_",
-   "sources": [
-    "r4[2]",
-    "a[2]",
-    "r4[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r4",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 3,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1576_",
-   "net": "_0094_",
-   "sources": [
-    "r4[3]",
-    "a[3]",
-    "r4[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r4",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1575_",
-   "net": "_0093_",
-   "sources": [
-    "r4[4]",
-    "a[4]",
-    "r4[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r4",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1574_",
-   "net": "_0092_",
-   "sources": [
-    "r4[5]",
-    "a[5]",
-    "r4[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r4",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1573_",
-   "net": "_0091_",
-   "sources": [
-    "r4[6]",
-    "a[6]",
-    "r4[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r4",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1809_",
-   "net": "_0174_",
-   "sources": [
-    "r4[7]",
-    "a[7]",
-    "r4[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r4",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1568_",
-   "net": "_0088_",
-   "sources": [
-    "r3[1]",
-    "a[1]",
-    "r3[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r3",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1561_",
-   "net": "_0085_",
-   "sources": [
-    "r3[2]",
-    "a[2]",
-    "r3[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r3",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 3,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1560_",
-   "net": "_0084_",
-   "sources": [
-    "r3[3]",
-    "a[3]",
-    "r3[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r3",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1559_",
-   "net": "_0083_",
-   "sources": [
-    "r3[4]",
-    "a[4]",
-    "r3[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r3",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1558_",
-   "net": "_0082_",
-   "sources": [
-    "r3[5]",
-    "a[5]",
-    "r3[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r3",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1557_",
-   "net": "_0081_",
-   "sources": [
-    "r3[6]",
-    "a[6]",
-    "r3[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r3",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1810_",
-   "net": "_0175_",
-   "sources": [
-    "r3[7]",
-    "a[7]",
-    "r3[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r3",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1554_",
-   "net": "_0079_",
-   "sources": [
-    "r2[1]",
-    "a[1]",
-    "r2[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r2",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1553_",
-   "net": "_0078_",
-   "sources": [
-    "r2[2]",
-    "a[2]",
-    "r2[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r2",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 3,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1552_",
-   "net": "_0077_",
-   "sources": [
-    "r2[3]",
-    "a[3]",
-    "r2[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r2",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1551_",
-   "net": "_0076_",
-   "sources": [
-    "r2[4]",
-    "a[4]",
-    "r2[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r2",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1550_",
-   "net": "_0075_",
-   "sources": [
-    "r2[5]",
-    "a[5]",
-    "r2[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r2",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1549_",
-   "net": "_0074_",
-   "sources": [
-    "r2[6]",
-    "a[6]",
-    "r2[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r2",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1818_",
-   "net": "_0183_",
-   "sources": [
-    "r2[7]",
-    "a[7]",
-    "r2[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r2",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1545_",
-   "net": "_0072_",
-   "sources": [
-    "a[1]",
-    "r1[1]",
-    "a[0]",
-    "r1[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "a",
-    "r1"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 2,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1544_",
-   "net": "_0071_",
-   "sources": [
-    "r1[2]",
-    "a[2]",
-    "r1[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r1",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 3,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1543_",
-   "net": "_0070_",
-   "sources": [
-    "a[3]",
-    "r1[3]",
-    "a[0]",
-    "r1[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "a",
-    "r1"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 4,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1542_",
-   "net": "_0069_",
-   "sources": [
-    "r1[4]",
-    "a[4]",
-    "r1[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r1",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 5,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1541_",
-   "net": "_0068_",
-   "sources": [
-    "r1[5]",
-    "a[5]",
-    "r1[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r1",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 6,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1540_",
-   "net": "_0067_",
-   "sources": [
-    "a[6]",
-    "r1[6]",
-    "a[0]",
-    "r1[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "a",
-    "r1"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 7,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1851_",
-   "net": "_0201_",
-   "sources": [
-    "r1[7]",
-    "a[7]",
-    "r1[0]",
-    "a[0]"
-   ],
-   "verdict": "two-word carry",
-   "words": [
-    "r1",
-    "a"
-   ]
-  },
-  {
-   "aliases": [],
-   "bit": 1,
-   "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1480_",
-   "net": "_0039_",
+   "net": "_0111_",
    "sources": [
     "r6[1]",
     "a[1]",
@@ -1505,8 +1347,8 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1479_",
-   "net": "_0038_",
+   "gate": "_1577_",
+   "net": "_0110_",
    "sources": [
     "r6[2]",
     "a[2]",
@@ -1524,8 +1366,8 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1478_",
-   "net": "_0037_",
+   "gate": "_1576_",
+   "net": "_0109_",
    "sources": [
     "r6[3]",
     "a[3]",
@@ -1542,9 +1384,9 @@
    "aliases": [],
    "bit": 4,
    "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1477_",
-   "net": "_0036_",
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1575_",
+   "net": "_0108_",
    "sources": [
     "r6[4]",
     "a[4]",
@@ -1562,8 +1404,8 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1476_",
-   "net": "_0035_",
+   "gate": "_1574_",
+   "net": "_0107_",
    "sources": [
     "r6[5]",
     "a[5]",
@@ -1581,8 +1423,8 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1475_",
-   "net": "_0034_",
+   "gate": "_1572_",
+   "net": "_0105_",
    "sources": [
     "r6[6]",
     "a[6]",
@@ -1600,8 +1442,8 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1587_",
-   "net": "_0104_",
+   "gate": "_1559_",
+   "net": "_0101_",
    "sources": [
     "r6[7]",
     "a[7]",
@@ -1619,8 +1461,141 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1463_",
-   "net": "_0032_",
+   "gate": "_1507_",
+   "net": "_0097_",
+   "sources": [
+    "r1[1]",
+    "a[1]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 2,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1489_",
+   "net": "_0088_",
+   "sources": [
+    "r1[2]",
+    "a[2]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 3,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1488_",
+   "net": "_0087_",
+   "sources": [
+    "r1[3]",
+    "a[3]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 4,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1487_",
+   "net": "_0086_",
+   "sources": [
+    "r1[4]",
+    "a[4]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 5,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1486_",
+   "net": "_0085_",
+   "sources": [
+    "r1[5]",
+    "a[5]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 6,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1485_",
+   "net": "_0084_",
+   "sources": [
+    "r1[6]",
+    "a[6]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 7,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+   "gate": "_1605_",
+   "net": "_0115_",
+   "sources": [
+    "r1[7]",
+    "a[7]",
+    "r1[0]",
+    "a[0]"
+   ],
+   "verdict": "two-word carry",
+   "words": [
+    "r1",
+    "a"
+   ]
+  },
+  {
+   "aliases": [],
+   "bit": 1,
+   "carry_bit": 0,
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1482_",
+   "net": "_0082_",
    "sources": [
     "r0[1]",
     "a[1]",
@@ -1638,8 +1613,8 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1452_",
-   "net": "_0031_",
+   "gate": "_1481_",
+   "net": "_0081_",
    "sources": [
     "r0[2]",
     "a[2]",
@@ -1657,8 +1632,8 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1438_",
-   "net": "_0030_",
+   "gate": "_1480_",
+   "net": "_0080_",
    "sources": [
     "r0[3]",
     "a[3]",
@@ -1675,9 +1650,9 @@
    "aliases": [],
    "bit": 4,
    "carry_bit": 0,
-   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1427_",
-   "net": "_0029_",
+   "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+   "gate": "_1479_",
+   "net": "_0079_",
    "sources": [
     "r0[4]",
     "a[4]",
@@ -1695,8 +1670,8 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1417_",
-   "net": "_0028_",
+   "gate": "_1478_",
+   "net": "_0078_",
    "sources": [
     "r0[5]",
     "a[5]",
@@ -1714,8 +1689,8 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1407_",
-   "net": "_0027_",
+   "gate": "_1477_",
+   "net": "_0077_",
    "sources": [
     "r0[6]",
     "a[6]",
@@ -1733,8 +1708,8 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1785_",
-   "net": "_0150_",
+   "gate": "_1709_",
+   "net": "_0136_",
    "sources": [
     "r0[7]",
     "a[7]",
@@ -1748,6 +1723,6 @@
    ]
   }
  ],
- "netlist_sha256": "5f1d1ded4e594ab3adc85c430a3407a3a91a7a676b8216c0b423150fe38c2e3f",
+ "netlist_sha256": "304a2baab1d1e19830da3b2631e810b3c2c69cc1e8a807ad4767a6c499796445",
  "two_word_carries": 82
 }

@@ -11,9 +11,9 @@ exception, the word of a source (HOW WORDS ARE IDENTIFIED), which is read
 from the elaborated design's names and can only set a carry signature
 aside, never create or excuse anything else.
 
-Sources are the module's input bits and the flip-flop outputs.  A cone ends
-at every output bit, every flip-flop input pin and every gate output that
-drives nothing.  Four things fail a netlist:
+Sources are the module's input bits and the flip-flop and latch outputs.
+A cone ends at every output bit, every flip-flop or latch input pin and
+every gate output that drives nothing.  Four things fail a netlist:
 
 1. Any `addf`/`addh` instance of any drive strength (by cell name; this is
    the one test that reads a netlist name, and it is the library's cell
@@ -84,7 +84,9 @@ LIMITS.
   forbid can come out "unclassified".  It also sets unreachable state
   encodings.  Both are failures to look at, not reasons to loosen it.
 * Flip-flops bound the cones: arithmetic spread over several clock cycles
-  (a bit-serial adder) is not seen.  Latches and three-state cells fail.
+  (a bit-serial adder) is not seen.  Latches are checked both closed (a
+  boundary) and open (a D-to-Q gate); latches on more than one enable are
+  reported as incomplete.  Three-state cells fail.
 * A search or BDD budget that runs out is a failure, reported under
   `incomplete` with the gate or cone it stopped at, never as a pass.
 
@@ -1041,7 +1043,7 @@ def evaluate(bdd, text, env):
 # ------------------------------------------------------------- mapped check
 def build_cone(driver, root, failures):
     """-> (bdd, values, names): a fresh BDD for one cone, its bits'
-    functions and the sources' names.  A source (input or flip-flop
+    functions and the sources' names.  A source (input or state-cell
     output) is numbered when first met walking the cone from its end,
     so the variable order follows the netlist's shape.  An undriven
     net or a combinational loop is recorded and read as a source."""
@@ -1050,7 +1052,7 @@ def build_cone(driver, root, failures):
 
     def depends(bit):
         how = driver.get(bit)
-        if how is None or how[0] in ("in", "ff"):
+        if how is None or how[0] in ("in", "state"):
             return []
         return [how[1]] if how[0] == "alias" else list(how[2].values())
 
@@ -1070,7 +1072,7 @@ def build_cone(driver, root, failures):
             add_source(bit)
             stack.pop()
             continue
-        if how[0] in ("in", "ff"):
+        if how[0] in ("in", "state"):
             add_source(bit)
             stack.pop()
             continue
@@ -1093,7 +1095,74 @@ def build_cone(driver, root, failures):
     return bdd, values, names
 
 
+def transparent_cell(info):
+    """A latch cell as the combinational gate it is while its enable is open."""
+    latch, outputs = info["latch"], {}
+    state, inverse = latch["state"]
+    value = f"({latch['data_in']})"
+    if "clear" in latch:
+        value = f"({value} & !({latch['clear']}))"
+    if "preset" in latch:
+        value = f"({value} | ({latch['preset']}))"
+    for pin, func in info["outputs"].items():
+        if func not in (state, inverse):
+            raise CheckError(f"cells: latch output {pin} is not a state pin")
+        outputs[pin] = value if func == state else f"(!{value})"
+    return {"inputs": info["inputs"], "outputs": outputs}
+
+
+def latch_enables(text, cells, top_name):
+    """-> the distinct (enable function, enable nets) the netlist's latches use."""
+    mods = Parser(text).modules()
+    _, _, gates, aliases = flatten(mods, mods[top_name])
+    source = dict(aliases)
+
+    def root(bit):
+        seen = set()
+        while bit in source and bit not in seen:
+            seen.add(bit)
+            bit = source[bit]
+        return bit
+
+    found = set()
+    for cell, _, pins in gates:
+        latch = cells.get(cell, {}).get("latch")
+        if latch:
+            names = sorted(set(re.findall(r"[A-Za-z_]\w*", latch["enable"])))
+            found.add((latch["enable"], tuple(
+                bit_name(root(pins[n][0])) if pins.get(n) else "" for n in names)))
+    return found
+
+
 def check_mapped(text, cells, top_name=None, words=None):
+    """-> (failures, inventory dict).  The netlist is checked with latches
+    as state boundaries (closed) and, if it has any, again with every latch
+    as the gate it is while open, so arithmetic cannot hide behind a
+    transparent D-to-Q path.  Latches on different enables can be open in
+    mixtures that neither pass covers: that is reported as incomplete."""
+    failures, inventory = check_boundaries(text, cells, top_name, words)
+    if not any("latch" in cells.get(name, {}) for name in inventory["cells"]):
+        return failures, inventory
+    enables = latch_enables(text, cells, inventory["top"])
+    opened = {name: transparent_cell(info) if "latch" in info else info
+              for name, info in cells.items()}
+    through, seen = check_boundaries(text, opened, inventory["top"],
+                                     words)
+    failures += [f"transparent latches: {f}" for f in through
+                 if f not in failures]
+    if len(enables) > 1:
+        reason = (f"analysis incomplete: latches use {len(enables)} different "
+                  "enables; mixed transparency is not verified")
+        failures.append(reason)
+        inventory["incomplete"].append(
+            {"check": "latch transparency", "reason": reason})
+    inventory["transparent_latches"] = {
+        "carry_signatures": seen["carry_signatures"],
+        "cones": seen["cones"], "incomplete": seen["incomplete"]}
+    return failures, inventory
+
+
+def check_boundaries(text, cells, top_name=None, words=None):
     """-> (failures, inventory dict).  Every cone is built in its own
     BDD (a shared order makes large cones exhaust the node budget); a
     gate output's carry test is done once, in the first cone it is met
@@ -1113,7 +1182,7 @@ def check_mapped(text, cells, top_name=None, words=None):
     inputs, outputs, gates, aliases = flatten(mods, mods[top_name])
     failures, incomplete = [], []
 
-    driver = {}                      # bit -> ("in"|"alias"|"gate"|"ff", ...)
+    driver = {}                      # bit -> ("in"|"alias"|"gate"|"state", ...)
 
     def drive(bit, how):
         if bit[0] is None or bit in driver:
@@ -1145,13 +1214,14 @@ def check_mapped(text, cells, top_name=None, words=None):
             continue
         args = {p: pins[p][0] for p in info["inputs"]}
         loads.update(args.values())
+        sequential = "ff" in info or "latch" in info
         for pin, func in info["outputs"].items():
             if pins.get(pin):
-                kind = "ff" if "ff" in info else "gate"
+                kind = "state" if sequential else "gate"
                 drive(pins[pin][0], (kind, func, args, info, inst, cell))
-                if kind == "ff":
+                if sequential:
                     state.append(pins[pin][0])
-        if "ff" in info:
+        if sequential:
             ends.extend((bit, f"{inst}.{pin}") for pin, bit in args.items())
     ends = [(bit, f"output {bit_name(bit)}") for bit in outputs] + ends
     loads.update(b for b, _ in ends)

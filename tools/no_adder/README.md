@@ -28,9 +28,11 @@ report says so.
 `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`; the file records its SHA-256.
 The library is Copyright 2022 GlobalFoundries PDK Authors, licensed under
 the Apache License 2.0 (the same text as this repository's `LICENSE`).
-Changes: everything but pin directions, output functions and flip-flop
-groups was removed, and cells with latch, statetable or three-state
-behaviour were left out (the checker fails on them).  Regenerate with
+Changes: everything but pin directions, output functions and single-bit state
+groups was removed. The checker treats flip-flops and latches as state
+boundaries, checks latches a second time as transparent D-to-Q gates
+(latches on more than one enable are reported as incomplete), and rejects
+unsupported statetable, state-bank and three-state cells.  Regenerate with
 `extract_cells.py LIBERTY SOURCE_NOTE`.
 
 DR-0001 and DR-0006 cite upstream library `43beb45e4d32`; this copy is the
