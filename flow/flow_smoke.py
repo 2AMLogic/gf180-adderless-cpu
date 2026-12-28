@@ -293,6 +293,16 @@ def effective_request(step: Step, over: dict) -> str:
     return str(out)
 
 
+def clean_own_outputs() -> None:
+    """Remove this flow's build outputs only: flow/build/ also holds the CPU
+    flows' work directories and saved route."""
+    for step in STEPS:
+        outputs = load_json(REPO / step.request).get("outputs")
+        if outputs:
+            shutil.rmtree(REPO / FLOW_REL / outputs["dir"], ignore_errors=True)
+        (REPO / EFFECTIVE_REL / Path(step.request).name).unlink(missing_ok=True)
+
+
 def par_request() -> dict:
     return load_json(REPO / BY_NAME["par"].request)
 
@@ -584,7 +594,7 @@ def main() -> int:
     if over:
         print(f"request overrides for this run: "
               f"{json.dumps(over, sort_keys=True)}")
-    shutil.rmtree(REPO / BUILD_REL, ignore_errors=True)
+    clean_own_outputs()
 
     versions = engine_versions(sorted({b for s in STEPS for b in s.engines}))
     worst, records = "PASS", {}

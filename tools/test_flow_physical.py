@@ -45,13 +45,19 @@ PROV = {"klt_version": "0.9.2", "klt_git_commit": "c0ffee",
         "deck": {"name": "d", "content_hash": "sha256:deck"},
         "input": {"content_hash": "sha256:in", "role": "layout"}}
 
-NETLIST = """module adderless_core (clk, rst_n, a, q);
+NETLIST = """module adderless_core (clk, rst_n, a, q, irq);
+ input irq;
+ wire irq_in, s1, s2;
  input clk;
  input rst_n;
  input a;
  output q;
  gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _0000_ ( .CK(clk), .D(a), .Q(q), .RN(rst_n) );
-endmodule
+ gf180mcu_fd_sc_mcu7t5v0__buf_1 _irqbuf_ ( .I(irq), .Z(irq_in) );
+ gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _s1_ ( .CLK(clk), .D(irq_in), .Q(s1), .RN(rst_n) );
+ gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _s2_ ( .CLK(clk), .D(s1), .Q(s2), .RN(rst_n) );
+""" + "".join(f""" gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _t{i}_ ( .CLK(clk), .D(a), .RN(rst_n) );
+""" for i in range(8)) + """endmodule
 """
 NET_SHA = hashlib.sha256(NETLIST.encode()).hexdigest()
 DEF = """VERSION 5.8 ;
@@ -211,6 +217,16 @@ if cmd == "sta" and scenario == "sta_error":
     sys.exit(1)
 if cmd == "sta" and scenario == "timing_incomplete":
     report["corners"][0]["constraint_completeness"] = {"status": "incomplete"}
+if cmd == "sta" and scenario.startswith("irq_open"):
+    sample = ["_s1_/D"] if scenario != "irq_open_other" else ["_s2_/D"]
+    if scenario == "irq_open_extra":
+        sample.append("_0000_/D")
+    for corner in report["corners"]:
+        corner["constraint_completeness"] = {
+            "status": "incomplete",
+            "unclocked_registers": {"status": "ok", "count": 0},
+            "unconstrained_endpoints": {"status": "ok", "count": len(sample),
+                                        "sample": sample, "truncated": False}}
 if cmd == "sta" and scenario in ("no_clock_sinks", "no_clock_latency"):
     for corner in report["corners"]:
         corner["clock_propagation"] = ({"clock_sinks": 0, "max_network_latency_ns": None}
@@ -250,8 +266,9 @@ elif "write_spef" in text:
         assert f"__{bound}.tlef" in text, "extraction loaded the wrong tech LEF"
     # as OpenRCX: every extraction stamps its own date
     open(dst, "w").write(f'*DATE "{time.time_ns()}"\n{model}')
-for m in re.finditer(r"^report_checks -path_delay (\w+)( -fall_to \[get_ports data_oe\])? -format json > (.+)$", text, re.M):
-    mode, fall, dst = m.group(1), m.group(2), m.group(3).strip()
+for m in re.finditer(r"^report_checks -path_delay (\w+)(.*?) -format json > (.+)$", text, re.M):
+    mode, select, dst = m.group(1), m.group(2), m.group(3).strip()
+    fall = "-fall_to" in select
     slack = -0.5e-9 if scenario == "timing_miss" and mode == "max" else 1.0e-9
     if scenario == "rc_selective":
         spef = re.search(r"^read_spef (.+)$", text, re.M)[1]
@@ -259,9 +276,20 @@ for m in re.finditer(r"^report_checks -path_delay (\w+)( -fall_to \[get_ports da
         bound = {"MIN model": "min", "MAX model": "max"}[model]
         assert f"__{bound}.tlef" in text, "clock-slew pass read the wrong SPEF"
         slack = 1.0e-9 if bound == mode else -1.0e-9
-    check = {"path_type": mode, "startpoint": "_0000_/Q", "endpoint": "data_oe" if fall else "q",
+    endpoint = "data_oe" if fall else "q"
+    pin = re.search(r"-to \[get_pins \{(\S+?)[ }]", select)
+    if pin:
+        endpoint = pin[1]
+    elif "get_ports ack" in select:
+        endpoint = "ack"
+    check = {"path_type": mode, "startpoint": "_0000_/Q", "endpoint": endpoint,
              "slack": slack, "data_arrival_time": 2e-9, "required_time": 4.5e-9 if fall else 90e-9}
-    open(dst, "w").write(json.dumps({"checks": [check]}))
+    if fall and scenario == "release_budget":
+        check.update(data_arrival_time=12e-9, required_time=74.5e-9, slack=62.5e-9)
+    if fall and scenario == "release_late":
+        check.update(data_arrival_time=12e-9)
+    missing = scenario == "no_ack_path" and "get_ports ack" in select
+    open(dst, "w").write(json.dumps({"checks": [] if missing else [check]}))
 '''.replace("import os, re, shutil, sys", "import json, os, re, shutil, sys, time")
 
 FAKE_PYA = r'''import os
@@ -284,8 +312,11 @@ class Layout:
     def layer(self, info): return info
     def read(self, path): self.cell = _Cell()
     def top_cell(self): return self.cell
-    def write(self, path):
+    def write(self, path, options):
+        assert options.gds2_write_timestamps is False, "control GDS carries dates"
         with open(path, "w") as gds: gds.write(str(len(self.cell.metal4)))
+class SaveLayoutOptions:
+    gds2_write_timestamps = True
 class LayerInfo:
     def __init__(self, a, b): self.a, self.b = a, b
 '''
@@ -306,6 +337,12 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
             doc = json.loads(path.read_text())
             doc["netlist_sha256"] = NET_SHA
             path.write_text(json.dumps(doc))
+        cones = [{"register": f"target[{i}]", "output": f"_t{i}_.D"} for i in range(8)]
+        (self.tmp / "flow/evidence/cpu-noadder.json").write_text(
+            json.dumps({"netlist_sha256": NET_SHA, "cones": cones}))
+        layermap = self.tmp / "gf180mcuC/libs.tech/klayout/tech/gf180mcu.map"
+        layermap.parent.mkdir(parents=True)
+        layermap.write_text("Metal4 NET 46 0\n")
         venv = self.tmp / "venv"
         (venv / "bin").mkdir(parents=True)
         klt = venv / "bin" / "klt"
@@ -676,8 +713,7 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertNotIn("Traceback", p.stderr)
 
     def test_waits_for_the_shared_cpu_build_lock(self):
-        (self.tmp / "flow" / "build").mkdir(exist_ok=True)
-        with (self.tmp / "flow" / "build" / "cpu.lock").open("a") as lock:
+        with (self.tmp / ".cpu-build.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             with self.assertRaises(subprocess.TimeoutExpired):
                 self.run_flow("clean", "--write", timeout=5)
@@ -757,6 +793,81 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertIn("within 1s", result[2])
         time.sleep(0.5)
         self.assertFalse(artifact.exists())
+
+    def test_bus_release_is_held_to_its_budget(self):
+        for scenario, rc, word in (("release_budget", 2, "release budget is 74.500000"),
+                                   ("release_late", 1, "released 12.0 ns")):
+            p = self.run_flow(scenario, "--write")
+            self.assertEqual(p.returncode, rc, p.stdout + p.stderr)
+            reasons = self.evidence("sta")["flow"]["reasons"]
+            self.assertTrue(any(word in r for r in reasons), reasons)
+
+    def test_only_the_first_synchronizer_stage_may_be_unconstrained(self):
+        p = self.run_flow("irq_open", "--write")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(self.evidence("sta")["design_endpoints"]["irq_first_stage"], "_s1_/D")
+        for scenario in ("irq_open_other", "irq_open_extra"):
+            p = self.run_flow(scenario, "--write")
+            self.assertEqual(p.returncode, 2, scenario + p.stdout + p.stderr)
+
+    def test_required_interface_paths_are_recorded_or_block(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        for cond, mode in (("max", "max"), ("min", "min")):
+            view = self.evidence("sta")["rc_conditions"][cond]["views"][0]
+            for corner in view["clock_slew_pass"].values():
+                for name in ("ack_output", "vector_capture", "irq_second_stage"):
+                    self.assertEqual(corner[f"{name}_{mode}"]["status"], "ok")
+        p = self.run_flow("no_ack_path", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        reasons = self.evidence("sta")["flow"]["reasons"]
+        self.assertTrue(any("no clock-slew ack_output" in r for r in reasons), reasons)
+
+    def test_layer_map_is_part_of_replay_and_published_identity(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        flow = self.evidence("par")["flow"]
+        name = "libs.tech/klayout/tech/gf180mcu.map"
+        self.assertIn(name, flow["physical_inputs"])
+        self.assertIn("adderless_core.def", flow["route_artifacts"])
+        (self.tmp / "gf180mcuC" / name).write_text("Metal4 NET 47 0\n")
+        p = self.run_flow("clean", "--from-par", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("differ from this run", p.stdout)
+        p = self.run_flow("clean")
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("/flow/physical_inputs", p.stdout)
+
+    def test_smoke_cleanup_keeps_cpu_state(self):
+        keep = self.tmp / "flow/build/par-cpu/observation.json"
+        drop = self.tmp / "flow/build/par/old.def"
+        for path in (keep, drop):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("x")
+        subprocess.run([sys.executable, "-B", "-c",
+                        "import flow_smoke; flow_smoke.clean_own_outputs()"],
+                       cwd=self.tmp / "flow", check=True)
+        self.assertTrue(keep.exists())
+        self.assertFalse(drop.exists())
+
+    def test_termination_stops_the_engine_before_the_runner_exits(self):
+        ready, late = self.tmp / "started", self.tmp / "late.def"
+        worker = ("import time; from pathlib import Path; "
+                  f"Path({str(ready)!r}).touch(); time.sleep(2); Path({str(late)!r}).touch()")
+        runner = ("import os, signal, sys, flow_physical as f; "
+                  "signal.signal(signal.SIGTERM, f.terminate); "
+                  f"f.run_klt([sys.executable, '-c', {worker!r}], dict(os.environ), 30)")
+        proc = subprocess.Popen([sys.executable, "-B", "-c", runner], cwd=self.tmp / "flow")
+        try:
+            for _ in range(200):
+                if ready.exists():
+                    break
+                time.sleep(0.05)
+            proc.terminate()
+            self.assertEqual(proc.wait(timeout=10), 143)
+        finally:
+            proc.kill()
+        time.sleep(2.2)
+        self.assertTrue(ready.exists())
+        self.assertFalse(late.exists())
 
     def test_a_clean_run_needs_no_upstream_issue(self):
         p = self.run_flow("clean", "--write")

@@ -7,6 +7,7 @@ __pycache__/
 
 # synthesis / P&R scratch
 flow/build/
+.cpu-build.lock
 # smoke verification harness (issue #2): throwaway venv + run scratch
 .venv-fv/
 build/

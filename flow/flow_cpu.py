@@ -968,11 +968,15 @@ def worse(a: str, b: str) -> str:
     return a if RANK[a] >= RANK[b] else b
 
 
+LOCK_REL = Path(".cpu-build.lock")
+
+
 def build_lock():
     """Exclusive lock on the CPU synthesis and hold-repair directories under
-    flow/build/, shared with flow_physical.py.  Held until closed."""
-    (REPO / BUILD_REL).mkdir(parents=True, exist_ok=True)
-    handle = (REPO / BUILD_REL / "cpu.lock").open("a")
+    flow/build/, shared with flow_physical.py.  Held until closed.  The lock
+    file is outside every directory a flow or `make clean` removes: unlinking
+    a held lock would let a second holder in."""
+    handle = (REPO / LOCK_REL).open("a")
     fcntl.flock(handle, fcntl.LOCK_EX)
     return handle
 

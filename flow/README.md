@@ -421,10 +421,16 @@ and readings at all five Liberty corners for each load (10 or 50 fF) and input
 slew (0.1 or 1.0 ns). Both the klt STA pass and the OpenROAD clock-slew pass
 use the condition's SPEF, propagated clocks and 0.5 ns of uncertainty.
 Maximum RC grades setup and the falling `data_oe` release. Minimum RC grades
-hold. The OpenROAD pass applies the input slew to every input port, `clk`
+hold. The release must carry the 4.5 ns budget (5 ns less the uncertainty) and
+arrive within it. The OpenROAD pass applies the input slew to every input port, `clk`
 included, so the propagated clock starts with it. Missing readings, incomplete
 annotation, unconstrained endpoints or a view in which klt observed no clock
-sink or network latency block that condition. A route whose `par` verdict is
+sink or network latency block that condition. The one excepted endpoint is the
+first IRQ synchronizer stage: the only flip-flop the routed `irq` port drives,
+through buffers, whose output drives only the second stage. Each view also
+reports the ACK output path, the vector capture path (`data_i` to
+`target[7:0]`, located through `cpu-noadder.json`'s register map) and the path
+into the second synchronizer stage; a missing one blocks the view. A route whose `par` verdict is
 not PASS is still timed for diagnosis, but timing cannot pass on it.
 `spef_sha256` identifies the raw file; check mode compares
 `spef_content_sha256`, which omits the `*DATE` line.
@@ -449,16 +455,23 @@ BLOCKED. With matching evidence, PASS exits 0, FAIL exits 1 and BLOCKED exits 2.
 A fresh physical run clears the previous route before synthesizing. It stores
 the report or failure in `flow/build/par-cpu/observation.json` together with
 the effective request, netlist and artifact hashes, the resolved PDK root and
-the hashes of its standard-cell LEF, GDS and Liberty files and RCX models.
+the hashes of its standard-cell LEF, GDS and Liberty files, RCX models and
+KLayout layer map. The P&R record publishes those hashes (`physical_inputs`,
+paths relative to the PDK) and the route's (`route_artifacts`); check mode
+compares them, leaving out logs and stage metrics. The committed `cpu-par.json`
+predates both fields, so check mode reports drift there until the next
+`--write`.
 `--from-par` requires these identities to match before using the saved observation. Run
 `.venv-fv/bin/python flow/flow_physical.py --from-par` to check the
 downstream steps again on that route.
 
 This runner and `flow_cpu.py` share the synthesis and hold-repair
-directories, so each holds `flow/build/cpu.lock` while it runs; the second
-one waits. A failed `klt pdk find` is BLOCKED (exit 2).
+directories, so each holds `.cpu-build.lock` (repository root, outside
+everything a flow or `make clean` removes) while it runs; the second one waits.
+`flow_smoke.py` clears only its own build outputs. A failed `klt pdk find` is BLOCKED (exit 2).
 
-A route timeout stops klt and its engine before sampling partial outputs.
+A route timeout stops klt and its engine before sampling partial outputs, and
+SIGTERM, SIGHUP or an interrupt stops them before the lock is released.
 The record keeps the entire observed violation trace and the start of its
 final run of equal counts. Check mode compares the counts up to that point,
 the last count, stage metrics and attempted outline. The stop mechanism
