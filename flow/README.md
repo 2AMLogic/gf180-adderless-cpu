@@ -546,7 +546,7 @@ well, straight-line, using the pinned `klt tap-distance`. Its verdict and
 distances are proven upper bounds, so rounding cannot turn a violation into
 a pass. The script hashes the exact bytes it measures and holds the flow's
 build lock. `evidence/cpu-tap-distance.json` records, against the
-15 um limit, **8.885 um for PMOS (29 N-wells, none untapped) and 8.76 um
+15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.765 um
 for NMOS**. Its control removes the 360 `filltie` cells and fails. The
 pitch in one row overstates the distance because the taps of neighbouring
 rows that share a well are offset. The result holds for this placement

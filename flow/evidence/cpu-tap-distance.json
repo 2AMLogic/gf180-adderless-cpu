@@ -5,28 +5,36 @@
   "cell_gds_sha256": "1c2ee263c15c175ed8ed823659c2b9a588aa21c3e4193936b8ee242544260d55",
   "reading": {
     "pmos": {
+      "status": "pass",
+      "reason": null,
       "wells": 29,
       "untapped": 0,
-      "max_um": 8.885
+      "max_um": 8.89
     },
     "nmos": {
+      "status": "pass",
+      "reason": null,
       "wells": 1,
       "untapped": 0,
-      "max_um": 8.76
+      "max_um": 8.765
     }
   },
   "control": {
     "tap_instances_removed": 360,
     "reading": {
       "pmos": {
+        "status": "fail",
+        "reason": null,
         "wells": 41,
-        "untapped": 37,
-        "max_um": 34.56
+        "untapped": 10,
+        "max_um": 115.482
       },
       "nmos": {
+        "status": "fail",
+        "reason": null,
         "wells": 1,
-        "untapped": 1,
-        "max_um": null
+        "untapped": 0,
+        "max_um": 115.401
       }
     }
   }
