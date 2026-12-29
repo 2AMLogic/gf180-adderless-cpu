@@ -1,0 +1,68 @@
+{
+  "block": "adderless-cpu",
+  "kind": "digital",
+  "specification": {
+    "path": "spec/target-table.md",
+    "status": "RATIFIED",
+    "rows": {
+      "1": {
+        "parameter": "Data width",
+        "status": "RATIFIED"
+      },
+      "2": {
+        "parameter": "Program address",
+        "status": "RATIFIED"
+      },
+      "3": {
+        "parameter": "Registers and stack",
+        "status": "RATIFIED"
+      },
+      "4": {
+        "parameter": "Arithmetic scope",
+        "status": "RATIFIED"
+      },
+      "5": {
+        "parameter": "I/O",
+        "status": "RATIFIED"
+      },
+      "6": {
+        "parameter": "Interrupt",
+        "status": "RATIFIED"
+      },
+      "7": {
+        "parameter": "Supply",
+        "status": "RATIFIED"
+      },
+      "8": {
+        "parameter": "Clock",
+        "status": "RATIFIED"
+      },
+      "9": {
+        "parameter": "Tooling",
+        "status": "RATIFIED"
+      },
+      "10": {
+        "parameter": "Area",
+        "status": "RATIFIED"
+      },
+      "11": {
+        "parameter": "With-adder comparison",
+        "status": "RATIFIED"
+      }
+    }
+  },
+  "evidence": {
+    "1": {
+      "file": "signoff/envelopes/item1.json",
+      "content_hash": "sha256:a92ab1fb90d8bea15e1c65d6ad29184dac2c7a53f550a1ab75d9c37426119a61"
+    },
+    "9": {
+      "file": "signoff/envelopes/item9.json",
+      "content_hash": "sha256:320693b2cd3c234e42d862f8228c83c4f2cd87beffede3b2074978fb9c1117df"
+    },
+    "10": {
+      "file": "signoff/envelopes/item10.json",
+      "content_hash": "sha256:d7dc7cbe526b6d0d4d26912decb8dbc4a41f5af84ddcb232908b80809ef27fa5"
+    }
+  }
+}
