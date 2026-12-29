@@ -3,7 +3,7 @@
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
 	adder-ref-tests compare compare-write random random-write random-control \
-	random-ci random-seed clean
+	random-ci random-seed select-bench adder-ref-rtl signoff-check signoff-tests clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
@@ -126,6 +126,22 @@ random-ci: $(FV_VENV)/bin/klt
 
 random-seed: $(FV_VENV)/bin/klt
 	$(RANDOM_RUN) --seeds $(SEED)
+
+# Single bench sets of the CPU flows (flow/run_bench.py); no evidence written.
+select-bench: $(FV_VENV)/bin/klt
+	python3 -B flow/run_bench.py select
+
+adder-ref-rtl: $(FV_VENV)/bin/klt
+	python3 -B flow/run_bench.py adder-ref
+
+# Signoff baseline (issue #110): the attestations and the graded tier report
+# under signoff/ must still follow from the tree; then the check's own failing
+# cases.  Pinned klt only; no PDK or simulator.  See signoff/README.md.
+signoff-check: $(FV_VENV)/bin/klt
+	KLT=$(FV_VENV)/bin/klt python3 signoff/check_signoff.py
+
+signoff-tests: $(FV_VENV)/bin/klt
+	KLT=$(FV_VENV)/bin/klt python3 signoff/test_check_signoff.py
 
 # Fast lane: the committed evidence must name the pinned toolchain.
 check-pins:

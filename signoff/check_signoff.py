@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Check that the committed signoff record still follows from the tree.
+
+Four things have to hold:
+
+- each attestation envelope reproduces from its inventory
+  (`klt signoff --attest N --check`), which names a changed file;
+- the tier report reproduces from the block manifest
+  (`klt signoff --manifest ... --check`), which catches a hand-edited status
+  and a stale manifest pin;
+- the manifest states the spec's status and rows as `spec/target-table.md`
+  does;
+- the netlist digests in the item-1 inventory are the ones the CPU flow
+  recorded in `flow/evidence/`, so they cannot be re-typed by hand.
+
+No PDK and no simulator: the testbench cold starts are `local_only`, so
+`--check` carries their committed outcome. The pinned `klt` comes from
+`$KLT`, else `.venv-fv/bin/klt`.
+
+Exits 0 when everything holds, 1 otherwise, including when `klt` itself fails.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ITEMS = (1, 9, 10)
+MANIFEST = "signoff/block-manifest.json"
+REPORT = "signoff/tier-report.json"
+SPEC = "spec/target-table.md"
+HERE = Path(__file__).resolve().parent.parent
+# Item-1 netlist -> the flow record that holds its digest.
+NETLISTS = {
+    "flow/netlists/adderless_core_synth.v": "flow/evidence/cpu-synth.json",
+    "flow/netlists/adderless_core_hold.v": "flow/evidence/cpu-hold.json",
+}
+
+
+def load(root: Path, name: str) -> dict:
+    return json.loads((root / name).read_text(encoding="utf-8"))
+
+
+def klt_json(klt: str, root: Path, args: list[str]) -> tuple[int, dict]:
+    """Run `klt signoff ARGS`; raise RuntimeError if it gave no verdict."""
+    run = subprocess.run(
+        [klt, "signoff", *args, "--format", "json"],
+        cwd=root, capture_output=True, text=True,
+    )
+    # 0 and 3 are verdicts. Anything else means nothing was checked.
+    if run.returncode not in (0, 3):
+        raise RuntimeError(f"klt exited {run.returncode}: {run.stderr.strip()[-2000:]}")
+    return run.returncode, json.loads(run.stdout)
+
+
+def attestation_problems(klt: str, root: Path, item: int) -> list[str]:
+    inventory = f"signoff/item{item}-inventory.json"
+    envelope = f"signoff/envelopes/item{item}.json"
+    code, result = klt_json(
+        klt, root,
+        ["--attest", str(item), "--inventory", inventory, "--check", envelope])
+    if code == 0 and result["status"] == "match":
+        return []
+    problems = []
+    for check in result.get("fresh", {}).get("attestation", {}).get("checks", []):
+        if not check["passed"]:
+            what = (check.get("path") or check.get("target")
+                    or check.get("name") or check.get("role"))
+            problems.append(f"item {item}: check failed: {what}")
+            # A recorded-digest check names the files that differ here.
+            problems += [f"item {item}: differs from its record: {m['path']}"
+                         for m in check.get("mismatches", [])]
+    for entry in result.get("drift", []):
+        what = entry.get("check", {}).get("path") or entry["field"]
+        problems.append(f"item {item}: {envelope} no longer reproduces: {what}")
+    return problems or [f"item {item}: {envelope}: {result['status']} (exit {code})"]
+
+
+def report_problems(klt: str, root: Path) -> list[str]:
+    code, result = klt_json(klt, root, ["--manifest", MANIFEST, "--check", REPORT])
+    if code == 0 and result["status"] == "match":
+        return []
+    problems = [
+        f"{REPORT}: {entry['field']}: committed {entry.get('committed')!r:.80}, "
+        f"fresh {entry.get('fresh')!r:.80}"
+        for entry in result.get("drift", [])
+    ]
+    return problems or [f"{REPORT}: {result['status']} (exit {code})"]
+
+
+def spec_rows(text: str) -> tuple[str, dict]:
+    """The document status and the rows of the target table."""
+    status = text.split("**Status:", 1)[1].split("**", 1)[0].strip()
+    rows = {}
+    for line in text.splitlines():
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) == 6 and cells[0].isdigit():
+            rows[cells[0]] = {"parameter": cells[1], "status": status}
+    if not rows:
+        raise ValueError(f"{SPEC}: no table rows found")
+    return status, rows
+
+
+def manifest_problems(root: Path) -> list[str]:
+    declared = load(root, MANIFEST)["specification"]
+    status, rows = spec_rows((root / SPEC).read_text(encoding="utf-8"))
+    problems = []
+    if (declared["status"], declared["rows"]) != (status, rows):
+        problems.append(f"{MANIFEST}: `specification` disagrees with {SPEC}")
+    return problems
+
+
+def netlist_problems(root: Path) -> list[str]:
+    derived = {entry["path"]: entry["recorded"]["derived_sha256"]
+               for entry in load(root, "signoff/item1-inventory.json")["derived"]}
+    if set(derived) != set(NETLISTS):
+        return ["signoff/item1-inventory.json: derived netlists differ from "
+                "the ones check_signoff.py binds to flow records"]
+    return [
+        f"signoff/item1-inventory.json: {netlist} digest is not the one in {record}"
+        for netlist, record in NETLISTS.items()
+        if derived[netlist] != load(root, record)["netlist_sha256"]
+    ]
+
+
+def check(klt: str, root: Path) -> list[str]:
+    problems = []
+    try:
+        problems += manifest_problems(root)
+        problems += netlist_problems(root)
+        for item in ITEMS:
+            problems += attestation_problems(klt, root, item)
+        problems += report_problems(klt, root)
+    except (OSError, ValueError, KeyError, IndexError, RuntimeError) as exc:
+        problems.append(f"could not check: {type(exc).__name__}: {exc}")
+    return problems
+
+
+def klt_path() -> str:
+    return os.path.abspath(os.environ.get("KLT") or HERE / ".venv-fv" / "bin" / "klt")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=HERE, help="tree to check")
+    root = parser.parse_args().root
+    klt = klt_path()
+    if not Path(klt).is_file():
+        print(f"FAIL: no klt at {klt}; run `make signoff-check`", file=sys.stderr)
+        return 1
+    problems = check(klt, root)
+    for line in problems:
+        print(f"FAIL: {line}", file=sys.stderr)
+    print("RESULT:", "FAIL" if problems else "PASS (signoff record reproduces)")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
