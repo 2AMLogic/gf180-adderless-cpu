@@ -92,6 +92,32 @@ class CheckPinsExitCodeTests(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("checked 2 evidence report(s): PASS", p.stdout)
 
+    def commit_tree(self, version, commit="0123456789ab" + "c" * 28):
+        spec = f"klayout-tools @ git+https://example.org/klt@{commit}"
+        self.write("Makefile", f'FV_PINS = "{spec}" "cocotb==2.1.0"\n')
+        self.write_pin(dict(PIN, klt_install=spec, klt_last_verified_commit=commit))
+        self.write("verification/evidence/smoke.json", json.dumps(
+            dict(SMOKE_REPORT, provenance={"klt_version": f"klt {version}"})))
+        self.write("flow/evidence/drc.json", json.dumps(
+            {"provenance": {"klt_version": version, "klt_git_commit": commit}}))
+        return spec
+
+    def test_commit_pin_matching_tree_passes(self):
+        self.commit_tree("0.10.15.dev589+g0123456789ab")
+        p = self.run_check()
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+    def test_evidence_off_the_commit_pin_is_fail(self):
+        # another commit, a release number and a dirty build of the commit
+        for version in ("0.10.15.dev589+gffffffffffff", "0.10.15",
+                        "0.10.15.dev589+g0123456789ab.d20261229"):
+            with self.subTest(version=version):
+                spec = self.commit_tree(version)
+                lines = self.mismatches(self.run_check())
+                self.assertEqual(len(lines), 2, lines)
+                for line in lines:
+                    self.assertIn(f"records klt {version}, but FV_PINS pins {spec}", line)
+
     def test_fill_marker_is_fail(self):
         self.write_pin(dict(PIN, klt_install="FILL"))
         self.assertEqual(self.mismatches(self.run_check()), [

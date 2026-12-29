@@ -10,8 +10,8 @@ them. It claims nothing about the CPU, the ISA, or any spec content, and
 nothing here implies an adder or compatibility with any historical part.
 
 `make smoke` is the single command: it builds a throwaway `.venv-fv`
-(pinned `klayout-tools==0.9.2` + `cocotb==2.1.0`, via `uv`; no host tool
-is installed or changed), re-runs the committed klt request under Icarus,
+(klayout-tools at the commit `FV_PINS` names + `cocotb==2.1.0`, via `uv`; no
+host tool is installed or changed), re-runs the committed klt request under Icarus,
 and checks the committed evidence file reproduces (exit 0 = PASS). The
 committed evidence records the tool versions, the RTL sha256 and the
 verdict; wall-clock fields and absolute paths are excluded from the

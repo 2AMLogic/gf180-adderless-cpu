@@ -9,7 +9,7 @@
 # targets).  Creates a throwaway .venv-fv in this checkout; no host tool
 # is installed.  See verification/README.md.
 FV_VENV ?= .venv-fv
-FV_PINS = "klayout-tools==0.9.2" "cocotb==2.1.0"
+FV_PINS = "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc" "cocotb==2.1.0"
 
 $(FV_VENV)/bin/klt:
 	uv venv $(FV_VENV)

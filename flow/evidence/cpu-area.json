@@ -2,8 +2,8 @@
   "die_um": [
     0.0,
     0.0,
-    241.415,
-    241.415
+    241.335,
+    241.335
   ],
   "core_um": [
     4.48,
@@ -11,20 +11,20 @@
     236.88,
     235.2
   ],
-  "die_width_um": 241.415,
-  "die_height_um": 241.415,
+  "die_width_um": 241.335,
+  "die_height_um": 241.335,
   "core_width_um": 232.4,
   "core_height_um": 227.36,
   "row_count": 58,
   "site_height_um": {
     "GF018hv5v_mcu_sc7": 3.92
   },
-  "source": "adderless_core.cts.def",
-  "routed": false,
-  "utilization_pct": 79.14,
-  "instance_count": 2072,
-  "tapcells": null,
+  "source": "adderless_core.def",
+  "routed": true,
   "requested_utilization_pct": 70,
+  "utilization_pct": 73.7349,
+  "instance_count": 3469,
+  "tapcells": 360,
   "flow": {
     "step": "area",
     "claim": "the hold-repaired adderless_core is placed and routed with its power grid on gf180mcuC, 7-track, and read by klt for DRC, gate-level LVS with power connectivity, supply ERC, the DR-0006 row-10 core outline and the five-view extracted timing",
@@ -33,18 +33,18 @@
     "engine_versions": {
       "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)",
       "openroad": "OpenROAD 26Q3-1510-g6cb3f2b704",
-      "klt": "klt 0.9.2"
+      "klt": "klt 0.10.15.dev589+g1d6a1014936f"
     },
     "request": "flow/request-par.json",
-    "request_sha256": "5d9f7b6f5d2f4baf196a7076783ee1e838ede62b23149ab0feb315070edd2eb9",
+    "request_sha256": "69d4cbaf04e0d13b37a78eeefd32192898e0b8cd6a970853cc39d541aa7bd83c",
     "rtl_sha256": {
       "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
       "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
     },
-    "generated_at": "2026-12-28T11:21:25+00:00",
+    "generated_at": "2026-12-29T04:01:46+00:00",
     "elapsed_s": 0.0,
-    "synth_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
-    "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
+    "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
+    "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
     "hold_cells_added": {
       "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
       "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
@@ -56,17 +56,16 @@
     "gate": "area_recorded",
     "gates": {
       "core_area_mm2": 0.052838,
-      "klt_core_area_um2": null,
-      "klt_die_area_um2": null,
+      "klt_core_area_um2": 52838.5,
+      "klt_die_area_um2": 58242.6,
       "within_target": false,
       "within_fallback": true,
       "within_stretch": false,
-      "establishes_achieved_area": false
+      "establishes_achieved_area": true
     },
     "reasons": [
-      "no routed layout: the outline is the one the floorplan set, read from klt's adderless_core.cts.def",
-      "attempted outline only: drc BLOCKED, lvs BLOCKED; no achieved area",
       "row 10 target missed: 0.052838 mm\u00b2 > 0.05 mm\u00b2 (within fallback: True)"
-    ]
+    ],
+    "measurement": "measurements/cpu-core-area-2026-12-29-33454ee7f28be1ab3bbbfccc870e74431890a60fd1923cf8df5043791ca040a5.json"
   }
 }

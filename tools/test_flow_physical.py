@@ -43,8 +43,8 @@ with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
 
 TREE_DIRS = ("flow", "layout", "rtl", "tools", "verification")
 
-PROV = {"klt_version": "0.9.2", "klt_git_commit": "c0ffee",
-        "klt_reinstall_spec": "klayout-tools==0.9.2",
+PROV = {"klt_version": "0.10.15.dev589+g1d6a1014936f", "klt_git_commit": "c0ffee",
+        "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
         "pdk": {"name": "gf180mcuC", "source": "search root: ~/x"},
         "deck": {"name": "d", "content_hash": "sha256:deck"},
         "input": {"content_hash": "sha256:in", "role": "layout"}}
@@ -150,7 +150,7 @@ def emit(report, code=0):
     print(json.dumps(report)); sys.exit(code)
 scenario = os.environ.get("FLOW_TEST_SCENARIO", "clean")
 if "--version" in argv:
-    print("klt 0.9.2"); sys.exit(0)
+    print("klt 0.10.15.dev589+g1d6a1014936f"); sys.exit(0)
 if "--help" in argv:
     print("usage: klt [-h] [--version] <command> ...\n\npositional arguments:\n    "
           "drc\n    lvs\n    erc\n    synthesize\n    place-and-route\n    "

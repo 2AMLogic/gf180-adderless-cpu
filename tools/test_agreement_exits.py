@@ -62,7 +62,7 @@ def write_klt(klt: Path, payload, copy_traces: bool) -> None:
     if copy_traces:
         body = (f'cp "{TRACES}"/*.rtl.json "$ADDERLESS_TRACE_DIR"/ && ' + body)
     klt.write_text('#!/bin/sh\n'
-                   'case "$1" in --version) printf \'klt 0.9.2\\n\'; exit 0;; esac\n'
+                   'case "$1" in --version) printf \'klt 0.10.15.dev589+g1d6a1014936f\\n\'; exit 0;; esac\n'
                    f"{body}\n")
     klt.chmod(0o755)
 

@@ -16,10 +16,10 @@ meeting setup and hold; DR-0006 measures row 10 on the routed outline.
 
 | Metric | adderless | adder-ref | delta | % |
 |---|---:|---:|---:|---:|
-| Cells, as synthesized | 1176 | 1191 | -15 | -1.3 |
-| Cells, after hold repair | 1234 | 1247 | -13 | -1.0 |
-| Summed cell area as synthesized (um2) | 34875.1 | 35759.8 | -884.7 | -2.5 |
-| Summed cell area after hold repair (um2) | 38137.2 | 38912.1 | -774.9 | -2.0 |
+| Cells, as synthesized | 1173 | 1188 | -15 | -1.3 |
+| Cells, after hold repair | 1231 | 1244 | -13 | -1.0 |
+| Summed cell area as synthesized (um2) | 34848.8 | 35733.5 | -884.7 | -2.5 |
+| Summed cell area after hold repair (um2) | 38110.9 | 38885.8 | -774.9 | -2.0 |
 
 Both cores: same library, mapping boundary, constraints and hold
 repair; only the product's `addf`/`addh` exclusion is lifted for the
@@ -47,32 +47,32 @@ Per view:
 
 | Build | Endpoint | View | fmax (MHz) | Worst setup path (slack ns) | Worst hold path (slack ns) | Power (mW) |
 |---|---|---|---:|---|---|---:|
-| adderless | sta-max | ss_n40C_4v50 | 10.8839 | prog_data[4] -> _2052_/D (0.0) | _1940_/Q -> _1940_/D (0.56721) | 1.9515 |
-| adderless | sta-max | ss_125C_4v50 | 10.6757 | prog_data[4] -> _2052_/D (0.0) | prog_data[7] -> _2000_/D (1.0352) | 2.0373 |
-| adderless | sta-max | tt_025C_5v00 | 10.9908 | prog_data[4] -> _2052_/D (0.0) | _1940_/Q -> _1940_/D (0.3196) | 2.4914 |
-| adderless | sta-max | ff_n40C_5v50 | 11.1342 | prog_data[4] -> _2052_/D (0.0) | _1940_/Q -> _1940_/D (0.00848) | 3.0769 |
-| adderless | sta-max | ff_125C_5v50 | 11.0394 | prog_data[4] -> _2052_/D (0.0) | _1940_/Q -> _1940_/D (0.19617) | 3.2189 |
-| adderless | sta-min | ss_n40C_4v50 | 10.9382 | prog_data[4] -> _2052_/D (0.0) | _1940_/Q -> _1940_/D (0.56721) | 1.9226 |
-| adderless | sta-min | ss_125C_4v50 | 10.748 | prog_data[4] -> _2052_/D (0.0) | prog_data[7] -> _2000_/D (0.77958) | 2.0097 |
-| adderless | sta-min | tt_025C_5v00 | 11.0357 | prog_data[4] -> _2052_/D (0.0) | _1940_/Q -> _1940_/D (0.3196) | 2.4501 |
-| adderless | sta-min | ff_n40C_5v50 | 11.1651 | prog_data[4] -> _2052_/D (0.0) | _2002_/Q -> prog_addr[9] (-0.00191) | 3.0095 |
-| adderless | sta-min | ff_125C_5v50 | 11.078 | prog_data[4] -> _2052_/D (0.0) | _1940_/Q -> _1940_/D (0.19617) | 3.1594 |
-| adder-ref | sta-max | ss_n40C_4v50 | 10.8835 | prog_data[4] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (0.59533) | 2.0751 |
-| adder-ref | sta-max | ss_125C_4v50 | 10.6752 | prog_data[4] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (1.07742) | 2.1643 |
-| adder-ref | sta-max | tt_025C_5v00 | 10.9905 | prog_data[4] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (0.34234) | 2.6465 |
-| adder-ref | sta-max | ff_n40C_5v50 | 11.134 | prog_data[5] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (0.02289) | 3.2669 |
-| adder-ref | sta-max | ff_125C_5v50 | 11.0391 | prog_data[4] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (0.21514) | 3.4127 |
-| adder-ref | sta-min | ss_n40C_4v50 | 10.9377 | prog_data[4] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (0.59533) | 2.0394 |
-| adder-ref | sta-min | ss_125C_4v50 | 10.7475 | prog_data[4] -> _2086_/D (0.0) | prog_data[1] -> _1958_/D (0.94303) | 2.13 |
-| adder-ref | sta-min | tt_025C_5v00 | 11.0354 | prog_data[4] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (0.34234) | 2.5967 |
-| adder-ref | sta-min | ff_n40C_5v50 | 11.1649 | prog_data[4] -> _2086_/D (0.0) | _1977_/Q -> prog_addr[9] (-0.00191) | 3.1888 |
-| adder-ref | sta-min | ff_125C_5v50 | 11.0777 | prog_data[4] -> _2086_/D (0.0) | _1996_/Q -> _1996_/D (0.21514) | 3.3423 |
+| adderless | sta-max | ss_n40C_4v50 | 10.8839 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.56721) | 1.9515 |
+| adderless | sta-max | ss_125C_4v50 | 10.6757 | prog_data[4] -> _2049_/D (0.0) | prog_data[7] -> _1997_/D (1.0352) | 2.0373 |
+| adderless | sta-max | tt_025C_5v00 | 10.9908 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.3196) | 2.4914 |
+| adderless | sta-max | ff_n40C_5v50 | 11.1342 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.00848) | 3.0769 |
+| adderless | sta-max | ff_125C_5v50 | 11.0394 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.19617) | 3.2189 |
+| adderless | sta-min | ss_n40C_4v50 | 10.9382 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.56721) | 1.9226 |
+| adderless | sta-min | ss_125C_4v50 | 10.748 | prog_data[4] -> _2049_/D (0.0) | prog_data[7] -> _1997_/D (0.77958) | 2.0097 |
+| adderless | sta-min | tt_025C_5v00 | 11.0357 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.3196) | 2.4501 |
+| adderless | sta-min | ff_n40C_5v50 | 11.1651 | prog_data[4] -> _2049_/D (0.0) | _1999_/Q -> prog_addr[9] (-0.00191) | 3.0095 |
+| adderless | sta-min | ff_125C_5v50 | 11.078 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.19617) | 3.1594 |
+| adder-ref | sta-max | ss_n40C_4v50 | 10.8835 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.59533) | 2.0751 |
+| adder-ref | sta-max | ss_125C_4v50 | 10.6752 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (1.07742) | 2.1643 |
+| adder-ref | sta-max | tt_025C_5v00 | 10.9905 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.34234) | 2.6465 |
+| adder-ref | sta-max | ff_n40C_5v50 | 11.134 | prog_data[5] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.02289) | 3.2669 |
+| adder-ref | sta-max | ff_125C_5v50 | 11.0391 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.21514) | 3.4127 |
+| adder-ref | sta-min | ss_n40C_4v50 | 10.9377 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.59533) | 2.0394 |
+| adder-ref | sta-min | ss_125C_4v50 | 10.7475 | prog_data[4] -> _2083_/D (0.0) | prog_data[1] -> _1955_/D (0.94303) | 2.13 |
+| adder-ref | sta-min | tt_025C_5v00 | 11.0354 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.34234) | 2.5967 |
+| adder-ref | sta-min | ff_n40C_5v50 | 11.1649 | prog_data[4] -> _2083_/D (0.0) | _1974_/Q -> prog_addr[9] (-0.00191) | 3.1888 |
+| adder-ref | sta-min | ff_125C_5v50 | 11.0777 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.21514) | 3.3423 |
 
 ## Admission
 
 | Check | adderless | adder-ref |
 |---|---|---|
-| Structural no-adder check (repaired netlist) | PASS, exit 0: no adder cell, 0 two-word carries, 609 cone ends classified | rejected, exit 1: 0 adder cells, 69 two-word carries, 1 pre-mapping findings |
+| Structural no-adder check (repaired netlist) | PASS, exit 0: no adder cell, 0 two-word carries, 606 cone ends classified | rejected, exit 1: 0 adder cells, 69 two-word carries, 1 pre-mapping findings |
 | RTL | 35 directed, 26 agreement tests pass. 2053 rows reproduced | 41 directed, 32 agreement tests pass. 1955 shared rows and 231 variant rows reproduced |
 | Mapped netlist | 35 directed, 26 agreement tests pass. 2053 rows reproduced | 41 directed, 32 agreement tests pass. 1955 shared rows and 231 variant rows reproduced |
 | Control: product RTL through the baseline's suite | 8 ADD tests fail, 33 shared tests pass | - |
@@ -123,9 +123,9 @@ The checker finds conditional carry signatures with other cone inputs
 held fixed. The pattern allows inversions and describes the restricted
 Boolean cone independently of instruction execution.
 
-- Gate `_1236_` on `_0779_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
-- Gate `_1512_` on `_0279_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
-- Gate `_1513_` on `_0280_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
+- Gate `_1233_` on `_0779_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
+- Gate `_1509_` on `_0279_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
+- Gate `_1510_` on `_0280_` has the conditional signature `r6[1] ^ a[1] ^ (r6[0] & a[0])`.
 
 Shared workload inputs, outputs and final A and Z
 
@@ -141,7 +141,7 @@ Shared workload inputs, outputs and final A and Z
 ## Provenance
 
 - Source revision: product core `e62f33f73cb4`, baseline core (derived by `variants/adder_ref/generate.py`) `374e2e388b30`
-- Netlists, as synthesized / hold-repaired: adderless `06e43afb3a72` / `4c46d59a0072`; adder-ref `a7eda9c6c328` / `424750bc7a4a`
+- Netlists, as synthesized / hold-repaired: adderless `d4bb517686dd` / `cbed5bc53c5f`; adder-ref `1a12562f414c` / `6b81241d7d64`
 - Requests: `flow/request-synth-cpu.json` (`586441c23df4`), `flow/request-synth-adder-ref.json` (`ff740deab854`)
-- Library `gf180mcu_fd_sc_mcu7t5v0`, PDK {'name': 'gf180mcuC', 'version': 'open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7'}; tools: iverilog Icarus Verilog version 13.0 (stable) (v13_0), klt klt 0.9.2, openroad 26Q3-1510-g6cb3f2b704, yosys Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+- Library `gf180mcu_fd_sc_mcu7t5v0`, PDK {'name': 'gf180mcuC', 'version': 'open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7'}; tools: iverilog Icarus Verilog version 13.0 (stable) (v13_0), klt klt 0.10.15.dev589+g1d6a1014936f, openroad 26Q3-1510-g6cb3f2b704, yosys Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
 - Step verdicts: adder-ref/control PASS, adder-ref/hold PASS, adder-ref/noadder PASS, adder-ref/sim PASS, adder-ref/sim-rtl PASS, adder-ref/sta-max PASS, adder-ref/sta-min FAIL, adder-ref/synth PASS, adderless/hold PASS, adderless/noadder PASS, adderless/sim PASS, adderless/sim-rtl PASS, adderless/sta-max PASS, adderless/sta-min FAIL, adderless/synth PASS, workloads PASS

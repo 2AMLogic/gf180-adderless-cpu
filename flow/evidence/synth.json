@@ -29,14 +29,14 @@
  "equivalence": null,
  "flow": {
   "claim": "smoke register runs through synthesis, place-and-route, DRC, gate-level LVS and the supply ERC read on gf180mcu via klt; not the CPU, the ISA, any spec content, or the block's target library, site or corner",
-  "elapsed_s": 1.637,
+  "elapsed_s": 18.082,
   "engine_versions": {
    "openroad": "OpenROAD 26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
   "gate": "none",
   "gates": {},
-  "generated_at": "2026-11-23T20:34:13+00:00",
+  "generated_at": "2026-12-29T02:44:10+00:00",
   "klt_command": [
    "klt",
    "synthesize",
@@ -47,7 +47,7 @@
    "json"
   ],
   "klt_exit": 0,
-  "klt_version": "0.9.2",
+  "klt_version": "0.10.15.dev589+g1d6a1014936f",
   "reasons": [],
   "request": "flow/request-synth-smoke.json",
   "request_overrides": {},
@@ -58,6 +58,7 @@
   "step": "synth",
   "verdict": "PASS"
  },
+ "fsm_encoding_path": null,
  "hdl_toplevel": "smoke_reg",
  "instance_count": 1,
  "instance_counts_by_type": {
@@ -73,7 +74,17 @@
   "reason": null,
   "status": "none_detected"
  },
+ "modules": [
+  {
+   "area_um2": 90.3168,
+   "instance_count": 1,
+   "instances": 1,
+   "module": "smoke_reg",
+   "sequential_area_um2": 90.3168
+  }
+ ],
  "netlist_sha256": "e4d5d6d8659dbecc17e0d6bd9b1f10fd735bb363150eed177b0ad8d3737c4ad3",
+ "netlist_sha256_banner_normalised": "de7f69b4890fdf73a795afd39c908042b6efaa39d1403948d49f3d6d2b36c2d4",
  "parameters": {},
  "provenance": {
   "deck": {
@@ -86,20 +97,28 @@
    "content_hash": "sha256:b5787d009eeb2a3a9cc9eeb6449dcc21577cd00c5288e43934926856ea5b7099",
    "role": "source"
   },
-  "klayout_version": "0.30.13",
-  "klt_git_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
-  "klt_reinstall_spec": "klayout-tools==0.9.2",
-  "klt_version": "0.9.2",
+  "klayout_version": "0.30.14",
+  "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+  "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+  "klt_version": "0.10.15.dev589+g1d6a1014936f",
   "parameters": {},
   "pdk": {
+   "install": {
+    "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
+    "synced": "2026-11-23T07:17:56Z",
+    "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+    "via": "artifact-broker"
+   },
    "name": "gf180mcuC",
    "source": "search root: ~/.ciel",
+   "store_layout": "manager_family",
    "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
   }
  },
  "restructuring": null,
  "schema_version": 2,
  "sequential_area_um2": 90.3168,
+ "sources_unused": [],
  "sta": null,
  "sta_unavailable_reason": "the optional klt_statime_native extension is not installed (it is not shipped with the published klayout-tools package), so no gate-level static timing analysis was attempted -- from a repo checkout, run `uv sync --group statime` (or `maturin develop --release` inside native/statime/) and re-run to populate `sta`; from an installed package, `klt sta` with a `verilog` request gives a netlist-level timing estimate (needs OpenSTA)",
  "status": "ok",

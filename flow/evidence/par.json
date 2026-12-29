@@ -1,15 +1,40 @@
 {
+ "antenna_report_path": {
+  "path": "flow/build/par/smoke_reg_route_antenna.rpt",
+  "scope": "repo"
+ },
  "antenna_violation_count": 0,
+ "antenna_violation_entry_count": 0,
+ "antenna_violations": [],
  "applied": {
+  "antenna_repair_ratio_margin": 0,
   "placement_density": 0.6,
   "route_allow_congestion": false,
   "route_congestion_iterations": null,
+  "route_detailed_iterations": null,
+  "route_disable_via_gen": false,
   "signal_layers": "Metal2-Metal5"
  },
+ "clock_mode": "ideal",
+ "clock_roots": [
+  {
+   "clocked_registers": 1,
+   "period_ns": 30,
+   "port": "clk"
+  }
+ ],
  "clock_skew_ns": 0,
  "congestion": {
   "completeness": {
-   "partially_routed_net_count": null,
+   "abutted_net_count": 0,
+   "abutted_nets": [],
+   "partially_routed_net_count": 0,
+   "pin_connectivity": {
+    "checked_net_count": 4,
+    "def_wired_signal_net_count": 3,
+    "open_nets": [],
+    "status": "checked"
+   },
    "signal_net_count": 3,
    "unrouted_net_count": 0
   },
@@ -23,10 +48,12 @@
    "iteration_count": 2
   },
   "global_route": {
+   "blocked_gcell_segments": null,
    "max_gcell_usage_pct": null,
    "max_horizontal_overflow": 0,
    "max_layer_usage_pct": 0.19,
    "max_vertical_overflow": 0,
+   "overflow_by_region": null,
    "overflow_per_layer": {
     "Metal1": {
      "demand": 0,
@@ -75,8 +102,9 @@
    "usage_pct": 0.1
   },
   "null_reasons": {
-   "completeness.partially_routed_net_count": "OpenROAD exposes no per-net connectivity check; only nets with no routed wire at all are counted",
+   "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
    "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+   "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
    "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations"
   },
   "placement": {
@@ -89,6 +117,7 @@
  "corners": [
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -101,6 +130,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -113,6 +143,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -125,6 +156,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -137,6 +169,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -149,6 +182,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -161,6 +195,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -173,6 +208,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -185,6 +221,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -197,6 +234,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -209,6 +247,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -221,6 +260,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -233,6 +273,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -245,6 +286,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -257,6 +299,7 @@
   },
   {
    "hold_slack_ns": 1e+39,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -287,10 +330,13 @@
  "die_area_um2": 20277.8,
  "engine": "openroad",
  "engine_version": "26Q3-1510-g6cb3f2b704",
+ "environment": {
+  "threads": 1
+ },
  "estimated_power_mw": 0.0036,
  "flow": {
   "claim": "smoke register runs through synthesis, place-and-route, DRC, gate-level LVS and the supply ERC read on gf180mcu via klt; not the CPU, the ISA, any spec content, or the block's target library, site or corner",
-  "elapsed_s": 13.067,
+  "elapsed_s": 116.394,
   "engine_versions": {
    "openroad": "OpenROAD 26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
@@ -301,7 +347,7 @@
    "pdn": true,
    "tapcell_master": "gf180mcu_fd_sc_mcu9t5v0__filltie"
   },
-  "generated_at": "2026-11-23T20:34:26+00:00",
+  "generated_at": "2026-12-29T02:46:06+00:00",
   "klt_command": [
    "klt",
    "place-and-route",
@@ -312,8 +358,10 @@
    "json"
   ],
   "klt_exit": 0,
-  "klt_version": "0.9.2",
-  "reasons": [],
+  "klt_version": "0.10.15.dev589+g1d6a1014936f",
+  "reasons": [
+   "status 'ok_partial', stage_reached 'route'"
+  ],
   "request": "flow/request-par-smoke.json",
   "request_overrides": {},
   "request_sha256": "1031b1221fbeb747c46666528c768c0e4bf3cef17718881f5111d11c9ddcc0af",
@@ -321,16 +369,93 @@
    "rtl/smoke_reg.v": "b5787d009eeb2a3a9cc9eeb6449dcc21577cd00c5288e43934926856ea5b7099"
   },
   "step": "par",
-  "verdict": "PASS"
+  "verdict": "FAIL"
  },
  "fmax_mhz": null,
- "gds_dbu_um": 0.0005,
+ "gds_dbu_um": 0.001,
+ "generated_clocks": [],
  "hdl_toplevel": "smoke_reg",
  "hold_violation_count": 0,
  "instance_groups": [],
  "interconnect_corner": "nom",
  "layer_map": {
   "resolution": "family"
+ },
+ "lef_rule_coverage": {
+  "checked": [
+   "lef_rule_skip_scan:[\"cts\"]",
+   "lef_rule_skip_scan:[\"floorplan\"]",
+   "lef_rule_skip_scan:[\"place\"]",
+   "lef_rule_skip_scan:[\"route\"]"
+  ],
+  "inapplicable": [],
+  "known": true,
+  "nothing_checked": false,
+  "nothing_checked_reasons": [],
+  "schema_version": 1,
+  "scope": "lef_rule_skips",
+  "skipped": [
+   {
+    "id": "lef_rule:[\"Via1\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+    "reason": "engine_unsupported_rule"
+   },
+   {
+    "id": "lef_rule:[\"Via2\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+    "reason": "engine_unsupported_rule"
+   },
+   {
+    "id": "lef_rule:[\"Via3\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+    "reason": "engine_unsupported_rule"
+   },
+   {
+    "id": "lef_rule:[\"Via4\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+    "reason": "engine_unsupported_rule"
+   }
+  ],
+  "skipped_rules": [
+   {
+    "code": "ODB-0388",
+    "kind": "unsupported",
+    "layer": "Via1",
+    "level": "info",
+    "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via1 :\"",
+    "property": "LEF58_EOLENCLOSURE"
+   },
+   {
+    "code": "ODB-0388",
+    "kind": "unsupported",
+    "layer": "Via2",
+    "level": "info",
+    "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via2 :\" EOLENCLOSURE 0.34 0.06 ; \"",
+    "property": "LEF58_EOLENCLOSURE"
+   },
+   {
+    "code": "ODB-0388",
+    "kind": "unsupported",
+    "layer": "Via3",
+    "level": "info",
+    "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via3 :\" EOLENCLOSURE 0.34 0.06 ; \"",
+    "property": "LEF58_EOLENCLOSURE"
+   },
+   {
+    "code": "ODB-0388",
+    "kind": "unsupported",
+    "layer": "Via4",
+    "level": "info",
+    "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via4 :\" EOLENCLOSURE 0.34 0.06 ; \"",
+    "property": "LEF58_EOLENCLOSURE"
+   }
+  ],
+  "unknown": []
+ },
+ "library_limit_report_path": null,
+ "m4_grid_repair": {
+  "left": 0,
+  "patches": 0,
+  "reason": "PDK family of 'gf180mcuC' is not ASAP7; no-op",
+  "repaired": 0,
+  "status": "skipped",
+  "targets": 0
  },
  "macros": [],
  "max_capacitance_violation_count": 0,
@@ -347,7 +472,21 @@
   "unrepaired": []
  },
  "nominal_hold_slack_ns": 1e+39,
+ "physical_only_well_overlap": {
+  "count": 0,
+  "layer": [
+   21,
+   0
+  ],
+  "overlaps": [],
+  "reason": "no request.macros[] entry with a LEF SIZE",
+  "status": "skipped"
+ },
  "pin_abutment": [],
+ "pin_conductor": {
+  "layers": [],
+  "status": "unchanged"
+ },
  "pins": [
   {
    "edge": "north",
@@ -414,6 +553,11 @@
    }
   ],
   "connects_overridden": false,
+  "crossed_supplies": {
+   "count": 0,
+   "reason": null,
+   "sample": []
+  },
   "endcap_master": "gf180mcu_fd_sc_mcu9t5v0__endcap",
   "filler_masters": [
    "gf180mcu_fd_sc_mcu9t5v0__fill_64",
@@ -425,11 +569,14 @@
    "gf180mcu_fd_sc_mcu9t5v0__fill_1"
   ],
   "global_connect": true,
+  "global_connections": [],
   "ground_net": "VSS",
+  "macro_pg_pins": null,
   "pdn": true,
   "placed": {
    "components": 614,
    "endcaps": 52,
+   "endcaps_in_blockage": 0,
    "evidence": "def",
    "fillers": 377,
    "missing": [],
@@ -467,10 +614,12 @@
    ],
    "status": "complete",
    "tapcells": 184,
+   "tapcells_in_blockage": 0,
    "unavailable_reason": null
   },
   "power_net": "VDD",
   "preset": null,
+  "row_cut_halo_um": null,
   "row_rail": {
    "emitted": false,
    "filler_masters": [],
@@ -478,29 +627,70 @@
    "layer": null,
    "power_net": null
   },
+  "split_cuts_drc": null,
   "straps": [
    {
+    "extend_to_boundary": false,
+    "followpins": true,
     "layer": "Metal1",
-    "spacing_um": null
+    "offset_um": 0.0,
+    "pitch_um": 5.04,
+    "spacing_um": null,
+    "width_um": 0.9
    },
    {
+    "extend_to_boundary": false,
+    "followpins": false,
     "layer": "Metal4",
-    "spacing_um": 0.56
+    "offset_um": 22.4,
+    "pitch_um": 44.8,
+    "spacing_um": 0.56,
+    "width_um": 4.48
    },
    {
+    "extend_to_boundary": false,
+    "followpins": false,
     "layer": "Metal5",
-    "spacing_um": null
+    "offset_um": 44.8,
+    "pitch_um": 89.6,
+    "spacing_um": null,
+    "width_um": 4.48
    }
   ],
   "tapcell_distance_um": 10,
   "tapcell_master": "gf180mcu_fd_sc_mcu9t5v0__filltie",
-  "tapless": false
+  "tapless": false,
+  "unconnected_supplies": {
+   "count": 0,
+   "reason": null,
+   "sample": []
+  }
  },
  "power_basis": {
   "activity": null,
   "activity_source": "engine_default",
   "duty": null,
   "parasitics": "estimate_only"
+ },
+ "power_stack_repair": {
+  "m3_stub_spacing": {
+   "left": 0,
+   "repaired": 0,
+   "targets": 0
+  },
+  "patches": 0,
+  "reason": "PDK family of 'gf180mcuC' is not ASAP7; no-op",
+  "status": "skipped",
+  "v4_m4_enclosure": {
+   "left": 0,
+   "repaired": 0,
+   "targets": 0
+  },
+  "v4_m5_enclosure": {
+   "left": 0,
+   "repaired": 0,
+   "targets": 0
+  }
  },
  "provenance": {
   "deck": {
@@ -516,13 +706,20 @@
    "content_hash": "sha256:e4d5d6d8659dbecc17e0d6bd9b1f10fd735bb363150eed177b0ad8d3737c4ad3",
    "role": "netlist"
   },
-  "klayout_version": "0.30.13",
-  "klt_git_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
-  "klt_reinstall_spec": "klayout-tools==0.9.2",
-  "klt_version": "0.9.2",
+  "klayout_version": "0.30.14",
+  "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+  "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+  "klt_version": "0.10.15.dev589+g1d6a1014936f",
   "pdk": {
+   "install": {
+    "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
+    "synced": "2026-11-23T07:17:56Z",
+    "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+    "via": "artifact-broker"
+   },
    "name": "gf180mcuC",
    "source": "search root: ~/.ciel",
+   "store_layout": "manager_family",
    "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
   }
  },
@@ -534,51 +731,118 @@
  "stage_reached": "route",
  "stages": [
   {
+   "clock_mode": "ideal",
+   "clock_roots": [
+    {
+     "clocked_registers": 1,
+     "period_ns": 30,
+     "port": "clk"
+    }
+   ],
    "core_area_um2": 17538.4,
+   "crossed_supplies": {
+    "count": 0,
+    "reason": null,
+    "sample": []
+   },
    "die_area_um2": 20277.8,
+   "generated_clocks": [],
+   "macro_pin_gaps": null,
+   "macro_pin_tracks": null,
    "name": "floorplan",
+   "threads": 1,
    "timing_status": "unconstrained",
    "total_negative_slack_ns": 0,
+   "unclocked_registers": 0,
+   "unconnected_supplies": {
+    "count": 0,
+    "reason": null,
+    "sample": []
+   },
    "utilization_pct": 8.1107,
    "worst_slack_ns": 1e+39
   },
   {
+   "clock_mode": "ideal",
+   "clock_roots": [
+    {
+     "clocked_registers": 1,
+     "period_ns": 30,
+     "port": "clk"
+    }
+   ],
    "core_area_um2": 17538.4,
    "die_area_um2": 20277.8,
    "estimated_power_mw": 0.0036,
    "fmax_mhz": null,
+   "generated_clocks": [],
    "hold_violation_count": 0,
    "name": "place",
    "nominal_hold_slack_ns": 1e+39,
    "setup_violation_count": 0,
+   "threads": 1,
    "timing_status": "unconstrained",
    "total_negative_slack_ns": 0,
+   "unclocked_registers": 0,
    "utilization_pct": 8.1107,
    "wirelength_um": 119.617,
    "worst_slack_ns": 1e+39
   },
   {
+   "clock_mode": "ideal",
+   "clock_roots": [
+    {
+     "clocked_registers": 1,
+     "period_ns": 30,
+     "port": "clk"
+    }
+   ],
    "clock_skew_ns": 0,
    "core_area_um2": 17538.4,
    "die_area_um2": 20277.8,
    "estimated_power_mw": 0.0036,
    "fmax_mhz": null,
+   "generated_clocks": [],
    "hold_violation_count": 0,
    "name": "cts",
    "nominal_hold_slack_ns": 1e+39,
    "setup_violation_count": 0,
+   "threads": 1,
    "timing_status": "unconstrained",
    "total_negative_slack_ns": 0,
+   "unclocked_registers": 0,
    "utilization_pct": 8.1107,
    "wirelength_um": 119.617,
    "worst_slack_ns": 1e+39
   },
   {
+   "antenna_report_path": {
+    "path": "flow/build/par/smoke_reg_route_antenna.rpt",
+    "scope": "repo"
+   },
    "antenna_violation_count": 0,
+   "antenna_violation_entry_count": 0,
+   "antenna_violations": [],
+   "clock_mode": "ideal",
+   "clock_roots": [
+    {
+     "clocked_registers": 1,
+     "period_ns": 30,
+     "port": "clk"
+    }
+   ],
    "clock_skew_ns": 0,
    "congestion": {
     "completeness": {
-     "partially_routed_net_count": null,
+     "abutted_net_count": 0,
+     "abutted_nets": [],
+     "partially_routed_net_count": 0,
+     "pin_connectivity": {
+      "checked_net_count": 4,
+      "def_wired_signal_net_count": 3,
+      "open_nets": [],
+      "status": "checked"
+     },
      "signal_net_count": 3,
      "unrouted_net_count": 0
     },
@@ -592,10 +856,12 @@
      "iteration_count": 2
     },
     "global_route": {
+     "blocked_gcell_segments": null,
      "max_gcell_usage_pct": null,
      "max_horizontal_overflow": 0,
      "max_layer_usage_pct": 0.19,
      "max_vertical_overflow": 0,
+     "overflow_by_region": null,
      "overflow_per_layer": {
       "Metal1": {
        "demand": 0,
@@ -644,8 +910,9 @@
      "usage_pct": 0.1
     },
     "null_reasons": {
-     "completeness.partially_routed_net_count": "OpenROAD exposes no per-net connectivity check; only nets with no routed wire at all are counted",
+     "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
      "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+     "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
      "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations"
     },
     "placement": {
@@ -658,6 +925,7 @@
    "corners": [
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -670,6 +938,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -682,6 +951,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -694,6 +964,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -706,6 +977,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -718,6 +990,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -730,6 +1003,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -742,6 +1016,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -754,6 +1029,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -766,6 +1042,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -778,6 +1055,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -790,6 +1068,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -802,6 +1081,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -814,6 +1094,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -826,6 +1107,7 @@
     },
     {
      "hold_slack_ns": 1e+39,
+     "library_limit_report_path": null,
      "max_capacitance_violation_count": 0,
      "max_capacitance_violation_count_vs_library": 0,
      "max_transition_violation_count": 0,
@@ -840,7 +1122,9 @@
    "die_area_um2": 20277.8,
    "estimated_power_mw": 0.0036,
    "fmax_mhz": null,
+   "generated_clocks": [],
    "hold_violation_count": 0,
+   "library_limit_report_path": null,
    "max_capacitance_violation_count": 0,
    "max_capacitance_violation_count_vs_library": 0,
    "max_transition_violation_count": 0,
@@ -849,8 +1133,10 @@
    "nominal_hold_slack_ns": 1e+39,
    "route_drc_violation_count": 0,
    "setup_violation_count": 0,
+   "threads": 1,
    "timing_status": "unconstrained",
    "total_negative_slack_ns": 0,
+   "unclocked_registers": 0,
    "utilization_pct": 8.1107,
    "wirelength_um": 130,
    "worst_hold_slack_ns": 1e+39,
@@ -858,19 +1144,41 @@
    "worst_slack_ns": 1e+39
   }
  ],
- "status": "ok",
+ "status": "ok_partial",
+ "timing_coverage": {
+  "corner_sweep_excludes_unclocked_registers": false,
+  "unclocked_registers": 0
+ },
+ "timing_repair": {
+  "hold_margin_ns": null,
+  "parasitic_basis": "placement",
+  "setup_margin_ns": null
+ },
  "timing_status": "unconstrained",
  "total_negative_slack_ns": 0,
  "utilization_pct": 8.1107,
  "via_pad_trim": {
   "cells_touched": 0,
+  "layers": [],
   "pads_left": 0,
   "pads_shrunk": 0,
   "pads_trimmed": 0,
   "reason": "PDK family of 'gf180mcuC' is not ASAP7; no-op",
-  "status": "skipped"
+  "status": "skipped",
+  "tip_check": {
+   "reason": "PDK family of 'gf180mcuC' is not ASAP7; no-op",
+   "router_fill_scan": null,
+   "router_fill_violations": 0,
+   "rules": [],
+   "status": "skipped",
+   "via_pad_violations": 0,
+   "violations": 0
+  }
  },
- "warnings": [],
+ "warnings": [
+  "tapcell gap warning (issue #10883): request.power fixes tapcell master gf180mcu_fd_sc_mcu9t5v0__filltie in every row every 19.04 um (distance_um 10, request.power.tapcell.distance_um), which leaves a 17.92 um gap between tap cells; 63 standard-cell masters of 'gf180mcu_fd_sc_mcu9t5v0' that repair_design, repair_timing and clock_tree_synthesis may still select are wider than that gap, so they do not fit between two tap cells: gf180mcu_fd_sc_mcu9t5v0__addf_2, gf180mcu_fd_sc_mcu9t5v0__addf_4, gf180mcu_fd_sc_mcu9t5v0__addh_4, gf180mcu_fd_sc_mcu9t5v0__aoi211_4, gf180mcu_fd_sc_mcu9t5v0__aoi221_4, gf180mcu_fd_sc_mcu9t5v0__aoi222_4, gf180mcu_fd_sc_mcu9t5v0__buf_12, gf180mcu_fd_sc_mcu9t5v0__buf_16, gf180mcu_fd_sc_mcu9t5v0__buf_20, gf180mcu_fd_sc_mcu9t5v0__bufz_12, gf180mcu_fd_sc_mcu9t5v0__bufz_16, gf180mcu_fd_sc_mcu9t5v0__bufz_8, gf180mcu_fd_sc_mcu9t5v0__clkbuf_12, gf180mcu_fd_sc_mcu9t5v0__clkbuf_16, gf180mcu_fd_sc_mcu9t5v0__clkbuf_20, gf180mcu_fd_sc_mcu9t5v0__clkinv_16, gf180mcu_fd_sc_mcu9t5v0__clkinv_20, gf180mcu_fd_sc_mcu9t5v0__dffnq_4, gf180mcu_fd_sc_mcu9t5v0__dffnrnq_2, gf180mcu_fd_sc_mcu9t5v0__dffnrnq_4, gf180mcu_fd_sc_mcu9t5v0__dffnrsnq_1, gf180mcu_fd_sc_mcu9t5v0__dffnrsnq_2, gf180mcu_fd_sc_mcu9t5v0__dffnrsnq_4, gf180mcu_fd_sc_mcu9t5v0__dffnsnq_1, gf180mcu_fd_sc_mcu9t5v0__dffnsnq_2, gf180mcu_fd_sc_mcu9t5v0__dffnsnq_4, gf180mcu_fd_sc_mcu9t5v0__dffq_4, gf180mcu_fd_sc_mcu9t5v0__dffrnq_2, gf180mcu_fd_sc_mcu9t5v0__dffrnq_4, gf180mcu_fd_sc_mcu9t5v0__dffrsnq_1, gf180mcu_fd_sc_mcu9t5v0__dffrsnq_2, gf180mcu_fd_sc_mcu9t5v0__dffrsnq_4, gf180mcu_fd_sc_mcu9t5v0__dffsnq_1, gf180mcu_fd_sc_mcu9t5v0__dffsnq_2, gf180mcu_fd_sc_mcu9t5v0__dffsnq_4, gf180mcu_fd_sc_mcu9t5v0__dlyd_4, gf180mcu_fd_sc_mcu9t5v0__icgtn_4, gf180mcu_fd_sc_mcu9t5v0__inv_16, gf180mcu_fd_sc_mcu9t5v0__inv_20, gf180mcu_fd_sc_mcu9t5v0__invz_12, gf180mcu_fd_sc_mcu9t5v0__invz_16, gf180mcu_fd_sc_mcu9t5v0__invz_8, gf180mcu_fd_sc_mcu9t5v0__mux4_2, gf180mcu_fd_sc_mcu9t5v0__mux4_4, gf180mcu_fd_sc_mcu9t5v0__nor4_4, gf180mcu_fd_sc_mcu9t5v0__oai221_4, gf180mcu_fd_sc_mcu9t5v0__oai222_4, gf180mcu_fd_sc_mcu9t5v0__oai22_4, gf180mcu_fd_sc_mcu9t5v0__oai31_4, gf180mcu_fd_sc_mcu9t5v0__oai32_4, gf180mcu_fd_sc_mcu9t5v0__oai33_4, gf180mcu_fd_sc_mcu9t5v0__sdffq_1, gf180mcu_fd_sc_mcu9t5v0__sdffq_2, gf180mcu_fd_sc_mcu9t5v0__sdffq_4, gf180mcu_fd_sc_mcu9t5v0__sdffrnq_1, gf180mcu_fd_sc_mcu9t5v0__sdffrnq_2, gf180mcu_fd_sc_mcu9t5v0__sdffrnq_4, gf180mcu_fd_sc_mcu9t5v0__sdffrsnq_1, gf180mcu_fd_sc_mcu9t5v0__sdffrsnq_2, gf180mcu_fd_sc_mcu9t5v0__sdffrsnq_4, gf180mcu_fd_sc_mcu9t5v0__sdffsnq_1, gf180mcu_fd_sc_mcu9t5v0__sdffsnq_2, gf180mcu_fd_sc_mcu9t5v0__sdffsnq_4 (widest gf180mcu_fd_sc_mcu9t5v0__invz_16, 36.96 um). Add them to request.library.dont_use, e.g. [\"gf180mcu_fd_sc_mcu9t5v0__addf_2\", ...], so no repair pass selects them, or raise request.power.tapcell.distance_um / request.library.tapcell.distance_um until the gap covers the widest master; otherwise the place stage can fail with DPL-0701 (NegotiationLegalizer did not fully converge, cells overlapping the tap cells). The run proceeds after this warning",
+  "OpenROAD skipped 4 technology LEF rules it does not support or could not parse (Via1 LEF58_EOLENCLOSURE [ODB-0388]; Via2 LEF58_EOLENCLOSURE [ODB-0388]; Via3 LEF58_EOLENCLOSURE [ODB-0388]; Via4 LEF58_EOLENCLOSURE [ODB-0388]). See lef_rule_coverage.skipped_rules."
+ ],
  "wirelength_um": 130,
  "worst_hold_slack_ns": 1e+39,
  "worst_setup_slack_ns": 1e+39,
