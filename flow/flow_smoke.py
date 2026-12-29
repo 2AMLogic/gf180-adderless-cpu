@@ -386,8 +386,12 @@ def unsupported_lef_rules_only(report: dict) -> list:
     that status says nothing else: OpenROAD disclosed rules it does not
     implement (klt records them; `klt drc` is the separate gate on the
     geometry).  [] for any other status or any other kind of skip."""
-    skipped = get(report, "lef_rule_coverage", "skipped") or []
+    coverage = report.get("lef_rule_coverage") or {}
+    skipped = coverage.get("skipped") or []
     if (report.get("status") != "ok_partial"
+            or coverage.get("nothing_checked")
+            or coverage.get("nothing_checked_reasons")
+            or coverage.get("unknown")
             or any(s.get("reason") != "engine_unsupported_rule" for s in skipped)):
         return []
     return [s.get("id") for s in skipped]

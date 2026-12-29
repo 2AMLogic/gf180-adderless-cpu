@@ -1,0 +1,33 @@
+{
+  "verdict": "PASS",
+  "limit_um": 15.0,
+  "def_sha256": "a7fa37d17a5ec0b195bc8b904bccc72b3b06d1eabe45e54de7ac97a3d27a1d65",
+  "cell_gds_sha256": "1c2ee263c15c175ed8ed823659c2b9a588aa21c3e4193936b8ee242544260d55",
+  "reading": {
+    "pmos": {
+      "wells": 29,
+      "untapped": 0,
+      "max_um": 8.885
+    },
+    "nmos": {
+      "wells": 1,
+      "untapped": 0,
+      "max_um": 8.76
+    }
+  },
+  "control": {
+    "tap_instances_removed": 360,
+    "reading": {
+      "pmos": {
+        "wells": 41,
+        "untapped": 37,
+        "max_um": 34.56
+      },
+      "nmos": {
+        "wells": 1,
+        "untapped": 1,
+        "max_um": null
+      }
+    }
+  }
+}

@@ -211,6 +211,11 @@ class FlowExitCodeTests(unittest.TestCase):
         self.assertEqual(verdict()[0], "FAIL")
         self.assertEqual(
             verdict(rule, dict(rule, reason="parse_error"))[0], "FAIL")
+        for extra in ({"nothing_checked": True}, {"unknown": [rule]},
+                      {"nothing_checked_reasons": ["no scan"]}):
+            coverage = dict({"skipped": [rule]}, **extra)
+            self.assertEqual(flow_smoke.judge(step, dict(
+                report, lef_rule_coverage=coverage))[0], "FAIL", extra)
 
     def test_drc_violations_are_fail(self):
         p = self.run_flow("drc_violations", "--write")

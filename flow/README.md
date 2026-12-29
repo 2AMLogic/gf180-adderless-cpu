@@ -379,8 +379,14 @@ at 89.6 µm) and takes the smoke register's DRC-clean revision of #23:
 - **`power.tapcell.distance_um: 18`.** The default 100 µm failed the
   smoke's tap-spacing rule; 10 µm passed it, but leaves no room for this
   core's wider cells ([below](#why-it-did-not-route-before-issue-103)).
-  18 µm fits the widest cell in the netlist and passes the rule, with 360
-  `filltie` cells at 70 % utilization.
+  18 µm fits the widest cell in the netlist, with 360 `filltie` cells at
+  70 % utilization. It is wider than the 15 µm reach of DF.13_MV and
+  DF.14_MV, so klt warns and the DRC deck cannot settle the rule
+  ([below](#tap-distance)).
+  It does not cover every selectable master: `invz_16` (39.2 µm) is wider
+  than the 34.72 µm gap. The netlist has none; if a repair pass picked
+  one, the pinned klt would stop at `place`. `request.library.dont_use`
+  (not set) would rule that out.
 - **`constraints.max_fanout: 32`.** Not a power setting, but it is what
   makes the route start: the reset net `rst_n` fans out to 92 pins, and
   without a fanout limit the global router's guide tree for that net
@@ -519,9 +525,28 @@ The request set `power.tapcell.distance_um: 10`, carried over from the
 two `buf_20` (34.72 um) that hold repair inserts. The legalizer left 89
 cells overlapping (`DPL-0701`). klt 0.9.2 routed that placement anyway and
 plateaued at 29 shorts; the pinned klt stops at `place`. At 18 um the gap
-is 34.72 um, the placement is legal and the route converges. The DRC deck
-enforces the 15 um tap distance rule (`comp.tap_distance.*.mv.1`) on the
-result.
+is 34.72 um, the placement is legal and the route converges.
+
+### Tap distance
+
+`cpu-par.json` carries klt's warning that the 18 um pitch exceeds the
+15 um reach of `comp.tap_distance.nwell.mv.1` and `.psub.mv.1`, so "the
+placed design may fail them". `cpu-drc.json` does not settle it: under
+`coverage.approximated_rules` both rules select only whole active polygons
+that miss the tap reach, so "the check under-reports monotonically and a
+violation count of 0 does not establish the DRM DF.13/DF.14
+every-point-within-distance form". `drc: clean` is not evidence for them.
+
+`flow/tap_distance.py` (`make flow-cpu-tap`, after `make flow-cpu-par`)
+measures the every-point form: the routed DEF's placement filled with the
+PDK cell GDS, each diffusion point to the nearest contacted tap of its own
+well, straight-line. `evidence/cpu-tap-distance.json` records, against the
+15 um limit, **8.885 um for PMOS (29 N-wells, none untapped) and 8.76 um
+for NMOS**. Its control removes the 360 `filltie` cells and fails. The
+pitch in one row overstates the distance because the taps of neighbouring
+rows that share a well are offset. The result holds for this placement
+only, not for the 18 um setting in general: re-measure after any new
+placement. It reads the DEF placement, not the merged GDS.
 
 Every routing setting tried on the pinned klt, on netlist `cbed5bc5…`,
 70 % utilization, seed 1:
