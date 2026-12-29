@@ -343,6 +343,11 @@ sequential cells are UDP based, which Yosys cannot read, so their semantics
 are written in the prover and accepted only for the reviewed functional
 bodies and `primitives.v`.
 
+**Why not `klt equiv`.** The pinned klt 0.9.2 engine is combinational only.
+A trial of klt `0.10.16.dev285+gf591fef18ab6` with `yosys-sequential` and an
+FSM encoding map on this netlist returned `inconclusive`
+([klayout-tools #12095](https://github.com/2AMLogic/klayout-tools/issues/12095)).
+
 **State relation.** The flow's state map, plus `port_oh`, `select_keep` and
 the `select_latched` latches by net name. `state` is twelve one-hot
 flip-flops in the netlist and also a four-bit binary copy
