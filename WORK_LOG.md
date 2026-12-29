@@ -10,8 +10,29 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-29
+
+- **PR #105**: Compare the processor with its simulator on random programs
+- **Issue #104** (closed): Compare the processor with its simulator on random programs
+
 ### 2026-12-28
 
+- **PR #102**: Share the CPU cocotb request writer across the flow and comparison (#99)
+- **PR #101**: Remove unused helpers and names from the CPU flow and testbench
+- **PR #98**: Add the CPU physical flow and record the incomplete route
+- **PR #97**: Measure what leaving out the adder saves: the same processor with an adder, through the same flow (#87)
+- **PR #95**: Share the agreement named-test check between the RTL and mapped controls
+- **PR #96**: Derive the CPU flow summary from its evidence verdicts
+- **PR #94**: Remove the unused rows_differ helper, SPARE_BIT constant and NOP import
+- **PR #88**: Close the pre-layout setup and hold misses of the bus timing (issue #85)
+- **Issue #99** (closed): Share the CPU cocotb request writer across the flow and comparison
+- **Issue #100** (closed): Remove unused helpers and names from the CPU flow and testbench
+- **Issue #86** (closed): Place and route the processor core with its power grid and check DRC, LVS and supplies
+- **Issue #87** (closed): Measure what leaving out the adder saves: the same processor with an adder, through the same flow
+- **Issue #93** (closed): Share the agreement mutant check between RTL and mapped runs
+- **Issue #92** (closed): Derive the CPU flow summary from its evidence verdicts
+- **Issue #90** (closed): Remove the unused rows_differ helper, SPARE_BIT constant and NOP import
+- **Issue #85** (closed): Close the setup and hold misses of the processor's bus timing before place and route
 - **PR #89**: Tell carry logic from opcode decode in the no-adder check and finish every cone (#84)
 - **Issue #84** (closed): Make the no-adder check tell carry logic from opcode decode, and finish the cones it leaves open
 
