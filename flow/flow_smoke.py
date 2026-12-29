@@ -196,6 +196,8 @@ def comparable(step: str, record: dict) -> dict:
     out = scrub(step, record)
     for path in VOLATILE:
         drop(out, path)
+    if step == "lvs":
+        drop(out, ["timing"])  # klt's per-stage wall-clock seconds
     return out
 
 

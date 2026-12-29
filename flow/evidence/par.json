@@ -336,7 +336,7 @@
  "estimated_power_mw": 0.0036,
  "flow": {
   "claim": "smoke register runs through synthesis, place-and-route, DRC, gate-level LVS and the supply ERC read on gf180mcu via klt; not the CPU, the ISA, any spec content, or the block's target library, site or corner",
-  "elapsed_s": 116.394,
+  "elapsed_s": 87.791,
   "engine_versions": {
    "openroad": "OpenROAD 26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
@@ -345,9 +345,15 @@
   "gates": {
    "gate1_pdn": true,
    "pdn": true,
+   "skipped_lef_rules": [
+    "lef_rule:[\"Via1\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+    "lef_rule:[\"Via2\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+    "lef_rule:[\"Via3\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+    "lef_rule:[\"Via4\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]"
+   ],
    "tapcell_master": "gf180mcu_fd_sc_mcu9t5v0__filltie"
   },
-  "generated_at": "2026-12-29T02:46:06+00:00",
+  "generated_at": "2026-12-29T04:39:18+00:00",
   "klt_command": [
    "klt",
    "place-and-route",
@@ -359,9 +365,7 @@
   ],
   "klt_exit": 0,
   "klt_version": "0.10.15.dev589+g1d6a1014936f",
-  "reasons": [
-   "status 'ok_partial', stage_reached 'route'"
-  ],
+  "reasons": [],
   "request": "flow/request-par-smoke.json",
   "request_overrides": {},
   "request_sha256": "1031b1221fbeb747c46666528c768c0e4bf3cef17718881f5111d11c9ddcc0af",
@@ -369,7 +373,7 @@
    "rtl/smoke_reg.v": "b5787d009eeb2a3a9cc9eeb6449dcc21577cd00c5288e43934926856ea5b7099"
   },
   "step": "par",
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  "fmax_mhz": null,
  "gds_dbu_um": 0.001,

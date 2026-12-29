@@ -871,9 +871,18 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
 
     def test_legacy_measurement_keeps_support_when_latest_is_replaced(self):
         measurements = self.tmp / "measurements"
-        shutil.copytree(REPO / "measurements", measurements)
+        measurements.mkdir(exist_ok=True)
         old = measurements / "cpu-core-area-2026-12-28.json"
+        shutil.copy(REPO / "measurements" / old.name, old)
         saved = old.read_bytes()
+        # The tree as it was when only the date-named record existed: the
+        # step records the runner bundled alongside it on replacing them.
+        bundle, = (REPO / "measurements").glob("cpu-core-area-2026-12-28-*.json")
+        for name, rec in json.loads(bundle.read_text())["evidence"].items():
+            file = {"control": "cpu-supply-control", "sta": "cpu-sta-extracted"}.get(name, f"cpu-{name}")
+            path = self.tmp / "flow" / "evidence" / f"{file}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(rec))
         par = self.evidence("par")
         p = self.run_flow("clean", "--write")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)

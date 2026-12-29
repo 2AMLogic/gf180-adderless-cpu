@@ -714,7 +714,8 @@ recipe fails; the runner's own exit code is the `flow-smoke: <STATUS>`
 line's status.
 
 Check mode re-runs every step and compares the whole scrubbed report and
-`flow` block with the committed record. Artifact paths, run ids and klt's
+`flow` block with the committed record. Artifact paths, run ids, the LVS
+report's per-stage wall-clock `timing`, and klt's
 tool-version provenance are excluded, as klt's own `--check --rerun`
 excludes them (a tool upgrade that leaves the result untouched is churn,
 not drift); that exclusion covers the engine build strings klt itself

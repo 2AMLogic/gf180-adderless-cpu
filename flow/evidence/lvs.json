@@ -141,7 +141,7 @@
  "error_count": 0,
  "flow": {
   "claim": "smoke register runs through synthesis, place-and-route, DRC, gate-level LVS and the supply ERC read on gf180mcu via klt; not the CPU, the ISA, any spec content, or the block's target library, site or corner",
-  "elapsed_s": 4.118,
+  "elapsed_s": 2.119,
   "engine_versions": {
    "openroad": "OpenROAD 26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
@@ -152,7 +152,7 @@
    "power_connectivity": "match",
    "status": "match"
   },
-  "generated_at": "2026-12-29T02:46:15+00:00",
+  "generated_at": "2026-12-29T04:39:23+00:00",
   "klt_command": [
    "klt",
    "lvs",
@@ -637,30 +637,30 @@
   "extract_layout": {
    "stages": {
     "abstract_cell_pin_joins": 0.0,
-    "abstract_cell_tied_pin_check": 0.005,
-    "abstract_cell_wiring": 0.147,
+    "abstract_cell_tied_pin_check": 0.002,
+    "abstract_cell_wiring": 0.106,
     "device_extraction": 0.0,
     "diagnostics": 0.0,
-    "extract_layout": 0.097,
-    "l2n_extract_netlist": 0.122,
-    "netlist_postprocess": 0.015,
-    "read_layout": 0.03,
-    "region_preparation": 0.062,
+    "extract_layout": 0.04,
+    "l2n_extract_netlist": 0.087,
+    "netlist_postprocess": 0.008,
+    "read_layout": 0.011,
+    "region_preparation": 0.031,
     "unmodeled_marker_diagnostic": 0.0,
     "unsupported_devices": 0.001
    },
-   "total_seconds": 0.479,
+   "total_seconds": 0.286,
    "unattributed_seconds": 0.0
   },
   "stages": {
-   "compare": 0.031,
-   "extract_layout": 0.479,
+   "compare": 0.042,
+   "extract_layout": 0.286,
    "netlist_preparation": 0.0,
-   "reference_conversion": 0.139,
-   "reference_preparation": 0.059
+   "reference_conversion": 0.06,
+   "reference_preparation": 0.028
   },
-  "total_seconds": 0.921,
-  "unattributed_seconds": 0.212
+  "total_seconds": 0.571,
+  "unattributed_seconds": 0.154
  },
  "top": "smoke_reg",
  "top_level_pin_anchoring": {

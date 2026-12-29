@@ -191,6 +191,14 @@ def comparable(command: str, record: dict) -> dict:
     out = scrub(command, record)
     for path in smoke.VOLATILE + VOLATILE_EXTRA:
         smoke.drop(out, path)
+    if command == "lvs":
+        smoke.drop(out, ["timing"])  # klt's per-stage wall-clock seconds
+    for condition in (out.get("rc_conditions") or {}).values():
+        for view in condition.get("views") or []:
+            # klt hashes the raw SPEF, date line included (spef_content_sha256
+            # is what reproduces), and may report no engine build string
+            for key in ("spef_content_hash", "engine_version"):
+                smoke.drop(view, ["klt_sta", key])
     artifacts = out.get("flow", {}).get("route_artifacts")
     if artifacts is not None:
         # logs and stage metrics carry run times; the layouts reproduce

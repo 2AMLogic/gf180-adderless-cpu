@@ -1581,7 +1581,7 @@
  "deck": "gf180mcu",
  "flow": {
   "claim": "smoke register runs through synthesis, place-and-route, DRC, gate-level LVS and the supply ERC read on gf180mcu via klt; not the CPU, the ISA, any spec content, or the block's target library, site or corner",
-  "elapsed_s": 4.623,
+  "elapsed_s": 2.911,
   "engine_versions": {
    "openroad": "OpenROAD 26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
@@ -1590,7 +1590,7 @@
   "gates": {
    "status": "clean"
   },
-  "generated_at": "2026-12-29T02:46:11+00:00",
+  "generated_at": "2026-12-29T04:39:21+00:00",
   "klt_command": [
    "klt",
    "drc",
