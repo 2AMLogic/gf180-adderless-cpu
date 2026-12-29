@@ -12,7 +12,8 @@
       "reason": null,
       "wells": 29,
       "untapped": 0,
-      "max_um": 8.89
+      "max_um": 8.89,
+      "uncovered_um2": 0.0
     },
     "nmos": {
       "status": "pass",
@@ -30,7 +31,8 @@
         "reason": null,
         "wells": 41,
         "untapped": 10,
-        "max_um": 115.482
+        "max_um": 115.482,
+        "uncovered_um2": 6275.895825
       },
       "nmos": {
         "status": "fail",

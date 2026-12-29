@@ -546,18 +546,25 @@ every-point-within-distance form". `drc: clean` is not evidence for them.
 `flow/tap_distance.py` (`make flow-cpu-tap`, after `make flow-cpu-par`)
 measures the every-point form: the routed DEF's placement filled with the
 PDK cell GDS, each diffusion point to the nearest contacted tap of its own
-well, straight-line, using the pinned `klt tap-distance`. Its verdict and
+well, straight-line, using the pinned `klt tap-distance`. Straight-line
+distance can cross a gap in a concave N-well, so PMOS also has to lie wholly
+inside DF.13_MV's well-clipped reach: the contacted taps grown in 0.5 um
+steps to 15 um, clipped to N-well after each step, as the pinned klt's deck
+constructs it (the deck passes a diffusion that only partly intersects that
+reach; this gate does not). The straight-line verdict and
 distances are proven upper bounds, so rounding cannot turn a violation into
 a pass. The script hashes the exact bytes it measures and holds the flow's
 build lock. It first runs the shared pin check: any other klt is BLOCKED and
 the record stands. `evidence/cpu-tap-distance.json` records the klt version
 that measured it and, against the
 15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.765 um
-for NMOS**. Its control removes the 360 `filltie` cells and fails. The
+for NMOS**, with **0 um2 of PMOS diffusion outside the well-clipped reach**.
+Its control removes the 360 `filltie` cells and fails. The
 pitch in one row overstates the distance because the taps of neighbouring
 rows that share a well are offset. The result holds for this placement
 only, not for the 18 um setting in general: re-measure after any new
-placement. It reads the DEF placement, not the merged GDS.
+placement. It reads the DEF placement, not the merged GDS. The cell GDS is
+found by `klt pdk find`, as in the physical runner; `--pdk-root` overrides it.
 
 Every routing setting tried on the pinned klt, on netlist `cbed5bc5…`,
 70 % utilization, seed 1:

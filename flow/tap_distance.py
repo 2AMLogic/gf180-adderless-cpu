@@ -19,6 +19,11 @@ tap-distance`'s (the pinned klt): straight-line, its verdict and
 `max_um` a proven upper bound on the true worst distance.  The control
 removes every filltie instance and must fail.
 
+Straight-line distance can cross a gap in a concave N-well, so PMOS has a
+second gate, DF.13_MV's own construction: the contacted taps grown in
+0.5 um steps to 15 um, clipped to N-well after each step (as the pinned
+klt's deck does).  No PMOS diffusion area may lie outside that reach.
+
 Run with the pinned venv's interpreter after flow/flow_physical.py has
 routed the core: check mode compares flow/evidence/cpu-tap-distance.json,
 `--write` records it.  Exit 0 PASS, 1 FAIL or drift, 2 BLOCKED.
@@ -27,6 +32,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -40,10 +46,20 @@ CELL_GDS = ("libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/"
 PAR = REPO / "flow/evidence/cpu-par.json"
 EVIDENCE = REPO / "flow/evidence/cpu-tap-distance.json"
 LIMIT_UM = 15.0
-SEARCH_UM = 100.0
+STEP_UM = 0.5
 TAP_CELL = "__filltie"
 LAYERS = {"comp": (22, 0), "nwell": (21, 0), "pplus": (31, 0),
           "nplus": (32, 0), "contact": (33, 0), "dnwell": (12, 0)}
+
+
+def well_uncovered(pdiff, taps, nwell, dbu: float):
+    """PMOS diffusion outside the taps' reach, grown in STEP_UM steps and
+    clipped to the N-well after each one."""
+    step = round(STEP_UM / dbu)
+    reach = taps & nwell
+    for _ in range(round(LIMIT_UM / STEP_UM)):
+        reach = reach.sized(step, 1).merged() & nwell
+    return (pdiff - reach).merged()
 
 
 def measure(db, klt: Path, layout, top, work: Path) -> dict:
@@ -93,11 +109,14 @@ def measure(db, klt: Path, layout, top, work: Path) -> dict:
             "wells": len(wells) if "--island" in query else 1,
             "untapped": sum(v["kind"] == "no_tap" for v in report["violations"]),
             "max_um": reading.get("measured_max_distance_um")}
+    uncovered = well_uncovered(regions[0].merged(), regions[1], nwell, layout.dbu)
+    result["pmos"]["uncovered_um2"] = round(uncovered.area() * layout.dbu ** 2, 6)
     return result
 
 
 def passes(reading: dict) -> bool:
-    return all(r["status"] == "pass" for r in reading.values())
+    return (all(r["status"] == "pass" for r in reading.values())
+            and reading["pmos"]["uncovered_um2"] == 0)
 
 
 def control_fails(reading: dict) -> bool:
@@ -212,20 +231,39 @@ def run(db, klt: Path, cells: Path, write: bool) -> int:
     return 0 if record["verdict"] == "PASS" else 1
 
 
+def cell_gds(klt: Path, pdk_root) -> Path:
+    """The standard-cell GDS: under `pdk_root` when given, else where the
+    physical runner's klt discovery finds the PDK."""
+    if pdk_root:
+        return Path(pdk_root) / "gf180mcuC" / CELL_GDS
+    sys.path.insert(0, str(REPO / "flow"))
+    import flow_physical
+
+    libs = flow_physical.pdk_libs(
+        klt, dict(os.environ, PDK=flow_physical.PDK_VARIANT))
+    return libs / "gds" / Path(CELL_GDS).name
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true")
-    ap.add_argument("--pdk-root", default=str(Path.home() / ".ciel"))
+    ap.add_argument("--pdk-root", help="directory holding gf180mcuC "
+                    "(default: where `klt pdk find` puts it)")
     args = ap.parse_args()
     import klayout.db as db
 
     sys.path.insert(0, str(REPO / "flow"))
     import flow_cpu
 
+    klt = Path(sys.executable).parent / "klt"
+    try:
+        cells = cell_gds(klt, args.pdk_root)
+    except (OSError, ValueError) as exc:
+        print(f"BLOCKED: {exc}")
+        return 2
     with flow_cpu.build_lock():
-        return run(db, Path(sys.executable).parent / "klt",
-                   Path(args.pdk_root) / "gf180mcuC" / CELL_GDS, args.write)
+        return run(db, klt, cells, args.write)
 
 
 if __name__ == "__main__":

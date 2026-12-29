@@ -64,6 +64,43 @@ class TapDistance(unittest.TestCase):
         self.assertTrue(td.passes(reading), reading)
         self.assertGreaterEqual(reading["nmos"]["max_um"], 2.828)
         self.assertEqual((reading["pmos"]["wells"], reading["pmos"]["untapped"]), (1, 0))
+        self.assertEqual(reading["pmos"]["uncovered_um2"], 0)
+
+    def test_pmos_reach_does_not_cross_a_notch_in_its_well(self):
+        # two arms of one N-well, joined at the left; the taps are in the
+        # lower arm, the PMOS in the upper one, 2 um of substrate between
+        layout = db.Layout()
+        layout.dbu = 0.001
+        top = layout.create_cell("top")
+
+        def box(name, *um):
+            top.shapes(layout.layer(*td.LAYERS[name])).insert(
+                db.Box(*(v * 1000 for v in um)))
+
+        for well in ((0, 8, 28, 11), (0, 13, 28, 16), (0, 11, 2, 13)):
+            box("nwell", *well)
+        for x in (8, 26):
+            box("comp", x, 9, x + 1, 10)
+            box("nplus", x, 9, x + 1, 10)
+            box("contact", x + 0.4, 9.4, x + 0.6, 9.6)
+        box("comp", 1, 14, 10, 15)
+        box("pplus", 1, 14, 10, 15)
+        with tempfile.TemporaryDirectory() as work:
+            reading = td.measure(db, KLT, layout, top, Path(work))
+        self.assertEqual(reading["pmos"]["status"], "pass", reading)
+        self.assertGreater(reading["pmos"]["uncovered_um2"], 0.5)
+        reading["nmos"]["status"] = "pass"  # the fixture has no NMOS
+        self.assertFalse(td.passes(reading))
+
+    def test_the_default_cell_gds_is_where_klt_finds_the_pdk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            klt = Path(tmp) / "klt"
+            klt.write_text("#!/bin/sh\necho '{\"root\": \"/somewhere\"}'\n")
+            klt.chmod(0o755)
+            self.assertEqual(td.cell_gds(klt, None),
+                             Path("/somewhere/gf180mcuC") / td.CELL_GDS)
+            self.assertEqual(td.cell_gds(klt, "/chosen"),
+                             Path("/chosen/gf180mcuC") / td.CELL_GDS)
 
     def test_the_hashes_are_of_the_bytes_measured(self):
         with tempfile.TemporaryDirectory() as tmp:
