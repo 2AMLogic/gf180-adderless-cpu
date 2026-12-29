@@ -41,7 +41,7 @@ for them.
 | 2 Layout | No routed GDS | #103, then #112 |
 | 3 DRC clean | `flow/evidence/cpu-drc.json` is `BLOCKED`. The DRC reports in `flow/evidence/drc.json` are of the smoke register, not this block | #103, then #112 |
 | 4 LVS clean | `flow/evidence/cpu-lvs.json` is `BLOCKED` | #103, then #112 |
-| 5 Corner verification vs a ratified spec | No extracted timing: `cpu-sta-extracted.json` is `BLOCKED`. `cpu-sta-max.json` and `cpu-sta-min.json` are pre-layout wire-load estimates, and `sta-min` is recorded `FAIL` (hold -0.002 ns). The functional suite passes (`verification/evidence/cpu.json`) but is only half the item, and `klt` would grade it `met` if cited alone | #107, then #114 |
+| 5 Corner verification vs a ratified spec | No extracted timing: `cpu-sta-extracted.json` is `BLOCKED`. `cpu-sta-max.json` and `cpu-sta-min.json` are pre-layout wire-load estimates, and `sta-min` is recorded `FAIL` (hold -0.002 ns). The functional suite passes (`verification/evidence/cpu.json`) but is only half the item: cited alone, `klt` grades it `unmet` (`partial_coverage`) | #107, then #114 |
 | 6 Monte Carlo | No report, and no statement that no spec row is statistical | #114 |
 | 7 Post-layout verification | No SDF-annotated run on a routed netlist | #113 |
 | 8 Characterization report | No report | #115 |
