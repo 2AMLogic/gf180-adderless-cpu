@@ -36,6 +36,11 @@ in the agreement suite. Two additional tests verified opcode coverage and
 rejection of altered traces. [CPU test results](verification/evidence/cpu.json)
 · [Agreement results](verification/evidence/agreement.json)
 
+The hold-repaired netlist used for layout is proved equivalent to the RTL,
+every output and next-state bit, with zero-delay PDK cell semantics
+(`make flow-equiv`; [method and assumptions](flow/README.md#equivalence-of-the-mapped-core-and-the-rtl-issue-109)
+· [proof record](flow/evidence/cpu-equiv.json)). Timing is not part of the proof.
+
 The instruction set is original to this repo. The design excludes adders
 and multipliers and makes no compatibility claim with any historical part.
 

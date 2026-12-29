@@ -323,6 +323,66 @@ replaces committed evidence with a BLOCKED record; it goes to
 request and cell-model hashes included. `make flow-cpu` currently
 returns 1 for the `sta-min` hold miss recorded above.
 
+## Equivalence of the mapped core and the RTL (issue #109)
+
+`make flow-equiv` runs `flow/flow_equiv.py`: it rebuilds the hold-repaired
+`adderless_core` the layout uses, requires its SHA-256 (and the synthesized
+netlist's) to be the ones `evidence/cpu-hold.json` names, and proves it
+equivalent to the unmutated `rtl/adderless_core.v`. `make flow-equiv-write`
+records `evidence/cpu-equiv.json`. Same needs as `flow-cpu` (without
+`iverilog`); about 4 minutes, mostly synthesis and hold repair. The record
+holds the command, tool versions, assumptions, digests (RTL, both netlists,
+cell models, prover), state map, per-category counts and both controls.
+
+**Method** (`tools/equiv.py`). Every flip-flop and latch on both sides is cut
+into a free stored value plus its next value, clock, reset and enable; a
+flip-flop under reset reads its reset value and an open latch reads D. Each
+point is a Yosys `sat -prove` obligation (64 at a time, split if a group is
+not proved). Combinational cells are the PDK's `_func` modules; the four
+sequential cells are UDP based, which Yosys cannot read, so their semantics
+are written in the prover and accepted only for the reviewed functional
+bodies and `primitives.v`.
+
+**State relation.** The flow's state map, plus `port_oh`, `select_keep` and
+the `select_latched` latches by net name. `state` is twelve one-hot
+flip-flops in the netlist and also a four-bit binary copy
+(`state_d[3:0]` registered), both proved as functions of the RTL state.
+
+| Category | Points | What is proved |
+| --- | ---: | --- |
+| `output` | 38 | every core output bit, for any clock and reset level |
+| `next_state` | 216 | the value each register and storage flip-flop captures |
+| `fsm_next` | 16 | the one-hot and binary state flip-flops |
+| `latch_next`, `latch_enable` | 8, 8 | select latch transparency and retention |
+| `reset` | 240 | with `rst_n` low, every element matches from any stored values |
+| `clock`, `async_control` | 452, 452 | every flip-flop's clock is `clk`; its reset or set is `!rst_n` or absent |
+| `fsm_valid` | 3 | one-hot after reset (S_FETCH) and after every step; the RTL state stays 0 to 11 |
+
+`reset` is the base case and `next_state`, `fsm_next` and `latch_next` the
+induction step, so the relation and one-hot validity hold in every state
+reachable from reset.
+
+**Assumptions** (also in the record): zero-delay two-valued logic; one clock,
+rising-edge flip-flops, the latch open while `clk` or `rst_n` is low; inputs
+do not change at a clock edge and are otherwise unconstrained; `rst_n` is not
+released at a clock edge; unreset storage (`r0`-`r6`, `stack`) starts with
+arbitrary equal contents; every `x` in the elaborated RTL is a free input.
+Timing, recovery/removal, metastability and X propagation are outside the
+proof, as is the tri-state wrapper (see Boundaries below).
+
+**Controls**, both required to mismatch with a counterexample: the
+`ADDERLESS_MUTATE` core, synthesized and hold-repaired the same way, against
+the clean RTL (20 failing points, e.g. `pc` and `saved_c`); and the product
+netlist with its first `nand2_1` (`_0908_`) replaced by `nor2_1` (61 failing
+points, e.g. `select[0]`). A missing mapping, unsupported cell, unresolved or
+missing point, or tool failure is `BLOCKED`, never a pass.
+
+**Stale evidence.** `make equiv-current` (run in CI, no tools needed) fails
+when the RTL, `cpu-hold.json`'s netlist digests, the cell-model digests or the
+prover differ from the record. After any of those changes, run
+`make flow-equiv-write`. To check a netlist file directly:
+`python3 flow/flow_equiv.py --current --netlist <file>`.
+
 ## CPU physical flow (issue #86)
 
 `make flow-cpu-par` runs `flow/flow_physical.py`: the hold-repaired CPU

@@ -2,6 +2,7 @@
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
+	flow-equiv flow-equiv-write equiv-current equiv-tests \
 	adder-ref-tests compare compare-write random random-write random-control \
 	random-ci random-seed clean
 
@@ -177,6 +178,26 @@ flow-cpu-par: $(FV_VENV)/bin/klt
 
 flow-cpu-par-write: $(FV_VENV)/bin/klt
 	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)" --write
+
+# Equivalence proof (issue #109): rebuild the hold-repaired adderless_core
+# the layout uses, prove every output and next-state bit equal to the
+# unmutated RTL with the PDK's functional cell semantics, require both
+# controls (mutant core, one substituted gate) to mismatch, and reproduce
+# flow/evidence/cpu-equiv.json.  Needs the pinned venv, yosys and openroad
+# on PATH and the installed gf180mcu PDK (flow/README.md, "Equivalence").
+flow-equiv: $(FV_VENV)/bin/klt
+	python3 flow/flow_equiv.py --venv $(FV_VENV)
+
+flow-equiv-write: $(FV_VENV)/bin/klt
+	python3 flow/flow_equiv.py --venv $(FV_VENV) --write
+
+# Stale-evidence gate and the prover's verdict tests: standard library
+# only, no tool or PDK.
+equiv-current:
+	python3 -B flow/flow_equiv.py --current
+
+equiv-tests:
+	python3 -I -B tools/test_equiv.py
 
 # With-adder comparison (issue #87, DR-0006 row 11): the product core and
 # the adder-ref baseline (variants/adder_ref/) through one flow -- both
