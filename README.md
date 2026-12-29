@@ -12,8 +12,8 @@ It is a deliberately minimal 8-bit control processor with no adder: it can incre
 ## Status
 
 ```
-Area (measured, post-layout): not yet measured
-Design stage: schematic-sim
+Area (measured, post-layout): 0.052838 mm²
+Design stage: layout-DRC-LVS-clean
 ```
 
 <!-- The two fields above are a fixed-location summary a chip-level integrator reads without parsing
@@ -39,12 +39,14 @@ rejection of altered traces. [CPU test results](verification/evidence/cpu.json)
 The instruction set is original to this repo. The design excludes adders
 and multipliers and makes no compatibility claim with any historical part.
 
-The core's physical flow is in place (`make flow-cpu-par`). The recorded
-route ended with 29 Metal1 shorts in each of its last two observed iterations
-([klayout-tools #11677](https://github.com/2AMLogic/klayout-tools/issues/11677)),
-so there is no routed layout to check and the AREA row stays unmeasured.
-The attempted 70 %-utilization outline, 232.4 × 227.4 µm (0.0528 mm²),
-already misses the 0.05 mm² target.
+The routed core (`make flow-cpu-par`) has no detailed-route violations and
+no unrouted nets. DRC is clean, LVS matches for signals and supplies, and
+the supply ERC is clean. The DRC deck does not settle the 15 µm tap-distance
+rules; a [separate measurement](flow/README.md#tap-distance) does.
+The core placement area is **0.052838 mm²**, which misses the 0.05 mm²
+target and is within the 0.08 mm² fallback. Extracted timing **fails** hold,
+`data_oe` release and setup
+([#107](https://github.com/2AMLogic/gf180-adderless-cpu/issues/107)).
 [Physical flow results](flow/README.md#cpu-physical-flow-issue-86)
 
 The with-adder comparison (DR-0006 row 11) is recorded, as pre-layout

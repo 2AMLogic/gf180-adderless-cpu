@@ -1,12 +1,12 @@
 # layout
 
-GDS and DRC/LVS reports. For the block, empty until there is something to
-lay out: the only layout here is the smoke register's (issue #18), which
-is a toolchain exercise, not the block.
+GDS and DRC/LVS reports. No layout is committed here: `make flow-smoke`
+and `make flow-cpu-par` write their route artifacts, GDS included, under
+`flow/build/`.
 
-The CPU route recorded for issue #86 stopped before it produced a layout.
-`make flow-cpu-par` writes route artifacts under `flow/build/`. The
-committed CPU DRC, LVS and ERC records mark those checks as BLOCKED.
+The CPU core routes, and its committed DRC, LVS and ERC records under
+`flow/evidence/` (`cpu-*.json`) pass. Extracted timing fails
+([#107](https://github.com/2AMLogic/gf180-adderless-cpu/issues/107)).
 [Physical flow results](../flow/README.md#cpu-physical-flow-issue-86)
 
 ## Toolchain pin

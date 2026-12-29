@@ -251,6 +251,12 @@ if cmd == "sta":
     from pathlib import Path
     req = Path(argv[1])
     view = json.loads(req.read_text())
+    if "spef" in view:
+        import hashlib
+        used = (req.parent / view["spef"]).read_bytes()
+        report["spef_content_hash"] = "sha256:" + hashlib.sha256(used).hexdigest()
+        if scenario == "wrong_spef_hash":
+            report["spef_content_hash"] = "sha256:" + "0" * 64
     if scenario == "rc_selective":
         model = (req.parent / view["spef"]).read_text().splitlines()[-1]
         irrelevant = {"MIN model": "worst_setup_path", "MAX model": "worst_hold_path"}[model]
@@ -768,6 +774,21 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         changed = self.run_flow()
         self.assertEqual(changed.returncode, 1, changed.stdout + changed.stderr)
         self.assertIn("spef_content_sha256", changed.stdout)
+
+    def test_a_view_that_names_another_spef_is_blocked_and_drifts(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        path = self.tmp / "flow" / "evidence" / "cpu-sta-extracted.json"
+        doc = json.loads(path.read_text())
+        other = doc["rc_conditions"]["max"]["views"][0]["klt_sta"]["spef_content_hash"]
+        doc["rc_conditions"]["min"]["views"][0]["klt_sta"]["spef_content_hash"] = other
+        path.write_text(json.dumps(doc))
+        drifted = self.run_flow()
+        self.assertEqual(drifted.returncode, 1, drifted.stdout + drifted.stderr)
+        self.assertIn("spef_content_hash", drifted.stdout)
+        p = self.run_flow("wrong_spef_hash", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("does not identify this condition's SPEF",
+                      " ".join(self.evidence("sta")["flow"]["reasons"]))
 
     def test_replay_rejects_changed_physical_inputs(self):
         self.assertEqual(self.run_flow("clean", "--write").returncode, 0)

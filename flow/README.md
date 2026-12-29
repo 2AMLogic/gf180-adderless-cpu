@@ -441,7 +441,9 @@ reports the ACK output path, the vector capture path (`data_i` to
 into the second synchronizer stage; a missing one blocks the view. A route whose `par` verdict is
 not PASS is still timed for diagnosis, but timing cannot pass on it.
 `spef_sha256` identifies the raw file; check mode compares
-`spef_content_sha256`, which omits the `*DATE` line.
+`spef_content_sha256`, which omits the `*DATE` line. Each view's
+`klt_sta.spef_content_hash` must name its own condition's raw file: a view
+that does not is BLOCKED, and check mode reports it as drift.
 
 If an installation lacks a required model or tech LEF, its sign-off check
 is BLOCKED. The runner also records nominal timing for diagnosis, using the
@@ -540,7 +542,10 @@ every-point-within-distance form". `drc: clean` is not evidence for them.
 `flow/tap_distance.py` (`make flow-cpu-tap`, after `make flow-cpu-par`)
 measures the every-point form: the routed DEF's placement filled with the
 PDK cell GDS, each diffusion point to the nearest contacted tap of its own
-well, straight-line. `evidence/cpu-tap-distance.json` records, against the
+well, straight-line, using the pinned `klt tap-distance`. Its verdict and
+distances are proven upper bounds, so rounding cannot turn a violation into
+a pass. The script hashes the exact bytes it measures and holds the flow's
+build lock. `evidence/cpu-tap-distance.json` records, against the
 15 um limit, **8.885 um for PMOS (29 N-wells, none untapped) and 8.76 um
 for NMOS**. Its control removes the 360 `filltie` cells and fails. The
 pitch in one row overstates the distance because the taps of neighbouring

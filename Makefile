@@ -2,6 +2,7 @@
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write flow-cpu-tap \
+	tap-distance-tests \
 	adder-ref-tests compare compare-write random random-write random-control \
 	random-ci random-seed clean
 
@@ -183,6 +184,10 @@ flow-cpu-par-write: $(FV_VENV)/bin/klt
 # flow/evidence/cpu-tap-distance.json; includes a no-tap control.
 flow-cpu-tap: $(FV_VENV)/bin/klt
 	"$(FV_VENV)/bin/python" flow/tap_distance.py
+
+# Its regression tests: the pinned venv only, no PDK or engine.
+tap-distance-tests: $(FV_VENV)/bin/klt
+	"$(FV_VENV)/bin/python" -I -B tools/test_tap_distance.py
 
 # With-adder comparison (issue #87, DR-0006 row 11): the product core and
 # the adder-ref baseline (variants/adder_ref/) through one flow -- both

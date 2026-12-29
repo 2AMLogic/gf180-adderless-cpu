@@ -189,16 +189,19 @@ def scrub(command: str, record: dict) -> dict:
 
 def comparable(command: str, record: dict) -> dict:
     out = scrub(command, record)
+    for condition in (out.get("rc_conditions") or {}).values():
+        for view in condition.get("views") or []:
+            # klt's per-view hash names the SPEF STA read, date line included.
+            # Tie it to this run's extraction before the date-sensitive
+            # hashes go; one that names another file stays and shows as drift.
+            sta = view.get("klt_sta") or {}
+            if sta.get("spef_content_hash") == f"sha256:{condition.get('spef_sha256')}":
+                sta["spef_content_hash"] = "this condition's extraction"
+            smoke.drop(view, ["klt_sta", "engine_version"])  # may be absent
     for path in smoke.VOLATILE + VOLATILE_EXTRA:
         smoke.drop(out, path)
     if command == "lvs":
         smoke.drop(out, ["timing"])  # klt's per-stage wall-clock seconds
-    for condition in (out.get("rc_conditions") or {}).values():
-        for view in condition.get("views") or []:
-            # klt hashes the raw SPEF, date line included (spef_content_sha256
-            # is what reproduces), and may report no engine build string
-            for key in ("spef_content_hash", "engine_version"):
-                smoke.drop(view, ["klt_sta", key])
     artifacts = out.get("flow", {}).get("route_artifacts")
     if artifacts is not None:
         # logs and stage metrics carry run times; the layouts reproduce
@@ -935,6 +938,10 @@ def time_condition(condition: str, env: dict, ends: dict | None) -> dict:
             return result
         views = routed_views(spef, directory, load, slew, techlef, ends)
         status, reasons = judge_sta(report, views, condition, spef is not None, ends)
+        if spef and report.get("spef_content_hash") != f"sha256:{result['spef_sha256']}":
+            status = "BLOCKED"
+            reasons.append("klt sta does not identify this condition's SPEF "
+                           f"(spef_content_hash {report.get('spef_content_hash')})")
         view.update(klt_sta=scrub("sta", report), clock_slew_pass=views, verdict=status)
         result["reasons"].extend(f"{load}-{slew}: {r}" for r in reasons)
         verdict = cpu.worse(verdict, status)

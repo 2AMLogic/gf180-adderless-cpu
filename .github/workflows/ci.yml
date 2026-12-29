@@ -85,6 +85,8 @@ jobs:
         run: make smoke
       - name: Negative control (mutant must fail)
         run: make smoke-control
+      - name: Tap-distance measurement tests (pinned klt)
+        run: make tap-distance-tests
       - name: CPU suite (committed evidence must reproduce)
         run: make cpu
       - name: CPU negative control (mutant core must fail)
