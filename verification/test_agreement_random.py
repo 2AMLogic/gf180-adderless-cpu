@@ -3,20 +3,24 @@ defined end, the coverage table and the runner's verdicts.  No simulator,
 cocotb or venv; test_random_programs.py is the RTL side.
 """
 
+import contextlib
 import copy
+import io
 import json
 import random
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "tools"))
 
 import random_agreement as tool  # noqa: E402
-from agreement import coverage, randprog, suite  # noqa: E402
+from agreement import compare, coverage, randprog, suite  # noqa: E402
 
 RECORD = json.loads(tool.smoke.REPORT.read_text(encoding="utf-8"))
 RUNS = {seed: randprog.generate(seed) for seed in tool.ALL_SEEDS}
@@ -123,7 +127,9 @@ class Verdicts(unittest.TestCase):
                rows=10):
         return {"tests": [{"name": tool.test_name(s), "status": status,
                            "error_message": message} for s in (0, 1)],
-                "provenance": {"random": {"rows_compared": rows}}}
+                "provenance": {"random": {
+                    "rows_compared": 2 * rows,
+                    "programs": {str(s): {"rows": rows} for s in (0, 1)}}}}
 
     def test_the_control_needs_a_comparator_report_and_compared_rows(self):
         for seed in (0, 1):
@@ -134,6 +140,15 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(verdict(message="UnknownBits"), "FAIL")
         self.assertEqual(verdict(rows=0), "BLOCKED")
 
+    def test_one_seed_cannot_supply_the_rows_of_another(self):
+        report = self.report()
+        report["tests"][1]["status"] = "passed"
+        report["provenance"]["random"]["programs"]["0"]["rows"] = 0
+        with mock.patch.object(tool, "taken_branches",
+                               lambda seed: int(seed == 0)):
+            status, message = tool.control_verdict(report)
+        self.assertEqual(status, "BLOCKED", message)
+
     def test_a_subset_is_checked_against_its_recorded_seeds(self):
         hashes = RECORD["provenance"]["rtl_sha256"]
         fresh = tool.restrict(RECORD, [0, 1])
@@ -142,8 +157,81 @@ class Verdicts(unittest.TestCase):
         altered = copy.deepcopy(fresh)
         altered["provenance"]["random"]["programs"]["1"]["sha256"] = "0"
         self.assertEqual(tool.compare(RECORD, altered, hashes)[0], "FAIL")
-        altered["provenance"]["random"]["rows_compared"] = 0
+        altered["provenance"]["random"]["programs"]["0"]["rows"] = 0
         self.assertEqual(tool.compare(RECORD, altered, hashes)[0], "BLOCKED")
+
+
+class Runner(unittest.TestCase):
+    """tools/random_agreement.py main() with klt replaced by a fake that
+    reports the given seeds as run and passing."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.record = Path(tmp.name) / "random.json"
+        self.table = Path(tmp.name) / "coverage.md"
+        self.record.write_bytes(tool.smoke.REPORT.read_bytes())
+        self.table.write_bytes(tool.TABLE.read_bytes())
+
+    def run_tool(self, ran, *flags, record=None):
+        def klt(_klt, _request, _outdir, env):
+            for seed in ran:
+                run = randprog.generate(seed)
+                Path(env["ADDERLESS_RANDOM_DIR"], f"seed_{seed}.json"
+                     ).write_text(json.dumps(
+                         {"sha256": run.digest(), "rows": run.cycles}))
+            report = copy.deepcopy(record or RECORD)
+            del report["provenance"]
+            report["tests"] = [{"name": tool.test_name(s), "status": "passed"}
+                               for s in ran]
+            for key in ("test_count", "passed_count"):
+                report[key] = len(ran)
+            return report
+
+        out = io.StringIO()
+        with mock.patch.object(tool, "_run_klt", klt), \
+                mock.patch.object(tool, "TABLE", self.table), \
+                mock.patch.object(tool.smoke, "REPORT", self.record), \
+                mock.patch.object(tool.smoke, "tooling",
+                                  lambda venv: (Path("klt"), "")), \
+                mock.patch.object(tool.smoke, "klt_version", lambda klt:
+                                  RECORD["provenance"]["klt_version"]), \
+                mock.patch.dict(tool._fresh,
+                                {"seeds": tool.ALL_SEEDS, "programs": {}}), \
+                mock.patch.object(sys, "argv", ["random_agreement", *flags]), \
+                contextlib.redirect_stdout(out):
+            return tool.main(), out.getvalue()
+
+    def test_a_partial_run_leaves_both_files_intact(self):
+        before = self.record.read_bytes(), self.table.read_bytes()
+        code, out = self.run_tool([1], "--write")
+        self.assertEqual(code, 2, out)
+        self.assertEqual(
+            (self.record.read_bytes(), self.table.read_bytes()), before)
+
+    def test_a_new_seed_does_not_disable_the_check_of_recorded_ones(self):
+        code, out = self.run_tool([0, 200], "--seeds", "0,200")
+        self.assertEqual(code, 0, out)
+        altered = copy.deepcopy(RECORD)
+        altered["provenance"]["random"]["programs"]["0"]["sha256"] = "0"
+        self.record.write_text(json.dumps(altered))
+        code, out = self.run_tool([0, 200], "--seeds", "0,200")
+        self.assertEqual(code, 1, out)
+
+    def test_every_new_seed_needs_a_complete_comparison(self):
+        for seeds in ("0,200", "200"):
+            code, out = self.run_tool([0], "--seeds", seeds)
+            self.assertEqual(code, 2, out)
+
+
+class RowShift(unittest.TestCase):
+    def test_a_wrong_field_in_the_last_row_is_not_a_missing_row(self):
+        rows = RESULTS[1].rows[:10]
+        wrong = copy.deepcopy(rows)
+        wrong[-1]["a"] ^= 1
+        verdict = compare.compare(rows, wrong)
+        self.assertEqual((verdict.kind, verdict.field, verdict.cycle),
+                         ("field", "a", 10), verdict.reason)
 
 
 if __name__ == "__main__":

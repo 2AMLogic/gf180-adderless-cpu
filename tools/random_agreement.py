@@ -19,6 +19,10 @@ verification/test_random_programs.py compares one seed per cocotb test.
   --seeds S   only these seeds ("0-19", "7").  Recorded seeds are checked
               against their entries in the committed record; a seed outside
               it is just run and compared.  Not with --write.
+
+A seed counts only with its own evidence: a run (or record) is BLOCKED
+unless every selected seed has its test and compared rows -- all of them
+when the test passed.  A partial run writes nothing.
 """
 
 import argparse
@@ -65,8 +69,23 @@ def test_name(seed):
     return f"random_seed_{seed:04d}"
 
 
-def recorded(seeds):
-    return set(seeds) <= set(ALL_SEEDS)
+def evidence_gaps(report):
+    """{seed: why} for every selected seed without its own evidence: its
+    test ran, rows were compared, and a passing test compared them all."""
+    tests = {t["name"]: t for t in report.get("tests", [])}
+    programs = report["provenance"]["random"]["programs"]
+    gaps = {}
+    for seed in _fresh["seeds"]:
+        test = tests.get(test_name(seed))
+        compared = programs.get(str(seed), {}).get("rows", 0)
+        if test is None or test["status"] == "skipped":
+            gaps[seed] = "no test ran"
+        elif not compared:
+            gaps[seed] = "no trace row was compared"
+        elif (test["status"] == "passed"
+                and compared != randprog.generate(seed).cycles):
+            gaps[seed] = f"only {compared} rows were compared"
+    return gaps
 
 
 _run_klt = smoke.run_klt
@@ -131,12 +150,20 @@ _compare = smoke.compare
 
 
 def compare(committed, fresh, current_hashes):
-    """smoke.compare on the selected seeds; a run that compared no row is
-    BLOCKED."""
-    if not fresh["provenance"]["random"]["rows_compared"]:
-        return "BLOCKED", ["no trace row was compared"]
+    """smoke.compare on the recorded seeds of the selection.  Every selected
+    seed, recorded or not, must pass with its own evidence."""
+    if committed["provenance"].get("rtl_sha256") != current_hashes:
+        return _compare(committed, fresh, current_hashes)     # STALE
+    gaps = evidence_gaps(fresh)
+    if gaps:
+        status = "FAIL" if fresh.get("status") == "fail" else "BLOCKED"
+        return status, [f"incomplete comparison: {gaps}"]
+    if fresh.get("status") != "pass":
+        return _compare(committed, fresh, current_hashes)
+    seeds = [s for s in _fresh["seeds"] if s in ALL_SEEDS]
     if _fresh["seeds"] != ALL_SEEDS:
-        committed = restrict(committed, _fresh["seeds"])
+        committed = restrict(committed, seeds)
+        fresh = restrict(fresh, seeds)
     return _compare(committed, fresh, current_hashes)
 
 
@@ -152,8 +179,7 @@ def control_verdict(report):
     if not tests:
         return "BLOCKED", (f"no tests ran; report status "
                            f"{report.get('status')}")
-    if not report["provenance"]["random"]["rows_compared"]:
-        return "BLOCKED", "no trace row was compared"
+    gaps = evidence_gaps(report)
     wrong, failed = {}, 0
     for seed in _fresh["seeds"]:
         test = tests.get(test_name(seed))
@@ -167,8 +193,15 @@ def control_verdict(report):
             message = test.get("error_message") or ""
             if not REPORT.search(message):
                 wrong[seed] = f"failed for another reason: {message[:120]!r}"
-    if wrong:
-        return "FAIL", f"mutant did NOT fail on a trace mismatch: {wrong}"
+    # A wrong verdict on a seed that compared rows is a defect; a seed that
+    # compared none is a broken run.
+    programs = report["provenance"]["random"]["programs"]
+    defects = {s: why for s, why in wrong.items()
+               if programs.get(str(s), {}).get("rows")}
+    if defects:
+        return "FAIL", f"mutant did NOT fail on a trace mismatch: {defects}"
+    if gaps:
+        return "BLOCKED", f"incomplete comparison: {gaps}"
     if not failed:
         return "BLOCKED", "no selected seed takes a conditional branch"
     return "PASS", (f"mutant fails {failed} of {len(tests)} seeds, each on a "
@@ -203,7 +236,8 @@ def main() -> int:
             ap.error("--write records all seeds; do not pass --seeds")
         _fresh["seeds"] = args.seeds
     full = _fresh["seeds"] == ALL_SEEDS
-    adhoc = not recorded(_fresh["seeds"])
+    # With no recorded seed there is nothing to check against.
+    adhoc = not set(_fresh["seeds"]) & set(ALL_SEEDS)
 
     argv = ["--venv", args.venv] + ["--control"] * args.control
     report_path = smoke.REPORT
@@ -218,7 +252,17 @@ def main() -> int:
             argv.append("--write")
         sys.argv = [sys.argv[0]] + argv
         code = smoke.main()
-        if code or args.control or not full:
+        if code or args.control:
+            return code
+        if args.write or adhoc:
+            # smoke's write mode only looks at klt's status.
+            gaps = evidence_gaps(json.loads(
+                smoke.REPORT.read_text(encoding="utf-8")))
+            if gaps:
+                print(f"BLOCKED: incomplete comparison, nothing recorded: "
+                      f"{gaps}")
+                return smoke.EXIT["BLOCKED"]
+        if not full:
             return code
         seen = coverage_of(ALL_SEEDS)
         missing = seen.missing()

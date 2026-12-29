@@ -127,6 +127,10 @@ fails if a mnemonic, a conditional branch outcome, an `IN` or `OUT` port or
 an accepted interrupt is missing.  Traces are not committed: a seed
 regenerates them.
 
+Every selected seed needs its own comparison evidence (its test, and every
+row when it passes), whether or not the record holds it; a filtered or
+partial run writes nothing.
+
 Not generated: reserved bytes other than the final one, `SHL`/`SHR` alias
 bytes, unwritten reads, stack overflow and empty pops, raw IRQ pulses, and
 masked `WAI` (it never ends).  These are left to the directed suite and to

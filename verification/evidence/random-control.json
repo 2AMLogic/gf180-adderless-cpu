@@ -848,383 +848,383 @@
  "testbench": "test_random_programs",
  "tests": [
   {
-   "error_message": "seed 0: cycle 33: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 33, field pc: simulator pc 0x1d, RTL 0x20); re-run: make random-seed SEED=0\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=33, field='pc', reason='seed 0: cycle 33: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 33, field pc: simulator pc 0x1d, RTL 0x20)', rows=32).ok",
+   "error_message": "seed 0: cycle 33, field pc: simulator 0x1d, RTL 0x20; re-run: make random-seed SEED=0\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=33, field='pc', reason='seed 0: cycle 33, field pc: simulator 0x1d, RTL 0x20', rows=32).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0000",
-   "real_time_s": 0.062,
+   "real_time_s": 0.057,
    "sim_time_ns": 3361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 1: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field pc: simulator pc 0x19, RTL 0x1a); re-run: make random-seed SEED=1\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=31, field='pc', reason='seed 1: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field pc: simulator pc 0x19, RTL 0x1a)', rows=30).ok",
+   "error_message": "seed 1: cycle 31, field pc: simulator 0x19, RTL 0x1a; re-run: make random-seed SEED=1\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='pc', reason='seed 1: cycle 31, field pc: simulator 0x19, RTL 0x1a', rows=30).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0001",
-   "real_time_s": 0.029,
+   "real_time_s": 0.038,
    "sim_time_ns": 3161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 2: cycle 125: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 125, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=2\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=125, field='consume', reason='seed 2: cycle 125: the RTL trace has no row ... runs one cycle ahead from here (first difference cycle 125, field consume: simulator consume 0x0, RTL 0x1)', rows=124).ok",
+   "error_message": "seed 2: cycle 125, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=2\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=125, field='consume', reason='seed 2: cycle 125, field consume: simulator 0x0, RTL 0x1', rows=124).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0002",
-   "real_time_s": 0.07,
+   "real_time_s": 0.073,
    "sim_time_ns": 12561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 3: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=3\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='consume', reason='seed 3: cycle 17: the RTL trace has no row fo...nd runs one cycle ahead from here (first difference cycle 17, field consume: simulator consume 0x0, RTL 0x1)', rows=16).ok",
+   "error_message": "seed 3: cycle 17, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=3\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='consume', reason='seed 3: cycle 17, field consume: simulator 0x0, RTL 0x1', rows=16).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0003",
-   "real_time_s": 0.024,
+   "real_time_s": 0.02,
    "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 4: cycle 268: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 268, field pc: simulator pc 0x51, RTL 0x52); re-run: make random-seed SEED=4\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=268, field='pc', reason='seed 4: cycle 268: the RTL trace has no row for t...ycle and runs one cycle ahead from here (first difference cycle 268, field pc: simulator pc 0x51, RTL 0x52)', rows=267).ok",
+   "error_message": "seed 4: cycle 268, field pc: simulator 0x51, RTL 0x52; re-run: make random-seed SEED=4\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=268, field='pc', reason='seed 4: cycle 268, field pc: simulator 0x51, RTL 0x52', rows=267).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0004",
-   "real_time_s": 0.137,
+   "real_time_s": 0.121,
    "sim_time_ns": 26861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 5: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x18, RTL 0x1c); re-run: make random-seed SEED=5\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=30, field='pc', reason='seed 5: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x18, RTL 0x1c)', rows=29).ok",
+   "error_message": "seed 5: cycle 30, field pc: simulator 0x18, RTL 0x1c; re-run: make random-seed SEED=5\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 5: cycle 30, field pc: simulator 0x18, RTL 0x1c', rows=29).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0005",
-   "real_time_s": 0.029,
+   "real_time_s": 0.026,
    "sim_time_ns": 3061.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 6: cycle 162: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 162, field pc: simulator pc 0x3a, RTL 0x31); re-run: make random-seed SEED=6\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=162, field='pc', reason='seed 6: cycle 162: the RTL trace has no row for t...ycle and runs one cycle ahead from here (first difference cycle 162, field pc: simulator pc 0x3a, RTL 0x31)', rows=161).ok",
+   "error_message": "seed 6: cycle 162, field pc: simulator 0x3a, RTL 0x31; re-run: make random-seed SEED=6\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=162, field='pc', reason='seed 6: cycle 162, field pc: simulator 0x3a, RTL 0x31', rows=161).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0006",
-   "real_time_s": 0.098,
+   "real_time_s": 0.103,
    "sim_time_ns": 16260.999999999993,
    "status": "failed"
   },
   {
-   "error_message": "seed 7: cycle 26: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 26, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=7\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=26, field='consume', reason='seed 7: cycle 26: the RTL trace has no row fo...nd runs one cycle ahead from here (first difference cycle 26, field consume: simulator consume 0x0, RTL 0x1)', rows=25).ok",
+   "error_message": "seed 7: cycle 26, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=7\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=26, field='consume', reason='seed 7: cycle 26, field consume: simulator 0x0, RTL 0x1', rows=25).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0007",
-   "real_time_s": 0.026,
+   "real_time_s": 0.024,
    "sim_time_ns": 2661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 8: cycle 53: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 53, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=8\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=53, field='consume', reason='seed 8: cycle 53: the RTL trace has no row fo...nd runs one cycle ahead from here (first difference cycle 53, field consume: simulator consume 0x0, RTL 0x1)', rows=52).ok",
+   "error_message": "seed 8: cycle 53, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=8\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=53, field='consume', reason='seed 8: cycle 53, field consume: simulator 0x0, RTL 0x1', rows=52).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0008",
-   "real_time_s": 0.037,
+   "real_time_s": 0.033,
    "sim_time_ns": 5361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 9: cycle 49: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 49, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=9\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=49, field='consume', reason='seed 9: cycle 49: the RTL trace has no row fo...nd runs one cycle ahead from here (first difference cycle 49, field consume: simulator consume 0x0, RTL 0x1)', rows=48).ok",
+   "error_message": "seed 9: cycle 49, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=9\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=49, field='consume', reason='seed 9: cycle 49, field consume: simulator 0x0, RTL 0x1', rows=48).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0009",
-   "real_time_s": 0.039,
+   "real_time_s": 0.038,
    "sim_time_ns": 4961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 10: cycle 62: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 62, field pc: simulator pc 0x21, RTL 0x23); re-run: make random-seed SEED=10\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=62, field='pc', reason='seed 10: cycle 62: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 62, field pc: simulator pc 0x21, RTL 0x23)', rows=61).ok",
+   "error_message": "seed 10: cycle 62, field pc: simulator 0x21, RTL 0x23; re-run: make random-seed SEED=10\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=62, field='pc', reason='seed 10: cycle 62, field pc: simulator 0x21, RTL 0x23', rows=61).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0010",
-   "real_time_s": 0.046,
+   "real_time_s": 0.047,
    "sim_time_ns": 6261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 11: cycle 39: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 39, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=11\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=39, field='consume', reason='seed 11: cycle 39: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 39, field consume: simulator consume 0x0, RTL 0x1)', rows=38).ok",
+   "error_message": "seed 11: cycle 39, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=11\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='consume', reason='seed 11: cycle 39, field consume: simulator 0x0, RTL 0x1', rows=38).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0011",
-   "real_time_s": 0.033,
+   "real_time_s": 0.023,
    "sim_time_ns": 3961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 12: cycle 48: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 48, field pc: simulator pc 0x27, RTL 0x20); re-run: make random-seed SEED=12\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=48, field='pc', reason='seed 12: cycle 48: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 48, field pc: simulator pc 0x27, RTL 0x20)', rows=47).ok",
+   "error_message": "seed 12: cycle 48, field pc: simulator 0x27, RTL 0x20; re-run: make random-seed SEED=12\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=48, field='pc', reason='seed 12: cycle 48, field pc: simulator 0x27, RTL 0x20', rows=47).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0012",
-   "real_time_s": 0.036,
+   "real_time_s": 0.034,
    "sim_time_ns": 4861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 13: cycle 279: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 279, field pc: simulator pc 0x33, RTL 0x38); re-run: make random-seed SEED=13\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=279, field='pc', reason='seed 13: cycle 279: the RTL trace has no row for ...ycle and runs one cycle ahead from here (first difference cycle 279, field pc: simulator pc 0x33, RTL 0x38)', rows=278).ok",
+   "error_message": "seed 13: cycle 279, field pc: simulator 0x33, RTL 0x38; re-run: make random-seed SEED=13\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=279, field='pc', reason='seed 13: cycle 279, field pc: simulator 0x33, RTL 0x38', rows=278).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0013",
-   "real_time_s": 0.129,
+   "real_time_s": 0.113,
    "sim_time_ns": 27961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 14: cycle 129: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 129, field ie: simulator ie 0x1, RTL 0x0); re-run: make random-seed SEED=14\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=129, field='ie', reason='seed 14: cycle 129: the RTL trace has no row for ... cycle and runs one cycle ahead from here (first difference cycle 129, field ie: simulator ie 0x1, RTL 0x0)', rows=128).ok",
+   "error_message": "seed 14: cycle 129, field ie: simulator 0x1, RTL 0x0; re-run: make random-seed SEED=14\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=129, field='ie', reason='seed 14: cycle 129, field ie: simulator 0x1, RTL 0x0', rows=128).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0014",
-   "real_time_s": 0.08,
+   "real_time_s": 0.07,
    "sim_time_ns": 12961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 15: cycle 93: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 93, field pc: simulator pc 0x22, RTL 0x24); re-run: make random-seed SEED=15\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=93, field='pc', reason='seed 15: cycle 93: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 93, field pc: simulator pc 0x22, RTL 0x24)', rows=92).ok",
+   "error_message": "seed 15: cycle 93, field pc: simulator 0x22, RTL 0x24; re-run: make random-seed SEED=15\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=93, field='pc', reason='seed 15: cycle 93, field pc: simulator 0x22, RTL 0x24', rows=92).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0015",
-   "real_time_s": 0.063,
+   "real_time_s": 0.048,
    "sim_time_ns": 9361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 16: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x14, RTL 0x15); re-run: make random-seed SEED=16\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=25, field='pc', reason='seed 16: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x14, RTL 0x15)', rows=24).ok",
+   "error_message": "seed 16: cycle 25, field pc: simulator 0x14, RTL 0x15; re-run: make random-seed SEED=16\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 16: cycle 25, field pc: simulator 0x14, RTL 0x15', rows=24).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0016",
-   "real_time_s": 0.014,
+   "real_time_s": 0.022,
    "sim_time_ns": 2561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 17: cycle 51: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 51, field pc: simulator pc 0x24, RTL 0x1d); re-run: make random-seed SEED=17\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=51, field='pc', reason='seed 17: cycle 51: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 51, field pc: simulator pc 0x24, RTL 0x1d)', rows=50).ok",
+   "error_message": "seed 17: cycle 51, field pc: simulator 0x24, RTL 0x1d; re-run: make random-seed SEED=17\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=51, field='pc', reason='seed 17: cycle 51, field pc: simulator 0x24, RTL 0x1d', rows=50).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0017",
-   "real_time_s": 0.024,
+   "real_time_s": 0.041,
    "sim_time_ns": 5161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 18: cycle 233: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 233, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=18\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=233, field='consume', reason='seed 18: cycle 233: the RTL trace has no row... runs one cycle ahead from here (first difference cycle 233, field consume: simulator consume 0x0, RTL 0x1)', rows=232).ok",
+   "error_message": "seed 18: cycle 233, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=18\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=233, field='consume', reason='seed 18: cycle 233, field consume: simulator 0x0, RTL 0x1', rows=232).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0018",
-   "real_time_s": 0.08,
+   "real_time_s": 0.103,
    "sim_time_ns": 23361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 19: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x13, RTL 0x17); re-run: make random-seed SEED=19\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='pc', reason='seed 19: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x13, RTL 0x17)', rows=23).ok",
+   "error_message": "seed 19: cycle 24, field pc: simulator 0x13, RTL 0x17; re-run: make random-seed SEED=19\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 19: cycle 24, field pc: simulator 0x13, RTL 0x17', rows=23).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0019",
-   "real_time_s": 0.015,
+   "real_time_s": 0.028,
    "sim_time_ns": 2461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 20: cycle 35: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 35, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=20\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=35, field='consume', reason='seed 20: cycle 35: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 35, field consume: simulator consume 0x0, RTL 0x1)', rows=34).ok",
+   "error_message": "seed 20: cycle 35, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=20\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=35, field='consume', reason='seed 20: cycle 35, field consume: simulator 0x0, RTL 0x1', rows=34).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0020",
-   "real_time_s": 0.018,
+   "real_time_s": 0.032,
    "sim_time_ns": 3561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 21: cycle 54: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 54, field pc: simulator pc 0x1c, RTL 0x1e); re-run: make random-seed SEED=21\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=54, field='pc', reason='seed 21: cycle 54: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 54, field pc: simulator pc 0x1c, RTL 0x1e)', rows=53).ok",
+   "error_message": "seed 21: cycle 54, field pc: simulator 0x1c, RTL 0x1e; re-run: make random-seed SEED=21\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=54, field='pc', reason='seed 21: cycle 54, field pc: simulator 0x1c, RTL 0x1e', rows=53).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0021",
-   "real_time_s": 0.026,
+   "real_time_s": 0.039,
    "sim_time_ns": 5461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 22: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field pc: simulator pc 0x14, RTL 0x17); re-run: make random-seed SEED=22\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=31, field='pc', reason='seed 22: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field pc: simulator pc 0x14, RTL 0x17)', rows=30).ok",
+   "error_message": "seed 22: cycle 31, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=22\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='pc', reason='seed 22: cycle 31, field pc: simulator 0x14, RTL 0x17', rows=30).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0022",
-   "real_time_s": 0.023,
+   "real_time_s": 0.031,
    "sim_time_ns": 3161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 23: cycle 49: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 49, field pc: simulator pc 0x22, RTL 0x18); re-run: make random-seed SEED=23\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=49, field='pc', reason='seed 23: cycle 49: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 49, field pc: simulator pc 0x22, RTL 0x18)', rows=48).ok",
+   "error_message": "seed 23: cycle 49, field pc: simulator 0x22, RTL 0x18; re-run: make random-seed SEED=23\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=49, field='pc', reason='seed 23: cycle 49, field pc: simulator 0x22, RTL 0x18', rows=48).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0023",
-   "real_time_s": 0.025,
+   "real_time_s": 0.03,
    "sim_time_ns": 4961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 24: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x16, RTL 0x1b); re-run: make random-seed SEED=24\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='pc', reason='seed 24: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x16, RTL 0x1b)', rows=23).ok",
+   "error_message": "seed 24: cycle 24, field pc: simulator 0x16, RTL 0x1b; re-run: make random-seed SEED=24\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 24: cycle 24, field pc: simulator 0x16, RTL 0x1b', rows=23).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0024",
-   "real_time_s": 0.014,
+   "real_time_s": 0.024,
    "sim_time_ns": 2461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 25: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=25\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='consume', reason='seed 25: cycle 21: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 21, field consume: simulator consume 0x0, RTL 0x1)', rows=20).ok",
+   "error_message": "seed 25: cycle 21, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=25\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='consume', reason='seed 25: cycle 21, field consume: simulator 0x0, RTL 0x1', rows=20).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0025",
-   "real_time_s": 0.013,
+   "real_time_s": 0.02,
    "sim_time_ns": 2161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 26: cycle 87: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 87, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=26\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=87, field='consume', reason='seed 26: cycle 87: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 87, field consume: simulator consume 0x0, RTL 0x1)', rows=86).ok",
+   "error_message": "seed 26: cycle 87, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=26\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=87, field='consume', reason='seed 26: cycle 87, field consume: simulator 0x0, RTL 0x1', rows=86).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0026",
-   "real_time_s": 0.046,
+   "real_time_s": 0.035,
    "sim_time_ns": 8761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 27: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x15); re-run: make random-seed SEED=27\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='pc', reason='seed 27: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x15)', rows=17).ok",
+   "error_message": "seed 27: cycle 18, field pc: simulator 0x11, RTL 0x15; re-run: make random-seed SEED=27\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 27: cycle 18, field pc: simulator 0x11, RTL 0x15', rows=17).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0027",
-   "real_time_s": 0.014,
+   "real_time_s": 0.019,
    "sim_time_ns": 1861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 28: cycle 81: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 81, field pc: simulator pc 0x23, RTL 0x28); re-run: make random-seed SEED=28\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=81, field='pc', reason='seed 28: cycle 81: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 81, field pc: simulator pc 0x23, RTL 0x28)', rows=80).ok",
+   "error_message": "seed 28: cycle 81, field pc: simulator 0x23, RTL 0x28; re-run: make random-seed SEED=28\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=81, field='pc', reason='seed 28: cycle 81, field pc: simulator 0x23, RTL 0x28', rows=80).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0028",
-   "real_time_s": 0.035,
+   "real_time_s": 0.045,
    "sim_time_ns": 8161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 29: cycle 36: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 36, field pc: simulator pc 0x1c, RTL 0x21); re-run: make random-seed SEED=29\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=36, field='pc', reason='seed 29: cycle 36: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 36, field pc: simulator pc 0x1c, RTL 0x21)', rows=35).ok",
+   "error_message": "seed 29: cycle 36, field pc: simulator 0x1c, RTL 0x21; re-run: make random-seed SEED=29\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='pc', reason='seed 29: cycle 36, field pc: simulator 0x1c, RTL 0x21', rows=35).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0029",
-   "real_time_s": 0.019,
-   "sim_time_ns": 3661.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 30: cycle 36: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 36, field pc: simulator pc 0x707, RTL 0x708); re-run: make random-seed SEED=30\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=36, field='pc', reason='seed 30: cycle 36: the RTL trace has no row for th...ycle and runs one cycle ahead from here (first difference cycle 36, field pc: simulator pc 0x707, RTL 0x708)', rows=35).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0030",
    "real_time_s": 0.021,
    "sim_time_ns": 3661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 31: cycle 77: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 77, field pc: simulator pc 0x707, RTL 0x70a); re-run: make random-seed SEED=31\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=77, field='pc', reason='seed 31: cycle 77: the RTL trace has no row for th...ycle and runs one cycle ahead from here (first difference cycle 77, field pc: simulator pc 0x707, RTL 0x70a)', rows=76).ok",
+   "error_message": "seed 30: cycle 36, field pc: simulator 0x707, RTL 0x708; re-run: make random-seed SEED=30\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='pc', reason='seed 30: cycle 36, field pc: simulator 0x707, RTL 0x708', rows=35).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0030",
+   "real_time_s": 0.034,
+   "sim_time_ns": 3661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 31: cycle 77, field pc: simulator 0x707, RTL 0x70a; re-run: make random-seed SEED=31\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=77, field='pc', reason='seed 31: cycle 77, field pc: simulator 0x707, RTL 0x70a', rows=76).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0031",
-   "real_time_s": 0.03,
+   "real_time_s": 0.054,
    "sim_time_ns": 7761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 32: cycle 41: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 41, field pc: simulator pc 0x1c, RTL 0x20); re-run: make random-seed SEED=32\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=41, field='pc', reason='seed 32: cycle 41: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 41, field pc: simulator pc 0x1c, RTL 0x20)', rows=40).ok",
+   "error_message": "seed 32: cycle 41, field pc: simulator 0x1c, RTL 0x20; re-run: make random-seed SEED=32\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='pc', reason='seed 32: cycle 41, field pc: simulator 0x1c, RTL 0x20', rows=40).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0032",
-   "real_time_s": 0.023,
+   "real_time_s": 0.038,
    "sim_time_ns": 4161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 33: cycle 45: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 45, field pc: simulator pc 0x26, RTL 0x1f); re-run: make random-seed SEED=33\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=45, field='pc', reason='seed 33: cycle 45: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 45, field pc: simulator pc 0x26, RTL 0x1f)', rows=44).ok",
+   "error_message": "seed 33: cycle 45, field pc: simulator 0x26, RTL 0x1f; re-run: make random-seed SEED=33\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=45, field='pc', reason='seed 33: cycle 45, field pc: simulator 0x26, RTL 0x1f', rows=44).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0033",
-   "real_time_s": 0.022,
+   "real_time_s": 0.049,
    "sim_time_ns": 4561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 34: cycle 166: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 166, field pc: simulator pc 0x1d, RTL 0x1e); re-run: make random-seed SEED=34\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=166, field='pc', reason='seed 34: cycle 166: the RTL trace has no row for ...ycle and runs one cycle ahead from here (first difference cycle 166, field pc: simulator pc 0x1d, RTL 0x1e)', rows=165).ok",
+   "error_message": "seed 34: cycle 166, field pc: simulator 0x1d, RTL 0x1e; re-run: make random-seed SEED=34\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=166, field='pc', reason='seed 34: cycle 166, field pc: simulator 0x1d, RTL 0x1e', rows=165).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0034",
-   "real_time_s": 0.066,
+   "real_time_s": 0.09,
    "sim_time_ns": 16661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 35: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field pc: simulator pc 0x18, RTL 0x12); re-run: make random-seed SEED=35\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=29, field='pc', reason='seed 35: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field pc: simulator pc 0x18, RTL 0x12)', rows=28).ok",
+   "error_message": "seed 35: cycle 29, field pc: simulator 0x18, RTL 0x12; re-run: make random-seed SEED=35\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='pc', reason='seed 35: cycle 29, field pc: simulator 0x18, RTL 0x12', rows=28).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0035",
-   "real_time_s": 0.029,
+   "real_time_s": 0.027,
    "sim_time_ns": 2960.999999999971,
    "status": "failed"
   },
   {
-   "error_message": "seed 36: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x12); re-run: make random-seed SEED=36\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 36: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x12)', rows=16).ok",
+   "error_message": "seed 36: cycle 17, field pc: simulator 0x10, RTL 0x12; re-run: make random-seed SEED=36\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 36: cycle 17, field pc: simulator 0x10, RTL 0x12', rows=16).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0036",
-   "real_time_s": 0.02,
+   "real_time_s": 0.028,
    "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 37: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x13, RTL 0x17); re-run: make random-seed SEED=37\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='pc', reason='seed 37: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x13, RTL 0x17)', rows=20).ok",
+   "error_message": "seed 37: cycle 21, field pc: simulator 0x13, RTL 0x17; re-run: make random-seed SEED=37\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 37: cycle 21, field pc: simulator 0x13, RTL 0x17', rows=20).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0037",
-   "real_time_s": 0.021,
+   "real_time_s": 0.025,
    "sim_time_ns": 2161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 38: cycle 22: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 22, field pc: simulator pc 0x14, RTL 0x17); re-run: make random-seed SEED=38\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=22, field='pc', reason='seed 38: cycle 22: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 22, field pc: simulator pc 0x14, RTL 0x17)', rows=21).ok",
+   "error_message": "seed 38: cycle 22, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=38\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=22, field='pc', reason='seed 38: cycle 22, field pc: simulator 0x14, RTL 0x17', rows=21).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0038",
-   "real_time_s": 0.023,
+   "real_time_s": 0.027,
    "sim_time_ns": 2261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 39: cycle 36: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 36, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=39\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=36, field='consume', reason='seed 39: cycle 36: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 36, field consume: simulator consume 0x0, RTL 0x1)', rows=35).ok",
+   "error_message": "seed 39: cycle 36, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=39\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='consume', reason='seed 39: cycle 36, field consume: simulator 0x0, RTL 0x1', rows=35).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0039",
-   "real_time_s": 0.033,
+   "real_time_s": 0.035,
    "sim_time_ns": 3661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 40: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=40\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='consume', reason='seed 40: cycle 18: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 18, field consume: simulator consume 0x0, RTL 0x1)', rows=17).ok",
+   "error_message": "seed 40: cycle 18, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=40\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='consume', reason='seed 40: cycle 18, field consume: simulator 0x0, RTL 0x1', rows=17).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0040",
-   "real_time_s": 0.024,
+   "real_time_s": 0.027,
    "sim_time_ns": 1861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 41: cycle 124: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 124, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=41\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=124, field='consume', reason='seed 41: cycle 124: the RTL trace has no row... runs one cycle ahead from here (first difference cycle 124, field consume: simulator consume 0x0, RTL 0x1)', rows=123).ok",
+   "error_message": "seed 41: cycle 124, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=41\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=124, field='consume', reason='seed 41: cycle 124, field consume: simulator 0x0, RTL 0x1', rows=123).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0041",
-   "real_time_s": 0.071,
+   "real_time_s": 0.079,
    "sim_time_ns": 12461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 42: cycle 118: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 118, field pc: simulator pc 0x3a, RTL 0x2d); re-run: make random-seed SEED=42\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=118, field='pc', reason='seed 42: cycle 118: the RTL trace has no row for ...ycle and runs one cycle ahead from here (first difference cycle 118, field pc: simulator pc 0x3a, RTL 0x2d)', rows=117).ok",
+   "error_message": "seed 42: cycle 118, field pc: simulator 0x3a, RTL 0x2d; re-run: make random-seed SEED=42\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=118, field='pc', reason='seed 42: cycle 118, field pc: simulator 0x3a, RTL 0x2d', rows=117).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0042",
-   "real_time_s": 0.053,
+   "real_time_s": 0.076,
    "sim_time_ns": 11861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 43: cycle 103: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 103, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=43\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=103, field='consume', reason='seed 43: cycle 103: the RTL trace has no row... runs one cycle ahead from here (first difference cycle 103, field consume: simulator consume 0x0, RTL 0x1)', rows=102).ok",
+   "error_message": "seed 43: cycle 103, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=43\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=103, field='consume', reason='seed 43: cycle 103, field consume: simulator 0x0, RTL 0x1', rows=102).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0043",
-   "real_time_s": 0.047,
+   "real_time_s": 0.065,
    "sim_time_ns": 10361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 44: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=44\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='consume', reason='seed 44: cycle 24: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1)', rows=23).ok",
+   "error_message": "seed 44: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=44\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 44: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0044",
-   "real_time_s": 0.017,
+   "real_time_s": 0.026,
    "sim_time_ns": 2461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 45: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x14, RTL 0x16); re-run: make random-seed SEED=45\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=25, field='pc', reason='seed 45: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x14, RTL 0x16)', rows=24).ok",
+   "error_message": "seed 45: cycle 25, field pc: simulator 0x14, RTL 0x16; re-run: make random-seed SEED=45\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 45: cycle 25, field pc: simulator 0x14, RTL 0x16', rows=24).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0045",
-   "real_time_s": 0.02,
+   "real_time_s": 0.03,
    "sim_time_ns": 2561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 46: cycle 98: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 98, field pc: simulator pc 0x70e, RTL 0x710); re-run: make random-seed SEED=46\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=98, field='pc', reason='seed 46: cycle 98: the RTL trace has no row for th...ycle and runs one cycle ahead from here (first difference cycle 98, field pc: simulator pc 0x70e, RTL 0x710)', rows=97).ok",
+   "error_message": "seed 46: cycle 98, field pc: simulator 0x70e, RTL 0x710; re-run: make random-seed SEED=46\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=98, field='pc', reason='seed 46: cycle 98, field pc: simulator 0x70e, RTL 0x710', rows=97).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0046",
-   "real_time_s": 0.049,
+   "real_time_s": 0.063,
    "sim_time_ns": 9861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 47: cycle 44: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 44, field pc: simulator pc 0x21, RTL 0x25); re-run: make random-seed SEED=47\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=44, field='pc', reason='seed 47: cycle 44: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 44, field pc: simulator pc 0x21, RTL 0x25)', rows=43).ok",
+   "error_message": "seed 47: cycle 44, field pc: simulator 0x21, RTL 0x25; re-run: make random-seed SEED=47\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='pc', reason='seed 47: cycle 44, field pc: simulator 0x21, RTL 0x25', rows=43).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0047",
    "real_time_s": 0.035,
@@ -1232,23 +1232,23 @@
    "status": "failed"
   },
   {
-   "error_message": "seed 48: cycle 40: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 40, field pc: simulator pc 0x23, RTL 0x28); re-run: make random-seed SEED=48\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=40, field='pc', reason='seed 48: cycle 40: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 40, field pc: simulator pc 0x23, RTL 0x28)', rows=39).ok",
+   "error_message": "seed 48: cycle 40, field pc: simulator 0x23, RTL 0x28; re-run: make random-seed SEED=48\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=40, field='pc', reason='seed 48: cycle 40, field pc: simulator 0x23, RTL 0x28', rows=39).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0048",
-   "real_time_s": 0.032,
+   "real_time_s": 0.034,
    "sim_time_ns": 4061.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 49: cycle 36: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 36, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=49\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=36, field='consume', reason='seed 49: cycle 36: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 36, field consume: simulator consume 0x0, RTL 0x1)', rows=35).ok",
+   "error_message": "seed 49: cycle 36, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=49\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='consume', reason='seed 49: cycle 36, field consume: simulator 0x0, RTL 0x1', rows=35).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0049",
-   "real_time_s": 0.036,
+   "real_time_s": 0.034,
    "sim_time_ns": 3661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 50: cycle 20: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 20, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=50\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=20, field='consume', reason='seed 50: cycle 20: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 20, field consume: simulator consume 0x0, RTL 0x1)', rows=19).ok",
+   "error_message": "seed 50: cycle 20, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=50\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=20, field='consume', reason='seed 50: cycle 20, field consume: simulator 0x0, RTL 0x1', rows=19).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0050",
    "real_time_s": 0.025,
@@ -1256,181 +1256,181 @@
    "status": "failed"
   },
   {
-   "error_message": "seed 51: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=51\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=31, field='consume', reason='seed 51: cycle 31: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 31, field consume: simulator consume 0x0, RTL 0x1)', rows=30).ok",
+   "error_message": "seed 51: cycle 31, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=51\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='consume', reason='seed 51: cycle 31, field consume: simulator 0x0, RTL 0x1', rows=30).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0051",
-   "real_time_s": 0.03,
+   "real_time_s": 0.033,
    "sim_time_ns": 3161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 52: cycle 22: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 22, field pc: simulator pc 0x5d, RTL 0x5e); re-run: make random-seed SEED=52\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=22, field='pc', reason='seed 52: cycle 22: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 22, field pc: simulator pc 0x5d, RTL 0x5e)', rows=21).ok",
+   "error_message": "seed 52: cycle 22, field pc: simulator 0x5d, RTL 0x5e; re-run: make random-seed SEED=52\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=22, field='pc', reason='seed 52: cycle 22, field pc: simulator 0x5d, RTL 0x5e', rows=21).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0052",
-   "real_time_s": 0.024,
+   "real_time_s": 0.026,
    "sim_time_ns": 2261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 53: cycle 20: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 20, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=53\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=20, field='consume', reason='seed 53: cycle 20: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 20, field consume: simulator consume 0x0, RTL 0x1)', rows=19).ok",
+   "error_message": "seed 53: cycle 20, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=53\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=20, field='consume', reason='seed 53: cycle 20, field consume: simulator 0x0, RTL 0x1', rows=19).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0053",
-   "real_time_s": 0.023,
+   "real_time_s": 0.025,
    "sim_time_ns": 2061.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 54: cycle 61: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 61, field pc: simulator pc 0x21, RTL 0x17); re-run: make random-seed SEED=54\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=61, field='pc', reason='seed 54: cycle 61: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 61, field pc: simulator pc 0x21, RTL 0x17)', rows=60).ok",
+   "error_message": "seed 54: cycle 61, field pc: simulator 0x21, RTL 0x17; re-run: make random-seed SEED=54\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=61, field='pc', reason='seed 54: cycle 61, field pc: simulator 0x21, RTL 0x17', rows=60).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0054",
-   "real_time_s": 0.048,
+   "real_time_s": 0.052,
    "sim_time_ns": 6161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 55: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x13); re-run: make random-seed SEED=55\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='pc', reason='seed 55: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x13)', rows=17).ok",
+   "error_message": "seed 55: cycle 18, field pc: simulator 0x11, RTL 0x13; re-run: make random-seed SEED=55\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 55: cycle 18, field pc: simulator 0x11, RTL 0x13', rows=17).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0055",
-   "real_time_s": 0.023,
+   "real_time_s": 0.028,
    "sim_time_ns": 1861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 56: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x12); re-run: make random-seed SEED=56\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 56: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x12)', rows=16).ok",
+   "error_message": "seed 56: cycle 17, field pc: simulator 0x10, RTL 0x12; re-run: make random-seed SEED=56\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 56: cycle 17, field pc: simulator 0x10, RTL 0x12', rows=16).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0056",
-   "real_time_s": 0.021,
+   "real_time_s": 0.024,
    "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 57: cycle 256: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 256, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=57\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=256, field='consume', reason='seed 57: cycle 256: the RTL trace has no row... runs one cycle ahead from here (first difference cycle 256, field consume: simulator consume 0x0, RTL 0x1)', rows=255).ok",
+   "error_message": "seed 57: cycle 256, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=57\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=256, field='consume', reason='seed 57: cycle 256, field consume: simulator 0x0, RTL 0x1', rows=255).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0057",
-   "real_time_s": 0.121,
+   "real_time_s": 0.128,
    "sim_time_ns": 25661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 58: cycle 27: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 27, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=58\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=27, field='consume', reason='seed 58: cycle 27: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 27, field consume: simulator consume 0x0, RTL 0x1)', rows=26).ok",
+   "error_message": "seed 58: cycle 27, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=58\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=27, field='consume', reason='seed 58: cycle 27, field consume: simulator 0x0, RTL 0x1', rows=26).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0058",
-   "real_time_s": 0.027,
+   "real_time_s": 0.024,
    "sim_time_ns": 2761.0,
    "status": "failed"
   },
   {
    "name": "random_seed_0059",
-   "real_time_s": 0.068,
+   "real_time_s": 0.048,
    "sim_time_ns": 11861.0,
    "status": "passed"
   },
   {
-   "error_message": "seed 60: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field pc: simulator pc 0x1b, RTL 0x1c); re-run: make random-seed SEED=60\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=28, field='pc', reason='seed 60: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field pc: simulator pc 0x1b, RTL 0x1c)', rows=27).ok",
+   "error_message": "seed 60: cycle 28, field pc: simulator 0x1b, RTL 0x1c; re-run: make random-seed SEED=60\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='pc', reason='seed 60: cycle 28, field pc: simulator 0x1b, RTL 0x1c', rows=27).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0060",
-   "real_time_s": 0.03,
-   "sim_time_ns": 2861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 61: cycle 39: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 39, field pc: simulator pc 0x6b, RTL 0x6c); re-run: make random-seed SEED=61\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=39, field='pc', reason='seed 61: cycle 39: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 39, field pc: simulator pc 0x6b, RTL 0x6c)', rows=38).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0061",
-   "real_time_s": 0.032,
-   "sim_time_ns": 3961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 62: cycle 54: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 54, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=62\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=54, field='consume', reason='seed 62: cycle 54: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 54, field consume: simulator consume 0x0, RTL 0x1)', rows=53).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0062",
-   "real_time_s": 0.044,
-   "sim_time_ns": 5461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 63: cycle 38: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 38, field pc: simulator pc 0x1b, RTL 0x12); re-run: make random-seed SEED=63\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=38, field='pc', reason='seed 63: cycle 38: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 38, field pc: simulator pc 0x1b, RTL 0x12)', rows=37).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0063",
-   "real_time_s": 0.032,
-   "sim_time_ns": 3861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 64: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field pc: simulator pc 0x17, RTL 0x12); re-run: make random-seed SEED=64\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=29, field='pc', reason='seed 64: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field pc: simulator pc 0x17, RTL 0x12)', rows=28).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0064",
-   "real_time_s": 0.032,
-   "sim_time_ns": 2961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 65: cycle 73: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 73, field pc: simulator pc 0x23, RTL 0x25); re-run: make random-seed SEED=65\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=73, field='pc', reason='seed 65: cycle 73: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 73, field pc: simulator pc 0x23, RTL 0x25)', rows=72).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0065",
-   "real_time_s": 0.049,
-   "sim_time_ns": 7361.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 66: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13); re-run: make random-seed SEED=66\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 66: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13)', rows=16).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0066",
-   "real_time_s": 0.022,
-   "sim_time_ns": 1761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 67: cycle 19: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 19, field pc: simulator pc 0x12, RTL 0x15); re-run: make random-seed SEED=67\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=19, field='pc', reason='seed 67: cycle 19: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 19, field pc: simulator pc 0x12, RTL 0x15)', rows=18).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0067",
-   "real_time_s": 0.026,
-   "sim_time_ns": 1961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 68: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=68\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=28, field='consume', reason='seed 68: cycle 28: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 28, field consume: simulator consume 0x0, RTL 0x1)', rows=27).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0068",
    "real_time_s": 0.029,
    "sim_time_ns": 2861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 69: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x15); re-run: make random-seed SEED=69\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='pc', reason='seed 69: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x15)', rows=20).ok",
+   "error_message": "seed 61: cycle 39, field pc: simulator 0x6b, RTL 0x6c; re-run: make random-seed SEED=61\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='pc', reason='seed 61: cycle 39, field pc: simulator 0x6b, RTL 0x6c', rows=38).ok",
    "error_type": "AssertionError",
-   "name": "random_seed_0069",
-   "real_time_s": 0.022,
-   "sim_time_ns": 2161.0,
+   "name": "random_seed_0061",
+   "real_time_s": 0.031,
+   "sim_time_ns": 3961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 70: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=70\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=29, field='consume', reason='seed 70: cycle 29: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1)', rows=28).ok",
+   "error_message": "seed 62: cycle 54, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=62\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=54, field='consume', reason='seed 62: cycle 54, field consume: simulator 0x0, RTL 0x1', rows=53).ok",
    "error_type": "AssertionError",
-   "name": "random_seed_0070",
-   "real_time_s": 0.02,
+   "name": "random_seed_0062",
+   "real_time_s": 0.032,
+   "sim_time_ns": 5461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 63: cycle 38, field pc: simulator 0x1b, RTL 0x12; re-run: make random-seed SEED=63\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=38, field='pc', reason='seed 63: cycle 38, field pc: simulator 0x1b, RTL 0x12', rows=37).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0063",
+   "real_time_s": 0.033,
+   "sim_time_ns": 3861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 64: cycle 29, field pc: simulator 0x17, RTL 0x12; re-run: make random-seed SEED=64\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='pc', reason='seed 64: cycle 29, field pc: simulator 0x17, RTL 0x12', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0064",
+   "real_time_s": 0.023,
    "sim_time_ns": 2961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 71: cycle 267: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 267, field pc: simulator pc 0x1e, RTL 0x1f); re-run: make random-seed SEED=71\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=267, field='pc', reason='seed 71: cycle 267: the RTL trace has no row for ...ycle and runs one cycle ahead from here (first difference cycle 267, field pc: simulator pc 0x1e, RTL 0x1f)', rows=266).ok",
+   "error_message": "seed 65: cycle 73, field pc: simulator 0x23, RTL 0x25; re-run: make random-seed SEED=65\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=73, field='pc', reason='seed 65: cycle 73, field pc: simulator 0x23, RTL 0x25', rows=72).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0065",
+   "real_time_s": 0.034,
+   "sim_time_ns": 7361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 66: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=66\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 66: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0066",
+   "real_time_s": 0.021,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 67: cycle 19, field pc: simulator 0x12, RTL 0x15; re-run: make random-seed SEED=67\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='pc', reason='seed 67: cycle 19, field pc: simulator 0x12, RTL 0x15', rows=18).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0067",
+   "real_time_s": 0.019,
+   "sim_time_ns": 1961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 68: cycle 28, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=68\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='consume', reason='seed 68: cycle 28, field consume: simulator 0x0, RTL 0x1', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0068",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 69: cycle 21, field pc: simulator 0x14, RTL 0x15; re-run: make random-seed SEED=69\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 69: cycle 21, field pc: simulator 0x14, RTL 0x15', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0069",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 70: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=70\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 70: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0070",
+   "real_time_s": 0.03,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 71: cycle 267, field pc: simulator 0x1e, RTL 0x1f; re-run: make random-seed SEED=71\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=267, field='pc', reason='seed 71: cycle 267, field pc: simulator 0x1e, RTL 0x1f', rows=266).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0071",
-   "real_time_s": 0.091,
+   "real_time_s": 0.124,
    "sim_time_ns": 26761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 72: cycle 42: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 42, field pc: simulator pc 0x61, RTL 0x62); re-run: make random-seed SEED=72\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=42, field='pc', reason='seed 72: cycle 42: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 42, field pc: simulator pc 0x61, RTL 0x62)', rows=41).ok",
+   "error_message": "seed 72: cycle 42, field pc: simulator 0x61, RTL 0x62; re-run: make random-seed SEED=72\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='pc', reason='seed 72: cycle 42, field pc: simulator 0x61, RTL 0x62', rows=41).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0072",
-   "real_time_s": 0.024,
+   "real_time_s": 0.025,
    "sim_time_ns": 4261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 73: cycle 26: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 26, field pc: simulator pc 0x36, RTL 0x39); re-run: make random-seed SEED=73\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=26, field='pc', reason='seed 73: cycle 26: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 26, field pc: simulator pc 0x36, RTL 0x39)', rows=25).ok",
+   "error_message": "seed 73: cycle 26, field pc: simulator 0x36, RTL 0x39; re-run: make random-seed SEED=73\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=26, field='pc', reason='seed 73: cycle 26, field pc: simulator 0x36, RTL 0x39', rows=25).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0073",
    "real_time_s": 0.02,
@@ -1438,39 +1438,39 @@
    "status": "failed"
   },
   {
-   "error_message": "seed 74: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x14); re-run: make random-seed SEED=74\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 74: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x14)', rows=16).ok",
+   "error_message": "seed 74: cycle 17, field pc: simulator 0x10, RTL 0x14; re-run: make random-seed SEED=74\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 74: cycle 17, field pc: simulator 0x10, RTL 0x14', rows=16).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0074",
-   "real_time_s": 0.014,
+   "real_time_s": 0.024,
    "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 75: cycle 65: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 65, field pc: simulator pc 0x47, RTL 0x4b); re-run: make random-seed SEED=75\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=65, field='pc', reason='seed 75: cycle 65: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 65, field pc: simulator pc 0x47, RTL 0x4b)', rows=64).ok",
+   "error_message": "seed 75: cycle 65, field pc: simulator 0x47, RTL 0x4b; re-run: make random-seed SEED=75\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=65, field='pc', reason='seed 75: cycle 65, field pc: simulator 0x47, RTL 0x4b', rows=64).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0075",
-   "real_time_s": 0.029,
+   "real_time_s": 0.044,
    "sim_time_ns": 6561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 76: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x1a); re-run: make random-seed SEED=76\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='pc', reason='seed 76: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x1a)', rows=20).ok",
+   "error_message": "seed 76: cycle 21, field pc: simulator 0x14, RTL 0x1a; re-run: make random-seed SEED=76\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 76: cycle 21, field pc: simulator 0x14, RTL 0x1a', rows=20).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0076",
-   "real_time_s": 0.03,
+   "real_time_s": 0.039,
    "sim_time_ns": 2161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 77: cycle 26: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 26, field pc: simulator pc 0x15, RTL 0x17); re-run: make random-seed SEED=77\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=26, field='pc', reason='seed 77: cycle 26: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 26, field pc: simulator pc 0x15, RTL 0x17)', rows=25).ok",
+   "error_message": "seed 77: cycle 26, field pc: simulator 0x15, RTL 0x17; re-run: make random-seed SEED=77\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=26, field='pc', reason='seed 77: cycle 26, field pc: simulator 0x15, RTL 0x17', rows=25).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0077",
-   "real_time_s": 0.021,
+   "real_time_s": 0.025,
    "sim_time_ns": 2661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 78: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x4e, RTL 0x51); re-run: make random-seed SEED=78\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=30, field='pc', reason='seed 78: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x4e, RTL 0x51)', rows=29).ok",
+   "error_message": "seed 78: cycle 30, field pc: simulator 0x4e, RTL 0x51; re-run: make random-seed SEED=78\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 78: cycle 30, field pc: simulator 0x4e, RTL 0x51', rows=29).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0078",
    "real_time_s": 0.02,
@@ -1478,269 +1478,269 @@
    "status": "failed"
   },
   {
-   "error_message": "seed 79: cycle 41: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 41, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=79\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=41, field='consume', reason='seed 79: cycle 41: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 41, field consume: simulator consume 0x0, RTL 0x1)', rows=40).ok",
+   "error_message": "seed 79: cycle 41, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=79\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='consume', reason='seed 79: cycle 41, field consume: simulator 0x0, RTL 0x1', rows=40).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0079",
-   "real_time_s": 0.024,
+   "real_time_s": 0.021,
    "sim_time_ns": 4161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 80: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x4e, RTL 0x50); re-run: make random-seed SEED=80\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=25, field='pc', reason='seed 80: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x4e, RTL 0x50)', rows=24).ok",
+   "error_message": "seed 80: cycle 25, field pc: simulator 0x4e, RTL 0x50; re-run: make random-seed SEED=80\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 80: cycle 25, field pc: simulator 0x4e, RTL 0x50', rows=24).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0080",
-   "real_time_s": 0.021,
+   "real_time_s": 0.028,
    "sim_time_ns": 2561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 81: cycle 22: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 22, field pc: simulator pc 0x49, RTL 0x4b); re-run: make random-seed SEED=81\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=22, field='pc', reason='seed 81: cycle 22: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 22, field pc: simulator pc 0x49, RTL 0x4b)', rows=21).ok",
+   "error_message": "seed 81: cycle 22, field pc: simulator 0x49, RTL 0x4b; re-run: make random-seed SEED=81\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=22, field='pc', reason='seed 81: cycle 22, field pc: simulator 0x49, RTL 0x4b', rows=21).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0081",
-   "real_time_s": 0.017,
+   "real_time_s": 0.029,
    "sim_time_ns": 2261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 82: cycle 200: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 200, field pc: simulator pc 0x20, RTL 0x22); re-run: make random-seed SEED=82\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=200, field='pc', reason='seed 82: cycle 200: the RTL trace has no row for ...ycle and runs one cycle ahead from here (first difference cycle 200, field pc: simulator pc 0x20, RTL 0x22)', rows=199).ok",
+   "error_message": "seed 82: cycle 200, field pc: simulator 0x20, RTL 0x22; re-run: make random-seed SEED=82\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=200, field='pc', reason='seed 82: cycle 200, field pc: simulator 0x20, RTL 0x22', rows=199).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0082",
-   "real_time_s": 0.07,
+   "real_time_s": 0.099,
    "sim_time_ns": 20061.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 83: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x702, RTL 0x703); re-run: make random-seed SEED=83\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=34, field='pc', reason='seed 83: cycle 34: the RTL trace has no row for th...ycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x702, RTL 0x703)', rows=33).ok",
+   "error_message": "seed 83: cycle 34, field pc: simulator 0x702, RTL 0x703; re-run: make random-seed SEED=83\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 83: cycle 34, field pc: simulator 0x702, RTL 0x703', rows=33).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0083",
-   "real_time_s": 0.021,
+   "real_time_s": 0.027,
    "sim_time_ns": 3461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 84: cycle 41: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 41, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=84\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=41, field='consume', reason='seed 84: cycle 41: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 41, field consume: simulator consume 0x0, RTL 0x1)', rows=40).ok",
+   "error_message": "seed 84: cycle 41, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=84\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='consume', reason='seed 84: cycle 41, field consume: simulator 0x0, RTL 0x1', rows=40).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0084",
-   "real_time_s": 0.032,
+   "real_time_s": 0.02,
    "sim_time_ns": 4161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 85: cycle 94: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 94, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=85\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=94, field='consume', reason='seed 85: cycle 94: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 94, field consume: simulator consume 0x0, RTL 0x1)', rows=93).ok",
+   "error_message": "seed 85: cycle 94, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=85\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=94, field='consume', reason='seed 85: cycle 94, field consume: simulator 0x0, RTL 0x1', rows=93).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0085",
-   "real_time_s": 0.061,
+   "real_time_s": 0.059,
    "sim_time_ns": 9460.999999999942,
    "status": "failed"
   },
   {
-   "error_message": "seed 86: cycle 44: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 44, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=86\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=44, field='consume', reason='seed 86: cycle 44: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 44, field consume: simulator consume 0x0, RTL 0x1)', rows=43).ok",
+   "error_message": "seed 86: cycle 44, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=86\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='consume', reason='seed 86: cycle 44, field consume: simulator 0x0, RTL 0x1', rows=43).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0086",
-   "real_time_s": 0.044,
-   "sim_time_ns": 4461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 87: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13); re-run: make random-seed SEED=87\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 87: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13)', rows=16).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0087",
-   "real_time_s": 0.025,
-   "sim_time_ns": 1761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 88: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x1a, RTL 0x1d); re-run: make random-seed SEED=88\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=30, field='pc', reason='seed 88: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x1a, RTL 0x1d)', rows=29).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0088",
-   "real_time_s": 0.029,
-   "sim_time_ns": 3061.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 89: cycle 23: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 23, field pc: simulator pc 0x12, RTL 0x15); re-run: make random-seed SEED=89\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=23, field='pc', reason='seed 89: cycle 23: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 23, field pc: simulator pc 0x12, RTL 0x15)', rows=22).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0089",
-   "real_time_s": 0.027,
-   "sim_time_ns": 2361.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 90: cycle 64: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 64, field pc: simulator pc 0x3d, RTL 0x3f); re-run: make random-seed SEED=90\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=64, field='pc', reason='seed 90: cycle 64: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 64, field pc: simulator pc 0x3d, RTL 0x3f)', rows=63).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0090",
-   "real_time_s": 0.047,
-   "sim_time_ns": 6461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 91: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=91\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=34, field='consume', reason='seed 91: cycle 34: the RTL trace has no row f...nd runs one cycle ahead from here (first difference cycle 34, field consume: simulator consume 0x0, RTL 0x1)', rows=33).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0091",
-   "real_time_s": 0.032,
-   "sim_time_ns": 3461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 92: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x13, RTL 0x14); re-run: make random-seed SEED=92\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='pc', reason='seed 92: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x13, RTL 0x14)', rows=20).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0092",
-   "real_time_s": 0.018,
-   "sim_time_ns": 2161.0,
-   "status": "failed"
-  },
-  {
-   "name": "random_seed_0093",
-   "real_time_s": 0.025,
-   "sim_time_ns": 4561.0,
-   "status": "passed"
-  },
-  {
-   "error_message": "seed 94: cycle 48: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 48, field pc: simulator pc 0x20, RTL 0x21); re-run: make random-seed SEED=94\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=48, field='pc', reason='seed 94: cycle 48: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 48, field pc: simulator pc 0x20, RTL 0x21)', rows=47).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0094",
-   "real_time_s": 0.028,
-   "sim_time_ns": 4861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 95: cycle 305: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 305, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=95\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=305, field='consume', reason='seed 95: cycle 305: the RTL trace has no row... runs one cycle ahead from here (first difference cycle 305, field consume: simulator consume 0x0, RTL 0x1)', rows=304).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0095",
-   "real_time_s": 0.1,
-   "sim_time_ns": 30561.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 96: cycle 174: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 174, field pc: simulator pc 0x29, RTL 0x20); re-run: make random-seed SEED=96\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=174, field='pc', reason='seed 96: cycle 174: the RTL trace has no row for ...ycle and runs one cycle ahead from here (first difference cycle 174, field pc: simulator pc 0x29, RTL 0x20)', rows=173).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0096",
-   "real_time_s": 0.065,
-   "sim_time_ns": 17461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 97: cycle 56: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 56, field pc: simulator pc 0x23, RTL 0x24); re-run: make random-seed SEED=97\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=56, field='pc', reason='seed 97: cycle 56: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 56, field pc: simulator pc 0x23, RTL 0x24)', rows=55).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0097",
-   "real_time_s": 0.025,
-   "sim_time_ns": 5661.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 98: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x11); re-run: make random-seed SEED=98\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 98: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x11)', rows=16).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0098",
-   "real_time_s": 0.015,
-   "sim_time_ns": 1761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 99: cycle 191: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 191, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=99\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=191, field='consume', reason='seed 99: cycle 191: the RTL trace has no row... runs one cycle ahead from here (first difference cycle 191, field consume: simulator consume 0x0, RTL 0x1)', rows=190).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0099",
-   "real_time_s": 0.091,
-   "sim_time_ns": 19161.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 100: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x16); re-run: make random-seed SEED=100\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='pc', reason='seed 100: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x16)', rows=20).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0100",
-   "real_time_s": 0.026,
-   "sim_time_ns": 2161.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 101: cycle 37: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 37, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=101\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=37, field='consume', reason='seed 101: cycle 37: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 37, field consume: simulator consume 0x0, RTL 0x1)', rows=36).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0101",
-   "real_time_s": 0.033,
-   "sim_time_ns": 3761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 102: cycle 43: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 43, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=102\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=43, field='consume', reason='seed 102: cycle 43: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 43, field consume: simulator consume 0x0, RTL 0x1)', rows=42).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0102",
-   "real_time_s": 0.034,
-   "sim_time_ns": 4361.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 103: cycle 44: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 44, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=103\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=44, field='consume', reason='seed 103: cycle 44: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 44, field consume: simulator consume 0x0, RTL 0x1)', rows=43).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0103",
    "real_time_s": 0.036,
    "sim_time_ns": 4461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 104: cycle 27: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 27, field pc: simulator pc 0x49, RTL 0x4b); re-run: make random-seed SEED=104\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=27, field='pc', reason='seed 104: cycle 27: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 27, field pc: simulator pc 0x49, RTL 0x4b)', rows=26).ok",
+   "error_message": "seed 87: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=87\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 87: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
    "error_type": "AssertionError",
-   "name": "random_seed_0104",
-   "real_time_s": 0.026,
-   "sim_time_ns": 2761.0,
+   "name": "random_seed_0087",
+   "real_time_s": 0.035,
+   "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 105: cycle 40: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 40, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=105\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=40, field='consume', reason='seed 105: cycle 40: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 40, field consume: simulator consume 0x0, RTL 0x1)', rows=39).ok",
+   "error_message": "seed 88: cycle 30, field pc: simulator 0x1a, RTL 0x1d; re-run: make random-seed SEED=88\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 88: cycle 30, field pc: simulator 0x1a, RTL 0x1d', rows=29).ok",
    "error_type": "AssertionError",
-   "name": "random_seed_0105",
-   "real_time_s": 0.044,
-   "sim_time_ns": 4061.0,
+   "name": "random_seed_0088",
+   "real_time_s": 0.027,
+   "sim_time_ns": 3061.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 106: cycle 35: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 35, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=106\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=35, field='consume', reason='seed 106: cycle 35: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 35, field consume: simulator consume 0x0, RTL 0x1)', rows=34).ok",
+   "error_message": "seed 89: cycle 23, field pc: simulator 0x12, RTL 0x15; re-run: make random-seed SEED=89\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=23, field='pc', reason='seed 89: cycle 23, field pc: simulator 0x12, RTL 0x15', rows=22).ok",
    "error_type": "AssertionError",
-   "name": "random_seed_0106",
-   "real_time_s": 0.038,
-   "sim_time_ns": 3561.0,
+   "name": "random_seed_0089",
+   "real_time_s": 0.023,
+   "sim_time_ns": 2361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 107: cycle 19: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 19, field pc: simulator pc 0x12, RTL 0x16); re-run: make random-seed SEED=107\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=19, field='pc', reason='seed 107: cycle 19: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 19, field pc: simulator pc 0x12, RTL 0x16)', rows=18).ok",
+   "error_message": "seed 90: cycle 64, field pc: simulator 0x3d, RTL 0x3f; re-run: make random-seed SEED=90\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=64, field='pc', reason='seed 90: cycle 64, field pc: simulator 0x3d, RTL 0x3f', rows=63).ok",
    "error_type": "AssertionError",
-   "name": "random_seed_0107",
+   "name": "random_seed_0090",
+   "real_time_s": 0.049,
+   "sim_time_ns": 6461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 91: cycle 34, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=91\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='consume', reason='seed 91: cycle 34, field consume: simulator 0x0, RTL 0x1', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0091",
    "real_time_s": 0.025,
-   "sim_time_ns": 1961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 108: cycle 50: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 50, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=108\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=50, field='consume', reason='seed 108: cycle 50: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 50, field consume: simulator consume 0x0, RTL 0x1)', rows=49).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0108",
-   "real_time_s": 0.041,
-   "sim_time_ns": 5061.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 109: cycle 32: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 32, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=109\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=32, field='consume', reason='seed 109: cycle 32: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 32, field consume: simulator consume 0x0, RTL 0x1)', rows=31).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0109",
-   "real_time_s": 0.028,
-   "sim_time_ns": 3261.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 110: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x1c, RTL 0x1e); re-run: make random-seed SEED=110\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=34, field='pc', reason='seed 110: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x1c, RTL 0x1e)', rows=33).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0110",
-   "real_time_s": 0.019,
    "sim_time_ns": 3461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 111: cycle 45: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 45, field pc: simulator pc 0x22, RTL 0x1a); re-run: make random-seed SEED=111\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=45, field='pc', reason='seed 111: cycle 45: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 45, field pc: simulator pc 0x22, RTL 0x1a)', rows=44).ok",
+   "error_message": "seed 92: cycle 21, field pc: simulator 0x13, RTL 0x14; re-run: make random-seed SEED=92\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 92: cycle 21, field pc: simulator 0x13, RTL 0x14', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0092",
+   "real_time_s": 0.02,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "name": "random_seed_0093",
+   "real_time_s": 0.032,
+   "sim_time_ns": 4561.0,
+   "status": "passed"
+  },
+  {
+   "error_message": "seed 94: cycle 48, field pc: simulator 0x20, RTL 0x21; re-run: make random-seed SEED=94\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=48, field='pc', reason='seed 94: cycle 48, field pc: simulator 0x20, RTL 0x21', rows=47).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0094",
+   "real_time_s": 0.026,
+   "sim_time_ns": 4861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 95: cycle 305, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=95\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=305, field='consume', reason='seed 95: cycle 305, field consume: simulator 0x0, RTL 0x1', rows=304).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0095",
+   "real_time_s": 0.111,
+   "sim_time_ns": 30561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 96: cycle 174, field pc: simulator 0x29, RTL 0x20; re-run: make random-seed SEED=96\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=174, field='pc', reason='seed 96: cycle 174, field pc: simulator 0x29, RTL 0x20', rows=173).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0096",
+   "real_time_s": 0.075,
+   "sim_time_ns": 17461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 97: cycle 56, field pc: simulator 0x23, RTL 0x24; re-run: make random-seed SEED=97\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=56, field='pc', reason='seed 97: cycle 56, field pc: simulator 0x23, RTL 0x24', rows=55).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0097",
+   "real_time_s": 0.035,
+   "sim_time_ns": 5661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 98: cycle 17, field pc: simulator 0x10, RTL 0x11; re-run: make random-seed SEED=98\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 98: cycle 17, field pc: simulator 0x10, RTL 0x11', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0098",
+   "real_time_s": 0.022,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 99: cycle 191, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=99\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=191, field='consume', reason='seed 99: cycle 191, field consume: simulator 0x0, RTL 0x1', rows=190).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0099",
+   "real_time_s": 0.11,
+   "sim_time_ns": 19161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 100: cycle 21, field pc: simulator 0x14, RTL 0x16; re-run: make random-seed SEED=100\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 100: cycle 21, field pc: simulator 0x14, RTL 0x16', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0100",
+   "real_time_s": 0.03,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 101: cycle 37, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=101\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=37, field='consume', reason='seed 101: cycle 37, field consume: simulator 0x0, RTL 0x1', rows=36).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0101",
+   "real_time_s": 0.057,
+   "sim_time_ns": 3761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 102: cycle 43, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=102\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=43, field='consume', reason='seed 102: cycle 43, field consume: simulator 0x0, RTL 0x1', rows=42).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0102",
+   "real_time_s": 0.058,
+   "sim_time_ns": 4361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 103: cycle 44, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=103\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='consume', reason='seed 103: cycle 44, field consume: simulator 0x0, RTL 0x1', rows=43).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0103",
+   "real_time_s": 0.034,
+   "sim_time_ns": 4461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 104: cycle 27, field pc: simulator 0x49, RTL 0x4b; re-run: make random-seed SEED=104\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=27, field='pc', reason='seed 104: cycle 27, field pc: simulator 0x49, RTL 0x4b', rows=26).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0104",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 105: cycle 40, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=105\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=40, field='consume', reason='seed 105: cycle 40, field consume: simulator 0x0, RTL 0x1', rows=39).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0105",
+   "real_time_s": 0.028,
+   "sim_time_ns": 4061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 106: cycle 35, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=106\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=35, field='consume', reason='seed 106: cycle 35, field consume: simulator 0x0, RTL 0x1', rows=34).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0106",
+   "real_time_s": 0.026,
+   "sim_time_ns": 3561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 107: cycle 19, field pc: simulator 0x12, RTL 0x16; re-run: make random-seed SEED=107\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='pc', reason='seed 107: cycle 19, field pc: simulator 0x12, RTL 0x16', rows=18).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0107",
+   "real_time_s": 0.022,
+   "sim_time_ns": 1961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 108: cycle 50, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=108\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=50, field='consume', reason='seed 108: cycle 50, field consume: simulator 0x0, RTL 0x1', rows=49).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0108",
+   "real_time_s": 0.037,
+   "sim_time_ns": 5061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 109: cycle 32, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=109\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=32, field='consume', reason='seed 109: cycle 32, field consume: simulator 0x0, RTL 0x1', rows=31).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0109",
+   "real_time_s": 0.023,
+   "sim_time_ns": 3261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 110: cycle 34, field pc: simulator 0x1c, RTL 0x1e; re-run: make random-seed SEED=110\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 110: cycle 34, field pc: simulator 0x1c, RTL 0x1e', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0110",
+   "real_time_s": 0.02,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 111: cycle 45, field pc: simulator 0x22, RTL 0x1a; re-run: make random-seed SEED=111\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=45, field='pc', reason='seed 111: cycle 45, field pc: simulator 0x22, RTL 0x1a', rows=44).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0111",
-   "real_time_s": 0.021,
+   "real_time_s": 0.028,
    "sim_time_ns": 4561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 112: cycle 23: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 23, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=112\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=23, field='consume', reason='seed 112: cycle 23: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 23, field consume: simulator consume 0x0, RTL 0x1)', rows=22).ok",
+   "error_message": "seed 112: cycle 23, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=112\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=23, field='consume', reason='seed 112: cycle 23, field consume: simulator 0x0, RTL 0x1', rows=22).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0112",
    "real_time_s": 0.015,
@@ -1748,15 +1748,15 @@
    "status": "failed"
   },
   {
-   "error_message": "seed 113: cycle 19: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 19, field pc: simulator pc 0x12, RTL 0x14); re-run: make random-seed SEED=113\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=19, field='pc', reason='seed 113: cycle 19: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 19, field pc: simulator pc 0x12, RTL 0x14)', rows=18).ok",
+   "error_message": "seed 113: cycle 19, field pc: simulator 0x12, RTL 0x14; re-run: make random-seed SEED=113\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='pc', reason='seed 113: cycle 19, field pc: simulator 0x12, RTL 0x14', rows=18).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0113",
-   "real_time_s": 0.016,
+   "real_time_s": 0.015,
    "sim_time_ns": 1961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 114: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x17); re-run: make random-seed SEED=114\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='pc', reason='seed 114: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field pc: simulator pc 0x14, RTL 0x17)', rows=20).ok",
+   "error_message": "seed 114: cycle 21, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=114\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 114: cycle 21, field pc: simulator 0x14, RTL 0x17', rows=20).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0114",
    "real_time_s": 0.014,
@@ -1764,615 +1764,615 @@
    "status": "failed"
   },
   {
-   "error_message": "seed 115: cycle 162: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 162, field pc: simulator pc 0x70f, RTL 0x711); re-run: make random-seed SEED=115\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=162, field='pc', reason='seed 115: cycle 162: the RTL trace has no row for...le and runs one cycle ahead from here (first difference cycle 162, field pc: simulator pc 0x70f, RTL 0x711)', rows=161).ok",
+   "error_message": "seed 115: cycle 162, field pc: simulator 0x70f, RTL 0x711; re-run: make random-seed SEED=115\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=162, field='pc', reason='seed 115: cycle 162, field pc: simulator 0x70f, RTL 0x711', rows=161).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0115",
-   "real_time_s": 0.079,
+   "real_time_s": 0.075,
    "sim_time_ns": 16261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 116: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x12); re-run: make random-seed SEED=116\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='pc', reason='seed 116: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x12)', rows=17).ok",
+   "error_message": "seed 116: cycle 18, field pc: simulator 0x11, RTL 0x12; re-run: make random-seed SEED=116\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 116: cycle 18, field pc: simulator 0x11, RTL 0x12', rows=17).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0116",
-   "real_time_s": 0.028,
+   "real_time_s": 0.031,
    "sim_time_ns": 1861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 117: cycle 47: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 47, field pc: simulator pc 0x83, RTL 0x84); re-run: make random-seed SEED=117\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=47, field='pc', reason='seed 117: cycle 47: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 47, field pc: simulator pc 0x83, RTL 0x84)', rows=46).ok",
+   "error_message": "seed 117: cycle 47, field pc: simulator 0x83, RTL 0x84; re-run: make random-seed SEED=117\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=47, field='pc', reason='seed 117: cycle 47, field pc: simulator 0x83, RTL 0x84', rows=46).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0117",
-   "real_time_s": 0.029,
+   "real_time_s": 0.036,
    "sim_time_ns": 4761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 118: cycle 37: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 37, field pc: simulator pc 0x1f, RTL 0x20); re-run: make random-seed SEED=118\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=37, field='pc', reason='seed 118: cycle 37: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 37, field pc: simulator pc 0x1f, RTL 0x20)', rows=36).ok",
+   "error_message": "seed 118: cycle 37, field pc: simulator 0x1f, RTL 0x20; re-run: make random-seed SEED=118\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=37, field='pc', reason='seed 118: cycle 37, field pc: simulator 0x1f, RTL 0x20', rows=36).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0118",
-   "real_time_s": 0.019,
+   "real_time_s": 0.037,
    "sim_time_ns": 3761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 119: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x18, RTL 0x1b); re-run: make random-seed SEED=119\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=25, field='pc', reason='seed 119: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x18, RTL 0x1b)', rows=24).ok",
+   "error_message": "seed 119: cycle 25, field pc: simulator 0x18, RTL 0x1b; re-run: make random-seed SEED=119\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 119: cycle 25, field pc: simulator 0x18, RTL 0x1b', rows=24).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0119",
-   "real_time_s": 0.021,
+   "real_time_s": 0.03,
    "sim_time_ns": 2561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 120: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=120\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='consume', reason='seed 120: cycle 17: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 17, field consume: simulator consume 0x0, RTL 0x1)', rows=16).ok",
+   "error_message": "seed 120: cycle 17, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=120\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='consume', reason='seed 120: cycle 17, field consume: simulator 0x0, RTL 0x1', rows=16).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0120",
-   "real_time_s": 0.016,
+   "real_time_s": 0.025,
    "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 121: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x1c, RTL 0x1d); re-run: make random-seed SEED=121\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=34, field='pc', reason='seed 121: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x1c, RTL 0x1d)', rows=33).ok",
+   "error_message": "seed 121: cycle 34, field pc: simulator 0x1c, RTL 0x1d; re-run: make random-seed SEED=121\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 121: cycle 34, field pc: simulator 0x1c, RTL 0x1d', rows=33).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0121",
-   "real_time_s": 0.019,
+   "real_time_s": 0.037,
    "sim_time_ns": 3461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 122: cycle 72: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 72, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=122\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=72, field='consume', reason='seed 122: cycle 72: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 72, field consume: simulator consume 0x0, RTL 0x1)', rows=71).ok",
+   "error_message": "seed 122: cycle 72, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=122\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=72, field='consume', reason='seed 122: cycle 72, field consume: simulator 0x0, RTL 0x1', rows=71).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0122",
-   "real_time_s": 0.034,
+   "real_time_s": 0.073,
    "sim_time_ns": 7261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 123: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=123\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=28, field='consume', reason='seed 123: cycle 28: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 28, field consume: simulator consume 0x0, RTL 0x1)', rows=27).ok",
+   "error_message": "seed 123: cycle 28, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=123\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='consume', reason='seed 123: cycle 28, field consume: simulator 0x0, RTL 0x1', rows=27).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0123",
-   "real_time_s": 0.022,
+   "real_time_s": 0.058,
    "sim_time_ns": 2861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 124: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field pc: simulator pc 0x15, RTL 0x16); re-run: make random-seed SEED=124\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=28, field='pc', reason='seed 124: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field pc: simulator pc 0x15, RTL 0x16)', rows=27).ok",
+   "error_message": "seed 124: cycle 28, field pc: simulator 0x15, RTL 0x16; re-run: make random-seed SEED=124\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='pc', reason='seed 124: cycle 28, field pc: simulator 0x15, RTL 0x16', rows=27).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0124",
-   "real_time_s": 0.025,
+   "real_time_s": 0.03,
    "sim_time_ns": 2861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 125: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=125\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='consume', reason='seed 125: cycle 18: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 18, field consume: simulator consume 0x0, RTL 0x1)', rows=17).ok",
+   "error_message": "seed 125: cycle 18, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=125\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='consume', reason='seed 125: cycle 18, field consume: simulator 0x0, RTL 0x1', rows=17).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0125",
-   "real_time_s": 0.013,
+   "real_time_s": 0.023,
    "sim_time_ns": 1861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 126: cycle 55: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 55, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=126\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=55, field='consume', reason='seed 126: cycle 55: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 55, field consume: simulator consume 0x0, RTL 0x1)', rows=54).ok",
+   "error_message": "seed 126: cycle 55, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=126\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=55, field='consume', reason='seed 126: cycle 55, field consume: simulator 0x0, RTL 0x1', rows=54).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0126",
-   "real_time_s": 0.025,
+   "real_time_s": 0.047,
    "sim_time_ns": 5561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 127: cycle 51: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 51, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=127\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=51, field='consume', reason='seed 127: cycle 51: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 51, field consume: simulator consume 0x0, RTL 0x1)', rows=50).ok",
+   "error_message": "seed 127: cycle 51, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=127\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=51, field='consume', reason='seed 127: cycle 51, field consume: simulator 0x0, RTL 0x1', rows=50).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0127",
-   "real_time_s": 0.028,
+   "real_time_s": 0.051,
    "sim_time_ns": 5161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 128: cycle 76: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 76, field pc: simulator pc 0x50, RTL 0x53); re-run: make random-seed SEED=128\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=76, field='pc', reason='seed 128: cycle 76: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 76, field pc: simulator pc 0x50, RTL 0x53)', rows=75).ok",
+   "error_message": "seed 128: cycle 76, field pc: simulator 0x50, RTL 0x53; re-run: make random-seed SEED=128\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=76, field='pc', reason='seed 128: cycle 76, field pc: simulator 0x50, RTL 0x53', rows=75).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0128",
-   "real_time_s": 0.039,
+   "real_time_s": 0.048,
    "sim_time_ns": 7661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 129: cycle 42: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 42, field pc: simulator pc 0x2b, RTL 0x2f); re-run: make random-seed SEED=129\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=42, field='pc', reason='seed 129: cycle 42: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 42, field pc: simulator pc 0x2b, RTL 0x2f)', rows=41).ok",
+   "error_message": "seed 129: cycle 42, field pc: simulator 0x2b, RTL 0x2f; re-run: make random-seed SEED=129\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='pc', reason='seed 129: cycle 42, field pc: simulator 0x2b, RTL 0x2f', rows=41).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0129",
-   "real_time_s": 0.034,
+   "real_time_s": 0.035,
    "sim_time_ns": 4261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 130: cycle 58: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 58, field pc: simulator pc 0x50, RTL 0x53); re-run: make random-seed SEED=130\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=58, field='pc', reason='seed 130: cycle 58: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 58, field pc: simulator pc 0x50, RTL 0x53)', rows=57).ok",
+   "error_message": "seed 130: cycle 58, field pc: simulator 0x50, RTL 0x53; re-run: make random-seed SEED=130\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=58, field='pc', reason='seed 130: cycle 58, field pc: simulator 0x50, RTL 0x53', rows=57).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0130",
-   "real_time_s": 0.047,
+   "real_time_s": 0.034,
    "sim_time_ns": 5861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 131: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13); re-run: make random-seed SEED=131\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 131: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13)', rows=16).ok",
+   "error_message": "seed 131: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=131\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 131: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0131",
-   "real_time_s": 0.023,
+   "real_time_s": 0.017,
    "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 132: cycle 55: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 55, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=132\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=55, field='consume', reason='seed 132: cycle 55: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 55, field consume: simulator consume 0x0, RTL 0x1)', rows=54).ok",
+   "error_message": "seed 132: cycle 55, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=132\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=55, field='consume', reason='seed 132: cycle 55, field consume: simulator 0x0, RTL 0x1', rows=54).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0132",
+   "real_time_s": 0.048,
+   "sim_time_ns": 5561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 133: cycle 139, field pc: simulator 0x21, RTL 0x19; re-run: make random-seed SEED=133\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=139, field='pc', reason='seed 133: cycle 139, field pc: simulator 0x21, RTL 0x19', rows=138).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0133",
+   "real_time_s": 0.098,
+   "sim_time_ns": 13961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 134: cycle 25, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=134\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 134: cycle 25, field pc: simulator 0x14, RTL 0x17', rows=24).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0134",
+   "real_time_s": 0.034,
+   "sim_time_ns": 2561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 135: cycle 36, field pc: simulator 0x1c, RTL 0x12; re-run: make random-seed SEED=135\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='pc', reason='seed 135: cycle 36, field pc: simulator 0x1c, RTL 0x12', rows=35).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0135",
+   "real_time_s": 0.039,
+   "sim_time_ns": 3661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 136: cycle 56, field pc: simulator 0x702, RTL 0x704; re-run: make random-seed SEED=136\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=56, field='pc', reason='seed 136: cycle 56, field pc: simulator 0x702, RTL 0x704', rows=55).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0136",
+   "real_time_s": 0.052,
+   "sim_time_ns": 5661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 137: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=137\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 137: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0137",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 138: cycle 30, field pc: simulator 0x17, RTL 0x19; re-run: make random-seed SEED=138\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 138: cycle 30, field pc: simulator 0x17, RTL 0x19', rows=29).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0138",
+   "real_time_s": 0.029,
+   "sim_time_ns": 3061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 139: cycle 42, field pc: simulator 0x70e, RTL 0x712; re-run: make random-seed SEED=139\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='pc', reason='seed 139: cycle 42, field pc: simulator 0x70e, RTL 0x712', rows=41).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0139",
+   "real_time_s": 0.036,
+   "sim_time_ns": 4261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 140: cycle 21, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=140\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='consume', reason='seed 140: cycle 21, field consume: simulator 0x0, RTL 0x1', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0140",
+   "real_time_s": 0.02,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 141: cycle 172, field pc: simulator 0x708, RTL 0x709; re-run: make random-seed SEED=141\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=172, field='pc', reason='seed 141: cycle 172, field pc: simulator 0x708, RTL 0x709', rows=171).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0141",
+   "real_time_s": 0.085,
+   "sim_time_ns": 17261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 142: cycle 159, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=142\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=159, field='consume', reason='seed 142: cycle 159, field consume: simulator 0x0, RTL 0x1', rows=158).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0142",
+   "real_time_s": 0.069,
+   "sim_time_ns": 15961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 143: cycle 50, field pc: simulator 0x20, RTL 0x17; re-run: make random-seed SEED=143\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=50, field='pc', reason='seed 143: cycle 50, field pc: simulator 0x20, RTL 0x17', rows=49).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0143",
+   "real_time_s": 0.04,
+   "sim_time_ns": 5061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 144: cycle 299, field pc: simulator 0x1a, RTL 0x1b; re-run: make random-seed SEED=144\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=299, field='pc', reason='seed 144: cycle 299, field pc: simulator 0x1a, RTL 0x1b', rows=298).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0144",
+   "real_time_s": 0.152,
+   "sim_time_ns": 29961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 145: cycle 28, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=145\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='consume', reason='seed 145: cycle 28, field consume: simulator 0x0, RTL 0x1', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0145",
+   "real_time_s": 0.033,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 146: cycle 31, field pc: simulator 0x1a, RTL 0x1e; re-run: make random-seed SEED=146\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='pc', reason='seed 146: cycle 31, field pc: simulator 0x1a, RTL 0x1e', rows=30).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0146",
+   "real_time_s": 0.028,
+   "sim_time_ns": 3161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 147: cycle 77, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=147\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=77, field='consume', reason='seed 147: cycle 77, field consume: simulator 0x0, RTL 0x1', rows=76).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0147",
+   "real_time_s": 0.056,
+   "sim_time_ns": 7761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 148: cycle 56, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=148\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=56, field='consume', reason='seed 148: cycle 56, field consume: simulator 0x0, RTL 0x1', rows=55).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0148",
+   "real_time_s": 0.056,
+   "sim_time_ns": 5661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 149: cycle 18, field pc: simulator 0x11, RTL 0x13; re-run: make random-seed SEED=149\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 149: cycle 18, field pc: simulator 0x11, RTL 0x13', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0149",
+   "real_time_s": 0.039,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 150: cycle 119, field pc: simulator 0x704, RTL 0x706; re-run: make random-seed SEED=150\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=119, field='pc', reason='seed 150: cycle 119, field pc: simulator 0x704, RTL 0x706', rows=118).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0150",
+   "real_time_s": 0.119,
+   "sim_time_ns": 11961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 151: cycle 50, field pc: simulator 0x25, RTL 0x27; re-run: make random-seed SEED=151\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=50, field='pc', reason='seed 151: cycle 50, field pc: simulator 0x25, RTL 0x27', rows=49).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0151",
+   "real_time_s": 0.037,
+   "sim_time_ns": 5061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 152: cycle 133, field pc: simulator 0x707, RTL 0x709; re-run: make random-seed SEED=152\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=133, field='pc', reason='seed 152: cycle 133, field pc: simulator 0x707, RTL 0x709', rows=132).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0152",
+   "real_time_s": 0.063,
+   "sim_time_ns": 13361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 153: cycle 34, field pc: simulator 0x16, RTL 0x17; re-run: make random-seed SEED=153\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 153: cycle 34, field pc: simulator 0x16, RTL 0x17', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0153",
+   "real_time_s": 0.041,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 154: cycle 17, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=154\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='consume', reason='seed 154: cycle 17, field consume: simulator 0x0, RTL 0x1', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0154",
+   "real_time_s": 0.025,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 155: cycle 28, field pc: simulator 0x16, RTL 0x17; re-run: make random-seed SEED=155\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='pc', reason='seed 155: cycle 28, field pc: simulator 0x16, RTL 0x17', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0155",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 156: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=156\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 156: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0156",
+   "real_time_s": 0.031,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 157: cycle 220, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=157\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=220, field='consume', reason='seed 157: cycle 220, field consume: simulator 0x0, RTL 0x1', rows=219).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0157",
+   "real_time_s": 0.105,
+   "sim_time_ns": 22061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 158: cycle 58, field pc: simulator 0x22, RTL 0x27; re-run: make random-seed SEED=158\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=58, field='pc', reason='seed 158: cycle 58, field pc: simulator 0x22, RTL 0x27', rows=57).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0158",
+   "real_time_s": 0.06,
+   "sim_time_ns": 5861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 159: cycle 18, field pc: simulator 0x11, RTL 0x14; re-run: make random-seed SEED=159\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 159: cycle 18, field pc: simulator 0x11, RTL 0x14', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0159",
+   "real_time_s": 0.027,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 160: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=160\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 160: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0160",
+   "real_time_s": 0.035,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 161: cycle 18, field pc: simulator 0x11, RTL 0x16; re-run: make random-seed SEED=161\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 161: cycle 18, field pc: simulator 0x11, RTL 0x16', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0161",
+   "real_time_s": 0.026,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 162: cycle 42, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=162\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='consume', reason='seed 162: cycle 42, field consume: simulator 0x0, RTL 0x1', rows=41).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0162",
+   "real_time_s": 0.045,
+   "sim_time_ns": 4261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 163: cycle 27, field pc: simulator 0x65, RTL 0x67; re-run: make random-seed SEED=163\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=27, field='pc', reason='seed 163: cycle 27, field pc: simulator 0x65, RTL 0x67', rows=26).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0163",
+   "real_time_s": 0.036,
+   "sim_time_ns": 2761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 164: cycle 163, field pc: simulator 0x2e, RTL 0x2f; re-run: make random-seed SEED=164\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=163, field='pc', reason='seed 164: cycle 163, field pc: simulator 0x2e, RTL 0x2f', rows=162).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0164",
+   "real_time_s": 0.09,
+   "sim_time_ns": 16361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 165: cycle 20, field pc: simulator 0x4f, RTL 0x50; re-run: make random-seed SEED=165\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=20, field='pc', reason='seed 165: cycle 20, field pc: simulator 0x4f, RTL 0x50', rows=19).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0165",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 166: cycle 164, field pc: simulator 0x714, RTL 0x719; re-run: make random-seed SEED=166\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=164, field='pc', reason='seed 166: cycle 164, field pc: simulator 0x714, RTL 0x719', rows=163).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0166",
+   "real_time_s": 0.104,
+   "sim_time_ns": 16461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 167: cycle 18, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=167\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='consume', reason='seed 167: cycle 18, field consume: simulator 0x0, RTL 0x1', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0167",
+   "real_time_s": 0.026,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 168: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=168\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 168: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0168",
+   "real_time_s": 0.031,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 169: cycle 17, field pc: simulator 0x10, RTL 0x14; re-run: make random-seed SEED=169\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 169: cycle 17, field pc: simulator 0x10, RTL 0x14', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0169",
+   "real_time_s": 0.024,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 170: cycle 17, field pc: simulator 0x10, RTL 0x11; re-run: make random-seed SEED=170\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 170: cycle 17, field pc: simulator 0x10, RTL 0x11', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0170",
+   "real_time_s": 0.022,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 171: cycle 55, field pc: simulator 0x2a, RTL 0x1c; re-run: make random-seed SEED=171\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=55, field='pc', reason='seed 171: cycle 55, field pc: simulator 0x2a, RTL 0x1c', rows=54).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0171",
    "real_time_s": 0.043,
    "sim_time_ns": 5561.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 133: cycle 139: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 139, field pc: simulator pc 0x21, RTL 0x19); re-run: make random-seed SEED=133\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=139, field='pc', reason='seed 133: cycle 139: the RTL trace has no row for...ycle and runs one cycle ahead from here (first difference cycle 139, field pc: simulator pc 0x21, RTL 0x19)', rows=138).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0133",
-   "real_time_s": 0.083,
-   "sim_time_ns": 13961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 134: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x14, RTL 0x17); re-run: make random-seed SEED=134\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=25, field='pc', reason='seed 134: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x14, RTL 0x17)', rows=24).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0134",
-   "real_time_s": 0.032,
-   "sim_time_ns": 2561.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 135: cycle 36: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 36, field pc: simulator pc 0x1c, RTL 0x12); re-run: make random-seed SEED=135\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=36, field='pc', reason='seed 135: cycle 36: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 36, field pc: simulator pc 0x1c, RTL 0x12)', rows=35).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0135",
-   "real_time_s": 0.031,
-   "sim_time_ns": 3661.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 136: cycle 56: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 56, field pc: simulator pc 0x702, RTL 0x704); re-run: make random-seed SEED=136\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=56, field='pc', reason='seed 136: cycle 56: the RTL trace has no row for t...ycle and runs one cycle ahead from here (first difference cycle 56, field pc: simulator pc 0x702, RTL 0x704)', rows=55).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0136",
-   "real_time_s": 0.04,
-   "sim_time_ns": 5661.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 137: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=137\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='consume', reason='seed 137: cycle 24: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1)', rows=23).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0137",
-   "real_time_s": 0.028,
-   "sim_time_ns": 2461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 138: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x17, RTL 0x19); re-run: make random-seed SEED=138\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=30, field='pc', reason='seed 138: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x17, RTL 0x19)', rows=29).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0138",
-   "real_time_s": 0.028,
-   "sim_time_ns": 3061.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 139: cycle 42: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 42, field pc: simulator pc 0x70e, RTL 0x712); re-run: make random-seed SEED=139\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=42, field='pc', reason='seed 139: cycle 42: the RTL trace has no row for t...ycle and runs one cycle ahead from here (first difference cycle 42, field pc: simulator pc 0x70e, RTL 0x712)', rows=41).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0139",
-   "real_time_s": 0.033,
-   "sim_time_ns": 4261.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 140: cycle 21: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 21, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=140\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=21, field='consume', reason='seed 140: cycle 21: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 21, field consume: simulator consume 0x0, RTL 0x1)', rows=20).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0140",
-   "real_time_s": 0.021,
-   "sim_time_ns": 2161.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 141: cycle 172: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 172, field pc: simulator pc 0x708, RTL 0x709); re-run: make random-seed SEED=141\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=172, field='pc', reason='seed 141: cycle 172: the RTL trace has no row for...le and runs one cycle ahead from here (first difference cycle 172, field pc: simulator pc 0x708, RTL 0x709)', rows=171).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0141",
-   "real_time_s": 0.056,
-   "sim_time_ns": 17261.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 142: cycle 159: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 159, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=142\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=159, field='consume', reason='seed 142: cycle 159: the RTL trace has no ro... runs one cycle ahead from here (first difference cycle 159, field consume: simulator consume 0x0, RTL 0x1)', rows=158).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0142",
-   "real_time_s": 0.071,
-   "sim_time_ns": 15961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 143: cycle 50: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 50, field pc: simulator pc 0x20, RTL 0x17); re-run: make random-seed SEED=143\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=50, field='pc', reason='seed 143: cycle 50: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 50, field pc: simulator pc 0x20, RTL 0x17)', rows=49).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0143",
-   "real_time_s": 0.033,
-   "sim_time_ns": 5061.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 144: cycle 299: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 299, field pc: simulator pc 0x1a, RTL 0x1b); re-run: make random-seed SEED=144\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=299, field='pc', reason='seed 144: cycle 299: the RTL trace has no row for...ycle and runs one cycle ahead from here (first difference cycle 299, field pc: simulator pc 0x1a, RTL 0x1b)', rows=298).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0144",
-   "real_time_s": 0.083,
-   "sim_time_ns": 29961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 145: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=145\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=28, field='consume', reason='seed 145: cycle 28: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 28, field consume: simulator consume 0x0, RTL 0x1)', rows=27).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0145",
-   "real_time_s": 0.015,
-   "sim_time_ns": 2861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 146: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field pc: simulator pc 0x1a, RTL 0x1e); re-run: make random-seed SEED=146\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=31, field='pc', reason='seed 146: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field pc: simulator pc 0x1a, RTL 0x1e)', rows=30).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0146",
-   "real_time_s": 0.015,
-   "sim_time_ns": 3161.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 147: cycle 77: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 77, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=147\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=77, field='consume', reason='seed 147: cycle 77: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 77, field consume: simulator consume 0x0, RTL 0x1)', rows=76).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0147",
-   "real_time_s": 0.037,
-   "sim_time_ns": 7761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 148: cycle 56: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 56, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=148\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=56, field='consume', reason='seed 148: cycle 56: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 56, field consume: simulator consume 0x0, RTL 0x1)', rows=55).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0148",
-   "real_time_s": 0.026,
-   "sim_time_ns": 5661.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 149: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x13); re-run: make random-seed SEED=149\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='pc', reason='seed 149: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x13)', rows=17).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0149",
-   "real_time_s": 0.013,
-   "sim_time_ns": 1861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 150: cycle 119: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 119, field pc: simulator pc 0x704, RTL 0x706); re-run: make random-seed SEED=150\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=119, field='pc', reason='seed 150: cycle 119: the RTL trace has no row for...le and runs one cycle ahead from here (first difference cycle 119, field pc: simulator pc 0x704, RTL 0x706)', rows=118).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0150",
-   "real_time_s": 0.04,
-   "sim_time_ns": 11961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 151: cycle 50: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 50, field pc: simulator pc 0x25, RTL 0x27); re-run: make random-seed SEED=151\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=50, field='pc', reason='seed 151: cycle 50: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 50, field pc: simulator pc 0x25, RTL 0x27)', rows=49).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0151",
-   "real_time_s": 0.026,
-   "sim_time_ns": 5061.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 152: cycle 133: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 133, field pc: simulator pc 0x707, RTL 0x709); re-run: make random-seed SEED=152\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=133, field='pc', reason='seed 152: cycle 133: the RTL trace has no row for...le and runs one cycle ahead from here (first difference cycle 133, field pc: simulator pc 0x707, RTL 0x709)', rows=132).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0152",
-   "real_time_s": 0.041,
-   "sim_time_ns": 13361.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 153: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x16, RTL 0x17); re-run: make random-seed SEED=153\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=34, field='pc', reason='seed 153: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x16, RTL 0x17)', rows=33).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0153",
-   "real_time_s": 0.025,
-   "sim_time_ns": 3461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 154: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=154\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='consume', reason='seed 154: cycle 17: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 17, field consume: simulator consume 0x0, RTL 0x1)', rows=16).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0154",
-   "real_time_s": 0.019,
-   "sim_time_ns": 1761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 155: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field pc: simulator pc 0x16, RTL 0x17); re-run: make random-seed SEED=155\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=28, field='pc', reason='seed 155: cycle 28: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 28, field pc: simulator pc 0x16, RTL 0x17)', rows=27).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0155",
-   "real_time_s": 0.016,
-   "sim_time_ns": 2861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 156: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=156\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='consume', reason='seed 156: cycle 24: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1)', rows=23).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0156",
-   "real_time_s": 0.015,
-   "sim_time_ns": 2461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 157: cycle 220: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 220, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=157\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=220, field='consume', reason='seed 157: cycle 220: the RTL trace has no ro... runs one cycle ahead from here (first difference cycle 220, field consume: simulator consume 0x0, RTL 0x1)', rows=219).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0157",
-   "real_time_s": 0.067,
-   "sim_time_ns": 22061.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 158: cycle 58: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 58, field pc: simulator pc 0x22, RTL 0x27); re-run: make random-seed SEED=158\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=58, field='pc', reason='seed 158: cycle 58: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 58, field pc: simulator pc 0x22, RTL 0x27)', rows=57).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0158",
-   "real_time_s": 0.026,
-   "sim_time_ns": 5861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 159: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x14); re-run: make random-seed SEED=159\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='pc', reason='seed 159: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x14)', rows=17).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0159",
-   "real_time_s": 0.014,
-   "sim_time_ns": 1861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 160: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=160\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=29, field='consume', reason='seed 160: cycle 29: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1)', rows=28).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0160",
-   "real_time_s": 0.017,
-   "sim_time_ns": 2961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 161: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x16); re-run: make random-seed SEED=161\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='pc', reason='seed 161: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x16)', rows=17).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0161",
-   "real_time_s": 0.014,
-   "sim_time_ns": 1861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 162: cycle 42: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 42, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=162\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=42, field='consume', reason='seed 162: cycle 42: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 42, field consume: simulator consume 0x0, RTL 0x1)', rows=41).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0162",
-   "real_time_s": 0.027,
-   "sim_time_ns": 4261.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 163: cycle 27: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 27, field pc: simulator pc 0x65, RTL 0x67); re-run: make random-seed SEED=163\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=27, field='pc', reason='seed 163: cycle 27: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 27, field pc: simulator pc 0x65, RTL 0x67)', rows=26).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0163",
-   "real_time_s": 0.016,
-   "sim_time_ns": 2761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 164: cycle 163: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 163, field pc: simulator pc 0x2e, RTL 0x2f); re-run: make random-seed SEED=164\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=163, field='pc', reason='seed 164: cycle 163: the RTL trace has no row for...ycle and runs one cycle ahead from here (first difference cycle 163, field pc: simulator pc 0x2e, RTL 0x2f)', rows=162).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0164",
-   "real_time_s": 0.053,
-   "sim_time_ns": 16361.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 165: cycle 20: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 20, field pc: simulator pc 0x4f, RTL 0x50); re-run: make random-seed SEED=165\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=20, field='pc', reason='seed 165: cycle 20: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 20, field pc: simulator pc 0x4f, RTL 0x50)', rows=19).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0165",
-   "real_time_s": 0.013,
-   "sim_time_ns": 2061.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 166: cycle 164: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 164, field pc: simulator pc 0x714, RTL 0x719); re-run: make random-seed SEED=166\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=164, field='pc', reason='seed 166: cycle 164: the RTL trace has no row for...le and runs one cycle ahead from here (first difference cycle 164, field pc: simulator pc 0x714, RTL 0x719)', rows=163).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0166",
-   "real_time_s": 0.067,
-   "sim_time_ns": 16461.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 167: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=167\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='consume', reason='seed 167: cycle 18: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 18, field consume: simulator consume 0x0, RTL 0x1)', rows=17).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0167",
-   "real_time_s": 0.014,
-   "sim_time_ns": 1861.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 168: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=168\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=29, field='consume', reason='seed 168: cycle 29: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1)', rows=28).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0168",
-   "real_time_s": 0.021,
-   "sim_time_ns": 2961.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 169: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x14); re-run: make random-seed SEED=169\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 169: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x14)', rows=16).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0169",
-   "real_time_s": 0.017,
-   "sim_time_ns": 1761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 170: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x11); re-run: make random-seed SEED=170\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 170: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x11)', rows=16).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0170",
-   "real_time_s": 0.012,
-   "sim_time_ns": 1761.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 171: cycle 55: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 55, field pc: simulator pc 0x2a, RTL 0x1c); re-run: make random-seed SEED=171\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=55, field='pc', reason='seed 171: cycle 55: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 55, field pc: simulator pc 0x2a, RTL 0x1c)', rows=54).ok",
-   "error_type": "AssertionError",
-   "name": "random_seed_0171",
-   "real_time_s": 0.025,
-   "sim_time_ns": 5561.0,
-   "status": "failed"
-  },
-  {
-   "error_message": "seed 172: cycle 33: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 33, field pc: simulator pc 0x16, RTL 0x1a); re-run: make random-seed SEED=172\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=33, field='pc', reason='seed 172: cycle 33: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 33, field pc: simulator pc 0x16, RTL 0x1a)', rows=32).ok",
+   "error_message": "seed 172: cycle 33, field pc: simulator 0x16, RTL 0x1a; re-run: make random-seed SEED=172\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=33, field='pc', reason='seed 172: cycle 33, field pc: simulator 0x16, RTL 0x1a', rows=32).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0172",
-   "real_time_s": 0.018,
+   "real_time_s": 0.023,
    "sim_time_ns": 3361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 173: cycle 123: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 123, field pc: simulator pc 0x703, RTL 0x707); re-run: make random-seed SEED=173\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=123, field='pc', reason='seed 173: cycle 123: the RTL trace has no row for...le and runs one cycle ahead from here (first difference cycle 123, field pc: simulator pc 0x703, RTL 0x707)', rows=122).ok",
+   "error_message": "seed 173: cycle 123, field pc: simulator 0x703, RTL 0x707; re-run: make random-seed SEED=173\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=123, field='pc', reason='seed 173: cycle 123, field pc: simulator 0x703, RTL 0x707', rows=122).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0173",
-   "real_time_s": 0.048,
+   "real_time_s": 0.103,
    "sim_time_ns": 12361.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 174: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x18, RTL 0x19); re-run: make random-seed SEED=174\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=25, field='pc', reason='seed 174: cycle 25: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 25, field pc: simulator pc 0x18, RTL 0x19)', rows=24).ok",
+   "error_message": "seed 174: cycle 25, field pc: simulator 0x18, RTL 0x19; re-run: make random-seed SEED=174\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 174: cycle 25, field pc: simulator 0x18, RTL 0x19', rows=24).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0174",
-   "real_time_s": 0.015,
+   "real_time_s": 0.031,
    "sim_time_ns": 2561.0000000001164,
    "status": "failed"
   },
   {
-   "error_message": "seed 175: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x12); re-run: make random-seed SEED=175\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=18, field='pc', reason='seed 175: cycle 18: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 18, field pc: simulator pc 0x11, RTL 0x12)', rows=17).ok",
+   "error_message": "seed 175: cycle 18, field pc: simulator 0x11, RTL 0x12; re-run: make random-seed SEED=175\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 175: cycle 18, field pc: simulator 0x11, RTL 0x12', rows=17).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0175",
-   "real_time_s": 0.013,
+   "real_time_s": 0.036,
    "sim_time_ns": 1861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 176: cycle 259: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 259, field pc: simulator pc 0x2a, RTL 0x2c); re-run: make random-seed SEED=176\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=259, field='pc', reason='seed 176: cycle 259: the RTL trace has no row for...ycle and runs one cycle ahead from here (first difference cycle 259, field pc: simulator pc 0x2a, RTL 0x2c)', rows=258).ok",
+   "error_message": "seed 176: cycle 259, field pc: simulator 0x2a, RTL 0x2c; re-run: make random-seed SEED=176\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=259, field='pc', reason='seed 176: cycle 259, field pc: simulator 0x2a, RTL 0x2c', rows=258).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0176",
-   "real_time_s": 0.089,
+   "real_time_s": 0.128,
    "sim_time_ns": 25961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 177: cycle 52: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 52, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=177\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=52, field='consume', reason='seed 177: cycle 52: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 52, field consume: simulator consume 0x0, RTL 0x1)', rows=51).ok",
+   "error_message": "seed 177: cycle 52, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=177\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=52, field='consume', reason='seed 177: cycle 52, field consume: simulator 0x0, RTL 0x1', rows=51).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0177",
-   "real_time_s": 0.027,
+   "real_time_s": 0.044,
    "sim_time_ns": 5261.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 178: cycle 79: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 79, field pc: simulator pc 0x2e, RTL 0x2f); re-run: make random-seed SEED=178\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=79, field='pc', reason='seed 178: cycle 79: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 79, field pc: simulator pc 0x2e, RTL 0x2f)', rows=78).ok",
+   "error_message": "seed 178: cycle 79, field pc: simulator 0x2e, RTL 0x2f; re-run: make random-seed SEED=178\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=79, field='pc', reason='seed 178: cycle 79, field pc: simulator 0x2e, RTL 0x2f', rows=78).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0178",
-   "real_time_s": 0.04,
+   "real_time_s": 0.061,
    "sim_time_ns": 7961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 179: cycle 29: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=179\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=29, field='consume', reason='seed 179: cycle 29: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 29, field consume: simulator consume 0x0, RTL 0x1)', rows=28).ok",
+   "error_message": "seed 179: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=179\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 179: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0179",
-   "real_time_s": 0.016,
+   "real_time_s": 0.028,
    "sim_time_ns": 2961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 180: cycle 46: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 46, field pc: simulator pc 0x1f, RTL 0x21); re-run: make random-seed SEED=180\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=46, field='pc', reason='seed 180: cycle 46: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 46, field pc: simulator pc 0x1f, RTL 0x21)', rows=45).ok",
+   "error_message": "seed 180: cycle 46, field pc: simulator 0x1f, RTL 0x21; re-run: make random-seed SEED=180\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=46, field='pc', reason='seed 180: cycle 46, field pc: simulator 0x1f, RTL 0x21', rows=45).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0180",
-   "real_time_s": 0.027,
+   "real_time_s": 0.044,
    "sim_time_ns": 4661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 181: cycle 41: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 41, field pc: simulator pc 0x23, RTL 0x1d); re-run: make random-seed SEED=181\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=41, field='pc', reason='seed 181: cycle 41: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 41, field pc: simulator pc 0x23, RTL 0x1d)', rows=40).ok",
+   "error_message": "seed 181: cycle 41, field pc: simulator 0x23, RTL 0x1d; re-run: make random-seed SEED=181\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='pc', reason='seed 181: cycle 41, field pc: simulator 0x23, RTL 0x1d', rows=40).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0181",
-   "real_time_s": 0.02,
+   "real_time_s": 0.036,
    "sim_time_ns": 4161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 182: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x16, RTL 0x19); re-run: make random-seed SEED=182\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='pc', reason='seed 182: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x16, RTL 0x19)', rows=23).ok",
+   "error_message": "seed 182: cycle 24, field pc: simulator 0x16, RTL 0x19; re-run: make random-seed SEED=182\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 182: cycle 24, field pc: simulator 0x16, RTL 0x19', rows=23).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0182",
-   "real_time_s": 0.016,
+   "real_time_s": 0.027,
    "sim_time_ns": 2461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 183: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x1b, RTL 0x1e); re-run: make random-seed SEED=183\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=34, field='pc', reason='seed 183: cycle 34: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 34, field pc: simulator pc 0x1b, RTL 0x1e)', rows=33).ok",
+   "error_message": "seed 183: cycle 34, field pc: simulator 0x1b, RTL 0x1e; re-run: make random-seed SEED=183\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 183: cycle 34, field pc: simulator 0x1b, RTL 0x1e', rows=33).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0183",
-   "real_time_s": 0.024,
+   "real_time_s": 0.049,
    "sim_time_ns": 3461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 184: cycle 41: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 41, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=184\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=41, field='consume', reason='seed 184: cycle 41: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 41, field consume: simulator consume 0x0, RTL 0x1)', rows=40).ok",
+   "error_message": "seed 184: cycle 41, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=184\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='consume', reason='seed 184: cycle 41, field consume: simulator 0x0, RTL 0x1', rows=40).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0184",
-   "real_time_s": 0.038,
+   "real_time_s": 0.069,
    "sim_time_ns": 4161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 185: cycle 59: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 59, field pc: simulator pc 0x22, RTL 0x17); re-run: make random-seed SEED=185\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=59, field='pc', reason='seed 185: cycle 59: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 59, field pc: simulator pc 0x22, RTL 0x17)', rows=58).ok",
+   "error_message": "seed 185: cycle 59, field pc: simulator 0x22, RTL 0x17; re-run: make random-seed SEED=185\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=59, field='pc', reason='seed 185: cycle 59, field pc: simulator 0x22, RTL 0x17', rows=58).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0185",
-   "real_time_s": 0.025,
+   "real_time_s": 0.043,
    "sim_time_ns": 5961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 186: cycle 39: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 39, field pc: simulator pc 0x23, RTL 0x26); re-run: make random-seed SEED=186\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=39, field='pc', reason='seed 186: cycle 39: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 39, field pc: simulator pc 0x23, RTL 0x26)', rows=38).ok",
+   "error_message": "seed 186: cycle 39, field pc: simulator 0x23, RTL 0x26; re-run: make random-seed SEED=186\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='pc', reason='seed 186: cycle 39, field pc: simulator 0x23, RTL 0x26', rows=38).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0186",
-   "real_time_s": 0.028,
+   "real_time_s": 0.043,
    "sim_time_ns": 3961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 187: cycle 40: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 40, field pc: simulator pc 0x22, RTL 0x19); re-run: make random-seed SEED=187\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=40, field='pc', reason='seed 187: cycle 40: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 40, field pc: simulator pc 0x22, RTL 0x19)', rows=39).ok",
+   "error_message": "seed 187: cycle 40, field pc: simulator 0x22, RTL 0x19; re-run: make random-seed SEED=187\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=40, field='pc', reason='seed 187: cycle 40, field pc: simulator 0x22, RTL 0x19', rows=39).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0187",
-   "real_time_s": 0.02,
+   "real_time_s": 0.034,
    "sim_time_ns": 4061.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 188: cycle 44: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 44, field pc: simulator pc 0x26, RTL 0x2a); re-run: make random-seed SEED=188\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=44, field='pc', reason='seed 188: cycle 44: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 44, field pc: simulator pc 0x26, RTL 0x2a)', rows=43).ok",
+   "error_message": "seed 188: cycle 44, field pc: simulator 0x26, RTL 0x2a; re-run: make random-seed SEED=188\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='pc', reason='seed 188: cycle 44, field pc: simulator 0x26, RTL 0x2a', rows=43).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0188",
-   "real_time_s": 0.02,
+   "real_time_s": 0.033,
    "sim_time_ns": 4461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 189: cycle 31: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 31, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=189\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=31, field='consume', reason='seed 189: cycle 31: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 31, field consume: simulator consume 0x0, RTL 0x1)', rows=30).ok",
+   "error_message": "seed 189: cycle 31, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=189\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='consume', reason='seed 189: cycle 31, field consume: simulator 0x0, RTL 0x1', rows=30).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0189",
-   "real_time_s": 0.019,
+   "real_time_s": 0.034,
    "sim_time_ns": 3161.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 190: cycle 19: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 19, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=190\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=19, field='consume', reason='seed 190: cycle 19: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 19, field consume: simulator consume 0x0, RTL 0x1)', rows=18).ok",
+   "error_message": "seed 190: cycle 19, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=190\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='consume', reason='seed 190: cycle 19, field consume: simulator 0x0, RTL 0x1', rows=18).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0190",
-   "real_time_s": 0.023,
+   "real_time_s": 0.031,
    "sim_time_ns": 1961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 191: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x18, RTL 0x12); re-run: make random-seed SEED=191\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=30, field='pc', reason='seed 191: cycle 30: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 30, field pc: simulator pc 0x18, RTL 0x12)', rows=29).ok",
+   "error_message": "seed 191: cycle 30, field pc: simulator 0x18, RTL 0x12; re-run: make random-seed SEED=191\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 191: cycle 30, field pc: simulator 0x18, RTL 0x12', rows=29).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0191",
    "real_time_s": 0.028,
@@ -2380,66 +2380,66 @@
    "status": "failed"
   },
   {
-   "error_message": "seed 192: cycle 58: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 58, field pc: simulator pc 0x20, RTL 0x22); re-run: make random-seed SEED=192\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=58, field='pc', reason='seed 192: cycle 58: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 58, field pc: simulator pc 0x20, RTL 0x22)', rows=57).ok",
+   "error_message": "seed 192: cycle 58, field pc: simulator 0x20, RTL 0x22; re-run: make random-seed SEED=192\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=58, field='pc', reason='seed 192: cycle 58, field pc: simulator 0x20, RTL 0x22', rows=57).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0192",
-   "real_time_s": 0.026,
+   "real_time_s": 0.05,
    "sim_time_ns": 5861.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 193: cycle 39: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 39, field pc: simulator pc 0x21, RTL 0x22); re-run: make random-seed SEED=193\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=39, field='pc', reason='seed 193: cycle 39: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 39, field pc: simulator pc 0x21, RTL 0x22)', rows=38).ok",
+   "error_message": "seed 193: cycle 39, field pc: simulator 0x21, RTL 0x22; re-run: make random-seed SEED=193\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='pc', reason='seed 193: cycle 39, field pc: simulator 0x21, RTL 0x22', rows=38).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0193",
-   "real_time_s": 0.018,
+   "real_time_s": 0.04,
    "sim_time_ns": 3961.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 194: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13); re-run: make random-seed SEED=194\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=17, field='pc', reason='seed 194: cycle 17: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 17, field pc: simulator pc 0x10, RTL 0x13)', rows=16).ok",
+   "error_message": "seed 194: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=194\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 194: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0194",
-   "real_time_s": 0.02,
+   "real_time_s": 0.028,
    "sim_time_ns": 1761.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 195: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x13, RTL 0x15); re-run: make random-seed SEED=195\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='pc', reason='seed 195: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field pc: simulator pc 0x13, RTL 0x15)', rows=23).ok",
+   "error_message": "seed 195: cycle 24, field pc: simulator 0x13, RTL 0x15; re-run: make random-seed SEED=195\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 195: cycle 24, field pc: simulator 0x13, RTL 0x15', rows=23).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0195",
-   "real_time_s": 0.015,
+   "real_time_s": 0.024,
    "sim_time_ns": 2461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 196: cycle 24: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=196\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=24, field='consume', reason='seed 196: cycle 24: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 24, field consume: simulator consume 0x0, RTL 0x1)', rows=23).ok",
+   "error_message": "seed 196: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=196\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 196: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0196",
-   "real_time_s": 0.017,
+   "real_time_s": 0.036,
    "sim_time_ns": 2461.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 197: cycle 76: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 76, field pc: simulator pc 0x21, RTL 0x24); re-run: make random-seed SEED=197\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=76, field='pc', reason='seed 197: cycle 76: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 76, field pc: simulator pc 0x21, RTL 0x24)', rows=75).ok",
+   "error_message": "seed 197: cycle 76, field pc: simulator 0x21, RTL 0x24; re-run: make random-seed SEED=197\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=76, field='pc', reason='seed 197: cycle 76, field pc: simulator 0x21, RTL 0x24', rows=75).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0197",
-   "real_time_s": 0.033,
+   "real_time_s": 0.051,
    "sim_time_ns": 7661.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 198: cycle 90: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 90, field consume: simulator consume 0x0, RTL 0x1); re-run: make random-seed SEED=198\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=90, field='consume', reason='seed 198: cycle 90: the RTL trace has no row ...nd runs one cycle ahead from here (first difference cycle 90, field consume: simulator consume 0x0, RTL 0x1)', rows=89).ok",
+   "error_message": "seed 198: cycle 90, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=198\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=90, field='consume', reason='seed 198: cycle 90, field consume: simulator 0x0, RTL 0x1', rows=89).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0198",
-   "real_time_s": 0.046,
+   "real_time_s": 0.061,
    "sim_time_ns": 9061.0,
    "status": "failed"
   },
   {
-   "error_message": "seed 199: cycle 119: the RTL trace has no row for this cycle and runs one cycle ahead from here (first difference cycle 119, field pc: simulator pc 0x70c, RTL 0x70d); re-run: make random-seed SEED=199\nassert False\n +  where False = Verdict(ok=False, kind='missing_row', cycle=119, field='pc', reason='seed 199: cycle 119: the RTL trace has no row for...le and runs one cycle ahead from here (first difference cycle 119, field pc: simulator pc 0x70c, RTL 0x70d)', rows=118).ok",
+   "error_message": "seed 199: cycle 119, field pc: simulator 0x70c, RTL 0x70d; re-run: make random-seed SEED=199\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=119, field='pc', reason='seed 199: cycle 119, field pc: simulator 0x70c, RTL 0x70d', rows=118).ok",
    "error_type": "AssertionError",
    "name": "random_seed_0199",
-   "real_time_s": 0.044,
+   "real_time_s": 0.065,
    "sim_time_ns": 11961.0,
    "status": "failed"
   }
