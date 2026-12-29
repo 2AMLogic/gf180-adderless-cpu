@@ -1,0 +1,2448 @@
+{
+ "coverage": null,
+ "engine": "icarus",
+ "environment": {
+  "cocotb_version": "2.1.0",
+  "engine": "icarus",
+  "engine_version": "13.0",
+  "env": {},
+  "initial_state": null,
+  "random_seed": 1,
+  "sdf": null,
+  "source_defines": {
+   "../../rtl/adderless_core.v": {
+    "ADDERLESS_MUTATE": null
+   }
+  },
+  "tools": []
+ },
+ "failed_count": 198,
+ "hdl_toplevel": "tb_cpu",
+ "passed_count": 2,
+ "provenance": {
+  "claim": "negative control: the ADDERLESS_MUTATE core (taken conditional branch one cycle short) fails every random program that takes a conditional branch, each on a comparator report naming the cycle",
+  "copied_from": "2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e",
+  "defines": {
+   "../../rtl/adderless_core.v": {
+    "ADDERLESS_MUTATE": null
+   }
+  },
+  "klt_version": "klt 0.9.2",
+  "random": {
+   "cycle_limit": 10000,
+   "programs": {
+    "0": {
+     "rows": 32,
+     "sha256": "6a1c509b9250372da98fc54ced734bd499853480bdd359ebe9f85ef73a9bd3d1"
+    },
+    "1": {
+     "rows": 30,
+     "sha256": "d0de2df78eaf3531382e7c45a9407359b1d50b8434f750e0d17fa24b933d6324"
+    },
+    "10": {
+     "rows": 61,
+     "sha256": "556d84eddc4a286b37c62b258d6eb6bc46c2b968a8324551d159313741fc0f44"
+    },
+    "100": {
+     "rows": 20,
+     "sha256": "7b431bf5d80b86d9ae83f4ca9898e32292dbadc94c6c60af1cc2d0d89af06302"
+    },
+    "101": {
+     "rows": 36,
+     "sha256": "539cbee06f7ea1800711f99aadf323ea6c52783fd9f24865ab5f3ace71cfb52f"
+    },
+    "102": {
+     "rows": 42,
+     "sha256": "029bd28fc73be85f6dbd5c75569ec3d97036a8ca3899c838e323044223d12df0"
+    },
+    "103": {
+     "rows": 43,
+     "sha256": "f79582bc2bfb9b7e7bef5bc1c66d59db68f9480e0d2d90ff218a6b9cc97c9d83"
+    },
+    "104": {
+     "rows": 26,
+     "sha256": "37716c8930a1c465e33f26eb54af8890e4829129aa1efc066969cc26243eb190"
+    },
+    "105": {
+     "rows": 39,
+     "sha256": "25098561bbced12630efbd48ccebef70c1e7d560bd1a3ce7af00d1f323d8ba00"
+    },
+    "106": {
+     "rows": 34,
+     "sha256": "9c274b9d20972ba405b74fb6428c7a16f28275f33edd886edd649994f11384b2"
+    },
+    "107": {
+     "rows": 18,
+     "sha256": "b57b35f96df842e88f57f9df1890d2d25249926eadfd08701ac625edfa00c328"
+    },
+    "108": {
+     "rows": 49,
+     "sha256": "7c138bc50014db70b3b94d2527bed68e76f32afda21f15034c5a428a6917dd74"
+    },
+    "109": {
+     "rows": 31,
+     "sha256": "1d36f001d55049ca20fa79a2e324c67ac52697fef90e3267ee236280c7e40556"
+    },
+    "11": {
+     "rows": 38,
+     "sha256": "9c33b1b4995b800c61d8d764a4ae9c470878c01225831b669df4b61f44e3eabe"
+    },
+    "110": {
+     "rows": 33,
+     "sha256": "53c940f412a72dfa802c00b573ac942f3bd19d1563128c503335b5d9774fd2b5"
+    },
+    "111": {
+     "rows": 44,
+     "sha256": "441dad705324062c4d2e9e01900a18387bd0ebd72d4f7b8593192a7a51800568"
+    },
+    "112": {
+     "rows": 22,
+     "sha256": "2be272425eae4e067915b5be86043db5b515ee3c86823ec06ce95df755c18a9e"
+    },
+    "113": {
+     "rows": 18,
+     "sha256": "ccd71ca88cdf227ff56d16135c3be4462525582e2cacc0e872cdb2e7848f7ee1"
+    },
+    "114": {
+     "rows": 20,
+     "sha256": "ace3d18ca1bb3b929750935343ad73cecdd4fdfa31bf51e66824baa88fcfe56e"
+    },
+    "115": {
+     "rows": 161,
+     "sha256": "076acd28203ac45a1c67e214b06d558288d26c35be0e5c1333370cd298a1b521"
+    },
+    "116": {
+     "rows": 17,
+     "sha256": "fd34b69bdbfe7653b192265fc958bb777ac9cfb3b5756b2a557fa3771da57cf9"
+    },
+    "117": {
+     "rows": 46,
+     "sha256": "0c91baf541c6dae3f78df9de197d5f99a2350f14ffef581b6db42bf65d443fa5"
+    },
+    "118": {
+     "rows": 36,
+     "sha256": "1350c81a905dfd68751554717b4cb7a4c291838827ad435776a8d860cbb24aba"
+    },
+    "119": {
+     "rows": 24,
+     "sha256": "0d062e28ecac35bcf2c19ef29a316062556b30519b6e758d58ca4ef80c03431f"
+    },
+    "12": {
+     "rows": 47,
+     "sha256": "5a1ac6caf4a395854f757c91854c512d8a78c9eaec965166a763d4411956f99f"
+    },
+    "120": {
+     "rows": 16,
+     "sha256": "7b75a9548a458399c8f1e14ff379626dd7a6a88f47d11426d7cc74a187a59ba6"
+    },
+    "121": {
+     "rows": 33,
+     "sha256": "2749ac88427321214d28ca1a4de2152d4d39ea1269659459573de65811532540"
+    },
+    "122": {
+     "rows": 71,
+     "sha256": "5367475858ed102dced4bd2169d4bf4b218c0f46de4542a2989af19cd72aeab3"
+    },
+    "123": {
+     "rows": 27,
+     "sha256": "db20f877c9bea81368d2c14dd17d8faeb8e8adaaab340b14af945caddfc0a1e7"
+    },
+    "124": {
+     "rows": 27,
+     "sha256": "ce78f4a8dbde3e6c7505541c3128a32e546c99cd562172f3e9593fcdce8db2fa"
+    },
+    "125": {
+     "rows": 17,
+     "sha256": "57b4b8b8b1970a43219797bd287cf30741007eaacad0900c2d77bd68a38508bd"
+    },
+    "126": {
+     "rows": 54,
+     "sha256": "a4b1628e510d0f875ffbb1702cf4cfd1a6ea8e56ea6e2a723cb1f8656d33ce2b"
+    },
+    "127": {
+     "rows": 50,
+     "sha256": "eca20b09f4719f1496559408a084293523fb8f03cd7f71e8eaeb29480a563505"
+    },
+    "128": {
+     "rows": 75,
+     "sha256": "6fb3740f5624bec346e94e2247afe42b3c81cb124684ab0cf9de43e1a157ce38"
+    },
+    "129": {
+     "rows": 41,
+     "sha256": "01822db3e94ec57ea626abc575840af8348c7414d00ebfc771b0298eb61bf80d"
+    },
+    "13": {
+     "rows": 278,
+     "sha256": "e0a04d4c2f173696cf1313de4703c6e0757fe235719e4370ab949a6eb3d1237d"
+    },
+    "130": {
+     "rows": 57,
+     "sha256": "6550257f5d165380ac15955eb672c09f58aad448be51d052b830803999da7275"
+    },
+    "131": {
+     "rows": 16,
+     "sha256": "d77354b56c2167147251de2991a96434a23a4e588b7e385d35e8877274dd938a"
+    },
+    "132": {
+     "rows": 54,
+     "sha256": "9c42c8a767e7fecf0ee9df30c311498a05e960cce622ad2dfb0e0aa2df0a0da4"
+    },
+    "133": {
+     "rows": 138,
+     "sha256": "751b7e8ce0a4b525e9e6bb69615ed49b84b75465df3d424d6a6686a379a052a5"
+    },
+    "134": {
+     "rows": 24,
+     "sha256": "6ee116eacaf32666b5ff7d2cec4f293a710d1053f4668598826af5bf46a0dbce"
+    },
+    "135": {
+     "rows": 35,
+     "sha256": "f43452a1a78b0debc3222a53599af78dcd278ed2d01518bd22e33b23cb854adf"
+    },
+    "136": {
+     "rows": 55,
+     "sha256": "c710191e088af1cd48740345841cb8796df54b94409fa42e015621b5e2f29702"
+    },
+    "137": {
+     "rows": 23,
+     "sha256": "0b697c9b3e60a8a3214d185f998659eb0d5cb5a770ce5776158e833f43d243fc"
+    },
+    "138": {
+     "rows": 29,
+     "sha256": "ab3502251c0f834f54c45348d730ad84a86a706e028a85da9cb7db595f84e325"
+    },
+    "139": {
+     "rows": 41,
+     "sha256": "cde1c25c6a3952ce5cac6157b5a68e28a237afaecc0fbf8db90bb230c99fda0a"
+    },
+    "14": {
+     "rows": 128,
+     "sha256": "d0ccc3c32059bd0c3b2b2e7f7f9a223f4c953c6c765ca9a2685e82d03be3094c"
+    },
+    "140": {
+     "rows": 20,
+     "sha256": "b89221201e79a77430743b38058ae6b4fe7c900d8067455468118dfdab934546"
+    },
+    "141": {
+     "rows": 171,
+     "sha256": "55470c4cb18d975814d6f95eacd84f91600b1ba9461204ea6874e4ce788338e0"
+    },
+    "142": {
+     "rows": 158,
+     "sha256": "4e5f8d1596af8e594a4236e809abba9d1c1cc4c5c7eb135125e372167cee3311"
+    },
+    "143": {
+     "rows": 49,
+     "sha256": "ca5f9fbd3cb5978ee6e60abe46564d1751daa88e8198ae30f3b00843e66a6825"
+    },
+    "144": {
+     "rows": 298,
+     "sha256": "096bb1e04183d20e86d6f72aae9769436c84ef0fa0a1f3f8ed6d0955ef7f9305"
+    },
+    "145": {
+     "rows": 27,
+     "sha256": "26cbe409498782a391811d01fbf9e5720659033e55be50ce7f587f5122870e9d"
+    },
+    "146": {
+     "rows": 30,
+     "sha256": "39d629730ff323617b88515d8b75f40db47da684f79d8cd0056daf4acb059f11"
+    },
+    "147": {
+     "rows": 76,
+     "sha256": "e9032027e04597d87803071e298934734a48fe4e8f4d0678f59cf9904d046508"
+    },
+    "148": {
+     "rows": 55,
+     "sha256": "ccea3f0d894ef672591d08f249f0480e8c8490b62bb272c99d4180ddeb5509a8"
+    },
+    "149": {
+     "rows": 17,
+     "sha256": "9d15143be3831eec7324669f60fd3759be28adaae3a94a54c3191204d3163c40"
+    },
+    "15": {
+     "rows": 92,
+     "sha256": "59ebd468d966c411c86d74c948a6b643f94ee0f08ef56b0612f3e5ba889bcc34"
+    },
+    "150": {
+     "rows": 118,
+     "sha256": "cc1af4e3d4b0e72630de82a26f2d30fff9e4ac8e794069c299290ac69355334f"
+    },
+    "151": {
+     "rows": 49,
+     "sha256": "c73193f6db78ca016c256c152f402cb065daa2e75a1c065ce136cc29e57651e0"
+    },
+    "152": {
+     "rows": 132,
+     "sha256": "d888de085b0f8ff32e92623680745423fdaacb037091be60ef747ef864e3cd28"
+    },
+    "153": {
+     "rows": 33,
+     "sha256": "568d34ab86f01a57161afd51f6cfd173a437210459c939a36ca1843c460bcdef"
+    },
+    "154": {
+     "rows": 16,
+     "sha256": "e2f119999fc85672dd7f8f166ea4b33cdc83118e35e4874d9ed0c278447bc832"
+    },
+    "155": {
+     "rows": 27,
+     "sha256": "03eaacc066e26b070f8fdca3bd5d264c8421dea6cc8ff853f3534c37bf8b1b5a"
+    },
+    "156": {
+     "rows": 23,
+     "sha256": "e32a11569cea694ad8d9162a10d145015c75916de261db3a35da4f5224b2d5c8"
+    },
+    "157": {
+     "rows": 219,
+     "sha256": "157989751270dc5872529eda021e5a77ad27fab9161439c9ea72258637506407"
+    },
+    "158": {
+     "rows": 57,
+     "sha256": "de325592a229824696eb5e2394479757398a2ab05d09263ca831aa7adffba0f5"
+    },
+    "159": {
+     "rows": 17,
+     "sha256": "04815fb5030903096e8143b64e5bc3e976aeec767c719572e2c8a2ca5d735517"
+    },
+    "16": {
+     "rows": 24,
+     "sha256": "279ea5d465cf662bed238e76d1a4ffa25e56004f6c74c3039d437dfd32e0e8a4"
+    },
+    "160": {
+     "rows": 28,
+     "sha256": "649edff25b53fe20aa29bfd0140cf5197be3beeebaf16c23b2288133d1884be0"
+    },
+    "161": {
+     "rows": 17,
+     "sha256": "45cfaf6167bf47a0cffb7a5620dcaa21e7695f3315c68beb618bf5d61958828b"
+    },
+    "162": {
+     "rows": 41,
+     "sha256": "f2022d7a896bb276bf8fccbbe325ab8fb1e069a5d845b4b9278c124369d660e6"
+    },
+    "163": {
+     "rows": 26,
+     "sha256": "7a5c5ee6ce820c1a3bcd43c10b17fec4d93f4b65d02b6731f91e2e0972ff8545"
+    },
+    "164": {
+     "rows": 162,
+     "sha256": "8cac9e7495837b00a5357d4d65d530215feb1e700719bcf775fc177997047e7e"
+    },
+    "165": {
+     "rows": 19,
+     "sha256": "2583aba6d23abb91c7438e0ff2e71a1adae3f9dc6170833dc32bdec74d49ec87"
+    },
+    "166": {
+     "rows": 163,
+     "sha256": "1b1e6b920fa656b9c1a6f1adf5d38590d3cbf52162f66c8afadb218f8249a2b6"
+    },
+    "167": {
+     "rows": 17,
+     "sha256": "ff3fdee444c768535776434c52bbe951b093ba46f7dc7a0af1236a56a6965295"
+    },
+    "168": {
+     "rows": 28,
+     "sha256": "a7b0709151c9f276514742fcec8a0333c8e3dbd1e4a32bacce98546816fba333"
+    },
+    "169": {
+     "rows": 16,
+     "sha256": "5df134ea4bf1674aeb134e4cf25b0c6ab1a2c3b6a579b9fd1615786561974f7d"
+    },
+    "17": {
+     "rows": 50,
+     "sha256": "fee718910e863a1e7cc115c725ac863633c3b8154d249f06c42bcc1aa5ca4d1f"
+    },
+    "170": {
+     "rows": 16,
+     "sha256": "728d3c0952edff8173a5d2edcec0b7a6c0ab34f8f8b5a36218d19b68d053b9b9"
+    },
+    "171": {
+     "rows": 54,
+     "sha256": "4602f470862025d45a56f9f7e1ddfa2f28a1c5ede0f3a93951756dfad5b67f8d"
+    },
+    "172": {
+     "rows": 32,
+     "sha256": "e924699720f3cd3f2f933c30e68b93447e945c4220cf628df99c9b05cbb1df50"
+    },
+    "173": {
+     "rows": 122,
+     "sha256": "afa799757d8368541c7849c2222aa65111dfc02f412d3eabca2a3d3317a8f45a"
+    },
+    "174": {
+     "rows": 24,
+     "sha256": "9a82a863df123d34c1f6198553ac28e7cd5b688092051320a6364f4507dd716f"
+    },
+    "175": {
+     "rows": 17,
+     "sha256": "bd179ac54906f6ac7a2cbe94fc58dd6e3ceff7c1fab5b9f9cd9a51356ec1fc25"
+    },
+    "176": {
+     "rows": 258,
+     "sha256": "5baf7da85aaafa57ba0c6a4bd8ffadd840c941a41f160a7ebc85385ccef5a3cb"
+    },
+    "177": {
+     "rows": 51,
+     "sha256": "161e7a47bd8b2bd109cb96bc9f79c9e81016e66f9438c958bfaebd5338a20f4d"
+    },
+    "178": {
+     "rows": 78,
+     "sha256": "d2d3100204dc7ba4e2920f51431d7eeb9c0dae57687cd21a1078b5ce06231f83"
+    },
+    "179": {
+     "rows": 28,
+     "sha256": "a4bb3ca7aad41f09bd7b985c1f86cf76a020e295c552b8eee5e965c51b1f7082"
+    },
+    "18": {
+     "rows": 232,
+     "sha256": "9798e8c8ae4f5516b356261ba629fc288c26c0bbe19efc27f0b4e0fd46babe77"
+    },
+    "180": {
+     "rows": 45,
+     "sha256": "36b662b31ad44c0d23a37c923875ea4bc40cdc9d30f2e9e7c0f6b0f47944471f"
+    },
+    "181": {
+     "rows": 40,
+     "sha256": "1e775034c4a4dc073b83d72a531e487880d7ec2cb123cca70a9daae3fadfb40d"
+    },
+    "182": {
+     "rows": 23,
+     "sha256": "87ccf18dccb83979e39b3e768f862f81e5903c5d8bdb1a8762aa58636b6fb35a"
+    },
+    "183": {
+     "rows": 33,
+     "sha256": "0a55552569f793ba906c68e09178b7c3ce811e2de35b111a46dd577a3e9c6d4e"
+    },
+    "184": {
+     "rows": 40,
+     "sha256": "b1d634b59da72136d922b1ccc348169c40733dc8604fdb06f53de33e01014a54"
+    },
+    "185": {
+     "rows": 58,
+     "sha256": "c3d6b8a4167cfbe3b060bcab77f8102c3b9588d6495e28a1bee54f428506e7d7"
+    },
+    "186": {
+     "rows": 38,
+     "sha256": "f083891d1a491a5c1f277d3c1fb832e8f6d47cfd38dfa5de3a7599142d1480a2"
+    },
+    "187": {
+     "rows": 39,
+     "sha256": "e5006245c7e477cae1df189a5f34b0689521f8879a823f4d827bfcde316accc4"
+    },
+    "188": {
+     "rows": 43,
+     "sha256": "b6475098b7a0df20fee7f25b0655f4a1eb9b6881445128a5a343211a72d6392e"
+    },
+    "189": {
+     "rows": 30,
+     "sha256": "4a25370f288252acc430016107a4ce6701a259ce31066c3c1daf77c172220cb3"
+    },
+    "19": {
+     "rows": 23,
+     "sha256": "291f8237668c7363768e5877c5b79de785a81b6dd42b478e0cb52102802e4b93"
+    },
+    "190": {
+     "rows": 18,
+     "sha256": "743ebd5b98fd4a8e8f606905b02d5300b96be04db70d202d46ca6c5ba7300eb2"
+    },
+    "191": {
+     "rows": 29,
+     "sha256": "125149c548689edd0a63a433795113954321414bf8b4bd09df2681d89a05d368"
+    },
+    "192": {
+     "rows": 57,
+     "sha256": "407715b32393b1b144fe760d27164d67fc600863c0fea47084dddc0c03761278"
+    },
+    "193": {
+     "rows": 38,
+     "sha256": "e35c6a36f72f3703d6262da293a754d29aa2d8b5e8ed960030538e0151358180"
+    },
+    "194": {
+     "rows": 16,
+     "sha256": "e6ab34970436fa89473210ed3841365630ccf5f6016a7813aa028acfc4f8fa78"
+    },
+    "195": {
+     "rows": 23,
+     "sha256": "d73966810680fa76e86525c4421fb1a4bb15d21ac50e05c0718618982bc22aab"
+    },
+    "196": {
+     "rows": 23,
+     "sha256": "f53ce57ac50652ca08e5d7ab1baee4768c04c97cf7d989f819a921e9bf076032"
+    },
+    "197": {
+     "rows": 75,
+     "sha256": "585ab67d3e331d607ad77030ac084825989763e73701e7d60e183457efb98654"
+    },
+    "198": {
+     "rows": 89,
+     "sha256": "95f1cecb37b30ffbc2143966040f3af46fb30c4afe094d6fe6080bf3233fef8c"
+    },
+    "199": {
+     "rows": 118,
+     "sha256": "0c7a806129650ddbd903fc0cf5222412391e8aa3d767c4cbc762b1e38ca3b11d"
+    },
+    "2": {
+     "rows": 124,
+     "sha256": "6d129b98511d95ccd29312ad3e650c6176da16e0716169301e1690a3d7908562"
+    },
+    "20": {
+     "rows": 34,
+     "sha256": "35d7ea945579e48fa6490dc06f8daf95b1b8896ea5321221a8c61ead7bd66a07"
+    },
+    "21": {
+     "rows": 53,
+     "sha256": "212b413b59dddc2b772d868cc1b31cb1df7d4b262d3179b885e713caf0d32226"
+    },
+    "22": {
+     "rows": 30,
+     "sha256": "bf3acbc50436d131890f321a7fd1ecea82d8ae3b6ce7b08cb42b0ccf990e525e"
+    },
+    "23": {
+     "rows": 48,
+     "sha256": "f8c364609592d7e72cbe06365180329c6858121d94a25eceb13c281d83825a3b"
+    },
+    "24": {
+     "rows": 23,
+     "sha256": "33ffebb2cd481d6130a23957c0d9818fe6500dd66c88fac69d6a5921327b0951"
+    },
+    "25": {
+     "rows": 20,
+     "sha256": "c99a6da62e9d394a55855a8f31fabfc9a164b0559f4eb4f37fe2c1bce5bedf8f"
+    },
+    "26": {
+     "rows": 86,
+     "sha256": "ffaedfc301f9e4450e1d9970fae968b3cf1254f25e35152235c3ac84c813b0f8"
+    },
+    "27": {
+     "rows": 17,
+     "sha256": "7bd028502945a655f20ed881346f838087fd7cff91c274f4ff256a48f08c4022"
+    },
+    "28": {
+     "rows": 80,
+     "sha256": "4a423988222f1a5934dc1033fd432f59ca45bc7150fb48a5f9809289b152a214"
+    },
+    "29": {
+     "rows": 35,
+     "sha256": "fbcd0ff9673f348deea4ff4d3b68fb1709c34804ce20d0b176119d48d9b734bb"
+    },
+    "3": {
+     "rows": 16,
+     "sha256": "131a11283b072c5bcea83f15b5b71921f4a4e6aeb0a75539e11aaf5df42e0883"
+    },
+    "30": {
+     "rows": 35,
+     "sha256": "28d08106dd7a8c68382f7472bbb25f6c3daaffcc5bcdd00b79b3bf7ac29b7284"
+    },
+    "31": {
+     "rows": 76,
+     "sha256": "78ec6a7b29b0049300238a67a0f70f3ad8ace0b7d290d0cc639e66c42e019aec"
+    },
+    "32": {
+     "rows": 40,
+     "sha256": "2156d4891d2ae78a2071f04e7cdeb8f91bbaf1426e7056da84507d0e8ac59e71"
+    },
+    "33": {
+     "rows": 44,
+     "sha256": "efe2f226e08d9d47c60192477dadc69ff9908622073ed9fca3b74026422be2a8"
+    },
+    "34": {
+     "rows": 165,
+     "sha256": "914957beba99b3963358e8f9ec57f8248687071e853732b9917d5370041fb61b"
+    },
+    "35": {
+     "rows": 28,
+     "sha256": "50595cd1fd8b83a886db5c51d015a0d6a14ff6825a34e211eec8dbdf321f037a"
+    },
+    "36": {
+     "rows": 16,
+     "sha256": "ab856a54c7ad9c2458d07a34bc03196ec0704a4a81ffb694173d612e003330f6"
+    },
+    "37": {
+     "rows": 20,
+     "sha256": "1a243949a2e9cddc7dd2d603c2ae0b474541b7ede4a29f7a21227a4b9d718ede"
+    },
+    "38": {
+     "rows": 21,
+     "sha256": "4f19188f5f8c7e9116f89bc6c35dd673563d7cb4a4082385643f7612ded9e5ee"
+    },
+    "39": {
+     "rows": 35,
+     "sha256": "26db09981db7febf6b02665fd9011c88d4283779f168a784e0c611056219fd1f"
+    },
+    "4": {
+     "rows": 267,
+     "sha256": "a64c4f99207d1961cafeeb0d1df434e63844b75fc27e8741990d17fc29c110f2"
+    },
+    "40": {
+     "rows": 17,
+     "sha256": "fe4b136215ba18034b6e001fa71c65cff06e6a4c97766a731dbeddb3b974d8a4"
+    },
+    "41": {
+     "rows": 123,
+     "sha256": "ea51235a4fa7565333d44061786d971e84e0e3ddb40151bfc0fb0aeb630adb2a"
+    },
+    "42": {
+     "rows": 117,
+     "sha256": "6932454c429b7bc78a1f487a8fa9dc492d09b2647104d1d529195a71ec5d67bd"
+    },
+    "43": {
+     "rows": 102,
+     "sha256": "e7be849dff0055338908523ad3afedbe424bf07768410e1cd99fbe3d27181e31"
+    },
+    "44": {
+     "rows": 23,
+     "sha256": "b748af7ecfa28ab058dc299dfbd255ef0cd57d8576e92ecf36aaabf292ba31ce"
+    },
+    "45": {
+     "rows": 24,
+     "sha256": "8425618a0e90021a40788588ff54af69f8cdaa905b19c308bd7d9f39706ac3c9"
+    },
+    "46": {
+     "rows": 97,
+     "sha256": "5e2a2cb76750cf3e7d1e9899f7522b92f31d288c840f6c859aee40ffbd518fa6"
+    },
+    "47": {
+     "rows": 43,
+     "sha256": "a3244a28e4dde76e5e810e71d111aab81bda43bee507e72496d3e0c957e7cf0c"
+    },
+    "48": {
+     "rows": 39,
+     "sha256": "90db66cad9489e806af580c96a8c26b529db20d29154123aff23caeccbfc712d"
+    },
+    "49": {
+     "rows": 35,
+     "sha256": "47c357838a0c13bb78216d98ad8f32f602e2596daaacb916163aee0aa4e33fc7"
+    },
+    "5": {
+     "rows": 29,
+     "sha256": "1d3cff298e2de1fa242960632dc5752160e02fbd602b943ea31952cd916f0667"
+    },
+    "50": {
+     "rows": 19,
+     "sha256": "a69927238b4817111e6a43620371452691827e420d609c54b818a9ce6efdaac1"
+    },
+    "51": {
+     "rows": 30,
+     "sha256": "ceee763081925cabaa253fe631fded9f8af8295cc38fff9b7600cc8ec567de46"
+    },
+    "52": {
+     "rows": 21,
+     "sha256": "fa645436dcae6213e0bb06755fca366678166d38ddeb9c906185d33d9e4f70c3"
+    },
+    "53": {
+     "rows": 19,
+     "sha256": "ecbec1e45b5551f4330afa7f8c1209fe0e70bde862bd8d6c6968fc91c3510647"
+    },
+    "54": {
+     "rows": 60,
+     "sha256": "8ea3b8671eb12942962b3b3f12a0f981e5434c967371973e81ec1cbaeeb25c76"
+    },
+    "55": {
+     "rows": 17,
+     "sha256": "9aa41ab9b4dc3859affa974e89e595343d0f108e9847e03c165d2c33cf1e0c7c"
+    },
+    "56": {
+     "rows": 16,
+     "sha256": "4df6360fe6fb2c270aa76115293444903161530d4835a8f740b4eb15a49b6585"
+    },
+    "57": {
+     "rows": 255,
+     "sha256": "549f9d9b7668fadec61f203518b6ca063c8e02159ea5feab2474997d66017587"
+    },
+    "58": {
+     "rows": 26,
+     "sha256": "d1a3abc9732dc5a00c43b7b4262bb9b6ee20c7752a8705e4e3950bd6e28460fb"
+    },
+    "59": {
+     "rows": 118,
+     "sha256": "070b501b2e4deb7b77d2c0bc7ef6f129110e978b0ed629856030c55826659938"
+    },
+    "6": {
+     "rows": 161,
+     "sha256": "f70f1c955d3dd0d2bc0125a03c5a2397e96d52ef7bd4ed9afba79af451fe819e"
+    },
+    "60": {
+     "rows": 27,
+     "sha256": "6050911d4089d18d2a828b48f897a4bac78fe29ea937f1f4898927e34d7ae00b"
+    },
+    "61": {
+     "rows": 38,
+     "sha256": "3c046882d7d9e9091ff6dc877e04ba0ddc3e5f993e5b11b43eaaf07154c4d2de"
+    },
+    "62": {
+     "rows": 53,
+     "sha256": "f5a26ed0e16d10bead53ff5cfae774ea1eeca83fc644aca3a535d86dc5dab0da"
+    },
+    "63": {
+     "rows": 37,
+     "sha256": "2d321f0a47e2ee208425a8129465b9ef275d4aa9cd98ff3aaa8839125824f627"
+    },
+    "64": {
+     "rows": 28,
+     "sha256": "ac699b9a5394c656f59517080a63f1fd2f8233ecdd956a06e5e91bf79ced087f"
+    },
+    "65": {
+     "rows": 72,
+     "sha256": "bbdbf03d43eb29332c00fddff2a77ffc3f56c8e8d5763562bbecb78519c15e27"
+    },
+    "66": {
+     "rows": 16,
+     "sha256": "a7e9b3f0ee29b7e4a0cc07d05ddde37dc9c1411b8152f1756a2c5ac6be96b7fc"
+    },
+    "67": {
+     "rows": 18,
+     "sha256": "8bf5087d1314c480693bb8d291114bd8b363878ed39158a6da033f4be4e9b0d2"
+    },
+    "68": {
+     "rows": 27,
+     "sha256": "82c3a69d34250e5a9807b56afc8838e188245da86f7d8be52aba06bcf4e5f9ef"
+    },
+    "69": {
+     "rows": 20,
+     "sha256": "9c220534525f4a81064225c3f60f36ecaf0fd30fc72790c202df6ab42f93b2f8"
+    },
+    "7": {
+     "rows": 25,
+     "sha256": "96ef80f1eef71a07e03aef9bf028dcba910db2f762feec2c5edbacf5bca45324"
+    },
+    "70": {
+     "rows": 28,
+     "sha256": "4844879232acd7fdb689a585863ae291d2d640d5e7d4f3dc50aea4356fedc30c"
+    },
+    "71": {
+     "rows": 266,
+     "sha256": "2b3c5eb849632e5f4460306cfb6727171533935c36f19415993d5e8fdb016765"
+    },
+    "72": {
+     "rows": 41,
+     "sha256": "e5e684b0a238615a54872aa1cbc6f897db8df62e6e85d3986a70bb59d1c9e9a9"
+    },
+    "73": {
+     "rows": 25,
+     "sha256": "e5b6c38bbf8d7da9f26cd3691c98010f897cc3d1bdfa2fed177b54f4f1080b50"
+    },
+    "74": {
+     "rows": 16,
+     "sha256": "1115c7bb8b31dccc94e26f61bf35685d74a7930f722d895613b94218ecc98809"
+    },
+    "75": {
+     "rows": 64,
+     "sha256": "84ea8e30580eb40feb0533129eb67c1300add4d6633cc9847ba5e1cf63a963d7"
+    },
+    "76": {
+     "rows": 20,
+     "sha256": "96abde37f3dd9219114099684489c681894a78a43ff9eecde9efe68cc66ef152"
+    },
+    "77": {
+     "rows": 25,
+     "sha256": "0ed81eb72f9a5e69cb8c36f25713b97f95817ace0585dd78d24e1abda695610f"
+    },
+    "78": {
+     "rows": 29,
+     "sha256": "0a01182cfc8cc2c9c27041cf29644c2dd1bf8e618f4284e29b338cba5e0bd0bc"
+    },
+    "79": {
+     "rows": 40,
+     "sha256": "bcd7addce46a14c6bd8b3c36b55cc59c5a3529e031054f326fb580e507e32fd9"
+    },
+    "8": {
+     "rows": 52,
+     "sha256": "c0888bea1f6b342461bd747cd0caa6b780e40b6f8af64854f9d16c02b5d5eb44"
+    },
+    "80": {
+     "rows": 24,
+     "sha256": "777020686fe5986d45e0f93dbd7e40e09df52366425d02f6ae80d1591a2f0d1e"
+    },
+    "81": {
+     "rows": 21,
+     "sha256": "ffd421132980e787483affe33a8a3050c01d724b2f138e53755641c8af2d0731"
+    },
+    "82": {
+     "rows": 199,
+     "sha256": "4fdf8cd76861c3d6dae19b52586295b8c8d1e83332596b97e122bdd59c410187"
+    },
+    "83": {
+     "rows": 33,
+     "sha256": "327401401c865d05b2fd32c53d28aad45162d78f9ec57ea84e43f648e07e538d"
+    },
+    "84": {
+     "rows": 40,
+     "sha256": "9c259eb5940e29a383ffcb79eea9f7b761a1c95bd04a1cc22282e9bb660a8baf"
+    },
+    "85": {
+     "rows": 93,
+     "sha256": "5221132c7ba90b9eaa81a32c53f13e8dcb7078a713232a4e22facb7d517915d6"
+    },
+    "86": {
+     "rows": 43,
+     "sha256": "31dc7c1f0f089ec6c062f8d1e48145ef16813d02ff039bab84e4e21d09a2b7c2"
+    },
+    "87": {
+     "rows": 16,
+     "sha256": "8bb877e00d7ec80dd9fc90e203ffc3b699dfd044413935f16c81ee15c2cf4f8c"
+    },
+    "88": {
+     "rows": 29,
+     "sha256": "9acf2d8fd8771b0cd23d0460463cf5d5f59f238ecafbb20355c685f283e8cd1e"
+    },
+    "89": {
+     "rows": 22,
+     "sha256": "a05228e61eb528f5fa9cda4d564fee8f1440d94d4bda5f6e750b60c20ea4d46b"
+    },
+    "9": {
+     "rows": 48,
+     "sha256": "3a01d9e9546cecca27c4de354746cfeacdb9e8e64d532aabfc2363a611e5ae93"
+    },
+    "90": {
+     "rows": 63,
+     "sha256": "51504f2fc09bb7536f2c7e57745cbcbe707ebd1d7401a9b13fde7a4e01f37d24"
+    },
+    "91": {
+     "rows": 33,
+     "sha256": "8aa72da301684521981c6007d1e20b3ae2b6180d0de2423ad7292a655b269942"
+    },
+    "92": {
+     "rows": 20,
+     "sha256": "d843dbed01e77a2e85ad508ec98f5d3b38eb7c05e94077454638bf35b06807ce"
+    },
+    "93": {
+     "rows": 45,
+     "sha256": "2932d75a6ee53ac0ac720f81aab0e84e04a033105b1231b618f9d37cf0fea946"
+    },
+    "94": {
+     "rows": 47,
+     "sha256": "c7d99a0768cd165dab6c3458bc4c048644879bc12b0e08d0597749ca66efd1ea"
+    },
+    "95": {
+     "rows": 304,
+     "sha256": "0a6e33c23ae57a7935fdaf1fb68d08820a2bc598016ed83dc3cabab34126b366"
+    },
+    "96": {
+     "rows": 173,
+     "sha256": "a547fc1e24f0cb1155355269fea64b13b5cc31cd3f9a584b9450b0e0ed8b59a2"
+    },
+    "97": {
+     "rows": 55,
+     "sha256": "e8742e464f69cf280ccf8b45d9cb62ba7b15c456686e751d5c65ff326acaad2d"
+    },
+    "98": {
+     "rows": 16,
+     "sha256": "2518cc72ac84155589110ca384ec64e1ffb23a07145e388accfdf0a15d866571"
+    },
+    "99": {
+     "rows": 190,
+     "sha256": "effe783931c28399681f5a8748b50d2533e59c2da184807b381bc54092efc5d4"
+    }
+   },
+   "rows_compared": 11526,
+   "seed_count": 200
+  },
+  "request_sha256": "58b4de773e6215fa0f698faa7a5036b0bf56ac20d6774ce422540186e74f3935",
+  "rtl_sha256": {
+   "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
+   "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+  }
+ },
+ "schema_version": 2,
+ "skipped_count": 0,
+ "status": "fail",
+ "test_count": 200,
+ "testbench": "test_random_programs",
+ "tests": [
+  {
+   "error_message": "seed 0: cycle 33, field pc: simulator 0x1d, RTL 0x20; re-run: make random-seed SEED=0\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=33, field='pc', reason='seed 0: cycle 33, field pc: simulator 0x1d, RTL 0x20', rows=32).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0000",
+   "real_time_s": 0.057,
+   "sim_time_ns": 3361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 1: cycle 31, field pc: simulator 0x19, RTL 0x1a; re-run: make random-seed SEED=1\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='pc', reason='seed 1: cycle 31, field pc: simulator 0x19, RTL 0x1a', rows=30).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0001",
+   "real_time_s": 0.038,
+   "sim_time_ns": 3161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 2: cycle 125, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=2\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=125, field='consume', reason='seed 2: cycle 125, field consume: simulator 0x0, RTL 0x1', rows=124).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0002",
+   "real_time_s": 0.073,
+   "sim_time_ns": 12561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 3: cycle 17, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=3\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='consume', reason='seed 3: cycle 17, field consume: simulator 0x0, RTL 0x1', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0003",
+   "real_time_s": 0.02,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 4: cycle 268, field pc: simulator 0x51, RTL 0x52; re-run: make random-seed SEED=4\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=268, field='pc', reason='seed 4: cycle 268, field pc: simulator 0x51, RTL 0x52', rows=267).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0004",
+   "real_time_s": 0.121,
+   "sim_time_ns": 26861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 5: cycle 30, field pc: simulator 0x18, RTL 0x1c; re-run: make random-seed SEED=5\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 5: cycle 30, field pc: simulator 0x18, RTL 0x1c', rows=29).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0005",
+   "real_time_s": 0.026,
+   "sim_time_ns": 3061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 6: cycle 162, field pc: simulator 0x3a, RTL 0x31; re-run: make random-seed SEED=6\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=162, field='pc', reason='seed 6: cycle 162, field pc: simulator 0x3a, RTL 0x31', rows=161).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0006",
+   "real_time_s": 0.103,
+   "sim_time_ns": 16260.999999999993,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 7: cycle 26, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=7\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=26, field='consume', reason='seed 7: cycle 26, field consume: simulator 0x0, RTL 0x1', rows=25).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0007",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 8: cycle 53, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=8\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=53, field='consume', reason='seed 8: cycle 53, field consume: simulator 0x0, RTL 0x1', rows=52).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0008",
+   "real_time_s": 0.033,
+   "sim_time_ns": 5361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 9: cycle 49, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=9\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=49, field='consume', reason='seed 9: cycle 49, field consume: simulator 0x0, RTL 0x1', rows=48).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0009",
+   "real_time_s": 0.038,
+   "sim_time_ns": 4961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 10: cycle 62, field pc: simulator 0x21, RTL 0x23; re-run: make random-seed SEED=10\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=62, field='pc', reason='seed 10: cycle 62, field pc: simulator 0x21, RTL 0x23', rows=61).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0010",
+   "real_time_s": 0.047,
+   "sim_time_ns": 6261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 11: cycle 39, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=11\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='consume', reason='seed 11: cycle 39, field consume: simulator 0x0, RTL 0x1', rows=38).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0011",
+   "real_time_s": 0.023,
+   "sim_time_ns": 3961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 12: cycle 48, field pc: simulator 0x27, RTL 0x20; re-run: make random-seed SEED=12\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=48, field='pc', reason='seed 12: cycle 48, field pc: simulator 0x27, RTL 0x20', rows=47).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0012",
+   "real_time_s": 0.034,
+   "sim_time_ns": 4861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 13: cycle 279, field pc: simulator 0x33, RTL 0x38; re-run: make random-seed SEED=13\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=279, field='pc', reason='seed 13: cycle 279, field pc: simulator 0x33, RTL 0x38', rows=278).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0013",
+   "real_time_s": 0.113,
+   "sim_time_ns": 27961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 14: cycle 129, field ie: simulator 0x1, RTL 0x0; re-run: make random-seed SEED=14\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=129, field='ie', reason='seed 14: cycle 129, field ie: simulator 0x1, RTL 0x0', rows=128).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0014",
+   "real_time_s": 0.07,
+   "sim_time_ns": 12961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 15: cycle 93, field pc: simulator 0x22, RTL 0x24; re-run: make random-seed SEED=15\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=93, field='pc', reason='seed 15: cycle 93, field pc: simulator 0x22, RTL 0x24', rows=92).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0015",
+   "real_time_s": 0.048,
+   "sim_time_ns": 9361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 16: cycle 25, field pc: simulator 0x14, RTL 0x15; re-run: make random-seed SEED=16\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 16: cycle 25, field pc: simulator 0x14, RTL 0x15', rows=24).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0016",
+   "real_time_s": 0.022,
+   "sim_time_ns": 2561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 17: cycle 51, field pc: simulator 0x24, RTL 0x1d; re-run: make random-seed SEED=17\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=51, field='pc', reason='seed 17: cycle 51, field pc: simulator 0x24, RTL 0x1d', rows=50).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0017",
+   "real_time_s": 0.041,
+   "sim_time_ns": 5161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 18: cycle 233, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=18\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=233, field='consume', reason='seed 18: cycle 233, field consume: simulator 0x0, RTL 0x1', rows=232).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0018",
+   "real_time_s": 0.103,
+   "sim_time_ns": 23361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 19: cycle 24, field pc: simulator 0x13, RTL 0x17; re-run: make random-seed SEED=19\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 19: cycle 24, field pc: simulator 0x13, RTL 0x17', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0019",
+   "real_time_s": 0.028,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 20: cycle 35, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=20\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=35, field='consume', reason='seed 20: cycle 35, field consume: simulator 0x0, RTL 0x1', rows=34).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0020",
+   "real_time_s": 0.032,
+   "sim_time_ns": 3561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 21: cycle 54, field pc: simulator 0x1c, RTL 0x1e; re-run: make random-seed SEED=21\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=54, field='pc', reason='seed 21: cycle 54, field pc: simulator 0x1c, RTL 0x1e', rows=53).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0021",
+   "real_time_s": 0.039,
+   "sim_time_ns": 5461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 22: cycle 31, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=22\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='pc', reason='seed 22: cycle 31, field pc: simulator 0x14, RTL 0x17', rows=30).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0022",
+   "real_time_s": 0.031,
+   "sim_time_ns": 3161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 23: cycle 49, field pc: simulator 0x22, RTL 0x18; re-run: make random-seed SEED=23\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=49, field='pc', reason='seed 23: cycle 49, field pc: simulator 0x22, RTL 0x18', rows=48).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0023",
+   "real_time_s": 0.03,
+   "sim_time_ns": 4961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 24: cycle 24, field pc: simulator 0x16, RTL 0x1b; re-run: make random-seed SEED=24\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 24: cycle 24, field pc: simulator 0x16, RTL 0x1b', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0024",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 25: cycle 21, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=25\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='consume', reason='seed 25: cycle 21, field consume: simulator 0x0, RTL 0x1', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0025",
+   "real_time_s": 0.02,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 26: cycle 87, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=26\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=87, field='consume', reason='seed 26: cycle 87, field consume: simulator 0x0, RTL 0x1', rows=86).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0026",
+   "real_time_s": 0.035,
+   "sim_time_ns": 8761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 27: cycle 18, field pc: simulator 0x11, RTL 0x15; re-run: make random-seed SEED=27\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 27: cycle 18, field pc: simulator 0x11, RTL 0x15', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0027",
+   "real_time_s": 0.019,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 28: cycle 81, field pc: simulator 0x23, RTL 0x28; re-run: make random-seed SEED=28\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=81, field='pc', reason='seed 28: cycle 81, field pc: simulator 0x23, RTL 0x28', rows=80).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0028",
+   "real_time_s": 0.045,
+   "sim_time_ns": 8161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 29: cycle 36, field pc: simulator 0x1c, RTL 0x21; re-run: make random-seed SEED=29\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='pc', reason='seed 29: cycle 36, field pc: simulator 0x1c, RTL 0x21', rows=35).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0029",
+   "real_time_s": 0.021,
+   "sim_time_ns": 3661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 30: cycle 36, field pc: simulator 0x707, RTL 0x708; re-run: make random-seed SEED=30\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='pc', reason='seed 30: cycle 36, field pc: simulator 0x707, RTL 0x708', rows=35).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0030",
+   "real_time_s": 0.034,
+   "sim_time_ns": 3661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 31: cycle 77, field pc: simulator 0x707, RTL 0x70a; re-run: make random-seed SEED=31\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=77, field='pc', reason='seed 31: cycle 77, field pc: simulator 0x707, RTL 0x70a', rows=76).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0031",
+   "real_time_s": 0.054,
+   "sim_time_ns": 7761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 32: cycle 41, field pc: simulator 0x1c, RTL 0x20; re-run: make random-seed SEED=32\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='pc', reason='seed 32: cycle 41, field pc: simulator 0x1c, RTL 0x20', rows=40).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0032",
+   "real_time_s": 0.038,
+   "sim_time_ns": 4161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 33: cycle 45, field pc: simulator 0x26, RTL 0x1f; re-run: make random-seed SEED=33\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=45, field='pc', reason='seed 33: cycle 45, field pc: simulator 0x26, RTL 0x1f', rows=44).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0033",
+   "real_time_s": 0.049,
+   "sim_time_ns": 4561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 34: cycle 166, field pc: simulator 0x1d, RTL 0x1e; re-run: make random-seed SEED=34\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=166, field='pc', reason='seed 34: cycle 166, field pc: simulator 0x1d, RTL 0x1e', rows=165).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0034",
+   "real_time_s": 0.09,
+   "sim_time_ns": 16661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 35: cycle 29, field pc: simulator 0x18, RTL 0x12; re-run: make random-seed SEED=35\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='pc', reason='seed 35: cycle 29, field pc: simulator 0x18, RTL 0x12', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0035",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2960.999999999971,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 36: cycle 17, field pc: simulator 0x10, RTL 0x12; re-run: make random-seed SEED=36\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 36: cycle 17, field pc: simulator 0x10, RTL 0x12', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0036",
+   "real_time_s": 0.028,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 37: cycle 21, field pc: simulator 0x13, RTL 0x17; re-run: make random-seed SEED=37\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 37: cycle 21, field pc: simulator 0x13, RTL 0x17', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0037",
+   "real_time_s": 0.025,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 38: cycle 22, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=38\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=22, field='pc', reason='seed 38: cycle 22, field pc: simulator 0x14, RTL 0x17', rows=21).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0038",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 39: cycle 36, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=39\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='consume', reason='seed 39: cycle 36, field consume: simulator 0x0, RTL 0x1', rows=35).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0039",
+   "real_time_s": 0.035,
+   "sim_time_ns": 3661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 40: cycle 18, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=40\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='consume', reason='seed 40: cycle 18, field consume: simulator 0x0, RTL 0x1', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0040",
+   "real_time_s": 0.027,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 41: cycle 124, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=41\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=124, field='consume', reason='seed 41: cycle 124, field consume: simulator 0x0, RTL 0x1', rows=123).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0041",
+   "real_time_s": 0.079,
+   "sim_time_ns": 12461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 42: cycle 118, field pc: simulator 0x3a, RTL 0x2d; re-run: make random-seed SEED=42\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=118, field='pc', reason='seed 42: cycle 118, field pc: simulator 0x3a, RTL 0x2d', rows=117).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0042",
+   "real_time_s": 0.076,
+   "sim_time_ns": 11861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 43: cycle 103, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=43\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=103, field='consume', reason='seed 43: cycle 103, field consume: simulator 0x0, RTL 0x1', rows=102).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0043",
+   "real_time_s": 0.065,
+   "sim_time_ns": 10361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 44: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=44\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 44: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0044",
+   "real_time_s": 0.026,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 45: cycle 25, field pc: simulator 0x14, RTL 0x16; re-run: make random-seed SEED=45\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 45: cycle 25, field pc: simulator 0x14, RTL 0x16', rows=24).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0045",
+   "real_time_s": 0.03,
+   "sim_time_ns": 2561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 46: cycle 98, field pc: simulator 0x70e, RTL 0x710; re-run: make random-seed SEED=46\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=98, field='pc', reason='seed 46: cycle 98, field pc: simulator 0x70e, RTL 0x710', rows=97).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0046",
+   "real_time_s": 0.063,
+   "sim_time_ns": 9861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 47: cycle 44, field pc: simulator 0x21, RTL 0x25; re-run: make random-seed SEED=47\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='pc', reason='seed 47: cycle 44, field pc: simulator 0x21, RTL 0x25', rows=43).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0047",
+   "real_time_s": 0.035,
+   "sim_time_ns": 4461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 48: cycle 40, field pc: simulator 0x23, RTL 0x28; re-run: make random-seed SEED=48\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=40, field='pc', reason='seed 48: cycle 40, field pc: simulator 0x23, RTL 0x28', rows=39).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0048",
+   "real_time_s": 0.034,
+   "sim_time_ns": 4061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 49: cycle 36, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=49\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='consume', reason='seed 49: cycle 36, field consume: simulator 0x0, RTL 0x1', rows=35).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0049",
+   "real_time_s": 0.034,
+   "sim_time_ns": 3661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 50: cycle 20, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=50\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=20, field='consume', reason='seed 50: cycle 20, field consume: simulator 0x0, RTL 0x1', rows=19).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0050",
+   "real_time_s": 0.025,
+   "sim_time_ns": 2061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 51: cycle 31, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=51\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='consume', reason='seed 51: cycle 31, field consume: simulator 0x0, RTL 0x1', rows=30).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0051",
+   "real_time_s": 0.033,
+   "sim_time_ns": 3161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 52: cycle 22, field pc: simulator 0x5d, RTL 0x5e; re-run: make random-seed SEED=52\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=22, field='pc', reason='seed 52: cycle 22, field pc: simulator 0x5d, RTL 0x5e', rows=21).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0052",
+   "real_time_s": 0.026,
+   "sim_time_ns": 2261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 53: cycle 20, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=53\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=20, field='consume', reason='seed 53: cycle 20, field consume: simulator 0x0, RTL 0x1', rows=19).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0053",
+   "real_time_s": 0.025,
+   "sim_time_ns": 2061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 54: cycle 61, field pc: simulator 0x21, RTL 0x17; re-run: make random-seed SEED=54\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=61, field='pc', reason='seed 54: cycle 61, field pc: simulator 0x21, RTL 0x17', rows=60).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0054",
+   "real_time_s": 0.052,
+   "sim_time_ns": 6161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 55: cycle 18, field pc: simulator 0x11, RTL 0x13; re-run: make random-seed SEED=55\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 55: cycle 18, field pc: simulator 0x11, RTL 0x13', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0055",
+   "real_time_s": 0.028,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 56: cycle 17, field pc: simulator 0x10, RTL 0x12; re-run: make random-seed SEED=56\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 56: cycle 17, field pc: simulator 0x10, RTL 0x12', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0056",
+   "real_time_s": 0.024,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 57: cycle 256, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=57\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=256, field='consume', reason='seed 57: cycle 256, field consume: simulator 0x0, RTL 0x1', rows=255).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0057",
+   "real_time_s": 0.128,
+   "sim_time_ns": 25661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 58: cycle 27, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=58\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=27, field='consume', reason='seed 58: cycle 27, field consume: simulator 0x0, RTL 0x1', rows=26).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0058",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2761.0,
+   "status": "failed"
+  },
+  {
+   "name": "random_seed_0059",
+   "real_time_s": 0.048,
+   "sim_time_ns": 11861.0,
+   "status": "passed"
+  },
+  {
+   "error_message": "seed 60: cycle 28, field pc: simulator 0x1b, RTL 0x1c; re-run: make random-seed SEED=60\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='pc', reason='seed 60: cycle 28, field pc: simulator 0x1b, RTL 0x1c', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0060",
+   "real_time_s": 0.029,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 61: cycle 39, field pc: simulator 0x6b, RTL 0x6c; re-run: make random-seed SEED=61\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='pc', reason='seed 61: cycle 39, field pc: simulator 0x6b, RTL 0x6c', rows=38).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0061",
+   "real_time_s": 0.031,
+   "sim_time_ns": 3961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 62: cycle 54, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=62\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=54, field='consume', reason='seed 62: cycle 54, field consume: simulator 0x0, RTL 0x1', rows=53).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0062",
+   "real_time_s": 0.032,
+   "sim_time_ns": 5461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 63: cycle 38, field pc: simulator 0x1b, RTL 0x12; re-run: make random-seed SEED=63\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=38, field='pc', reason='seed 63: cycle 38, field pc: simulator 0x1b, RTL 0x12', rows=37).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0063",
+   "real_time_s": 0.033,
+   "sim_time_ns": 3861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 64: cycle 29, field pc: simulator 0x17, RTL 0x12; re-run: make random-seed SEED=64\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='pc', reason='seed 64: cycle 29, field pc: simulator 0x17, RTL 0x12', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0064",
+   "real_time_s": 0.023,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 65: cycle 73, field pc: simulator 0x23, RTL 0x25; re-run: make random-seed SEED=65\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=73, field='pc', reason='seed 65: cycle 73, field pc: simulator 0x23, RTL 0x25', rows=72).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0065",
+   "real_time_s": 0.034,
+   "sim_time_ns": 7361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 66: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=66\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 66: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0066",
+   "real_time_s": 0.021,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 67: cycle 19, field pc: simulator 0x12, RTL 0x15; re-run: make random-seed SEED=67\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='pc', reason='seed 67: cycle 19, field pc: simulator 0x12, RTL 0x15', rows=18).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0067",
+   "real_time_s": 0.019,
+   "sim_time_ns": 1961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 68: cycle 28, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=68\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='consume', reason='seed 68: cycle 28, field consume: simulator 0x0, RTL 0x1', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0068",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 69: cycle 21, field pc: simulator 0x14, RTL 0x15; re-run: make random-seed SEED=69\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 69: cycle 21, field pc: simulator 0x14, RTL 0x15', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0069",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 70: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=70\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 70: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0070",
+   "real_time_s": 0.03,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 71: cycle 267, field pc: simulator 0x1e, RTL 0x1f; re-run: make random-seed SEED=71\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=267, field='pc', reason='seed 71: cycle 267, field pc: simulator 0x1e, RTL 0x1f', rows=266).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0071",
+   "real_time_s": 0.124,
+   "sim_time_ns": 26761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 72: cycle 42, field pc: simulator 0x61, RTL 0x62; re-run: make random-seed SEED=72\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='pc', reason='seed 72: cycle 42, field pc: simulator 0x61, RTL 0x62', rows=41).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0072",
+   "real_time_s": 0.025,
+   "sim_time_ns": 4261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 73: cycle 26, field pc: simulator 0x36, RTL 0x39; re-run: make random-seed SEED=73\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=26, field='pc', reason='seed 73: cycle 26, field pc: simulator 0x36, RTL 0x39', rows=25).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0073",
+   "real_time_s": 0.02,
+   "sim_time_ns": 2661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 74: cycle 17, field pc: simulator 0x10, RTL 0x14; re-run: make random-seed SEED=74\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 74: cycle 17, field pc: simulator 0x10, RTL 0x14', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0074",
+   "real_time_s": 0.024,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 75: cycle 65, field pc: simulator 0x47, RTL 0x4b; re-run: make random-seed SEED=75\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=65, field='pc', reason='seed 75: cycle 65, field pc: simulator 0x47, RTL 0x4b', rows=64).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0075",
+   "real_time_s": 0.044,
+   "sim_time_ns": 6561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 76: cycle 21, field pc: simulator 0x14, RTL 0x1a; re-run: make random-seed SEED=76\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 76: cycle 21, field pc: simulator 0x14, RTL 0x1a', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0076",
+   "real_time_s": 0.039,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 77: cycle 26, field pc: simulator 0x15, RTL 0x17; re-run: make random-seed SEED=77\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=26, field='pc', reason='seed 77: cycle 26, field pc: simulator 0x15, RTL 0x17', rows=25).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0077",
+   "real_time_s": 0.025,
+   "sim_time_ns": 2661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 78: cycle 30, field pc: simulator 0x4e, RTL 0x51; re-run: make random-seed SEED=78\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 78: cycle 30, field pc: simulator 0x4e, RTL 0x51', rows=29).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0078",
+   "real_time_s": 0.02,
+   "sim_time_ns": 3061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 79: cycle 41, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=79\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='consume', reason='seed 79: cycle 41, field consume: simulator 0x0, RTL 0x1', rows=40).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0079",
+   "real_time_s": 0.021,
+   "sim_time_ns": 4161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 80: cycle 25, field pc: simulator 0x4e, RTL 0x50; re-run: make random-seed SEED=80\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 80: cycle 25, field pc: simulator 0x4e, RTL 0x50', rows=24).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0080",
+   "real_time_s": 0.028,
+   "sim_time_ns": 2561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 81: cycle 22, field pc: simulator 0x49, RTL 0x4b; re-run: make random-seed SEED=81\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=22, field='pc', reason='seed 81: cycle 22, field pc: simulator 0x49, RTL 0x4b', rows=21).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0081",
+   "real_time_s": 0.029,
+   "sim_time_ns": 2261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 82: cycle 200, field pc: simulator 0x20, RTL 0x22; re-run: make random-seed SEED=82\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=200, field='pc', reason='seed 82: cycle 200, field pc: simulator 0x20, RTL 0x22', rows=199).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0082",
+   "real_time_s": 0.099,
+   "sim_time_ns": 20061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 83: cycle 34, field pc: simulator 0x702, RTL 0x703; re-run: make random-seed SEED=83\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 83: cycle 34, field pc: simulator 0x702, RTL 0x703', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0083",
+   "real_time_s": 0.027,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 84: cycle 41, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=84\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='consume', reason='seed 84: cycle 41, field consume: simulator 0x0, RTL 0x1', rows=40).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0084",
+   "real_time_s": 0.02,
+   "sim_time_ns": 4161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 85: cycle 94, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=85\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=94, field='consume', reason='seed 85: cycle 94, field consume: simulator 0x0, RTL 0x1', rows=93).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0085",
+   "real_time_s": 0.059,
+   "sim_time_ns": 9460.999999999942,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 86: cycle 44, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=86\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='consume', reason='seed 86: cycle 44, field consume: simulator 0x0, RTL 0x1', rows=43).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0086",
+   "real_time_s": 0.036,
+   "sim_time_ns": 4461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 87: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=87\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 87: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0087",
+   "real_time_s": 0.035,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 88: cycle 30, field pc: simulator 0x1a, RTL 0x1d; re-run: make random-seed SEED=88\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 88: cycle 30, field pc: simulator 0x1a, RTL 0x1d', rows=29).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0088",
+   "real_time_s": 0.027,
+   "sim_time_ns": 3061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 89: cycle 23, field pc: simulator 0x12, RTL 0x15; re-run: make random-seed SEED=89\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=23, field='pc', reason='seed 89: cycle 23, field pc: simulator 0x12, RTL 0x15', rows=22).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0089",
+   "real_time_s": 0.023,
+   "sim_time_ns": 2361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 90: cycle 64, field pc: simulator 0x3d, RTL 0x3f; re-run: make random-seed SEED=90\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=64, field='pc', reason='seed 90: cycle 64, field pc: simulator 0x3d, RTL 0x3f', rows=63).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0090",
+   "real_time_s": 0.049,
+   "sim_time_ns": 6461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 91: cycle 34, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=91\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='consume', reason='seed 91: cycle 34, field consume: simulator 0x0, RTL 0x1', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0091",
+   "real_time_s": 0.025,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 92: cycle 21, field pc: simulator 0x13, RTL 0x14; re-run: make random-seed SEED=92\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 92: cycle 21, field pc: simulator 0x13, RTL 0x14', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0092",
+   "real_time_s": 0.02,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "name": "random_seed_0093",
+   "real_time_s": 0.032,
+   "sim_time_ns": 4561.0,
+   "status": "passed"
+  },
+  {
+   "error_message": "seed 94: cycle 48, field pc: simulator 0x20, RTL 0x21; re-run: make random-seed SEED=94\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=48, field='pc', reason='seed 94: cycle 48, field pc: simulator 0x20, RTL 0x21', rows=47).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0094",
+   "real_time_s": 0.026,
+   "sim_time_ns": 4861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 95: cycle 305, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=95\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=305, field='consume', reason='seed 95: cycle 305, field consume: simulator 0x0, RTL 0x1', rows=304).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0095",
+   "real_time_s": 0.111,
+   "sim_time_ns": 30561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 96: cycle 174, field pc: simulator 0x29, RTL 0x20; re-run: make random-seed SEED=96\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=174, field='pc', reason='seed 96: cycle 174, field pc: simulator 0x29, RTL 0x20', rows=173).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0096",
+   "real_time_s": 0.075,
+   "sim_time_ns": 17461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 97: cycle 56, field pc: simulator 0x23, RTL 0x24; re-run: make random-seed SEED=97\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=56, field='pc', reason='seed 97: cycle 56, field pc: simulator 0x23, RTL 0x24', rows=55).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0097",
+   "real_time_s": 0.035,
+   "sim_time_ns": 5661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 98: cycle 17, field pc: simulator 0x10, RTL 0x11; re-run: make random-seed SEED=98\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 98: cycle 17, field pc: simulator 0x10, RTL 0x11', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0098",
+   "real_time_s": 0.022,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 99: cycle 191, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=99\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=191, field='consume', reason='seed 99: cycle 191, field consume: simulator 0x0, RTL 0x1', rows=190).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0099",
+   "real_time_s": 0.11,
+   "sim_time_ns": 19161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 100: cycle 21, field pc: simulator 0x14, RTL 0x16; re-run: make random-seed SEED=100\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 100: cycle 21, field pc: simulator 0x14, RTL 0x16', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0100",
+   "real_time_s": 0.03,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 101: cycle 37, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=101\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=37, field='consume', reason='seed 101: cycle 37, field consume: simulator 0x0, RTL 0x1', rows=36).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0101",
+   "real_time_s": 0.057,
+   "sim_time_ns": 3761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 102: cycle 43, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=102\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=43, field='consume', reason='seed 102: cycle 43, field consume: simulator 0x0, RTL 0x1', rows=42).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0102",
+   "real_time_s": 0.058,
+   "sim_time_ns": 4361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 103: cycle 44, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=103\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='consume', reason='seed 103: cycle 44, field consume: simulator 0x0, RTL 0x1', rows=43).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0103",
+   "real_time_s": 0.034,
+   "sim_time_ns": 4461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 104: cycle 27, field pc: simulator 0x49, RTL 0x4b; re-run: make random-seed SEED=104\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=27, field='pc', reason='seed 104: cycle 27, field pc: simulator 0x49, RTL 0x4b', rows=26).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0104",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 105: cycle 40, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=105\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=40, field='consume', reason='seed 105: cycle 40, field consume: simulator 0x0, RTL 0x1', rows=39).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0105",
+   "real_time_s": 0.028,
+   "sim_time_ns": 4061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 106: cycle 35, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=106\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=35, field='consume', reason='seed 106: cycle 35, field consume: simulator 0x0, RTL 0x1', rows=34).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0106",
+   "real_time_s": 0.026,
+   "sim_time_ns": 3561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 107: cycle 19, field pc: simulator 0x12, RTL 0x16; re-run: make random-seed SEED=107\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='pc', reason='seed 107: cycle 19, field pc: simulator 0x12, RTL 0x16', rows=18).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0107",
+   "real_time_s": 0.022,
+   "sim_time_ns": 1961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 108: cycle 50, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=108\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=50, field='consume', reason='seed 108: cycle 50, field consume: simulator 0x0, RTL 0x1', rows=49).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0108",
+   "real_time_s": 0.037,
+   "sim_time_ns": 5061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 109: cycle 32, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=109\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=32, field='consume', reason='seed 109: cycle 32, field consume: simulator 0x0, RTL 0x1', rows=31).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0109",
+   "real_time_s": 0.023,
+   "sim_time_ns": 3261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 110: cycle 34, field pc: simulator 0x1c, RTL 0x1e; re-run: make random-seed SEED=110\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 110: cycle 34, field pc: simulator 0x1c, RTL 0x1e', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0110",
+   "real_time_s": 0.02,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 111: cycle 45, field pc: simulator 0x22, RTL 0x1a; re-run: make random-seed SEED=111\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=45, field='pc', reason='seed 111: cycle 45, field pc: simulator 0x22, RTL 0x1a', rows=44).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0111",
+   "real_time_s": 0.028,
+   "sim_time_ns": 4561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 112: cycle 23, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=112\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=23, field='consume', reason='seed 112: cycle 23, field consume: simulator 0x0, RTL 0x1', rows=22).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0112",
+   "real_time_s": 0.015,
+   "sim_time_ns": 2361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 113: cycle 19, field pc: simulator 0x12, RTL 0x14; re-run: make random-seed SEED=113\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='pc', reason='seed 113: cycle 19, field pc: simulator 0x12, RTL 0x14', rows=18).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0113",
+   "real_time_s": 0.015,
+   "sim_time_ns": 1961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 114: cycle 21, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=114\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='pc', reason='seed 114: cycle 21, field pc: simulator 0x14, RTL 0x17', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0114",
+   "real_time_s": 0.014,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 115: cycle 162, field pc: simulator 0x70f, RTL 0x711; re-run: make random-seed SEED=115\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=162, field='pc', reason='seed 115: cycle 162, field pc: simulator 0x70f, RTL 0x711', rows=161).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0115",
+   "real_time_s": 0.075,
+   "sim_time_ns": 16261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 116: cycle 18, field pc: simulator 0x11, RTL 0x12; re-run: make random-seed SEED=116\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 116: cycle 18, field pc: simulator 0x11, RTL 0x12', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0116",
+   "real_time_s": 0.031,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 117: cycle 47, field pc: simulator 0x83, RTL 0x84; re-run: make random-seed SEED=117\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=47, field='pc', reason='seed 117: cycle 47, field pc: simulator 0x83, RTL 0x84', rows=46).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0117",
+   "real_time_s": 0.036,
+   "sim_time_ns": 4761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 118: cycle 37, field pc: simulator 0x1f, RTL 0x20; re-run: make random-seed SEED=118\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=37, field='pc', reason='seed 118: cycle 37, field pc: simulator 0x1f, RTL 0x20', rows=36).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0118",
+   "real_time_s": 0.037,
+   "sim_time_ns": 3761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 119: cycle 25, field pc: simulator 0x18, RTL 0x1b; re-run: make random-seed SEED=119\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 119: cycle 25, field pc: simulator 0x18, RTL 0x1b', rows=24).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0119",
+   "real_time_s": 0.03,
+   "sim_time_ns": 2561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 120: cycle 17, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=120\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='consume', reason='seed 120: cycle 17, field consume: simulator 0x0, RTL 0x1', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0120",
+   "real_time_s": 0.025,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 121: cycle 34, field pc: simulator 0x1c, RTL 0x1d; re-run: make random-seed SEED=121\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 121: cycle 34, field pc: simulator 0x1c, RTL 0x1d', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0121",
+   "real_time_s": 0.037,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 122: cycle 72, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=122\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=72, field='consume', reason='seed 122: cycle 72, field consume: simulator 0x0, RTL 0x1', rows=71).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0122",
+   "real_time_s": 0.073,
+   "sim_time_ns": 7261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 123: cycle 28, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=123\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='consume', reason='seed 123: cycle 28, field consume: simulator 0x0, RTL 0x1', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0123",
+   "real_time_s": 0.058,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 124: cycle 28, field pc: simulator 0x15, RTL 0x16; re-run: make random-seed SEED=124\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='pc', reason='seed 124: cycle 28, field pc: simulator 0x15, RTL 0x16', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0124",
+   "real_time_s": 0.03,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 125: cycle 18, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=125\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='consume', reason='seed 125: cycle 18, field consume: simulator 0x0, RTL 0x1', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0125",
+   "real_time_s": 0.023,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 126: cycle 55, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=126\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=55, field='consume', reason='seed 126: cycle 55, field consume: simulator 0x0, RTL 0x1', rows=54).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0126",
+   "real_time_s": 0.047,
+   "sim_time_ns": 5561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 127: cycle 51, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=127\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=51, field='consume', reason='seed 127: cycle 51, field consume: simulator 0x0, RTL 0x1', rows=50).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0127",
+   "real_time_s": 0.051,
+   "sim_time_ns": 5161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 128: cycle 76, field pc: simulator 0x50, RTL 0x53; re-run: make random-seed SEED=128\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=76, field='pc', reason='seed 128: cycle 76, field pc: simulator 0x50, RTL 0x53', rows=75).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0128",
+   "real_time_s": 0.048,
+   "sim_time_ns": 7661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 129: cycle 42, field pc: simulator 0x2b, RTL 0x2f; re-run: make random-seed SEED=129\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='pc', reason='seed 129: cycle 42, field pc: simulator 0x2b, RTL 0x2f', rows=41).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0129",
+   "real_time_s": 0.035,
+   "sim_time_ns": 4261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 130: cycle 58, field pc: simulator 0x50, RTL 0x53; re-run: make random-seed SEED=130\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=58, field='pc', reason='seed 130: cycle 58, field pc: simulator 0x50, RTL 0x53', rows=57).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0130",
+   "real_time_s": 0.034,
+   "sim_time_ns": 5861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 131: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=131\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 131: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0131",
+   "real_time_s": 0.017,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 132: cycle 55, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=132\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=55, field='consume', reason='seed 132: cycle 55, field consume: simulator 0x0, RTL 0x1', rows=54).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0132",
+   "real_time_s": 0.048,
+   "sim_time_ns": 5561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 133: cycle 139, field pc: simulator 0x21, RTL 0x19; re-run: make random-seed SEED=133\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=139, field='pc', reason='seed 133: cycle 139, field pc: simulator 0x21, RTL 0x19', rows=138).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0133",
+   "real_time_s": 0.098,
+   "sim_time_ns": 13961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 134: cycle 25, field pc: simulator 0x14, RTL 0x17; re-run: make random-seed SEED=134\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 134: cycle 25, field pc: simulator 0x14, RTL 0x17', rows=24).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0134",
+   "real_time_s": 0.034,
+   "sim_time_ns": 2561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 135: cycle 36, field pc: simulator 0x1c, RTL 0x12; re-run: make random-seed SEED=135\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=36, field='pc', reason='seed 135: cycle 36, field pc: simulator 0x1c, RTL 0x12', rows=35).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0135",
+   "real_time_s": 0.039,
+   "sim_time_ns": 3661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 136: cycle 56, field pc: simulator 0x702, RTL 0x704; re-run: make random-seed SEED=136\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=56, field='pc', reason='seed 136: cycle 56, field pc: simulator 0x702, RTL 0x704', rows=55).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0136",
+   "real_time_s": 0.052,
+   "sim_time_ns": 5661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 137: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=137\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 137: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0137",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 138: cycle 30, field pc: simulator 0x17, RTL 0x19; re-run: make random-seed SEED=138\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 138: cycle 30, field pc: simulator 0x17, RTL 0x19', rows=29).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0138",
+   "real_time_s": 0.029,
+   "sim_time_ns": 3061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 139: cycle 42, field pc: simulator 0x70e, RTL 0x712; re-run: make random-seed SEED=139\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='pc', reason='seed 139: cycle 42, field pc: simulator 0x70e, RTL 0x712', rows=41).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0139",
+   "real_time_s": 0.036,
+   "sim_time_ns": 4261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 140: cycle 21, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=140\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=21, field='consume', reason='seed 140: cycle 21, field consume: simulator 0x0, RTL 0x1', rows=20).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0140",
+   "real_time_s": 0.02,
+   "sim_time_ns": 2161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 141: cycle 172, field pc: simulator 0x708, RTL 0x709; re-run: make random-seed SEED=141\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=172, field='pc', reason='seed 141: cycle 172, field pc: simulator 0x708, RTL 0x709', rows=171).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0141",
+   "real_time_s": 0.085,
+   "sim_time_ns": 17261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 142: cycle 159, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=142\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=159, field='consume', reason='seed 142: cycle 159, field consume: simulator 0x0, RTL 0x1', rows=158).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0142",
+   "real_time_s": 0.069,
+   "sim_time_ns": 15961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 143: cycle 50, field pc: simulator 0x20, RTL 0x17; re-run: make random-seed SEED=143\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=50, field='pc', reason='seed 143: cycle 50, field pc: simulator 0x20, RTL 0x17', rows=49).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0143",
+   "real_time_s": 0.04,
+   "sim_time_ns": 5061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 144: cycle 299, field pc: simulator 0x1a, RTL 0x1b; re-run: make random-seed SEED=144\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=299, field='pc', reason='seed 144: cycle 299, field pc: simulator 0x1a, RTL 0x1b', rows=298).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0144",
+   "real_time_s": 0.152,
+   "sim_time_ns": 29961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 145: cycle 28, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=145\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='consume', reason='seed 145: cycle 28, field consume: simulator 0x0, RTL 0x1', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0145",
+   "real_time_s": 0.033,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 146: cycle 31, field pc: simulator 0x1a, RTL 0x1e; re-run: make random-seed SEED=146\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='pc', reason='seed 146: cycle 31, field pc: simulator 0x1a, RTL 0x1e', rows=30).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0146",
+   "real_time_s": 0.028,
+   "sim_time_ns": 3161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 147: cycle 77, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=147\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=77, field='consume', reason='seed 147: cycle 77, field consume: simulator 0x0, RTL 0x1', rows=76).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0147",
+   "real_time_s": 0.056,
+   "sim_time_ns": 7761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 148: cycle 56, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=148\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=56, field='consume', reason='seed 148: cycle 56, field consume: simulator 0x0, RTL 0x1', rows=55).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0148",
+   "real_time_s": 0.056,
+   "sim_time_ns": 5661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 149: cycle 18, field pc: simulator 0x11, RTL 0x13; re-run: make random-seed SEED=149\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 149: cycle 18, field pc: simulator 0x11, RTL 0x13', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0149",
+   "real_time_s": 0.039,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 150: cycle 119, field pc: simulator 0x704, RTL 0x706; re-run: make random-seed SEED=150\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=119, field='pc', reason='seed 150: cycle 119, field pc: simulator 0x704, RTL 0x706', rows=118).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0150",
+   "real_time_s": 0.119,
+   "sim_time_ns": 11961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 151: cycle 50, field pc: simulator 0x25, RTL 0x27; re-run: make random-seed SEED=151\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=50, field='pc', reason='seed 151: cycle 50, field pc: simulator 0x25, RTL 0x27', rows=49).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0151",
+   "real_time_s": 0.037,
+   "sim_time_ns": 5061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 152: cycle 133, field pc: simulator 0x707, RTL 0x709; re-run: make random-seed SEED=152\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=133, field='pc', reason='seed 152: cycle 133, field pc: simulator 0x707, RTL 0x709', rows=132).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0152",
+   "real_time_s": 0.063,
+   "sim_time_ns": 13361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 153: cycle 34, field pc: simulator 0x16, RTL 0x17; re-run: make random-seed SEED=153\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 153: cycle 34, field pc: simulator 0x16, RTL 0x17', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0153",
+   "real_time_s": 0.041,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 154: cycle 17, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=154\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='consume', reason='seed 154: cycle 17, field consume: simulator 0x0, RTL 0x1', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0154",
+   "real_time_s": 0.025,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 155: cycle 28, field pc: simulator 0x16, RTL 0x17; re-run: make random-seed SEED=155\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=28, field='pc', reason='seed 155: cycle 28, field pc: simulator 0x16, RTL 0x17', rows=27).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0155",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 156: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=156\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 156: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0156",
+   "real_time_s": 0.031,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 157: cycle 220, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=157\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=220, field='consume', reason='seed 157: cycle 220, field consume: simulator 0x0, RTL 0x1', rows=219).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0157",
+   "real_time_s": 0.105,
+   "sim_time_ns": 22061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 158: cycle 58, field pc: simulator 0x22, RTL 0x27; re-run: make random-seed SEED=158\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=58, field='pc', reason='seed 158: cycle 58, field pc: simulator 0x22, RTL 0x27', rows=57).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0158",
+   "real_time_s": 0.06,
+   "sim_time_ns": 5861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 159: cycle 18, field pc: simulator 0x11, RTL 0x14; re-run: make random-seed SEED=159\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 159: cycle 18, field pc: simulator 0x11, RTL 0x14', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0159",
+   "real_time_s": 0.027,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 160: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=160\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 160: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0160",
+   "real_time_s": 0.035,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 161: cycle 18, field pc: simulator 0x11, RTL 0x16; re-run: make random-seed SEED=161\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 161: cycle 18, field pc: simulator 0x11, RTL 0x16', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0161",
+   "real_time_s": 0.026,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 162: cycle 42, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=162\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=42, field='consume', reason='seed 162: cycle 42, field consume: simulator 0x0, RTL 0x1', rows=41).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0162",
+   "real_time_s": 0.045,
+   "sim_time_ns": 4261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 163: cycle 27, field pc: simulator 0x65, RTL 0x67; re-run: make random-seed SEED=163\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=27, field='pc', reason='seed 163: cycle 27, field pc: simulator 0x65, RTL 0x67', rows=26).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0163",
+   "real_time_s": 0.036,
+   "sim_time_ns": 2761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 164: cycle 163, field pc: simulator 0x2e, RTL 0x2f; re-run: make random-seed SEED=164\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=163, field='pc', reason='seed 164: cycle 163, field pc: simulator 0x2e, RTL 0x2f', rows=162).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0164",
+   "real_time_s": 0.09,
+   "sim_time_ns": 16361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 165: cycle 20, field pc: simulator 0x4f, RTL 0x50; re-run: make random-seed SEED=165\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=20, field='pc', reason='seed 165: cycle 20, field pc: simulator 0x4f, RTL 0x50', rows=19).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0165",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 166: cycle 164, field pc: simulator 0x714, RTL 0x719; re-run: make random-seed SEED=166\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=164, field='pc', reason='seed 166: cycle 164, field pc: simulator 0x714, RTL 0x719', rows=163).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0166",
+   "real_time_s": 0.104,
+   "sim_time_ns": 16461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 167: cycle 18, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=167\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='consume', reason='seed 167: cycle 18, field consume: simulator 0x0, RTL 0x1', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0167",
+   "real_time_s": 0.026,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 168: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=168\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 168: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0168",
+   "real_time_s": 0.031,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 169: cycle 17, field pc: simulator 0x10, RTL 0x14; re-run: make random-seed SEED=169\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 169: cycle 17, field pc: simulator 0x10, RTL 0x14', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0169",
+   "real_time_s": 0.024,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 170: cycle 17, field pc: simulator 0x10, RTL 0x11; re-run: make random-seed SEED=170\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 170: cycle 17, field pc: simulator 0x10, RTL 0x11', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0170",
+   "real_time_s": 0.022,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 171: cycle 55, field pc: simulator 0x2a, RTL 0x1c; re-run: make random-seed SEED=171\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=55, field='pc', reason='seed 171: cycle 55, field pc: simulator 0x2a, RTL 0x1c', rows=54).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0171",
+   "real_time_s": 0.043,
+   "sim_time_ns": 5561.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 172: cycle 33, field pc: simulator 0x16, RTL 0x1a; re-run: make random-seed SEED=172\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=33, field='pc', reason='seed 172: cycle 33, field pc: simulator 0x16, RTL 0x1a', rows=32).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0172",
+   "real_time_s": 0.023,
+   "sim_time_ns": 3361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 173: cycle 123, field pc: simulator 0x703, RTL 0x707; re-run: make random-seed SEED=173\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=123, field='pc', reason='seed 173: cycle 123, field pc: simulator 0x703, RTL 0x707', rows=122).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0173",
+   "real_time_s": 0.103,
+   "sim_time_ns": 12361.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 174: cycle 25, field pc: simulator 0x18, RTL 0x19; re-run: make random-seed SEED=174\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=25, field='pc', reason='seed 174: cycle 25, field pc: simulator 0x18, RTL 0x19', rows=24).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0174",
+   "real_time_s": 0.031,
+   "sim_time_ns": 2561.0000000001164,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 175: cycle 18, field pc: simulator 0x11, RTL 0x12; re-run: make random-seed SEED=175\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=18, field='pc', reason='seed 175: cycle 18, field pc: simulator 0x11, RTL 0x12', rows=17).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0175",
+   "real_time_s": 0.036,
+   "sim_time_ns": 1861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 176: cycle 259, field pc: simulator 0x2a, RTL 0x2c; re-run: make random-seed SEED=176\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=259, field='pc', reason='seed 176: cycle 259, field pc: simulator 0x2a, RTL 0x2c', rows=258).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0176",
+   "real_time_s": 0.128,
+   "sim_time_ns": 25961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 177: cycle 52, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=177\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=52, field='consume', reason='seed 177: cycle 52, field consume: simulator 0x0, RTL 0x1', rows=51).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0177",
+   "real_time_s": 0.044,
+   "sim_time_ns": 5261.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 178: cycle 79, field pc: simulator 0x2e, RTL 0x2f; re-run: make random-seed SEED=178\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=79, field='pc', reason='seed 178: cycle 79, field pc: simulator 0x2e, RTL 0x2f', rows=78).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0178",
+   "real_time_s": 0.061,
+   "sim_time_ns": 7961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 179: cycle 29, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=179\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=29, field='consume', reason='seed 179: cycle 29, field consume: simulator 0x0, RTL 0x1', rows=28).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0179",
+   "real_time_s": 0.028,
+   "sim_time_ns": 2961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 180: cycle 46, field pc: simulator 0x1f, RTL 0x21; re-run: make random-seed SEED=180\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=46, field='pc', reason='seed 180: cycle 46, field pc: simulator 0x1f, RTL 0x21', rows=45).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0180",
+   "real_time_s": 0.044,
+   "sim_time_ns": 4661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 181: cycle 41, field pc: simulator 0x23, RTL 0x1d; re-run: make random-seed SEED=181\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='pc', reason='seed 181: cycle 41, field pc: simulator 0x23, RTL 0x1d', rows=40).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0181",
+   "real_time_s": 0.036,
+   "sim_time_ns": 4161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 182: cycle 24, field pc: simulator 0x16, RTL 0x19; re-run: make random-seed SEED=182\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 182: cycle 24, field pc: simulator 0x16, RTL 0x19', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0182",
+   "real_time_s": 0.027,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 183: cycle 34, field pc: simulator 0x1b, RTL 0x1e; re-run: make random-seed SEED=183\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=34, field='pc', reason='seed 183: cycle 34, field pc: simulator 0x1b, RTL 0x1e', rows=33).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0183",
+   "real_time_s": 0.049,
+   "sim_time_ns": 3461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 184: cycle 41, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=184\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=41, field='consume', reason='seed 184: cycle 41, field consume: simulator 0x0, RTL 0x1', rows=40).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0184",
+   "real_time_s": 0.069,
+   "sim_time_ns": 4161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 185: cycle 59, field pc: simulator 0x22, RTL 0x17; re-run: make random-seed SEED=185\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=59, field='pc', reason='seed 185: cycle 59, field pc: simulator 0x22, RTL 0x17', rows=58).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0185",
+   "real_time_s": 0.043,
+   "sim_time_ns": 5961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 186: cycle 39, field pc: simulator 0x23, RTL 0x26; re-run: make random-seed SEED=186\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='pc', reason='seed 186: cycle 39, field pc: simulator 0x23, RTL 0x26', rows=38).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0186",
+   "real_time_s": 0.043,
+   "sim_time_ns": 3961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 187: cycle 40, field pc: simulator 0x22, RTL 0x19; re-run: make random-seed SEED=187\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=40, field='pc', reason='seed 187: cycle 40, field pc: simulator 0x22, RTL 0x19', rows=39).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0187",
+   "real_time_s": 0.034,
+   "sim_time_ns": 4061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 188: cycle 44, field pc: simulator 0x26, RTL 0x2a; re-run: make random-seed SEED=188\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=44, field='pc', reason='seed 188: cycle 44, field pc: simulator 0x26, RTL 0x2a', rows=43).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0188",
+   "real_time_s": 0.033,
+   "sim_time_ns": 4461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 189: cycle 31, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=189\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=31, field='consume', reason='seed 189: cycle 31, field consume: simulator 0x0, RTL 0x1', rows=30).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0189",
+   "real_time_s": 0.034,
+   "sim_time_ns": 3161.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 190: cycle 19, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=190\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=19, field='consume', reason='seed 190: cycle 19, field consume: simulator 0x0, RTL 0x1', rows=18).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0190",
+   "real_time_s": 0.031,
+   "sim_time_ns": 1961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 191: cycle 30, field pc: simulator 0x18, RTL 0x12; re-run: make random-seed SEED=191\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=30, field='pc', reason='seed 191: cycle 30, field pc: simulator 0x18, RTL 0x12', rows=29).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0191",
+   "real_time_s": 0.028,
+   "sim_time_ns": 3061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 192: cycle 58, field pc: simulator 0x20, RTL 0x22; re-run: make random-seed SEED=192\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=58, field='pc', reason='seed 192: cycle 58, field pc: simulator 0x20, RTL 0x22', rows=57).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0192",
+   "real_time_s": 0.05,
+   "sim_time_ns": 5861.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 193: cycle 39, field pc: simulator 0x21, RTL 0x22; re-run: make random-seed SEED=193\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=39, field='pc', reason='seed 193: cycle 39, field pc: simulator 0x21, RTL 0x22', rows=38).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0193",
+   "real_time_s": 0.04,
+   "sim_time_ns": 3961.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 194: cycle 17, field pc: simulator 0x10, RTL 0x13; re-run: make random-seed SEED=194\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=17, field='pc', reason='seed 194: cycle 17, field pc: simulator 0x10, RTL 0x13', rows=16).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0194",
+   "real_time_s": 0.028,
+   "sim_time_ns": 1761.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 195: cycle 24, field pc: simulator 0x13, RTL 0x15; re-run: make random-seed SEED=195\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='pc', reason='seed 195: cycle 24, field pc: simulator 0x13, RTL 0x15', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0195",
+   "real_time_s": 0.024,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 196: cycle 24, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=196\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=24, field='consume', reason='seed 196: cycle 24, field consume: simulator 0x0, RTL 0x1', rows=23).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0196",
+   "real_time_s": 0.036,
+   "sim_time_ns": 2461.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 197: cycle 76, field pc: simulator 0x21, RTL 0x24; re-run: make random-seed SEED=197\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=76, field='pc', reason='seed 197: cycle 76, field pc: simulator 0x21, RTL 0x24', rows=75).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0197",
+   "real_time_s": 0.051,
+   "sim_time_ns": 7661.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 198: cycle 90, field consume: simulator 0x0, RTL 0x1; re-run: make random-seed SEED=198\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=90, field='consume', reason='seed 198: cycle 90, field consume: simulator 0x0, RTL 0x1', rows=89).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0198",
+   "real_time_s": 0.061,
+   "sim_time_ns": 9061.0,
+   "status": "failed"
+  },
+  {
+   "error_message": "seed 199: cycle 119, field pc: simulator 0x70c, RTL 0x70d; re-run: make random-seed SEED=199\nassert False\n +  where False = Verdict(ok=False, kind='field', cycle=119, field='pc', reason='seed 199: cycle 119, field pc: simulator 0x70c, RTL 0x70d', rows=118).ok",
+   "error_type": "AssertionError",
+   "name": "random_seed_0199",
+   "real_time_s": 0.065,
+   "sim_time_ns": 11961.0,
+   "status": "failed"
+  }
+ ],
+ "trace": null
+}

@@ -161,7 +161,8 @@ def compare(sim, rtl, what=""):
         # A row that is missing or extra shows up as a difference from
         # that row on; recognise it when the rest still lines up.
         after = len(sim) - i - 1
-        if (kind != "unknown" and i + after < len(rtl)
+        # An empty rest lines up with anything, so it is evidence of nothing.
+        if (kind != "unknown" and after and i + after < len(rtl)
                 and _same(sim[i + 1:], rtl[i:i + after], ignore=("cycle",))):
             return _verdict("missing_row", i, cycle, field, (
                 label + f"cycle {cycle}: the RTL trace has no row for this "
@@ -169,7 +170,7 @@ def compare(sim, rtl, what=""):
                 f"{where}: simulator {field} {_show(want)}, RTL "
                 f"{_show(got)})"))
         after = len(rtl) - i - 1
-        if (kind != "unknown" and i + after < len(sim)
+        if (kind != "unknown" and after and i + after < len(sim)
                 and _same(sim[i:i + after], rtl[i + 1:], ignore=("cycle",))):
             return _verdict("extra_row", i, cycle, field, (
                 label + f"cycle {cycle}: the RTL trace has an extra row "
