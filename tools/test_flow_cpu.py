@@ -692,6 +692,28 @@ class Evidence(unittest.TestCase):
         flow.dump(path, {"provenance": {"netlist_sha256": "b"}})
         self.assertEqual(self.check(records, published), 1)
 
+    def test_reinstall_time_is_not_drift_but_the_pdk_revision_is(self):
+        def synth(synced, version):
+            pdk = {"install": {"synced": synced, "version": version}}
+            return {"synth": flow.finish({}, "PASS", {"pdk": pdk})}
+        with contextlib.redirect_stdout(io.StringIO()):
+            flow.write_evidence(synth("then", "rev-a"))
+        self.assertEqual(self.check(synth("now", "rev-a"), {}), 0)
+        self.assertEqual(self.check(synth("then", "rev-b"), {}), 1)
+
+    def test_the_sta_engine_version_is_optional_but_not_free(self):
+        def sta(**reading):
+            tools = {"tool_versions": {"openroad": "26Q3"}}
+            return {"sta-max": flow.finish(tools, "PASS", reading)}
+        with contextlib.redirect_stdout(io.StringIO()):
+            flow.write_evidence(sta(engine_version="26Q3"))
+        for reading in ({}, {"engine_version": None}, {"engine_version": "26Q3"}):
+            self.assertEqual(self.check(sta(**reading), {}), 0, reading)
+        self.assertEqual(self.check(sta(engine_version="24Q1"), {}), 1)
+        self.assertTrue(flow.sta_version_reasons({"engine_version": "24Q1"}, "26Q3"))
+        self.assertEqual(flow.sta_version_reasons(
+            {"engine_version": "26Q3"}, "OpenROAD 26Q3"), [])
+
     def test_a_run_without_a_record_is_blocked(self):
         self.assertEqual(self.check({}, {}), 2)
 

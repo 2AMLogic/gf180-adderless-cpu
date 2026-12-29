@@ -8,10 +8,13 @@
     "module": "adderless_core"
    }
   ],
+  "scope": "region_local",
+  "scope_note": "ABC uses the configured output load in place of actual sink load across region boundaries. Design-wide timing closure requires a separate check even when every region meets the target.",
   "source": "abc_stime",
-  "wire_load": null
+  "wire_load": null,
+  "wire_load_reported": true
  },
- "area_um2": 34875.1424,
+ "area_um2": 34848.8,
  "cell_exclusions": {
   "effective": [
    "gf180mcu_fd_sc_mcu7t5v0__addf_*",
@@ -88,7 +91,6 @@
   "gf180mcu_fd_sc_mcu7t5v0__or4_1": 2,
   "gf180mcu_fd_sc_mcu7t5v0__or4_2": 1,
   "gf180mcu_fd_sc_mcu7t5v0__or4_4": 1,
-  "gf180mcu_fd_sc_mcu7t5v0__tieh": 3,
   "gf180mcu_fd_sc_mcu7t5v0__xnor2_1": 2,
   "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 9,
   "gf180mcu_fd_sc_mcu7t5v0__xor2_2": 3
@@ -108,17 +110,24 @@
   "step": "synth",
   "tool_versions": {
    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
-   "klt": "klt 0.9.2",
+   "klt": "klt 0.10.15.dev589+g1d6a1014936f",
    "openroad": "26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
   "verdict": "PASS"
  },
- "instance_count": 1176,
- "netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
+ "instance_count": 1173,
+ "netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
  "pdk": {
+  "install": {
+   "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
+   "synced": "2026-11-23T07:17:56Z",
+   "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+   "via": "artifact-broker"
+  },
   "name": "gf180mcuC",
   "source": "search root: ~/.ciel",
+  "store_layout": "manager_family",
   "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
  },
  "request_sha256": "586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703",

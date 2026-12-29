@@ -245,6 +245,22 @@ def versions(klt: Path) -> dict:
     return out
 
 
+def sta_version_reasons(reading: dict, run_openroad: str) -> list:
+    """klt's per-reading STA `engine_version` is optional; one that is
+    present must be the run's own OpenROAD."""
+    got = reading.get("engine_version")
+    if got is None or got == run_openroad.removeprefix("OpenROAD "):
+        return []
+    return [f"STA names engine {got}, not the run's {run_openroad}"]
+
+
+def drop_sta_version(reading: dict, run_openroad: str) -> None:
+    """For comparison across runs: a missing, null or matching reading says
+    what the compared run-level version says.  Any other one stays."""
+    if not sta_version_reasons(reading, run_openroad):
+        reading.pop("engine_version", None)
+
+
 def block(step, cmd, versions_, extra=None) -> dict:
     return {"step": step, "klt_command": [Path(c).name for c in cmd],
             "tool_versions": versions_, "generated_at": datetime.datetime.now(
@@ -1370,6 +1386,9 @@ def main() -> int:
                 "synth_netlist_sha256": files["synth_sha"],
                 "corners": CORNERS}
             status, reasons = sta_verdict(report)
+            foreign = sta_version_reasons(report, vers["openroad"])
+            if foreign:
+                status, reasons = "BLOCKED", [*reasons, *foreign]
             record("sta-" + label, status, report, reasons, cmd)
 
     if netlist_of("synth") and netlist_of("hold"):
@@ -1416,6 +1435,17 @@ def scrub_step(rec: dict) -> dict:
     return out
 
 
+def comparable(record: dict) -> dict:
+    """What check mode compares.  The PDK's installation time changes on a
+    reinstall of the same files; its revision and hashes stay."""
+    out = json.loads(json.dumps(record))
+    drop(out, ["pdk", "install", "synced"])
+    openroad = (out.get("flow") or {}).get("tool_versions", {}).get("openroad")
+    if openroad:
+        drop_sta_version(out, openroad)
+    return out
+
+
 def check(records: dict, published: dict) -> int:
     """Check mode: the committed evidence must reproduce, and an unmet
     gate is still a failure whatever the evidence says."""
@@ -1429,7 +1459,7 @@ def check(records: dict, published: dict) -> int:
             print(f"BLOCKED: no committed evidence at {path.relative_to(REPO)}")
             return 2
         committed = json.loads(path.read_text())
-        diffs = diff_paths(committed, fresh)
+        diffs = diff_paths(comparable(committed), comparable(fresh))
         if diffs:
             rank = max(rank, 1)
             print(f"{step}: committed evidence FAILS to reproduce at "

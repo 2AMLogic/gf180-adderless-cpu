@@ -11,8 +11,10 @@ comparison flow's verdict functions.  No simulator, PDK or network.
 named test_*.py too and need cocotb.)
 """
 
+import contextlib
 import copy
 import importlib.util
+import io
 import json
 import os
 import sys
@@ -653,6 +655,21 @@ class FlowVerdicts(unittest.TestCase):
                 self.assertEqual(self.fc.finish(broken, True), 1)
                 self.assertEqual((record.read_text(), table.read_text()), before)
                 self.assertTrue((root / self.fc.BUILD / "blocked.json").is_file())
+
+    def test_a_missing_sta_engine_version_is_not_drift(self):
+        def record(version):
+            return json.dumps({"tool_versions": {"openroad": "26Q3"},
+                               "adderless": {"sta-max": {"engine_version": version}}})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path, table = Path(tmp, "rec.json"), Path(tmp, "table.md")
+            table.write_text("table")
+            with patch.multiple(self.fc, RECORD=path, TABLE=table), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                for committed, fresh, rank in ((None, "26Q3", 0), ("26Q3", None, 0),
+                                               (None, "24Q1", 1)):
+                    path.write_text(record(committed))
+                    self.assertEqual(self.fc.check(record(fresh), "table", 0), rank)
 
     def test_failed_second_replace_restores_the_table(self):
         with tempfile.TemporaryDirectory() as tmp:

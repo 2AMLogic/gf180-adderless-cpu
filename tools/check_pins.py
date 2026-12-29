@@ -62,6 +62,8 @@ PIN_RULES = {
 
 KLT_VERSION_RE = re.compile(r"(?:klt\s+)?(\S+)")
 PIN_RE = re.compile(r"([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9][A-Za-z0-9._+-]*)")
+# The one distribution that may be pinned by commit instead of release.
+KLT_DIST = "klayout-tools"
 
 REMEDY = (
     "rm -rf .venv-fv && make smoke && "
@@ -78,7 +80,8 @@ class CouldNotRun(Exception):
 def parse_fv_pins(repo_root):
     """-> {distribution: version} from Makefile's FV_PINS assignment.
 
-    Only quoted `distribution==version` pins are pins; any other
+    Only quoted `distribution==version` pins (or, for klayout-tools, a
+    quoted commit pin, whose "version" is then the whole spec) are pins; any other
     non-comment text on the assignment (a dropped quote, a mangled pin)
     is unparseable -> CouldNotRun, never a partial or silent parse.
     Backslash continuations are joined; pin order and spacing are free.
@@ -107,6 +110,7 @@ def parse_fv_pins(repo_root):
         raise CouldNotRun(
             f"no FV_PINS assignment found in {MAKEFILE}; cannot check "
             "the smoke evidence pins")
+    commit_re = load_pin_module().COMMIT_INSTALL_RE
     pins = {}
     for line in assignments:
         tokens = re.findall(r'"([^"]+)"', line)
@@ -121,17 +125,25 @@ def parse_fv_pins(repo_root):
                 '"distribution==version" pin found')
         for tok in tokens:
             m = PIN_RE.fullmatch(tok)
-            if not m:
+            if commit_re.fullmatch(tok):
+                dist, version = KLT_DIST, tok
+            elif m:
+                dist, version = m.groups()
+            else:
                 raise CouldNotRun(
                     f"FV_PINS in {MAKEFILE} is unparseable: {tok!r} is not "
                     '"distribution==version"')
-            dist, version = m.groups()
             if dist in pins and pins[dist] != version:
                 raise CouldNotRun(
                     f"FV_PINS in {MAKEFILE} pins {dist} twice with "
                     f"different versions ({pins[dist]} vs {version})")
             pins[dist] = version
     return pins
+
+
+def pin_spec(dist, version):
+    """The quoted text FV_PINS carries for one parsed pin."""
+    return version if "@" in version else f"{dist}=={version}"
 
 
 def check_report(label, report, pins, rules):
@@ -143,32 +155,33 @@ def check_report(label, report, pins, rules):
         if dist not in pins or dist not in rules:
             continue
         pinned = pins[dist]
-        if dist == "klayout-tools":
+        if dist == KLT_DIST:
+            spec = pin_spec(dist, pinned)
             provenance = report.get("provenance")
             if not isinstance(provenance, dict):
                 reasons.append(
                     f"{label}: no provenance block; cannot compare the "
-                    f"klayout-tools pin {pinned} (regenerate: {REMEDY})")
+                    f"pin {spec} (regenerate: {REMEDY})")
                 continue
             recorded = provenance.get("klt_version")
             if not isinstance(recorded, str) or not recorded.strip():
                 reasons.append(
                     f"{label}: provenance.klt_version is missing or not a "
-                    f"string; FV_PINS pins klayout-tools=={pinned} "
+                    f"string; FV_PINS pins {spec} "
                     f"(regenerate: {REMEDY})")
                 continue
             m = KLT_VERSION_RE.fullmatch(recorded.strip())
             if not m:
                 reasons.append(
                     f"{label}: provenance.klt_version {recorded!r} is not "
-                    '"klt <version>"; FV_PINS pins klayout-tools=='
-                    f"{pinned} (regenerate: {REMEDY})")
+                    '"klt <version>"; FV_PINS pins '
+                    f"{spec} (regenerate: {REMEDY})")
                 continue
             token = m.group(1)
-            if token != pinned:
+            if not load_pin_module().version_matches(spec, token):
                 reasons.append(
                     f"{label}: provenance.klt_version records klt "
-                    f"{token}, but FV_PINS pins klayout-tools=={pinned}; "
+                    f"{token}, but FV_PINS pins {spec}; "
                     "the committed evidence no longer names the pinned "
                     f"toolchain (regenerate: {REMEDY})")
         elif field == "cocotb_version":
@@ -225,7 +238,7 @@ def check_toolchain(repo_root, pins, flow_reports):
                for problem in pin_mod.pin_problems(pin)]
     pinned = pins.get("klayout-tools")
     if pinned is not None:
-        expected = f"klayout-tools=={pinned}"
+        expected = pin_spec(KLT_DIST, pinned)
         if pin.get("klt_install") != expected:
             reasons.append(
                 f"{TOOLCHAIN_FILE}: klt_install is {pin.get('klt_install')!r}, "

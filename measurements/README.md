@@ -8,7 +8,8 @@ comparison results and the supporting flow revisions here.
 | Record | What it is |
 | --- | --- |
 | [`adder-ref-comparison.json`](adder-ref-comparison.json), [`adder-ref-comparison.md`](adder-ref-comparison.md) | The with-adder comparison of DR-0006 row 11 (issue #87): the product core and the `adder-ref` baseline through one flow, pre-layout estimates. The table is generated from the record. |
-| [CPU core area](cpu-core-area-2026-12-28.json) | Attempted placement outline for DR-0006 row 10 (issue #86). |
+| [CPU core area](cpu-core-area-2026-12-29-33454ee7f28be1ab3bbbfccc870e74431890a60fd1923cf8df5043791ca040a5.json) | DR-0006 row 10 on the routed, DRC-clean, LVS-matched core (issue #103): 0.052838 mm², target missed, within fallback. |
+| [Earlier attempt](cpu-core-area-2026-12-28.json) | Attempted outline of the unrouted core (issue #86). Superseded by the record above: the core now routes. |
 
 ## CPU placement core
 
@@ -42,7 +43,9 @@ through the same synthesis, hold repair, five-view timing and power
 estimates in one run of `flow/flow_compare.py`; only the product's
 `addf`/`addh` exclusion was lifted for the baseline. Every number below
 is in `adder-ref-comparison.json` with the netlist, request and tool
-hashes it came from; `make compare` re-runs the flow and requires the
+hashes it came from (regenerated at the klt pin move of issue #103; the
+cell counts fell by the three tie cells the earlier netlists carried);
+`make compare` re-runs the flow and requires the
 record and the table to reproduce.
 
 ### What leaving the adder out buys
@@ -51,10 +54,10 @@ Deltas are adderless minus adder-ref, in percent of the reference.
 
 | Metric (and the netlist it comes from) | adderless | adder-ref | delta |
 | --- | ---: | ---: | ---: |
-| Cells, as synthesized | 1,176 | 1,191 | −15 (−1.3%) |
-| Cells, after hold repair | 1,234 | 1,247 | −13 (−1.0%) |
-| Summed cell area, as synthesized (µm²) | 34,875.1 | 35,759.8 | −884.7 (−2.5%) |
-| Summed cell area, after hold repair (µm²) | 38,137.2 | 38,912.1 | −774.9 (−2.0%) |
+| Cells, as synthesized | 1,173 | 1,188 | −15 (−1.3%) |
+| Cells, after hold repair | 1,231 | 1,244 | −13 (−1.0%) |
+| Summed cell area, as synthesized (µm²) | 34,848.8 | 35,733.5 | −884.7 (−2.5%) |
+| Summed cell area, after hold repair (µm²) | 38,110.9 | 38,885.8 | −774.9 (−2.0%) |
 | Lowest `klt sta` fmax estimate, `ss_125C_4v50`, 50 fF / 1.0 ns (repaired netlist) | 10.6757 MHz | 10.6752 MHz | +0.0005 MHz (0.0%) |
 | ABC critical-path estimate at synthesis, no constraints (as synthesized) | 4,878.9 ps | 5,327.9 ps | −449.0 ps (−8.4%) |
 | Estimated power, `tt_025C_5v00`, 50 fF, 100 ns (repaired netlist) | 2.4914 mW | 2.6465 mW | −0.1551 mW (−5.9%) |
@@ -93,10 +96,10 @@ Deltas are adderless minus adder-ref, in percent of the reference.
 ### Admission (DR-0006)
 
 - The product's structural no-adder check passes on the repaired
-  netlist (no adder cell, no two-word carry, 609 cone ends classified);
+  netlist (no adder cell, no two-word carry, 606 cone ends classified);
   the **baseline is rejected** on the mapped netlist. Of 69 two-word
   carry signatures, 67 involve A and a register and qualify as ADD
-  witnesses. The other two involve A and `prog_data`. Gate `_1236_`
+  witnesses. The other two involve A and `prog_data`. Gate `_1233_`
   (`xor2_1`) has the conditional signature
   `r6[1] ^ a[1] ^ (r6[0] & a[0])`. The checker finds this pattern with
   other cone inputs fixed and allows inversions. The signature describes

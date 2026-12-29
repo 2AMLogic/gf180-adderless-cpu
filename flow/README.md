@@ -156,7 +156,9 @@ from, its state map and the PDK cell models by SHA-256.
   ties may be absent. For each timed instance it checks the input, output,
   condition and number of occurrences of every IOPATH against the original
   PDK `specify` paths. A missing instance or arc makes the view `BLOCKED`.
-  The repaired core has 1,231 timed instances and three ties.
+  The repaired core has 1,231 timed instances and no tie cells
+  (under klt 0.9.2 it also had three ties, the whole of the change in cell
+  count at the pin move).
 
   Each pin pair then gets one unconditional model path. Its SDF delay
   envelope takes the smallest and largest value in **either** column of
@@ -175,7 +177,7 @@ slew tables of the transitions it can produce (clear and preset arcs have
 
 ### CPU evidence at 10 MHz
 
-The committed run uses klt 0.9.2, Yosys 0.67+post `b8e7da6f`, OpenROAD
+The committed run uses klt `1d6a1014936f`, Yosys 0.67+post `b8e7da6f`, OpenROAD
 26Q3-1510, Icarus 13.0 and open_pdks `f6eeac7d`. The five DR-0006
 views below use the same 100 ns ideal clock, 0.5 ns uncertainty, delays
 and exceptions as the baseline at `c6ae140d`, plus one constraint the
@@ -274,15 +276,15 @@ The `before` columns have no clock slew; the `after` columns do.
 #### Area, structure and functional evidence
 
 - At the typical Liberty view, the `c6ae140d` baseline maps to 1,130
-  cells (33,110.2 µm²). The new core maps to **1,176 cells, 34,875.1 µm²**
-  before hold repair, including 232 flip-flops and eight latches.
+  cells (33,110.2 µm²). The new core maps to **1,173 cells, 34,848.8 µm²**
+  before hold repair (1,176 cells, 34,875.1 µm² under klt 0.9.2), including 232 flip-flops and eight latches.
   OpenROAD adds 54 delay cells and the four release buffers. The repaired
-  netlist has **1,234 cells, 38,137.2 µm²**, summed from the same typical
+  netlist has **1,231 cells, 38,110.9 µm²**, summed from the same typical
   Liberty view. This exceeds the 35,000 µm² cell budget at 70% utilization.
   DR-0006 measures row 10 on the routed placement outline.
 - `noadder`: **PASS** (issue #84). The pre-mapping check passes (no word
   arithmetic in the elaborated core). The mapped core has no adder cell
-  and no two-word carry, all 609 cone ends are classified and
+  and no two-word carry, all 606 cone ends are classified and
   `incomplete` is empty; 8 carry signatures are excluded, each with its
   reason in the record. The check applies DR-0001 rule 3 as a two-word
   rule: a carry signature fails the core only when its operands are bits
@@ -320,7 +322,11 @@ incomplete cell-delay run or missing Liberty delay table). `--write` never
 replaces committed evidence with a BLOCKED record; it goes to
 `flow/build/cpu/blocked-<step>.json`. Check mode also compares the four
 `verification/evidence/cpu-mapped*.json` reports, netlist, state-map,
-request and cell-model hashes included. `make flow-cpu` currently
+request and cell-model hashes included. The comparison leaves out the PDK's
+installation time (`pdk.install.synced`); its revision and hashes stay. klt's
+per-reading STA `engine_version` is optional: missing and matching compare
+alike, and one naming another engine than the run's OpenROAD is BLOCKED (the
+same holds for the extracted views and the with-adder comparison). `make flow-cpu` currently
 returns 1 for the `sta-min` hold miss recorded above.
 
 ## CPU physical flow (issue #86)
@@ -374,24 +380,30 @@ at 89.6 µm) and takes the smoke register's DRC-clean revision of #23:
   7-track core, and the via stack is the same, so the CPU request drops
   them too. Whether that alone leaves the CPU's own via stacks clean is
   what `drc` measures; the routed core's record is the evidence.
-- **`power.tapcell.distance_um: 10`.** The default 100 µm failed the
-  smoke's tap-spacing rule; 10 µm passed it. On the core this inserts
-  722 `filltie` cells at 70 % utilization (the effective utilization
-  rises from 72 % before them to 79 % with taps and endcaps).
+- **`power.tapcell.distance_um: 18`.** The default 100 µm failed the
+  smoke's tap-spacing rule; 10 µm passed it, but leaves no room for this
+  core's wider cells ([below](#why-it-did-not-route-before-issue-103)).
+  18 µm fits the widest cell in the netlist, with 360 `filltie` cells at
+  70 % utilization. It is wider than the 15 µm reach of DF.13_MV and
+  DF.14_MV, so klt warns and the DRC deck cannot settle the rule
+  ([below](#tap-distance)).
+  It does not cover every selectable master: `invz_16` (39.2 µm) is wider
+  than the 34.72 µm gap. The netlist has none; if a repair pass picked
+  one, the pinned klt would stop at `place`. `request.library.dont_use`
+  (not set) would rule that out.
 - **`constraints.max_fanout: 32`.** Not a power setting, but it is what
   makes the route start: the reset net `rst_n` fans out to 92 pins, and
   without a fanout limit the global router's guide tree for that net
   comes back disconnected, so detailed routing stops with
   `DRT-0206 checkConnectivity` at 65, 70 and 80 % utilization alike.
   With the limit `repair_design` splits it into four buffered nets.
-- **`max_antenna_repair_iterations: 0`.** The antenna repair pass is a
-  second full `detailed_route` after the initial route. It is disabled
-  while the initial route is incomplete.
+- **Antenna repair at its default.** It was disabled while the route was
+  incomplete; the routed core reports 0 antenna violations.
 
 The utilization is **70 %**. The issue asked for the smallest core that
-routes, starting under the 0.05 mm² target: 80 % (a 46,112 µm² core)
-does not route, and neither does any setting tried, as the record below
-shows, so no core can be called the smallest that routes.
+routes, starting under the 0.05 mm² target. The denser attempts were made
+with the illegal 10 µm tap pitch and have not been repeated, so no core can
+be called the smallest that routes.
 
 ### Supply control
 
@@ -433,7 +445,9 @@ reports the ACK output path, the vector capture path (`data_i` to
 into the second synchronizer stage; a missing one blocks the view. A route whose `par` verdict is
 not PASS is still timed for diagnosis, but timing cannot pass on it.
 `spef_sha256` identifies the raw file; check mode compares
-`spef_content_sha256`, which omits the `*DATE` line.
+`spef_content_sha256`, which omits the `*DATE` line. Each view's
+`klt_sta.spef_content_hash` must name its own condition's raw file: a view
+that does not is BLOCKED, and check mode reports it as drift.
 
 If an installation lacks a required model or tech LEF, its sign-off check
 is BLOCKED. The runner also records nominal timing for diagnosis, using the
@@ -481,48 +495,102 @@ and the number of repeated trailing samples can vary with host speed.
 
 ### What the committed evidence says
 
-On this toolchain (klt 0.9.2, Yosys 0.67+post `b8e7da6f`, OpenROAD
-26Q3-1510, open_pdks `f6eeac7d` gf180mcuC) the committed run is
-**BLOCKED at `par`.** `klt place-and-route`
-reaches the route stage with the netlist `cpu-hold.json` names
-(`4c46d59a…`, 1,234 cells). Global routing reports no overflow. Metal2
-was the busiest layer at 36 %. The seven detailed-route counts were
-648, 373, 370, 114, 46, 29 and 29. The original record stores the prefix
-up to the first 29 and reports seven observations. Each of the final
-29 violations is a `Short` on `Metal1` at a Via1 landing on a signal
-pin whose enclosure overlaps the power-pin stub the 7-track cells draw
-inside their VDD/VSS pin (`inv_1`, `endcap`, `filltie` all carry one,
-uncovered by the followpin stripe), or the next pin's landing.
-At 80 % utilization a separate attempt still had 45 violations, and
-after three iterations at 65 % and 50 % and at seeds 2 and 3 there are
-43-63 violations on `Metal1` of the same kind.
-Without `max_fanout` the route stage stops at once with DRT-0206 on the
-reset net at every utilization tried. The gap is
-[klayout-tools #11677](https://github.com/2AMLogic/klayout-tools/issues/11677).
+On this toolchain (klt `1d6a1014936f`, Yosys 0.67+post `b8e7da6f`, OpenROAD
+26Q3-1510, open_pdks `f6eeac7d` gf180mcuC) **the core routes** (issue
+#103). Timing on the routed layout and the row-10 area target are missed.
 
-- `par`: **BLOCKED**, recorded with the iteration counts, the attempted
-  outline and the stop cause (`evidence/cpu-par.json`). Floorplan at
-  70 %: 58 rows of 415 sites, a **232.40 × 227.36 µm placement core
-  (52,838.5 µm², 0.0528 mm²)** in a 241.415 µm square die, 2,072
-  instances after 722 `filltie` tapcells and 116 endcaps (79 % of the
-  core after them). No routed DEF or GDS exists.
-- `drc`, `lvs`, `erc`, `control`, `sta`: **BLOCKED**, not reached.
-- The supply control's mechanism is checked on real klt all the same, on
-  the smoke register's routed layout: with its three VDD Metal4 stripes
-  deleted the way the control deletes the core's, `klt lvs` reports
-  `power_connectivity.status: "mismatch"`
-  (`power.inconsistent_pin_net`: VDD reaches 13 distinct nets across 614
-  instances) while the signal compare still matches
-  (`evidence/smoke-supply-control.json`, a one-off the record describes).
-- `area`: **FAIL**, the attempted outline only: 0.0528 mm² misses the
-  0.05 mm² target and is within the 0.08 mm² fallback, not the stretch.
-  It establishes no achieved area; the record says so
-  (`evidence/cpu-area.json`,
-  `measurements/cpu-core-area-2026-12-28.json`).
+| Step | Verdict | Reading |
+| --- | --- | --- |
+| `par` | PASS | 0 detailed-route violations (667, 332, 269, 17, 0), no unrouted net, 0 antenna violations, `power.pdn: true`; netlist `cbed5bc5…` (1,231 cells), 360 `filltie`, 116 endcaps. `status` is `ok_partial` for the skipped `LEF58_EOLENCLOSURE` rules on Via1-Via4 only |
+| `drc` | PASS | clean |
+| `lvs` | PASS | signal and power connectivity both `match` |
+| `erc` | PASS | one island per supply, zero `missing_tie` |
+| `control` | PASS | with the VDD Metal4 stripes deleted, LVS reports `power.inconsistent_pin_net` on VDD |
+| `area` | FAIL | placement core 232.40 x 227.36 um, **0.052838 mm2**, from a DRC-clean, LVS-matched layout: misses the 0.05 mm2 target, within the 0.08 mm2 fallback, not the stretch |
+| `sta` | FAIL | extracted min/max RC, propagated clock; misses below |
 
-A reproducing run of `make flow-cpu-par` exits 2 for this physical result. The downstream steps are
-covered by hermetic tests. The outstanding CPU measurements on #86 require
-a completed route and applicable min/max extraction models.
+The extracted-timing misses, worst over the 20 views:
+
+- **Hold, `prog_data[7]` to `_1997_/D`:** -1.399 ns (`ss_125C_4v50`,
+  clock-slew reading).
+- **Hold, inside the `irq` synchronizer (`_2065_/Q` to `_2066_/D`):**
+  -0.160 ns at `ff_n40C_5v50`.
+- **OUT release:** `data_oe` falls 5.188 ns after the edge at
+  `ss_125C_4v50`, 50 fF / 1.0 ns, against 4.5 ns.
+- **Setup, `_2049_/Q` to `select[3]`:** -0.113 ns in the same view.
+
+The netlist estimates above model zero wire delay and no clock tree, so
+none of these appears there. Hold repair runs before placement; repairing
+on the routed design is follow-up work.
+
+### Why it did not route before (issue #103)
+
+The request set `power.tapcell.distance_um: 10`, carried over from the
+9-track smoke register. That fixes a tap cell every 19.04 um and leaves
+17.92 um between two of them, narrower than a `dffrnq_1` (19.04 um) or the
+two `buf_20` (34.72 um) that hold repair inserts. The legalizer left 89
+cells overlapping (`DPL-0701`). klt 0.9.2 routed that placement anyway and
+plateaued at 29 shorts; the pinned klt stops at `place`. At 18 um the gap
+is 34.72 um, the placement is legal and the route converges.
+
+### Tap distance
+
+`cpu-par.json` carries klt's warning that the 18 um pitch exceeds the
+15 um reach of `comp.tap_distance.nwell.mv.1` and `.psub.mv.1`, so "the
+placed design may fail them". `cpu-drc.json` does not settle it: under
+`coverage.approximated_rules` both rules select only whole active polygons
+that miss the tap reach, so "the check under-reports monotonically and a
+violation count of 0 does not establish the DRM DF.13/DF.14
+every-point-within-distance form". `drc: clean` is not evidence for them.
+
+`flow/tap_distance.py` (`make flow-cpu-tap`, after `make flow-cpu-par`)
+measures the every-point form: the routed DEF's placement filled with the
+PDK cell GDS, each diffusion point to the nearest contacted tap of its own
+well, straight-line, using the pinned `klt tap-distance`. Straight-line
+distance can cross a gap in a concave N-well, so PMOS also has to lie wholly
+inside DF.13_MV's well-clipped reach: the contacted taps grown in 0.5 um
+steps to 15 um, clipped to N-well after each step, as the pinned klt's deck
+constructs it (the deck passes a diffusion that only partly intersects that
+reach; this gate does not). Both use KLayout sizing mode 1, which bevels
+corners. On a rectangular tap the resulting octagon extends past the
+Euclidean offset at its corners and can undercount uncovered area relative
+to circular growth. The straight-line verdict and
+distances are proven upper bounds, so rounding cannot turn a violation into
+a pass. The script hashes the exact bytes it measures and holds the flow's
+build lock. It first runs the shared pin check: any other klt is BLOCKED and
+the record stands. `evidence/cpu-tap-distance.json` records the klt version
+that measured it and, against the
+15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.765 um
+for NMOS**, with **0 um2 of PMOS diffusion outside the well-clipped reach**.
+Its control removes the 360 `filltie` cells and fails. The
+pitch in one row overstates the distance because the taps of neighbouring
+rows that share a well are offset. The result holds for this placement
+only, not for the 18 um setting in general: re-measure after any new
+placement. It reads the DEF placement, not the merged GDS. The cell GDS is
+found by `klt pdk find`, as in the physical runner; `--pdk-root` overrides it.
+
+Every routing setting tried on the pinned klt, on netlist `cbed5bc5…`,
+70 % utilization, seed 1:
+
+| `tapcell.distance_um` | `route_disable_via_gen` | `route_detailed_iterations` | antenna repair | Violations per iteration |
+| ---: | --- | ---: | --- | --- |
+| 10 | off | 12 | off (0) | not routed: `place` fails, 89 cells illegal |
+| 10 | on | 12 | off (0) | not routed: `place` fails, 89 cells illegal |
+| 18 | off | 20 | off (0) | 667, 332, 269, 17, **0** |
+| 18 | on | 20 | off (0) | 667, 332, 269, 17, **0** |
+| 20 | off | 20 | off (0) | 739, 263, 233, 12, **0** |
+| 20 | on | 20 | off (0) | 739, 263, 233, 12, **0** |
+| 18 (committed) | off | unset | default | 667, 332, 269, 17, **0** |
+
+`route_disable_via_gen` changed no count. The 18 um and 20 um probes with
+antenna repair off were both DRC-clean and LVS-matched.
+
+The klt 0.9.2 attempts, all at 10 um and so all on placements now known to
+be illegal or unchecked: 70 % gave 648, 373, 370, 114, 46, 29, 29; 80 %
+still had 45; 65 % and 50 % and seeds 2 and 3 had 43-63 after three
+iterations. Without `max_fanout` the route stopped with DRT-0206 on the
+reset net. The record of that state is
+`measurements/cpu-core-area-2026-12-28.json` and its bundle.
 
 ## With-adder comparison (issue #87, DR-0006 row 11)
 
@@ -636,10 +704,13 @@ recorded in the evidence's `request_overrides`.
 ### Toolchain pin
 
 `layout/toolchain_pin.py` runs first: it reads `layout/toolchain.json`,
-requires `klt --version` to name the pinned klayout-tools version and
+requires `klt --version` to name the pinned klayout-tools version or
+commit and
 every `klt_required_commands` entry to be a subcommand of `klt --help`,
-and the run is BLOCKED otherwise. The klt install is the same
-`klayout-tools==0.9.2` venv `make smoke` builds (`FV_PINS`); `yosys` and
+and the run is BLOCKED otherwise. The klt install is the same venv
+`make smoke` builds (`FV_PINS`): klayout-tools at commit
+`1d6a1014936fddbfec7eaa828c49dd3ea37963bc`, which `klt` reports as
+`0.10.15.dev589+g1d6a1014936f`; `yosys` and
 `openroad` come from the host `PATH` and are recorded in each record's
 `flow.engine_versions`, not pinned.
 
@@ -649,10 +720,14 @@ Every record is klt's own JSON report (artifact paths dropped, the DRC
 violation list cut to its first 25 entries with the counts kept) plus a
 `flow` block: the claim, the klt argv, the request and RTL sha256, any
 override, the verdict, the gate readings and the reasons. On this
-toolchain (klt 0.9.2, Yosys 0.67+post, OpenROAD 26Q3-1510, gf180mcuC):
+toolchain (klt `1d6a1014936f`, Yosys 0.67+post, OpenROAD 26Q3-1510, gf180mcuC):
 
 - `synth`: one `gf180mcu_fd_sc_mcu9t5v0__dffrnq_1`.
-- `par`: route reached, 0 routing DRC violations, 0 antenna violations,
+- `par`: route reached with `status: "ok_partial"`, whose only cause is
+  that OpenROAD skips the `LEF58_EOLENCLOSURE` rule on Via1-Via4
+  (`lef_rule_coverage.skipped`). The gate accepts `ok_partial` for that
+  cause alone and lists the rules; `drc` is the separate check of the
+  geometry. 0 routing DRC violations, 0 antenna violations,
   `power.pdn: true`, tapcell master `gf180mcu_fd_sc_mcu9t5v0__filltie`,
   `power.placed.status: "complete"` -- **gate 1 met**.
 - `lvs`: `status: "match"`, `power_connectivity.status: "match"` --
@@ -685,7 +760,8 @@ recipe fails; the runner's own exit code is the `flow-smoke: <STATUS>`
 line's status.
 
 Check mode re-runs every step and compares the whole scrubbed report and
-`flow` block with the committed record. Artifact paths, run ids and klt's
+`flow` block with the committed record. Artifact paths, run ids, the LVS
+report's per-stage wall-clock `timing`, and klt's
 tool-version provenance are excluded, as klt's own `--check --rerun`
 excludes them (a tool upgrade that leaves the result untouched is churn,
 not drift); that exclusion covers the engine build strings klt itself
@@ -732,6 +808,10 @@ Bump `FV_PINS` in the `Makefile` and `klt_install` /
 the reason to that file's header, then `rm -rf .venv-fv`, `make smoke`
 (recreates the venv) and `make flow-smoke-write` to regenerate the flow
 evidence (and the verification evidence, see `verification/README.md`).
+A change no release carries yet is pinned as
+`klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@<40-hex commit>`
+in both places; go back to `klayout-tools==<version>` at the first release
+that contains it.
 The pin check BLOCKS a run whose installed klt is not the pinned one, and
 `check_pins.py` fails the fast lane while any committed record names
 another version.

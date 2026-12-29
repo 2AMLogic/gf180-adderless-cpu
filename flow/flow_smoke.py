@@ -196,6 +196,8 @@ def comparable(step: str, record: dict) -> dict:
     out = scrub(step, record)
     for path in VOLATILE:
         drop(out, path)
+    if step == "lvs":
+        drop(out, ["timing"])  # klt's per-stage wall-clock seconds
     return out
 
 
@@ -379,6 +381,22 @@ def run_klt(cmd: list, env: dict):
     return report, proc.returncode, ""
 
 
+def unsupported_lef_rules_only(report: dict) -> list:
+    """The LEF rules behind an `ok_partial` place-and-route status, when
+    that status says nothing else: OpenROAD disclosed rules it does not
+    implement (klt records them; `klt drc` is the separate gate on the
+    geometry).  [] for any other status or any other kind of skip."""
+    coverage = report.get("lef_rule_coverage") or {}
+    skipped = coverage.get("skipped") or []
+    if (report.get("status") != "ok_partial"
+            or coverage.get("nothing_checked")
+            or coverage.get("nothing_checked_reasons")
+            or coverage.get("unknown")
+            or any(s.get("reason") != "engine_unsupported_rule" for s in skipped)):
+        return []
+    return [s.get("id") for s in skipped]
+
+
 def judge(step: Step, report: dict) -> tuple:
     """-> (verdict, gates, reasons).  A report that carries no verdict for
     the step's question is BLOCKED, never a pass."""
@@ -399,7 +417,11 @@ def judge(step: Step, report: dict) -> tuple:
         gates["gate1_pdn"] = (gates["pdn"] is True
                               and isinstance(gates["tapcell_master"], str)
                               and bool(gates["tapcell_master"]))
-        if report.get("status") != "ok" or report.get("stage_reached") != "route":
+        skipped = unsupported_lef_rules_only(report)
+        if skipped:
+            gates["skipped_lef_rules"] = skipped
+        if (not (report.get("status") == "ok" or skipped)
+                or report.get("stage_reached") != "route"):
             reasons.append(f"status {report.get('status')!r}, stage_reached "
                            f"{report.get('stage_reached')!r}")
         if not gates["gate1_pdn"]:

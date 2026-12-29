@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 10,
-  "description": "README, spec table, reproduction pages, license and the CI workflow, bound by raw bytes (klt 0.9.2 has no presence-only mode).",
+  "description": "README, spec table, reproduction pages, license and the CI workflow, bound by raw bytes.",
   "hygiene": [
     "LICENSE",
     "README.md",

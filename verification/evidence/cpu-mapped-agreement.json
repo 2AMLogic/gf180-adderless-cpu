@@ -10,9 +10,38 @@
    "ADDERLESS_TRACE_DIR": "<build>/agreement-traces"
   },
   "initial_state": null,
+  "parameters": {},
+  "plusargs": [],
   "random_seed": 1,
   "sdf": null,
-  "source_defines": {},
+  "source_defines": [],
+  "sources": [
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+   },
+   {
+    "path": "rtl/adderless_cpu.v",
+    "scope": "repo",
+    "sha256": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+   },
+   {
+    "path": "verification/tb_cpu.v",
+    "scope": "repo",
+    "sha256": "f8a9d0cab59a621e02dbdc8a8efda9b41ad4cf51651ea44fd15b37e0dec7c234"
+   },
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+   },
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b"
+   }
+  ],
   "tools": []
  },
  "failed_count": 0,
@@ -25,13 +54,13 @@
   },
   "claim": "the DR-0005 agreement suite on the hold-repaired mapped CPU core: the assembler, the simulator and the mapped core agree cycle for cycle on every program of verification/agreement/suite.json, and the core's traces reproduce the committed RTL traces (verification/agreement/traces/)",
   "defines": {},
-  "klt_version": "klt 0.9.2",
-  "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
+  "klt_version": "klt 0.10.15.dev589+g1d6a1014936f",
+  "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
   "request_sha256": "3ea0af0689d2ec6c683c02b3f5c622d595b2d16b4e8b4f4907538e26e7e36ef3",
-  "state_map_derived_from_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
-  "state_map_sha256": "2279a2ab9702cda7b6bef48f00462f5641e10b05069d3d5f8e7cd97796acac74"
+  "state_map_derived_from_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
+  "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba"
  },
- "schema_version": 2,
+ "schema_version": 4,
  "skipped_count": 0,
  "status": "pass",
  "test_count": 26,

@@ -30,7 +30,7 @@ Done and evidenced on `main`, all of it on a 1-bit smoke register
 - **Verification harness** (#2). `make smoke` re-runs one cocotb test under
   Icarus through `klt` and checks that the committed record reproduces;
   `make smoke-control` requires the same test to fail on a mutant build. Pins:
-  `klayout-tools==0.9.2`, `cocotb==2.1.0`
+  klayout-tools at commit `1d6a1014936f`, `cocotb==2.1.0`
   ([verification/README.md](verification/README.md)).
 - **Implementation flow** (#18, #23). `make flow-smoke` takes the smoke
   register through synthesis, place-and-route, DRC, LVS and supply ERC from

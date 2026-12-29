@@ -56,6 +56,8 @@ CASES = [
     ("bench dependency, one byte", "verification/cpu_bench.py", one_byte,
      "verification/cpu_bench.py"),
     ("license, one byte", "LICENSE", one_byte, "LICENSE"),
+    ("stale klt pin", "signoff/item9-inventory.json",
+     replace('"klt": "', '"klt": "stale-'), "check failed: tool_version"),
     ("flow netlist digest changed", "flow/evidence/cpu-hold.json",
      replace('"netlist_sha256": "', '"netlist_sha256": "0'), "cpu-hold.json"),
     ("report: unmet item marked met", REPORT, set_status(3, "met"),

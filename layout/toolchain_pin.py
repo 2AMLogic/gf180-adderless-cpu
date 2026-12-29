@@ -24,8 +24,11 @@ lane, tools/check_pins.py, reads the pin with read_pin() and reports
 pin_problems() alongside its own Makefile and evidence comparisons, so
 the two cannot drift apart on what a usable pin is.
 
-klt_install is a PyPI `klayout-tools==<version>` pin, the same pin the
-Makefile's FV_PINS line installs into the throwaway venv.
+klt_install is the same pin the Makefile's FV_PINS line installs into the
+throwaway venv, in one of two forms: a PyPI `klayout-tools==<version>`
+release, or `klayout-tools @ git+<url>@<40-hex commit>` for a change no
+release carries yet.  A commit pin is matched against the `+g<commit>`
+suffix `klt --version` prints for a build from an untagged commit.
 
 Exit codes (standalone): 0 pass, 1 check failure, 2 could-not-run.
 Stdlib only.
@@ -51,6 +54,9 @@ SCALAR_FIELDS = ("klt_install", "klt_last_verified_commit",
 COMMANDS_FIELD = "klt_required_commands"
 
 INSTALL_RE = re.compile(r"klayout-tools==([0-9][A-Za-z0-9._+-]*)")
+COMMIT_INSTALL_RE = re.compile(
+    r"klayout-tools @ git\+https://[A-Za-z0-9._/-]+@([0-9a-f]{40})")
+BUILD_COMMIT_RE = re.compile(r"[0-9][0-9.]*\.dev[0-9]+\+g([0-9a-f]{7,40})")
 VERSION_RE = re.compile(r"klt\s+(\S+)")
 HELP_COMMAND_RE = re.compile(r"^ {4}([a-z0-9][a-z0-9-]*)(?:\s{2,}.*)?$")
 
@@ -104,15 +110,28 @@ def load_pin(repo_root: str) -> dict:
     return pin
 
 
-def pinned_version(pin: dict) -> str:
-    """The klayout-tools version klt_install pins."""
-    m = INSTALL_RE.fullmatch(pin["klt_install"].strip())
-    if not m:
+def pinned_spec(pin: dict) -> str:
+    """klt_install, checked to be one of the two pin forms."""
+    spec = pin["klt_install"].strip()
+    if not (INSTALL_RE.fullmatch(spec) or COMMIT_INSTALL_RE.fullmatch(spec)):
         raise PinError(
-            f"{PIN_FILE}: klt_install {pin['klt_install']!r} is not a "
-            '"klayout-tools==<version>" pin; this check compares `klt '
-            "--version` against that version")
-    return m.group(1)
+            f"{PIN_FILE}: klt_install {pin['klt_install']!r} is neither a "
+            '"klayout-tools==<version>" nor a "klayout-tools @ '
+            'git+<url>@<40-hex commit>" pin; this check compares `klt '
+            "--version` against it")
+    return spec
+
+
+def version_matches(spec: str, version: str) -> bool:
+    """Whether `version` (the token of `klt --version`) is a build of the
+    pin `spec`.  A commit pin needs a clean untagged build of that commit:
+    a release number or a dirty-tree suffix does not name the commit."""
+    release = INSTALL_RE.fullmatch(spec)
+    if release:
+        return version == release.group(1)
+    commit = COMMIT_INSTALL_RE.fullmatch(spec)
+    build = BUILD_COMMIT_RE.fullmatch(version)
+    return bool(commit and build and commit.group(1).startswith(build.group(1)))
 
 
 def klt_version(klt: str) -> str:
@@ -176,18 +195,17 @@ def check_pin(klt: str, pin: dict, needed=()) -> list:
     except PinError as exc:
         problems.append(str(exc))
         return problems
-    expected = pinned_version(pin)
-    if version != expected:
+    spec = pinned_spec(pin)
+    if not version_matches(spec, version):
         problems.append(
-            f"installed klt is {version}, but {PIN_FILE} pins "
-            f"klayout-tools=={expected}")
+            f"installed klt is {version}, but {PIN_FILE} pins {spec}")
     for command in wanted:
         if command not in commands:
             problems.append(
                 f"`klt {command}` is missing from this install "
                 f"(klt {version}); {PIN_FILE} requires it -- reinstall with: "
                 "uv venv .venv-fv && uv pip install --python "
-                f".venv-fv/bin/python \"klayout-tools=={expected}\"")
+                f".venv-fv/bin/python \"{spec}\"")
     return problems
 
 
@@ -207,7 +225,7 @@ def main(argv=None) -> int:
         for p in problems:
             print(f"PIN_MISMATCH: {p}")
         return 1
-    print(f"PIN_OK: klt {pinned_version(pin)} has every command in "
+    print(f"PIN_OK: klt ({pinned_spec(pin)}) has every command in "
           f"{COMMANDS_FIELD} ({', '.join(pin[COMMANDS_FIELD])})")
     return 0
 

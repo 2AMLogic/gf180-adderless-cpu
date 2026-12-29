@@ -871,6 +871,10 @@ def run_comparison(venv: Path, write: bool) -> int:
                                                   pdk, sdir, load_pf, slew))
             report["flow_estimates"] = {"load_pf": load_pf, "input_transition_ns": slew}
             rec_, status, reasons = sta_record(report, "sta-" + label)
+            foreign = fc.sta_version_reasons(rec_, rec["tool_versions"]["openroad"])
+            if foreign:
+                status, reasons = "BLOCKED", [*reasons, *foreign]
+                rec_["reasons"] = reasons
             rec_["netlist_sha256"] = files[v]["sha"]
             step(v, "sta-" + label, status, rec_, reasons)
     # workloads
@@ -942,14 +946,27 @@ def publish(record, table):
             raise
 
 
+def comparable(text):
+    """The record as check mode compares it (fc.drop_sta_version)."""
+    doc = json.loads(text)
+    openroad = doc.get("tool_versions", {}).get("openroad")
+    if openroad:
+        for v in ORDER:
+            for key in ("sta-max", "sta-min"):
+                fc.drop_sta_version((doc.get(v) or {}).get(key) or {}, openroad)
+    return doc
+
+
 def check(record, table, rank):
     """Check both committed files against the same fresh record."""
     for path, fresh in ((RECORD, record), (TABLE, table)):
         committed = path.read_text()
-        if committed != fresh:
+        same = committed == fresh or (
+            path == RECORD and comparable(committed) == comparable(fresh))
+        if not same:
             rank = max(rank, EXIT["FAIL"])
             if path == RECORD:
-                diffs = fc.diff_paths(json.loads(committed), json.loads(fresh))
+                diffs = fc.diff_paths(comparable(committed), comparable(fresh))
                 print(f"{path.name}: committed evidence FAILS to reproduce at "
                       + ", ".join(diffs[:10]))
             else:

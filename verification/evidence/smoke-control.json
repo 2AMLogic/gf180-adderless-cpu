@@ -7,13 +7,29 @@
   "engine_version": "13.0",
   "env": {},
   "initial_state": null,
+  "parameters": {},
+  "plusargs": [],
   "random_seed": 1,
   "sdf": null,
-  "source_defines": {
-   "../../rtl/smoke_reg.v": {
-    "SMOKE_MUTATE": null
+  "source_defines": [
+   {
+    "defines": {
+     "SMOKE_MUTATE": null
+    },
+    "source": {
+     "path": null,
+     "scope": "external",
+     "sha256": "sha256:b5787d009eeb2a3a9cc9eeb6449dcc21577cd00c5288e43934926856ea5b7099"
+    }
    }
-  },
+  ],
+  "sources": [
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "b5787d009eeb2a3a9cc9eeb6449dcc21577cd00c5288e43934926856ea5b7099"
+   }
+  ],
   "tools": []
  },
  "failed_count": 1,
@@ -27,20 +43,20 @@
     "SMOKE_MUTATE": null
    }
   },
-  "klt_version": "klt 0.9.2",
+  "klt_version": "klt 0.10.15.dev589+g1d6a1014936f",
   "request_sha256": "0d1ba095edf217a2acc4895462d374be920e4dc7066c6ec9e0ac977e3b7c0ecf",
   "rtl_sha256": {
    "rtl/smoke_reg.v": "b5787d009eeb2a3a9cc9eeb6449dcc21577cd00c5288e43934926856ea5b7099"
   }
  },
- "schema_version": 2,
+ "schema_version": 4,
  "skipped_count": 0,
  "status": "fail",
  "test_count": 1,
  "testbench": "test_smoke",
  "tests": [
   {
-   "error_message": "q=0 after feeding d=1\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(smoke_reg.q).value\n +    where LogicObject(smoke_reg.q) = HierarchyObject(smoke_reg with definition smoke_reg (at rtl/smoke_reg.v)).q",
+   "error_message": "q=0 after feeding d=1\nassert Logic('0') == 1\n +  where Logic('0') = LogicObject(smoke_reg.q).value\n +    where LogicObject(smoke_reg.q) = HierarchyObject(smoke_reg with definition smoke_reg (at environment.sources[0])).q",
    "error_type": "AssertionError",
    "name": "smoke_reg_follows_d",
    "real_time_s": 0.001,

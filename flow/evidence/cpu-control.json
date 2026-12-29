@@ -3,53 +3,53 @@
  "excluded_signatures": 4,
  "exclusion_scope": "gate outputs with at most 24 sources",
  "failures": [
+  "unclassified cone: _1949_.D",
+  "unclassified cone: _1952_.D",
   "unclassified cone: _1953_.D",
-  "unclassified cone: _1956_.D",
-  "unclassified cone: _1957_.D",
-  "unclassified cone: _1964_.D",
+  "unclassified cone: _1960_.D",
+  "unclassified cone: _1961_.D",
   "unclassified cone: _1965_.D",
+  "unclassified cone: _1968_.D",
   "unclassified cone: _1969_.D",
-  "unclassified cone: _1972_.D",
   "unclassified cone: _1973_.D",
+  "unclassified cone: _1976_.D",
   "unclassified cone: _1977_.D",
-  "unclassified cone: _1980_.D",
-  "unclassified cone: _1981_.D",
-  "unclassified cone: _1982_.D",
+  "unclassified cone: _1978_.D",
+  "unclassified cone: _1993_.D",
+  "unclassified cone: _1995_.D",
+  "unclassified cone: _1996_.D",
   "unclassified cone: _1997_.D",
-  "unclassified cone: _1999_.D",
-  "unclassified cone: _2000_.D",
-  "unclassified cone: _2001_.D",
-  "unclassified cone: _2012_.D",
-  "unclassified cone: _2013_.D",
-  "unclassified cone: _2020_.D",
-  "unclassified cone: _2021_.D",
-  "unclassified cone: _2067_.D",
-  "two-word carry at _0738_ (gate _1178_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
-  "two-word carry at _0276_ (gate _1455_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
-  "two-word carry at _0277_ (gate _1456_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
-  "two-word carry at _0278_ (gate _1457_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
-  "two-word carry at _0279_ (gate _1458_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
-  "two-word carry at _0151_ (gate _1724_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
-  "two-word carry at _0733_ (gate _1173_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
-  "two-word carry at _0266_ (gate _1444_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
-  "two-word carry at _0268_ (gate _1446_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
-  "two-word carry at _0270_ (gate _1448_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
-  "two-word carry at _0150_ (gate _1723_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
-  "two-word carry at _0731_ (gate _1171_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
-  "two-word carry at _0252_ (gate _1429_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
-  "two-word carry at _0257_ (gate _1434_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
-  "two-word carry at _0258_ (gate _1435_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
-  "two-word carry at _0259_ (gate _1436_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
-  "two-word carry at _0260_ (gate _1437_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
-  "two-word carry at _0149_ (gate _1722_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
-  "two-word carry at _0728_ (gate _1168_): r2[4] ^ a[4] ^ (r2[0] & a[0])"
+  "unclassified cone: _2008_.D",
+  "unclassified cone: _2009_.D",
+  "unclassified cone: _2016_.D",
+  "unclassified cone: _2017_.D",
+  "unclassified cone: _2063_.D",
+  "two-word carry at _0738_ (gate _1174_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
+  "two-word carry at _0276_ (gate _1451_): r2[1] ^ a[1] ^ (a[0] & r2[0])",
+  "two-word carry at _0277_ (gate _1452_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0278_ (gate _1453_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0279_ (gate _1454_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0151_ (gate _1720_): r2[1] ^ a[1] ^ (r2[0] & a[0])",
+  "two-word carry at _0733_ (gate _1169_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0266_ (gate _1440_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0268_ (gate _1442_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0270_ (gate _1444_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0150_ (gate _1719_): r2[2] ^ a[2] ^ (r2[0] & a[0])",
+  "two-word carry at _0731_ (gate _1167_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0252_ (gate _1425_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0257_ (gate _1430_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0258_ (gate _1431_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0259_ (gate _1432_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0260_ (gate _1433_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0149_ (gate _1718_): r2[3] ^ a[3] ^ (r2[0] & a[0])",
+  "two-word carry at _0728_ (gate _1164_): r2[4] ^ a[4] ^ (r2[0] & a[0])"
  ],
  "flow": {
   "reasons": [],
   "step": "control",
   "tool_versions": {
    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
-   "klt": "klt 0.9.2",
+   "klt": "klt 0.10.15.dev589+g1d6a1014936f",
    "openroad": "26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
@@ -58,22 +58,27 @@
  "incomplete": [
   {
    "check": "cone class",
+   "cone": "_1949_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
+   "cone": "_1952_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
    "cone": "_1953_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1956_.D",
+   "cone": "_1960_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1957_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_1964_.D",
+   "cone": "_1961_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -83,12 +88,12 @@
   },
   {
    "check": "cone class",
-   "cone": "_1969_.D",
+   "cone": "_1968_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1972_.D",
+   "cone": "_1969_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -98,22 +103,32 @@
   },
   {
    "check": "cone class",
+   "cone": "_1976_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
    "cone": "_1977_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1980_.D",
+   "cone": "_1978_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1981_.D",
+   "cone": "_1993_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_1982_.D",
+   "cone": "_1995_.D",
+   "reason": "Budget: mux search budget exhausted"
+  },
+  {
+   "check": "cone class",
+   "cone": "_1996_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
@@ -123,42 +138,27 @@
   },
   {
    "check": "cone class",
-   "cone": "_1999_.D",
+   "cone": "_2008_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_2000_.D",
+   "cone": "_2009_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_2001_.D",
+   "cone": "_2016_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_2012_.D",
+   "cone": "_2017_.D",
    "reason": "Budget: mux search budget exhausted"
   },
   {
    "check": "cone class",
-   "cone": "_2013_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2020_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2021_.D",
-   "reason": "Budget: mux search budget exhausted"
-  },
-  {
-   "check": "cone class",
-   "cone": "_2067_.D",
+   "cone": "_2063_.D",
    "reason": "Budget: mux search budget exhausted"
   }
  ],
@@ -169,7 +169,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
-   "gate": "_1178_",
+   "gate": "_1174_",
    "net": "_0738_",
    "sources": [
     "r2[1]",
@@ -188,7 +188,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi211_1",
-   "gate": "_1455_",
+   "gate": "_1451_",
    "net": "_0276_",
    "sources": [
     "r2[1]",
@@ -207,7 +207,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
-   "gate": "_1456_",
+   "gate": "_1452_",
    "net": "_0277_",
    "sources": [
     "r2[1]",
@@ -226,7 +226,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1457_",
+   "gate": "_1453_",
    "net": "_0278_",
    "sources": [
     "r2[1]",
@@ -245,7 +245,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
-   "gate": "_1458_",
+   "gate": "_1454_",
    "net": "_0279_",
    "sources": [
     "r2[1]",
@@ -264,7 +264,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1724_",
+   "gate": "_1720_",
    "net": "_0151_",
    "sources": [
     "r2[1]",
@@ -283,7 +283,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
-   "gate": "_1173_",
+   "gate": "_1169_",
    "net": "_0733_",
    "sources": [
     "r2[2]",
@@ -302,7 +302,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
-   "gate": "_1444_",
+   "gate": "_1440_",
    "net": "_0266_",
    "sources": [
     "r2[2]",
@@ -321,7 +321,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi21_1",
-   "gate": "_1446_",
+   "gate": "_1442_",
    "net": "_0268_",
    "sources": [
     "r2[2]",
@@ -340,7 +340,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
-   "gate": "_1448_",
+   "gate": "_1444_",
    "net": "_0270_",
    "sources": [
     "r2[2]",
@@ -359,7 +359,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1723_",
+   "gate": "_1719_",
    "net": "_0150_",
    "sources": [
     "r2[2]",
@@ -378,7 +378,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_1",
-   "gate": "_1171_",
+   "gate": "_1167_",
    "net": "_0731_",
    "sources": [
     "r2[3]",
@@ -397,7 +397,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nor2_1",
-   "gate": "_1429_",
+   "gate": "_1425_",
    "net": "_0252_",
    "sources": [
     "r2[3]",
@@ -416,7 +416,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai31_1",
-   "gate": "_1434_",
+   "gate": "_1430_",
    "net": "_0257_",
    "sources": [
     "r2[3]",
@@ -435,7 +435,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
-   "gate": "_1435_",
+   "gate": "_1431_",
    "net": "_0258_",
    "sources": [
     "r2[3]",
@@ -454,7 +454,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1436_",
+   "gate": "_1432_",
    "net": "_0259_",
    "sources": [
     "r2[3]",
@@ -473,7 +473,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
-   "gate": "_1437_",
+   "gate": "_1433_",
    "net": "_0260_",
    "sources": [
     "r2[3]",
@@ -492,7 +492,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1722_",
+   "gate": "_1718_",
    "net": "_0149_",
    "sources": [
     "r2[3]",
@@ -511,7 +511,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
-   "gate": "_1168_",
+   "gate": "_1164_",
    "net": "_0728_",
    "sources": [
     "r2[4]",
@@ -530,7 +530,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
-   "gate": "_1423_",
+   "gate": "_1419_",
    "net": "_0247_",
    "sources": [
     "r2[4]",
@@ -549,7 +549,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1424_",
+   "gate": "_1420_",
    "net": "_0248_",
    "sources": [
     "r2[4]",
@@ -568,7 +568,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_1",
-   "gate": "_1426_",
+   "gate": "_1422_",
    "net": "_0250_",
    "sources": [
     "r2[4]",
@@ -587,7 +587,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1721_",
+   "gate": "_1717_",
    "net": "_0148_",
    "sources": [
     "r2[4]",
@@ -606,7 +606,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xnor2_1",
-   "gate": "_1167_",
+   "gate": "_1163_",
    "net": "_0727_",
    "sources": [
     "r2[5]",
@@ -625,7 +625,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi221_1",
-   "gate": "_1411_",
+   "gate": "_1407_",
    "net": "_0236_",
    "sources": [
     "r2[5]",
@@ -644,7 +644,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
-   "gate": "_1412_",
+   "gate": "_1408_",
    "net": "_0237_",
    "sources": [
     "r2[5]",
@@ -663,7 +663,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
-   "gate": "_1413_",
+   "gate": "_1409_",
    "net": "_0238_",
    "sources": [
     "r2[5]",
@@ -682,7 +682,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_2",
-   "gate": "_1414_",
+   "gate": "_1410_",
    "net": "_0239_",
    "sources": [
     "r2[5]",
@@ -701,7 +701,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1720_",
+   "gate": "_1716_",
    "net": "_0147_",
    "sources": [
     "r2[5]",
@@ -720,7 +720,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
-   "gate": "_1165_",
+   "gate": "_1161_",
    "net": "_0725_",
    "sources": [
     "r2[6]",
@@ -739,7 +739,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
-   "gate": "_1397_",
+   "gate": "_1393_",
    "net": "_0223_",
    "sources": [
     "r2[6]",
@@ -758,7 +758,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
-   "gate": "_1398_",
+   "gate": "_1394_",
    "net": "_0224_",
    "sources": [
     "r2[6]",
@@ -777,7 +777,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
-   "gate": "_1399_",
+   "gate": "_1395_",
    "net": "_0225_",
    "sources": [
     "r2[6]",
@@ -796,7 +796,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_4",
-   "gate": "_1401_",
+   "gate": "_1397_",
    "net": "_0227_",
    "sources": [
     "r2[6]",
@@ -815,7 +815,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1719_",
+   "gate": "_1715_",
    "net": "_0146_",
    "sources": [
     "r2[6]",
@@ -834,7 +834,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__xor2_2",
-   "gate": "_1164_",
+   "gate": "_1160_",
    "net": "_0724_",
    "sources": [
     "r2[7]",
@@ -853,7 +853,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai211_2",
-   "gate": "_1359_",
+   "gate": "_1355_",
    "net": "_0869_",
    "sources": [
     "r2[7]",
@@ -872,7 +872,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_2",
-   "gate": "_1360_",
+   "gate": "_1356_",
    "net": "_0870_",
    "sources": [
     "r2[7]",
@@ -891,7 +891,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai21_4",
-   "gate": "_1362_",
+   "gate": "_1358_",
    "net": "_0872_",
    "sources": [
     "r2[7]",
@@ -910,7 +910,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1382_",
+   "gate": "_1378_",
    "net": "_0059_",
    "sources": [
     "r2[7]",
@@ -929,7 +929,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1717_",
+   "gate": "_1713_",
    "net": "_0144_",
    "sources": [
     "r3[1]",
@@ -948,7 +948,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1716_",
+   "gate": "_1712_",
    "net": "_0143_",
    "sources": [
     "r3[2]",
@@ -967,7 +967,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1715_",
+   "gate": "_1711_",
    "net": "_0142_",
    "sources": [
     "r3[3]",
@@ -986,7 +986,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1714_",
+   "gate": "_1710_",
    "net": "_0141_",
    "sources": [
     "r3[4]",
@@ -1005,7 +1005,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1713_",
+   "gate": "_1709_",
    "net": "_0140_",
    "sources": [
     "r3[5]",
@@ -1024,7 +1024,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1712_",
+   "gate": "_1708_",
    "net": "_0139_",
    "sources": [
     "r3[6]",
@@ -1043,7 +1043,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1385_",
+   "gate": "_1381_",
    "net": "_0060_",
    "sources": [
     "r3[7]",
@@ -1062,7 +1062,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1710_",
+   "gate": "_1706_",
    "net": "_0137_",
    "sources": [
     "r4[1]",
@@ -1081,7 +1081,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1708_",
+   "gate": "_1704_",
    "net": "_0135_",
    "sources": [
     "r4[2]",
@@ -1100,7 +1100,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1707_",
+   "gate": "_1703_",
    "net": "_0134_",
    "sources": [
     "r4[3]",
@@ -1119,7 +1119,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1706_",
+   "gate": "_1702_",
    "net": "_0133_",
    "sources": [
     "r4[4]",
@@ -1138,7 +1138,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1705_",
+   "gate": "_1701_",
    "net": "_0132_",
    "sources": [
     "r4[5]",
@@ -1157,7 +1157,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1704_",
+   "gate": "_1700_",
    "net": "_0131_",
    "sources": [
     "r4[6]",
@@ -1176,7 +1176,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1389_",
+   "gate": "_1385_",
    "net": "_0061_",
    "sources": [
     "r4[7]",
@@ -1195,7 +1195,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1702_",
+   "gate": "_1698_",
    "net": "_0129_",
    "sources": [
     "r5[1]",
@@ -1214,7 +1214,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1701_",
+   "gate": "_1697_",
    "net": "_0128_",
    "sources": [
     "r5[2]",
@@ -1233,7 +1233,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1700_",
+   "gate": "_1696_",
    "net": "_0127_",
    "sources": [
     "r5[3]",
@@ -1252,7 +1252,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1699_",
+   "gate": "_1695_",
    "net": "_0126_",
    "sources": [
     "r5[4]",
@@ -1271,7 +1271,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1698_",
+   "gate": "_1694_",
    "net": "_0125_",
    "sources": [
     "r5[5]",
@@ -1290,7 +1290,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1697_",
+   "gate": "_1693_",
    "net": "_0124_",
    "sources": [
     "r5[6]",
@@ -1309,7 +1309,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1392_",
+   "gate": "_1388_",
    "net": "_0062_",
    "sources": [
     "r5[7]",
@@ -1328,7 +1328,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1578_",
+   "gate": "_1574_",
    "net": "_0111_",
    "sources": [
     "r6[1]",
@@ -1347,7 +1347,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1577_",
+   "gate": "_1573_",
    "net": "_0110_",
    "sources": [
     "r6[2]",
@@ -1366,7 +1366,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1576_",
+   "gate": "_1572_",
    "net": "_0109_",
    "sources": [
     "r6[3]",
@@ -1385,7 +1385,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1575_",
+   "gate": "_1571_",
    "net": "_0108_",
    "sources": [
     "r6[4]",
@@ -1404,7 +1404,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1574_",
+   "gate": "_1570_",
    "net": "_0107_",
    "sources": [
     "r6[5]",
@@ -1423,7 +1423,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1572_",
+   "gate": "_1568_",
    "net": "_0105_",
    "sources": [
     "r6[6]",
@@ -1442,7 +1442,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1559_",
+   "gate": "_1555_",
    "net": "_0101_",
    "sources": [
     "r6[7]",
@@ -1461,7 +1461,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1507_",
+   "gate": "_1503_",
    "net": "_0097_",
    "sources": [
     "r1[1]",
@@ -1480,7 +1480,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1489_",
+   "gate": "_1485_",
    "net": "_0088_",
    "sources": [
     "r1[2]",
@@ -1499,7 +1499,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1488_",
+   "gate": "_1484_",
    "net": "_0087_",
    "sources": [
     "r1[3]",
@@ -1518,7 +1518,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1487_",
+   "gate": "_1483_",
    "net": "_0086_",
    "sources": [
     "r1[4]",
@@ -1537,7 +1537,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1486_",
+   "gate": "_1482_",
    "net": "_0085_",
    "sources": [
     "r1[5]",
@@ -1556,7 +1556,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1485_",
+   "gate": "_1481_",
    "net": "_0084_",
    "sources": [
     "r1[6]",
@@ -1575,7 +1575,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1605_",
+   "gate": "_1601_",
    "net": "_0115_",
    "sources": [
     "r1[7]",
@@ -1594,7 +1594,7 @@
    "bit": 1,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1482_",
+   "gate": "_1478_",
    "net": "_0082_",
    "sources": [
     "r0[1]",
@@ -1613,7 +1613,7 @@
    "bit": 2,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1481_",
+   "gate": "_1477_",
    "net": "_0081_",
    "sources": [
     "r0[2]",
@@ -1632,7 +1632,7 @@
    "bit": 3,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1480_",
+   "gate": "_1476_",
    "net": "_0080_",
    "sources": [
     "r0[3]",
@@ -1651,7 +1651,7 @@
    "bit": 4,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-   "gate": "_1479_",
+   "gate": "_1475_",
    "net": "_0079_",
    "sources": [
     "r0[4]",
@@ -1670,7 +1670,7 @@
    "bit": 5,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1478_",
+   "gate": "_1474_",
    "net": "_0078_",
    "sources": [
     "r0[5]",
@@ -1689,7 +1689,7 @@
    "bit": 6,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1477_",
+   "gate": "_1473_",
    "net": "_0077_",
    "sources": [
     "r0[6]",
@@ -1708,7 +1708,7 @@
    "bit": 7,
    "carry_bit": 0,
    "cell": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
-   "gate": "_1709_",
+   "gate": "_1705_",
    "net": "_0136_",
    "sources": [
     "r0[7]",
@@ -1723,6 +1723,6 @@
    ]
   }
  ],
- "netlist_sha256": "304a2baab1d1e19830da3b2631e810b3c2c69cc1e8a807ad4767a6c499796445",
+ "netlist_sha256": "1e45f37c6aef21d12837cf92bfc0a4f0636daeb1711dfd203b3f12d066077976",
  "two_word_carries": 82
 }

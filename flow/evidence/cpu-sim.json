@@ -5,9 +5,38 @@
   "cocotb_version": "2.1.0",
   "engine": "icarus",
   "initial_state": null,
+  "parameters": {},
+  "plusargs": [],
   "random_seed": 1,
   "sdf": null,
-  "source_defines": {},
+  "source_defines": [],
+  "sources": [
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+   },
+   {
+    "path": "rtl/adderless_cpu.v",
+    "scope": "repo",
+    "sha256": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+   },
+   {
+    "path": "verification/tb_cpu.v",
+    "scope": "repo",
+    "sha256": "f8a9d0cab59a621e02dbdc8a8efda9b41ad4cf51651ea44fd15b37e0dec7c234"
+   },
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+   },
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b"
+   }
+  ],
   "tools": []
  },
  "failed_count": 0,
@@ -65,13 +94,13 @@
     "../../../../rtl/adderless_cpu.v"
    ]
   },
-  "state_map_from_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
-  "state_map_sha256": "2279a2ab9702cda7b6bef48f00462f5641e10b05069d3d5f8e7cd97796acac74",
+  "state_map_from_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
+  "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba",
   "state_register_one_hot": true,
   "step": "sim",
   "tool_versions": {
    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
-   "klt": "klt 0.9.2",
+   "klt": "klt 0.10.15.dev589+g1d6a1014936f",
    "openroad": "26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
@@ -101,7 +130,7 @@
  },
  "hdl_toplevel": "tb_cpu",
  "passed_count": 35,
- "schema_version": 2,
+ "schema_version": 4,
  "skipped_count": 0,
  "status": "pass",
  "test_count": 35,

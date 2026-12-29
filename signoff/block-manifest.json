@@ -54,15 +54,15 @@
   "evidence": {
     "1": {
       "file": "signoff/envelopes/item1.json",
-      "content_hash": "sha256:a92ab1fb90d8bea15e1c65d6ad29184dac2c7a53f550a1ab75d9c37426119a61"
+      "content_hash": "sha256:c8573bf119e19bf5c3bde9944d608e886cc9aa2dc9fc2fe2a965825842142e24"
     },
     "9": {
       "file": "signoff/envelopes/item9.json",
-      "content_hash": "sha256:320693b2cd3c234e42d862f8228c83c4f2cd87beffede3b2074978fb9c1117df"
+      "content_hash": "sha256:a6c6e81fd755c66cc097328cfc0e2e9b0252a68a49fb00fca43e04ac44a257c5"
     },
     "10": {
       "file": "signoff/envelopes/item10.json",
-      "content_hash": "sha256:d7dc7cbe526b6d0d4d26912decb8dbc4a41f5af84ddcb232908b80809ef27fa5"
+      "content_hash": "sha256:9acff40aef62ec1aba95b58593d3d57cd7d50f06dc5e0929a4c79b518cc36e71"
     }
   }
 }

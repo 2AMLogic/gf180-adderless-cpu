@@ -1,7 +1,8 @@
 .PHONY: smoke smoke-control harness-tests check-pins flow-smoke \
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
-	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
+	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write flow-cpu-tap \
+	tap-distance-tests \
 	adder-ref-tests compare compare-write random random-write random-control \
 	random-ci random-seed select-bench adder-ref-rtl signoff-check signoff-tests clean
 
@@ -10,7 +11,7 @@
 # targets).  Creates a throwaway .venv-fv in this checkout; no host tool
 # is installed.  See verification/README.md.
 FV_VENV ?= .venv-fv
-FV_PINS = "klayout-tools==0.9.2" "cocotb==2.1.0"
+FV_PINS = "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc" "cocotb==2.1.0"
 
 $(FV_VENV)/bin/klt:
 	uv venv $(FV_VENV)
@@ -193,6 +194,16 @@ flow-cpu-par: $(FV_VENV)/bin/klt
 
 flow-cpu-par-write: $(FV_VENV)/bin/klt
 	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)" --write
+
+# DF.13_MV / DF.14_MV on the routed DEF flow-cpu-par leaves behind, which
+# the DRC deck only approximates.  Check mode against
+# flow/evidence/cpu-tap-distance.json; includes a no-tap control.
+flow-cpu-tap: $(FV_VENV)/bin/klt
+	"$(FV_VENV)/bin/python" flow/tap_distance.py
+
+# Its regression tests: the pinned venv only, no PDK or engine.
+tap-distance-tests: $(FV_VENV)/bin/klt
+	"$(FV_VENV)/bin/python" -I -B tools/test_tap_distance.py
 
 # With-adder comparison (issue #87, DR-0006 row 11): the product core and
 # the adder-ref baseline (variants/adder_ref/) through one flow -- both
