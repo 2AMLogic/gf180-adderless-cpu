@@ -56,6 +56,128 @@
       "file": "signoff/envelopes/item1.json",
       "content_hash": "sha256:c8573bf119e19bf5c3bde9944d608e886cc9aa2dc9fc2fe2a965825842142e24"
     },
+    "2": {
+      "file": "flow/evidence/cpu-par.json",
+      "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+    },
+    "3": {
+      "file": "flow/evidence/cpu-drc.json",
+      "content_hash": "sha256:86b83eb1592d08a25c802c124fe2b207e8027111290f8a614011fec076d5839c",
+      "coverage_disclosed": {
+        "layers_in_stream_without_rules": [
+          "0/0",
+          "21/10",
+          "34/10",
+          "46/10",
+          "63/63",
+          "81/10",
+          "204/10"
+        ],
+        "rules_skipped": [
+          "bjt.separation.comp.1",
+          "cap_mk.ongrid.1",
+          "comp.separation.guard_ring_mk.1",
+          "comp.tap_distance.nwell.lv.1",
+          "comp.tap_distance.psub.lv.1",
+          "comp.width.guard_ring_mk.1",
+          "comp.width.moscap.1",
+          "diode_mk.ongrid.1",
+          "dnwell.ongrid.1",
+          "drc_bjt.ongrid.1",
+          "efuse_mk.enclosing.lvs_source.1",
+          "efuse_mk.ongrid.1",
+          "efuse_mk.space.1",
+          "esd.area.1",
+          "esd.holes_area.1",
+          "esd.overlap.comp.1",
+          "esd.separation.ncomp.1",
+          "esd.separation.nplus.1",
+          "esd.separation.pplus.1",
+          "esd.space.1",
+          "esd.width.1",
+          "fusetop.ongrid.1",
+          "guard_ring_mk.interacting.pad.1",
+          "hres.coverage.res_mk.1",
+          "hres.enclosing.pplus.contact.1",
+          "hres.enclosing.resistor.poly2.1",
+          "hres.enclosing.sab.poly2.1",
+          "hres.overlap.pplus.sab.1",
+          "hres.separation.comp.1",
+          "hres.separation.poly2.1",
+          "hres.separation.sab.contact.1",
+          "hres.space.poly2.1",
+          "hres.space.res_mk.1",
+          "hres.space.resistor.1",
+          "hres.width.poly2.1",
+          "ldmos_xtor.enclosing.mvpsd.1",
+          "metal1.separation.guard_ring_mk.1",
+          "metal1.width.guard_ring_mk.1",
+          "metal2.separation.guard_ring_mk.1",
+          "metal2.width.guard_ring_mk.1",
+          "metal3.separation.guard_ring_mk.1",
+          "metal3.width.guard_ring_mk.1",
+          "metal4.separation.guard_ring_mk.1",
+          "metal4.width.guard_ring_mk.1",
+          "metal5.separation.guard_ring_mk.1",
+          "metal5.width.guard_ring_mk.1",
+          "metaltop.ongrid.1",
+          "metaltop.separation.guard_ring_mk.1",
+          "metaltop.width.guard_ring_mk.1",
+          "mim.enclosing.fusetop.1",
+          "mim.enclosing.via4.1",
+          "mim.space.1",
+          "mim_l_mk.ongrid.1",
+          "mvpsd.ongrid.1",
+          "mvsd.ongrid.1",
+          "mvsd.separation.dnwell.1",
+          "mvsd.width.1",
+          "nwell.separation.guard_ring_mk.1",
+          "pad.enclosing.metal5.1",
+          "pad.ongrid.1",
+          "plfuse.ongrid.1",
+          "plfuse.separation.comp.1",
+          "plfuse.separation.esd.1",
+          "plfuse.separation.nplus.1",
+          "plfuse.separation.resistor.1",
+          "plfuse.separation.sab.1",
+          "poly2.enclosing.sab.1",
+          "poly2.separation.guard_ring_mk.1",
+          "res_mk.ongrid.1",
+          "resistor.ongrid.1",
+          "sab.area.1",
+          "sab.ongrid.1",
+          "sab.separation.contact.1",
+          "sab.space.1",
+          "sab.width.1"
+        ],
+        "deck_scope": [
+          "10.4.2 MIM Option B",
+          "10.7 DRC_BJT Mark Layer",
+          "7.12 Contact",
+          "7.13 Metaln",
+          "7.14 Vian",
+          "7.15 MetalTop",
+          "7.4 Nwell",
+          "7.5 Comp",
+          "7.7 Poly2",
+          "7.8 Nplus",
+          "7.9 Pplus",
+          "9.1 Bond Pad",
+          "EF",
+          "ESD",
+          "GR",
+          "HRES",
+          "MDN",
+          "MDP",
+          "OFFGRID",
+          "SB"
+        ]
+      }
+    },
+    "4": {
+      "file": "flow/evidence/cpu-lvs.json",
+      "content_hash": "sha256:86b83eb1592d08a25c802c124fe2b207e8027111290f8a614011fec076d5839c"
+    },
     "9": {
       "file": "signoff/envelopes/item9.json",
       "content_hash": "sha256:a6c6e81fd755c66cc097328cfc0e2e9b0252a68a49fb00fca43e04ac44a257c5"
@@ -63,6 +185,29 @@
     "10": {
       "file": "signoff/envelopes/item10.json",
       "content_hash": "sha256:9acff40aef62ec1aba95b58593d3d57cd7d50f06dc5e0929a4c79b518cc36e71"
-    }
+    },
+    "11": [
+      {
+        "file": "flow/evidence/cpu-erc.json",
+        "content_hash": "sha256:86b83eb1592d08a25c802c124fe2b207e8027111290f8a614011fec076d5839c"
+      },
+      {
+        "file": "flow/evidence/cpu-lvs.json",
+        "content_hash": "sha256:86b83eb1592d08a25c802c124fe2b207e8027111290f8a614011fec076d5839c"
+      },
+      {
+        "file": "flow/evidence/cpu-par.json",
+        "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+      }
+    ]
+  },
+  "require_coverage_disclosure": true,
+  "physical_record_sha256": {
+    "flow/evidence/cpu-par.json": "eeec068cb384ad84a4e7202f096aaa2d4ff98a5049631e56f10153ce671f8c4b",
+    "flow/evidence/cpu-drc.json": "674e78a349a13aadae84dbd077048412fee44838f58df4bbd0990d74e851bc1d",
+    "flow/evidence/cpu-tap-distance.json": "f110b00822be7a545d8b83839590ad1cee297da9a99a566e385f14f653f5182b",
+    "flow/evidence/cpu-lvs.json": "9f585a363efa71227e2792d573766e779307e1d22e96c198e7f68846f6aa7bb4",
+    "flow/evidence/cpu-erc.json": "84a23ae1161a76ab7c897cb220350daf8bc8e4e444a84da3e53c46aa5e3628b5",
+    "flow/evidence/cpu-supply-control.json": "b7568205c78c442f964d1cd37a912c3b637aad84e34663e8abd49df4715f3df0"
   }
 }

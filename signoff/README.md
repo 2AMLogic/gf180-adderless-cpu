@@ -3,7 +3,7 @@
 The block manifest for the CPU and the tier report `klt signoff` grades from
 it, with the `klt` pinned to commit `1d6a1014936f` in `layout/toolchain.json`.
 
-**The report says `tier: null`, with 3 of 11 T1 items met. No tier is claimed.**
+**The report says `tier: null`, with 5 of 11 T1 items met. No tier is claimed.**
 The spec is ratified; the manifest lists its eleven rows. A ratified row is a
 target, not a result.
 
@@ -24,6 +24,8 @@ make signoff-check signoff-tests   # the drift check and its failing cases
 | Item | Covers | Does not cover |
 |---|---|---|
 | 1 Design sources | `rtl/adderless_core.v`, `rtl/adderless_cpu.v`, the synthesis request and the two netlists in `flow/netlists/` (as synthesized, and hold-repaired), by the digests `flow/evidence/cpu-synth.json` and `cpu-hold.json` recorded | Synthesis is not re-run. Equivalence of netlist and RTL is not proved (#109) |
+| 3 DRC clean | Zero violations in the 84 rules the curated gf180mcu deck evaluated. See [DRC coverage](#drc-coverage) for the gaps | Full foundry DRC |
+| 4 LVS clean | KLayout gate-level LVS matches the routed Verilog. The VDD/VSS pin-to-net check also matches across 3,469 instances | Transistor-level cell internals, IR drop and electromigration |
 | 9 Testbenches shipped | The CPU benches in `item9-inventory.json`, the files they use, and each bench's `make` cold start | `make select-bench` needs the PDK and OpenROAD, and `make adder-ref-rtl` the PDK cell models. The mapped-netlist suites run only inside `make flow-cpu` and `make compare`, which exit 1 on the recorded `sta-min` hold miss (-0.002 ns), so no mapped run is a listed cold start. The cold starts ran at attestation; the check does not re-run them |
 | 10 Repo hygiene | `LICENSE`, `README.md`, the target table, the verification and flow pages and the CI workflow, by raw bytes; the pin check and its failing cases | What the pages say |
 
@@ -31,21 +33,60 @@ Item 9 attests the benches listed and no others. Someone who adds a bench must
 add it, with the files it uses, to the inventory; the check does not notice a
 bench that was never listed.
 
+## Routed core
+
+The P&R record identifies the hold-repaired netlist it read and the GDS, DEF
+and Verilog it produced. DRC, LVS and ERC all record the same GDS digest
+(`86b83eb1…76d5839c`). Both the baseline LVS and the missing-strap control
+record the routed Verilog digest (`81135c4e…d5da368a`). The streams and
+routed Verilog are build outputs. A fresh checkout can compare the recorded
+digests and grade the reports. Re-hashing those outputs requires the build
+artifacts. [P&R record](../flow/evidence/cpu-par.json)
+
+LVS reports zero errors and five warnings. Three concern empty BJT, NFET and
+PFET device classes. The other two cover pruning seven power-only cell types
+from the signal comparison and anchoring 57 top-level pins by name.
+[CPU LVS record](../flow/evidence/cpu-lvs.json)
+
+### DRC coverage
+
+The seven drawn layers without a deck rule are `0/0`, `21/10`, `34/10`,
+`46/10`, `63/63`, `81/10` and `204/10`. The run skipped 75 rules. Item 3's
+`coverage_disclosed` lists every skipped rule, all seven layers and the
+20 deck-scope entries by name. The grader compares those three lists with
+the CPU DRC report on every run. The report also lists 718 unmodeled rule
+IDs. [Manifest](block-manifest.json) · [CPU DRC record](../flow/evidence/cpu-drc.json)
+
+Two medium-voltage tap-distance rules, DF.13_MV and DF.14_MV, have
+whole-polygon and voltage-selection approximations in the deck. A separate
+every-point measurement on the same DEF placement bounds the maximum
+distances at 8.89 µm for PMOS and 8.765 µm for NMOS against the 15 µm limit.
+Removing all 360 tap cells makes the control fail.
+[Tap-distance record](../flow/evidence/cpu-tap-distance.json)
+
 ## Unmet items
 
-The tool's reason is `no_evidence` for all eight: the manifest cites nothing
-for them.
+Items 5 through 8 grade `no_evidence`. Items 2 and 11 cite the routed CPU
+and have the specific grading reasons below.
 
 | Item | Why it is unmet | Closes with |
 |---|---|---|
-| 2 Layout | The routed GDS is a build artifact. Its signoff citation is pending | #112 |
-| 3 DRC clean | The CPU's DRC record and separate tap-distance measurement pass. The signoff citation is pending | #112 |
-| 4 LVS clean | The CPU's LVS record matches signals and supplies. The signoff citation is pending | #112 |
+| 2 Layout | `partial_coverage`. The route finished with zero unrouted nets and zero detailed-route violations. OpenROAD skipped `LEF58_EOLENCLOSURE` on Via1–Via4, so the P&R report is `ok_partial`. The repository stores the GDS digest only | A committed, reproducible routed stream and its item-2 attestation |
 | 5 Corner verification vs a ratified spec | `cpu-sta-extracted.json` records hold, setup and `data_oe` release misses. The functional suite passes (`verification/evidence/cpu.json`) and covers the functional part of this item | #107, then #114 |
 | 6 Monte Carlo | No report, and no statement that no spec row is statistical | #114 |
 | 7 Post-layout verification | No SDF-annotated run on a routed netlist | #113 |
 | 8 Characterization report | No report | #115 |
-| 11 Power delivery | The CPU supply ERC passes. The signoff citation is pending | #112 |
+| 11 Power delivery | `supply_spec_incomplete`. The ERC record retains the spec digest and the flow command, but drops the top-level `spec` path the grader uses to open the supply declaration. The P&R part also reports `ok_partial` | A gradeable ERC envelope naming the hashed spec and a passing P&R citation |
+
+The power grid has Metal1 rails, Metal4/Metal5 straps and a named `filltie`
+master. ERC reports one labelled island per supply and zero missing ties.
+With the gf180mcu deck, `layers_in_stream_without_declaration` lists
+`21/10`, `63/63` and `204/10`. The missing-strap control deletes five Metal4
+VDD straps and retains all five VSS straps. Signal LVS still matches, while
+power LVS detects `power.inconsistent_pin_net` on VDD. The manifest pins
+this control as supporting evidence. Its GDS is the deliberately modified
+copy. [ERC record](../flow/evidence/cpu-erc.json) ·
+[Supply control](../flow/evidence/cpu-supply-control.json)
 
 ## The drift check
 
@@ -55,6 +96,9 @@ It fails when:
 - a cited or attested file changes;
 - the report no longer follows from the manifest, or was edited by hand;
 - the manifest disagrees with the target table's status or rows;
+- a physical record differs from its `physical_record_sha256` file digest, or
+  its GDS, placement DEF or LVS reference digest disagrees with the route;
+- a credited physical item relies on a failed flow verdict or unchecked LVS supplies;
 - a netlist digest in the item-1 inventory differs from the flow record;
 - `klt` itself fails.
 
@@ -79,8 +123,14 @@ git add signoff flow/netlists      # klt binds tracked files only
 # In block-manifest.json, set evidence.<n>.content_hash to the envelope's
 # provenance.input.content_hash.
 .venv-fv/bin/klt signoff --manifest signoff/block-manifest.json \
-    --format json > signoff/tier-report.json   # exit 3 is expected below T1
+    --format json -o signoff/tier-report.json   # exit 3 is expected below T1
 ```
+
+For a new route, review the flow verdicts and the controls together. Take the
+physical citations' `content_hash` values from the inputs the tools checked,
+copy item 3's three disclosed lists from `cpu-drc.json`, and use `sha256sum`
+on the six physical JSON files for `physical_record_sha256`. Then regenerate
+the tier report and run `make signoff-check signoff-tests`.
 
 When the netlists change, copy them from `flow/build/` after `make flow-cpu`
 (`synth-cpu/adderless_core_synth.v`, `cpu/hold/adderless_core_hold.v`) and take
