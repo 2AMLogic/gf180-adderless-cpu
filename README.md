@@ -96,6 +96,7 @@ flow/          synthesis + place-and-route (Yosys, OpenROAD)
 layout/        GDS + DRC/LVS reports (klayout-tools driven)
 measurements/  verified design measurements + silicon characterization
 rtl/           Verilog sources
+signoff/       block manifest and graded T1 baseline (no tier claimed)
 sim/           cycle-accurate instruction-level simulator
 spec/          ratified spec + decision records
 tools/         verification runners and structural checks

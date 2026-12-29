@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 1,
+  "description": "The CPU RTL, its synthesis request, the netlist as synthesized and the hold-repaired netlist. The recorded digests are those of flow/evidence/cpu-synth.json and cpu-hold.json, which signoff/check_signoff.py requires. rtl/smoke_reg.v is a toolchain exercise, not part of the block.",
+  "sources": [
+    "rtl/adderless_core.v",
+    "rtl/adderless_cpu.v",
+    "flow/request-synth-cpu.json"
+  ],
+  "derived": [
+    {
+      "path": "flow/netlists/adderless_core_synth.v",
+      "generator": "klt synthesize (flow/flow_cpu.py, step synth)",
+      "recorded": {
+        "derived_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823",
+        "sources": {
+          "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
+          "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683",
+          "flow/request-synth-cpu.json": "586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703"
+        }
+      }
+    },
+    {
+      "path": "flow/netlists/adderless_core_hold.v",
+      "generator": "openroad repair_timing -hold (flow/flow_cpu.py, step hold)",
+      "recorded": {
+        "derived_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
+        "sources": {
+          "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
+          "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683",
+          "flow/request-synth-cpu.json": "586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703"
+        }
+      }
+    }
+  ]
+}

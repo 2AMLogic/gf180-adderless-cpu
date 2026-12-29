@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 1,
+  "summary": "T1 item 1 (Design sources): 7/7 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item1-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 7,
+    "passed_count": 7,
+    "checks": [
+      {
+        "check": "present",
+        "role": "source",
+        "path": "flow/request-synth-cpu.json",
+        "passed": true,
+        "content_hash": "sha256:586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/adderless_core.v",
+        "passed": true,
+        "content_hash": "sha256:e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/adderless_cpu.v",
+        "passed": true,
+        "content_hash": "sha256:4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+      },
+      {
+        "check": "present",
+        "role": "derived",
+        "path": "flow/netlists/adderless_core_hold.v",
+        "passed": true,
+        "content_hash": "sha256:4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d"
+      },
+      {
+        "check": "present",
+        "role": "derived",
+        "path": "flow/netlists/adderless_core_synth.v",
+        "passed": true,
+        "content_hash": "sha256:06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823"
+      },
+      {
+        "check": "recorded_hash",
+        "role": "freshness",
+        "target": "flow/netlists/adderless_core_hold.v",
+        "generator": "openroad repair_timing -hold (flow/flow_cpu.py, step hold)",
+        "passed": true
+      },
+      {
+        "check": "recorded_hash",
+        "role": "freshness",
+        "target": "flow/netlists/adderless_core_synth.v",
+        "generator": "klt synthesize (flow/flow_cpu.py, step synth)",
+        "passed": true
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.9.2",
+    "klayout_version": null,
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "paths": [
+        {
+          "path": {
+            "path": "flow/netlists/adderless_core_hold.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d"
+        },
+        {
+          "path": {
+            "path": "flow/netlists/adderless_core_synth.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823"
+        },
+        {
+          "path": {
+            "path": "flow/request-synth-cpu.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703"
+        },
+        {
+          "path": {
+            "path": "rtl/adderless_core.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019"
+        },
+        {
+          "path": {
+            "path": "rtl/adderless_cpu.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+        },
+        {
+          "path": {
+            "path": "signoff/item1-inventory.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:0fe5f5370b0fd6bc476fd6e4735ed82957c4f3c554b288e89f620203afa46a90"
+        }
+      ],
+      "content_hash": "sha256:a92ab1fb90d8bea15e1c65d6ad29184dac2c7a53f550a1ab75d9c37426119a61"
+    }
+  }
+}
