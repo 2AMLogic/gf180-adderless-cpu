@@ -7,7 +7,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-29T07:51:08Z (snapshot; compare against live labels)_
+_Generated: 2026-12-29T15:06:00Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -26,6 +26,8 @@ _None._
 
 - **#103**: Clear the 29 Metal1 shorts so the processor core routes, then run its checks
 - **#107**: Close the extracted-timing misses on the routed CPU core *(held)*
+- **#109**: Prove the mapped processor netlist equivalent to its RTL
+- **#110**: Add a block manifest and a graded signoff baseline for the processor
 
 ## Ready
 
@@ -77,11 +79,11 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 2 |
+| Important | 4 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 2 |
-| PRs awaiting review | 0 |
+| PRs awaiting review | 1 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 1 |
 | Architect / Hermit proposals | 0 |
