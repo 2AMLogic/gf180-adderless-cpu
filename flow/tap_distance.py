@@ -25,6 +25,7 @@ routed the core: check mode compares flow/evidence/cpu-tap-distance.json,
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -166,15 +167,38 @@ def evaluate(db, klt: Path, def_path: Path, cells: Path) -> dict:
             "control": {"tap_instances_removed": removed, "reading": control}}
 
 
+def pinned_version(klt: Path) -> str:
+    """The version token of `klt`, after the repo's shared pin check;
+    ValueError when it is not the pinned install."""
+    spec = importlib.util.spec_from_file_location(
+        "toolchain_pin", REPO / "layout/toolchain_pin.py")
+    pin = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pin)
+    try:
+        problems = pin.check_pin(str(klt), pin.load_pin(str(REPO)),
+                                 needed=["tap-distance"])
+        if not problems:
+            return pin.klt_version(str(klt))
+    except pin.PinError as exc:
+        problems = [str(exc)]
+    raise ValueError("toolchain pin: " + "; ".join(problems))
+
+
 def run(db, klt: Path, cells: Path, write: bool) -> int:
-    """Measure, check against cpu-par.json and publish.  The caller holds the
+    """Check the pin, measure, check against cpu-par.json and publish.  The caller holds the
     physical runner's build lock, so neither DEF nor record moves meanwhile."""
     for path in (DEF, cells):
         if not path.exists():
             print(f"BLOCKED: no {path}")
             return 2
+    try:
+        version = pinned_version(klt)
+    except ValueError as exc:
+        print(f"BLOCKED: {exc}")
+        return 2
     recorded = json.loads(PAR.read_text())["flow"]
-    record = evaluate(db, klt, DEF, cells)
+    record = {"provenance": {"klt_version": version},
+              **evaluate(db, klt, DEF, cells)}
     print(json.dumps(record, indent=2))
     if (record["def_sha256"] != recorded["route_artifacts"][DEF.name]
             or record["cell_gds_sha256"] != recorded["physical_inputs"][CELL_GDS]):

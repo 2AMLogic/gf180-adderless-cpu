@@ -4,8 +4,10 @@
 Needs the pinned venv (klayout.db and `klt tap-distance`), no PDK:
     .venv-fv/bin/python -I -B tools/test_tap_distance.py
 """
+import contextlib
 import hashlib
 import importlib.util
+import io
 import sys
 import tempfile
 import unittest
@@ -86,6 +88,26 @@ class TapDistance(unittest.TestCase):
                 td.place = original
             self.assertEqual(record["def_sha256"],
                              hashlib.sha256(text.encode()).hexdigest())
+
+    def test_a_klt_that_is_not_the_pin_blocks_and_keeps_the_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stale = Path(tmp) / "klt"
+            stale.write_text("#!/bin/sh\n[ \"$1\" = --version ] && "
+                             "echo 'klt 0.9.2' && exit 0\n"
+                             "printf 'positional arguments:\\n    drc\\n'\n")
+            stale.chmod(0o755)
+            placed, record = Path(tmp) / "x.def", Path(tmp) / "record.json"
+            placed.write_text("unread")
+            record.write_text("kept")
+            old = td.DEF, td.EVIDENCE
+            td.DEF, td.EVIDENCE = placed, record
+            try:
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    code = td.run(db, stale, placed, write=True)
+            finally:
+                td.DEF, td.EVIDENCE = old
+            self.assertEqual((code, record.read_text()), (2, "kept"))
+            self.assertIn("installed klt is 0.9.2", out.getvalue())
 
 
 if __name__ == "__main__":

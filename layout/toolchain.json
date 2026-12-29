@@ -84,7 +84,10 @@
     "klayout-tools #9782: a place stage that leaves cells illegal (OpenROAD",
     "DPL-0701) now fails instead of routing on, which is how the CPU core's",
     "old route was found to start from an illegal placement. klt_required_commands",
-    "is unchanged."
+    "is unchanged.",
+    "PIN RECORD (issue #103, 2026-12-29, later): klt_required_commands grows by",
+    "tap-distance, which flow/tap_distance.py invokes. The version pin is",
+    "unchanged."
   ],
   "klt_install": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
   "klt_required_commands": [
@@ -94,7 +97,8 @@
     "synthesize",
     "place-and-route",
     "functional-verification",
-    "sta"
+    "sta",
+    "tap-distance"
   ],
   "klt_last_verified_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
   "klayout_package_min": "0.30"

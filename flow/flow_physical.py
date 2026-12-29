@@ -197,7 +197,9 @@ def comparable(command: str, record: dict) -> dict:
             sta = view.get("klt_sta") or {}
             if sta.get("spef_content_hash") == f"sha256:{condition.get('spef_sha256')}":
                 sta["spef_content_hash"] = "this condition's extraction"
-            smoke.drop(view, ["klt_sta", "engine_version"])  # may be absent
+            openroad = (out.get("flow") or {}).get("engine_versions", {}).get("openroad")
+            if openroad:
+                cpu.drop_sta_version(sta, openroad)
     for path in smoke.VOLATILE + VOLATILE_EXTRA:
         smoke.drop(out, path)
     if command == "lvs":
@@ -886,7 +888,8 @@ def judge_sta(report: dict, views: dict, condition: str, extracted: bool,
     return ("BLOCKED" if missing else "FAIL" if misses else "PASS"), missing + misses
 
 
-def time_condition(condition: str, env: dict, ends: dict | None) -> dict:
+def time_condition(condition: str, env: dict, ends: dict | None,
+                   openroad: str) -> dict:
     """Extract once for this RC condition and use its SPEF at every Liberty view."""
     result = {"checks": {"min": ["hold"], "max": ["setup", "data_oe_release"],
                          "nominal": ["diagnostic"]}[condition],
@@ -942,6 +945,10 @@ def time_condition(condition: str, env: dict, ends: dict | None) -> dict:
             status = "BLOCKED"
             reasons.append("klt sta does not identify this condition's SPEF "
                            f"(spef_content_hash {report.get('spef_content_hash')})")
+        foreign = cpu.sta_version_reasons(report, openroad)
+        if foreign:
+            status = "BLOCKED"
+            reasons += foreign
         view.update(klt_sta=scrub("sta", report), clock_slew_pass=views, verdict=status)
         result["reasons"].extend(f"{load}-{slew}: {r}" for r in reasons)
         verdict = cpu.worse(verdict, status)
@@ -954,7 +961,8 @@ def extracted_timing(flow: dict, env: dict, par_verdict: str, net: dict) -> dict
         ends, unidentified = design_endpoints(net), None
     except (OSError, ValueError, KeyError, TypeError) as exc:
         ends, unidentified = None, f"synchronizer and interface paths not identified: {exc}"
-    conditions = {name: time_condition(name, env, ends) for name in ("min", "max")}
+    conditions = {name: time_condition(name, env, ends, flow["engine_versions"]["openroad"])
+                  for name in ("min", "max")}
     if (conditions["min"].get("rules_sha256") and
             conditions["min"]["rules_sha256"] == conditions["max"].get("rules_sha256")):
         for result in conditions.values():
@@ -967,7 +975,8 @@ def extracted_timing(flow: dict, env: dict, par_verdict: str, net: dict) -> dict
     verdict = cpu.worse(conditions["min"]["verdict"], conditions["max"]["verdict"])
     if verdict == "BLOCKED":
         # Retain the nominal observation separately from the sign-off verdict.
-        conditions["nominal"] = time_condition("nominal", env, ends)
+        conditions["nominal"] = time_condition("nominal", env, ends,
+                                      flow["engine_versions"]["openroad"])
     gates = {k: r["verdict"] for k, r in conditions.items()}
     # A route that is incomplete, or not of the committed netlist, is still
     # timed for diagnosis but can never pass.

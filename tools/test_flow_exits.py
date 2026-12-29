@@ -99,7 +99,7 @@ if "--help" in argv:
           "           synthesize RTL\n    place-and-route\n              "
           "   place and route\n    functional-verification\n              "
           "          run a cocotb regression\n    sta      standalone "
-          "timing analysis\n\noptions:\n  -h, --help\n")
+          "timing analysis\n    tap-distance\n\noptions:\n  -h, --help\n")
     sys.exit(0)
 cmd = argv[0]
 scenario = os.environ.get("FLOW_TEST_SCENARIO", "clean")

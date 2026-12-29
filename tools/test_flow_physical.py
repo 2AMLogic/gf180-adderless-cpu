@@ -26,6 +26,7 @@ Run: python3 tools/test_flow_physical.py
 
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -154,7 +155,7 @@ if "--version" in argv:
 if "--help" in argv:
     print("usage: klt [-h] [--version] <command> ...\n\npositional arguments:\n    "
           "drc\n    lvs\n    erc\n    synthesize\n    place-and-route\n    "
-          "functional-verification\n    sta\n    pdk\n    stats\n\n")
+          "functional-verification\n    sta\n    pdk\n    stats\n    tap-distance\n\n")
     sys.exit(0)
 cmd = argv[0]
 with open(os.environ["FLOW_TEST_LOG"], "a") as fh:
@@ -789,6 +790,21 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
         self.assertIn("does not identify this condition's SPEF",
                       " ".join(self.evidence("sta")["flow"]["reasons"]))
+
+    def test_a_view_without_an_engine_version_does_not_drift(self):
+        spec = importlib.util.spec_from_file_location(
+            "flow_physical", REPO / "flow/flow_physical.py")
+        physical = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(physical)
+
+        def compared(**reading):
+            return physical.comparable("sta", {
+                "flow": {"engine_versions": {"openroad": "OpenROAD 26Q3"}},
+                "rc_conditions": {"min": {"views": [{"klt_sta": reading}]}}})
+
+        self.assertEqual(compared(), compared(engine_version=None))
+        self.assertEqual(compared(), compared(engine_version="26Q3"))
+        self.assertNotEqual(compared(), compared(engine_version="24Q1"))
 
     def test_replay_rejects_changed_physical_inputs(self):
         self.assertEqual(self.run_flow("clean", "--write").returncode, 0)

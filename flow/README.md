@@ -322,7 +322,11 @@ incomplete cell-delay run or missing Liberty delay table). `--write` never
 replaces committed evidence with a BLOCKED record; it goes to
 `flow/build/cpu/blocked-<step>.json`. Check mode also compares the four
 `verification/evidence/cpu-mapped*.json` reports, netlist, state-map,
-request and cell-model hashes included. `make flow-cpu` currently
+request and cell-model hashes included. The comparison leaves out the PDK's
+installation time (`pdk.install.synced`); its revision and hashes stay. klt's
+per-reading STA `engine_version` is optional: missing and matching compare
+alike, and one naming another engine than the run's OpenROAD is BLOCKED (the
+same holds for the extracted views and the with-adder comparison). `make flow-cpu` currently
 returns 1 for the `sta-min` hold miss recorded above.
 
 ## CPU physical flow (issue #86)
@@ -545,7 +549,9 @@ PDK cell GDS, each diffusion point to the nearest contacted tap of its own
 well, straight-line, using the pinned `klt tap-distance`. Its verdict and
 distances are proven upper bounds, so rounding cannot turn a violation into
 a pass. The script hashes the exact bytes it measures and holds the flow's
-build lock. `evidence/cpu-tap-distance.json` records, against the
+build lock. It first runs the shared pin check: any other klt is BLOCKED and
+the record stands. `evidence/cpu-tap-distance.json` records the klt version
+that measured it and, against the
 15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.765 um
 for NMOS**. Its control removes the 360 `filltie` cells and fails. The
 pitch in one row overstates the distance because the taps of neighbouring
