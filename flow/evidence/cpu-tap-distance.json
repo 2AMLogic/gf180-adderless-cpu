@@ -1,4 +1,7 @@
 {
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f"
+  },
   "verdict": "PASS",
   "limit_um": 15.0,
   "def_sha256": "a7fa37d17a5ec0b195bc8b904bccc72b3b06d1eabe45e54de7ac97a3d27a1d65",
