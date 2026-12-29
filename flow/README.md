@@ -551,7 +551,10 @@ distance can cross a gap in a concave N-well, so PMOS also has to lie wholly
 inside DF.13_MV's well-clipped reach: the contacted taps grown in 0.5 um
 steps to 15 um, clipped to N-well after each step, as the pinned klt's deck
 constructs it (the deck passes a diffusion that only partly intersects that
-reach; this gate does not). The straight-line verdict and
+reach; this gate does not). Both use KLayout sizing mode 1, which bevels
+corners. On a rectangular tap the resulting octagon extends past the
+Euclidean offset at its corners and can undercount uncovered area relative
+to circular growth. The straight-line verdict and
 distances are proven upper bounds, so rounding cannot turn a violation into
 a pass. The script hashes the exact bytes it measures and holds the flow's
 build lock. It first runs the shared pin check: any other klt is BLOCKED and

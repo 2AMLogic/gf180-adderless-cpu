@@ -38,14 +38,14 @@
         "role": "derived",
         "path": "flow/netlists/adderless_core_hold.v",
         "passed": true,
-        "content_hash": "sha256:4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d"
+        "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
       },
       {
         "check": "present",
         "role": "derived",
         "path": "flow/netlists/adderless_core_synth.v",
         "passed": true,
-        "content_hash": "sha256:06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823"
+        "content_hash": "sha256:d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
       },
       {
         "check": "recorded_hash",
@@ -61,11 +61,14 @@
         "generator": "klt synthesize (flow/flow_cpu.py, step synth)",
         "passed": true
       }
-    ]
+    ],
+    "description": "The CPU RTL, its synthesis request, the netlist as synthesized and the hold-repaired netlist. The recorded digests are those of flow/evidence/cpu-synth.json and cpu-hold.json, which signoff/check_signoff.py requires. rtl/smoke_reg.v is a toolchain exercise, not part of the block."
   },
   "provenance": {
-    "klt_version": "0.9.2",
-    "klayout_version": null,
+    "klt_version": "0.10.15.dev589+g1d6a1014936f",
+    "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -75,14 +78,14 @@
             "path": "flow/netlists/adderless_core_hold.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d"
+          "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
         },
         {
           "path": {
             "path": "flow/netlists/adderless_core_synth.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823"
+          "content_hash": "sha256:d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
         },
         {
           "path": {
@@ -110,10 +113,10 @@
             "path": "signoff/item1-inventory.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:0fe5f5370b0fd6bc476fd6e4735ed82957c4f3c554b288e89f620203afa46a90"
+          "content_hash": "sha256:b65fd4342787b4afec8bdca147ed32d8a0bec24829a1f3a72382b93da14eed5a"
         }
       ],
-      "content_hash": "sha256:a92ab1fb90d8bea15e1c65d6ad29184dac2c7a53f550a1ab75d9c37426119a61"
+      "content_hash": "sha256:c8573bf119e19bf5c3bde9944d608e886cc9aa2dc9fc2fe2a965825842142e24"
     }
   }
 }

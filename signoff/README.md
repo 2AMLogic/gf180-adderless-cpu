@@ -1,7 +1,7 @@
 # signoff
 
 The block manifest for the CPU and the tier report `klt signoff` grades from
-it, with the `klt` pinned in `layout/toolchain.json` (0.9.2).
+it, with the `klt` pinned to commit `1d6a1014936f` in `layout/toolchain.json`.
 
 **The report says `tier: null`, with 3 of 11 T1 items met. No tier is claimed.**
 The spec is ratified; the manifest lists its eleven rows. A ratified row is a
@@ -38,14 +38,14 @@ for them.
 
 | Item | Why it is unmet | Closes with |
 |---|---|---|
-| 2 Layout | No routed GDS | #103, then #112 |
-| 3 DRC clean | `flow/evidence/cpu-drc.json` is `BLOCKED`. The DRC reports in `flow/evidence/drc.json` are of the smoke register, not this block | #103, then #112 |
-| 4 LVS clean | `flow/evidence/cpu-lvs.json` is `BLOCKED` | #103, then #112 |
-| 5 Corner verification vs a ratified spec | No extracted timing: `cpu-sta-extracted.json` is `BLOCKED`. `cpu-sta-max.json` and `cpu-sta-min.json` are pre-layout wire-load estimates, and `sta-min` is recorded `FAIL` (hold -0.002 ns). The functional suite passes (`verification/evidence/cpu.json`) but is only half the item: cited alone, `klt` grades it `unmet` (`partial_coverage`) | #107, then #114 |
+| 2 Layout | The routed GDS is a build artifact. Its signoff citation is pending | #112 |
+| 3 DRC clean | The CPU's DRC record and separate tap-distance measurement pass. The signoff citation is pending | #112 |
+| 4 LVS clean | The CPU's LVS record matches signals and supplies. The signoff citation is pending | #112 |
+| 5 Corner verification vs a ratified spec | `cpu-sta-extracted.json` records hold, setup and `data_oe` release misses. The functional suite passes (`verification/evidence/cpu.json`) and covers the functional part of this item | #107, then #114 |
 | 6 Monte Carlo | No report, and no statement that no spec row is statistical | #114 |
 | 7 Post-layout verification | No SDF-annotated run on a routed netlist | #113 |
 | 8 Characterization report | No report | #115 |
-| 11 Power delivery | `flow/evidence/cpu-erc.json` is `BLOCKED` | #103, then #112 |
+| 11 Power delivery | The CPU supply ERC passes. The signoff citation is pending | #112 |
 
 ## The drift check
 
@@ -60,9 +60,9 @@ It fails when:
 
 `test_check_signoff.py` shows these failing on temporary copies.
 
-`klt` 0.9.2 binds hygiene files by raw bytes, so **any edit to `README.md`, the
-CI workflow or another item-10 file turns the job red** until item 10 is
-re-attested.
+The item-10 inventory binds hygiene files by raw bytes, so **any edit to
+`README.md`, the CI workflow or another item-10 file turns the job red**
+until item 10 is re-attested.
 
 ## Regenerating after a change
 
