@@ -927,6 +927,28 @@ def select_checks(netlist, pdk, work):
             report, errors + misses)
 
 
+def split_oe_register() -> list:
+    """Tcl that duplicates the flip-flop driving `data_oe`.  The copy
+    (same cell, CLK, D and RN) drives the port alone; the original moves
+    to `data_oe_int` with every internal load."""
+    return [
+        "set block [ord::get_db_block]",
+        "set port_net [$block findNet data_oe]",
+        "set loads {}",
+        "foreach it [$port_net getITerms] {",
+        "  if {[$it isOutputSignal]} { set q $it } else { lappend loads $it }",
+        "}",
+        "set ff [$q getInst]",
+        "set copy [odb::dbInst_create $block [$ff getMaster] data_oe_pin_ff]",
+        "set internal [odb::dbNet_create $block data_oe_int]",
+        "foreach it [concat $loads [list $q]] { $it disconnect; $it connect $internal }",
+        "foreach pin {CLK D RN} {",
+        "  [$copy findITerm $pin] connect [[$ff findITerm $pin] getNet]",
+        "}",
+        "[$copy findITerm Q] connect $port_net",
+    ]
+
+
 def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
                 netlist: Path, out: Path) -> Path:
     """Repair at the hold-worst electrical endpoint, then report the
@@ -935,10 +957,10 @@ def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
                       sdc(HOLD_LOAD_PF, HOLD_SLEW_NS))
     L += ['puts "=== HOLD BEFORE ==="',
           "report_check_types -min_delay -violators -format end -digits 4"]
-    # The generic dlyc_1 holds data_oe but releases late at ss_125C.
-    # Buffer this output once, before the first repair.  The strong final
-    # driver sees the pin load and the strobe fanout.
+    # The pin gets its own copy of the output-enable flip-flop, once,
+    # before the first repair: the original keeps the internal loads.
     if corner == HOLD_ORDER[0]:
+        L += split_oe_register()
         for i, cell in enumerate(OE_BUFFERS, 1):
             L.append(f"insert_buffer -net [get_nets data_oe] "
                      f"-buffer_cell {LIB}__{cell} "
