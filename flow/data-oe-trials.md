@@ -62,11 +62,49 @@ ODB it stopped with `DRT-0218`; from DEF plus guides the reroute sat at 93
 violations and was stopped by hand
 ([klt issue](https://github.com/2AMLogic/klayout-tools/issues/12271)).
 
+## Inverters behind the copy flip-flop (latest attempt, not closed)
+
+The copy flip-flop now drives the pin through `clkbuf_1 -> buf_20 ->
+inv_1 -> inv_16`. Without a clock tree, the two buffers hold the pin in the
+netlist estimates. Place-and-route removed both and kept the inverters
+(resized to `inv_3` and `inv_16` on the routes inspected), so no `--eco`
+step and no RTL change is needed to get a pin stage into the route. The code
+is on `wip/issue-107-oe-inverters` (not for merge).
+
+**Netlist estimates** (`make flow-cpu-write` on that netlist, `9c6a704d…`;
+the records it wrote are not committed): synthesis, hold repair, no-adder
+and its control, mapped suites and their mutant controls, `sta-max` and
+select timing passed. `sta-min` **FAIL**: `data_oe` hold -0.011 ns at
+`ff_n40C_5v50` (the committed record fails too, -0.002 ns on
+`prog_addr[9]`).
+
+**Routes** of that netlist, `request-par.json` with only `seed` and the
+input changed. Readings are from the extracted SPEF of each RC condition
+(`klt sta` and the OpenROAD clock-slew pass):
+
+| Seed | `data_oe` release, `ss_125C_4v50`, 50 fF / 1.0 ns (budget 4.5) | Rest |
+| ---: | ---: | --- |
+| 2 | 4.749 ns (**-0.249**) | every other min-RC and max-RC check passed |
+| 3 | 4.549 ns (**-0.049**) | every other min-RC and max-RC check passed; worst hold is `data_oe`, +0.018 |
+| 1, 4 | not read | routed; timing not run |
+
+Seed 3 is the closest reading so far: the only miss is that one view's
+release. It is not signoff evidence. Its `klt place-and-route` run wrote a
+routed DEF, with 0 violations in the router log, but no JSON report. No DRC,
+LVS or routed-netlist check was run on any of these routes. Seeds 1 and 4
+were left unread because the host's disk filled and the OpenROAD container
+image could no longer be pulled.
+
+A what-if on the seed 2 route (`replace_cell`, same SPEF) put `inv_3 ->
+inv_8` at 4.597 ns release against 4.749 as routed, with hold still met. A
+netlist ending in `inv_8` makes the hold step add a delay cell to the pin,
+and the estimates then miss release by more than 2 ns, so it was not routed.
+
 ### What is left
 
-1. A way to get the pin stage into the route. Either a working `--eco` step
-   in `flow_physical.py`, or a netlist whose place-and-route leaves the
-   right cell there.
-2. Netlist estimates that pass on the split netlist. Route A's netlist does
-   not, and variant B's were not run.
-3. Regenerating every record from the hold step on.
+1. A route that passes every view: other seeds, or a smaller pin inverter.
+   Seed 3 needs 0.049 ns at one view and has 0.018 ns of hold to spare.
+2. The netlist `data_oe` hold estimate (-0.011 ns).
+3. The equivalence proof (`make flow-equiv`, added since these trials
+   began) on a netlist with a duplicated flip-flop. It was not run.
+4. Regenerating every record from the hold step on.
