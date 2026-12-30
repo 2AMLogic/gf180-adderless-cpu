@@ -14,7 +14,7 @@ Steps, per variant unless said:
   synth      klt synthesize from the committed request
              (flow/request-synth-cpu.json, flow/request-synth-adder-ref.json)
   hold       OpenROAD hold repair at the five DR-0006 views, as flow_cpu.py
-             runs it: the same sdc(), the same data_oe buffers
+             runs it: the same sdc(), the same data_oe chains
   noadder    tools/check_no_adder.py on the repaired netlist and the
              elaborated core.  The product must pass; the baseline must be
              rejected, for adder cells or two-word carries
@@ -238,7 +238,8 @@ def hold_record(hr: dict, areas: dict) -> dict:
     counts = fc.cell_counts(noadder, hr["netlist"].read_text()) if hr["netlist"] else {}
     return {
         "synth_netlist_sha256": hr["synth_sha"], "netlist_sha256": hr["sha"],
-        "cells_added": hr["cells_added"], "data_oe_buffers": fc.OE_BUFFERS,
+        "cells_added": hr["cells_added"], "data_oe_pin_chain": fc.OE_PIN_CHAIN,
+        "data_oe_load_chain": fc.OE_LOAD_CHAIN,
         "data_oe_release_deadline_ns": fc.OUT_RELEASE_NS,
         "views": hr["views"], "constraints": fc.sdc(fc.HOLD_LOAD_PF, fc.HOLD_SLEW_NS),
         "placement": "none", "wire_parasitics": "none",

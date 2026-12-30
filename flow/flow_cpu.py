@@ -51,8 +51,9 @@ renames the nets it splits, so each state map is still derived from the
 netlist as synthesized (same flip-flop instances, their names intact)
 and names that netlist's sha256.
 
-OUT release (`sta`).  The first hold view buffers data_oe separately to
-meet both hold and the DR-0003 release deadline.  At each electrical
+OUT release (`sta`).  Before the first hold view, isolate_oe gives the
+data_oe pin and the enable's internal loads separate chains off the
+flip-flop, to meet both hold and the DR-0003 release deadline.  At each electrical
 endpoint, OpenROAD checks the falling enable on the final netlist in
 addition to klt's setup and hold estimates.
 
@@ -109,7 +110,14 @@ CORNERS = ["ss_n40C_4v50", "ss_125C_4v50", "tt_025C_5v00",
            "ff_n40C_5v50", "ff_125C_5v50"]
 CLOCK_NS = 100.0
 OUT_RELEASE_NS = 5.0  # DR-0003: release after the OUT capture edge
-OE_BUFFERS = ("clkbuf_1", "buf_20", "buf_1", "buf_20")
+# The enable flip-flop drives nothing but these two chains (isolate_oe): the
+# data_oe pin has its own, and the enable's internal loads theirs.  Each
+# inverts an even number of times.  place-and-route's repair_design removes
+# the buffers, not the inverters, so the routed pin keeps inv_1 -> inv_20
+# and the flip-flop stays off both the pin load and the internal fanout.
+# The buffers give the netlist estimates (no clock latency) their hold.
+OE_PIN_CHAIN = ("inv_1", "buf_16", "buf_1", "inv_20")
+OE_LOAD_CHAIN = ("inv_1", "inv_8")
 # Hold is worst at the fastest launch: the fast views first, then the
 # typical and slow ones (their flip-flops need longer hold times).
 HOLD_ORDER = ["ff_n40C_5v50", "ff_125C_5v50", "tt_025C_5v00",
@@ -927,6 +935,28 @@ def select_checks(netlist, pdk, work):
             report, errors + misses)
 
 
+def isolate_oe(text: str) -> str:
+    """Split the data_oe flip-flop's output into OE_PIN_CHAIN, which drives
+    the port alone, and OE_LOAD_CHAIN, which drives the enable's internal
+    loads as `oe_state`.  ValueError unless one Q drives data_oe."""
+    head, sep, body = text.partition("  wire data_oe;\n")
+    if not sep or len(re.findall(r"\.Q\(data_oe\)", body)) != 1:
+        raise ValueError("data_oe is not one declared, flip-flop-driven net")
+    body, end, tail = body.rpartition("endmodule")
+    body = re.sub(r"(?<![\w\\.])data_oe(?![\w\[])", "oe_state", body)
+    body = body.replace(".Q(oe_state)", ".Q(oe_q)")
+    wires, cells = ["oe_q", "oe_state"], []
+    for stem, chain, out in (("oe_pin", OE_PIN_CHAIN, "data_oe"),
+                             ("oe_load", OE_LOAD_CHAIN, "oe_state")):
+        nets = ["oe_q", *(f"{stem}_n{i}" for i in range(1, len(chain))), out]
+        wires += nets[1:-1]
+        cells += [f"  {LIB}__{cell} {stem}{i + 1} (\n    .I({nets[i]}),\n"
+                  f"    .{'ZN' if 'inv' in cell else 'Z'}({nets[i + 1]})\n  );\n"
+                  for i, cell in enumerate(chain)]
+    decls = "".join(f"  wire {n};\n" for n in wires)
+    return head + sep + decls + body + "".join(cells) + end + tail
+
+
 def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
                 netlist: Path, out: Path) -> Path:
     """Repair at the hold-worst electrical endpoint, then report the
@@ -935,14 +965,6 @@ def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
                       sdc(HOLD_LOAD_PF, HOLD_SLEW_NS))
     L += ['puts "=== HOLD BEFORE ==="',
           "report_check_types -min_delay -violators -format end -digits 4"]
-    # The generic dlyc_1 holds data_oe but releases late at ss_125C.
-    # Buffer this output once, before the first repair.  The strong final
-    # driver sees the pin load and the strobe fanout.
-    if corner == HOLD_ORDER[0]:
-        for i, cell in enumerate(OE_BUFFERS, 1):
-            L.append(f"insert_buffer -net [get_nets data_oe] "
-                     f"-buffer_cell {LIB}__{cell} "
-                     f"-buffer_name oe_buf{i} -net_name oe_net{i}")
     L += ["repair_timing -hold -hold_margin 0.0",
           'puts "=== HOLD AFTER ==="',
           "report_check_types -min_delay -violators -format end -digits 4",
@@ -1010,7 +1032,13 @@ def hold_repair(na, netlist: Path, libs: Path, work: Path) -> dict:
     did not run (then there is no final netlist) and every view that
     still reports a hold violator after its repair."""
     work.mkdir(parents=True, exist_ok=True)
-    cur, views, reasons = netlist, [], []
+    cur, views, reasons = work / "isolated.v", [], []
+    try:
+        cur.write_text(isolate_oe(netlist.read_text()), encoding="utf-8")
+    except ValueError as exc:
+        return {"status": "BLOCKED", "netlist": None, "sha": None,
+                "synth_sha": sha256(netlist), "views": [], "cells_added": None,
+                "reasons": [str(exc)]}
     for corner in HOLD_ORDER:
         out = work / f"repaired-{corner}.v"
         v = hold_view(corner, cur, libs, out)
@@ -1154,7 +1182,8 @@ def main() -> int:
         record("hold", hr["status"], {
             "synth_netlist_sha256": hr["synth_sha"],
             "netlist_sha256": hr["sha"], "cells_added": hr["cells_added"],
-            "data_oe_buffers": OE_BUFFERS,
+            "data_oe_pin_chain": OE_PIN_CHAIN,
+            "data_oe_load_chain": OE_LOAD_CHAIN,
             "data_oe_release_deadline_ns": OUT_RELEASE_NS,
             "views": hr["views"],
             "constraints": sdc(HOLD_LOAD_PF, HOLD_SLEW_NS),

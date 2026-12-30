@@ -573,6 +573,25 @@ Path Type: min
             "[WARNING EST-0027]")], "No paths found.\n")
         self.assertEqual(flow.hold_violators(clean, "BEFORE"), [])
 
+    def test_isolate_oe_splits_the_pin_from_the_internal_loads(self):
+        out = flow.isolate_oe(
+            "module m(data_oe);\n  output data_oe;\n  wire data_oe;\n"
+            "  and2 g (.A1(data_oe));\n  dff f (.Q(data_oe));\n"
+            "  assign { s } = { data_oe };\nendmodule\n")
+        self.assertIn(".A1(oe_state)", out)
+        self.assertIn(".Q(oe_q)", out)
+        self.assertIn("= { oe_state };", out)
+        # one driver each, and both chains start at the flip-flop
+        self.assertEqual(out.count("(data_oe)\n  );"), 1)
+        self.assertEqual(out.count("(oe_state)\n  );"), 1)
+        self.assertEqual(out.count(".I(oe_q)"), 2)
+        for chain in (flow.OE_PIN_CHAIN, flow.OE_LOAD_CHAIN):
+            self.assertEqual(sum("__inv" in f"__{c}" for c in chain) % 2, 0)
+
+    def test_isolate_oe_refuses_an_undriven_enable(self):
+        with self.assertRaises(ValueError):
+            flow.isolate_oe("module m();\n  wire data_oe;\nendmodule\n")
+
     def test_the_script_constraints_are_the_sta_ones(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
@@ -601,8 +620,8 @@ Path Type: min
         self.assertIn("set_load 0.01 [all_outputs]", text)
         self.assertIn("set_false_path -from [get_ports irq]", text)
         self.assertEqual(text.count("repair_timing -hold"), 1)
-        self.assertEqual(text.count("insert_buffer -net [get_nets data_oe]"), 4)
-        self.assertLess(text.index("insert_buffer"), text.index("repair_timing"))
+        # the data_oe chains are in the netlist this script reads (isolate_oe)
+        self.assertNotIn("insert_buffer", text)
         self.assertIn("write_verilog /l/out.v", text)
         self.assertNotIn("set_input_delay", text.split("set_false_path")[1])
 
@@ -647,7 +666,8 @@ class Evidence(unittest.TestCase):
         kept = flow.EVID / "cpu-hold.json"
         flow.dump(kept, {"old": True})
         netlist = self.root / "synth.v"
-        netlist.write_text("module adderless_core(); endmodule\n")
+        netlist.write_text("module adderless_core();\n  wire data_oe;\n"
+                           "  dff f (.Q(data_oe));\nendmodule\n")
         timeout = subprocess.TimeoutExpired("openroad", flow.KLT_TIMEOUT_S)
         with mock.patch.object(flow, "run_group", side_effect=timeout):
             result = flow.hold_repair(None, netlist, self.root,
