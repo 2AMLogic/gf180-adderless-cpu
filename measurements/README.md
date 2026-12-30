@@ -8,7 +8,8 @@ comparison results and the supporting flow revisions here.
 | Record | What it is |
 | --- | --- |
 | [`adder-ref-comparison.json`](adder-ref-comparison.json), [`adder-ref-comparison.md`](adder-ref-comparison.md) | The with-adder comparison of DR-0006 row 11 (issue #87): the product core and the `adder-ref` baseline through one flow, pre-layout estimates. The table is generated from the record. |
-| [CPU core area](cpu-core-area-2026-12-29-33454ee7f28be1ab3bbbfccc870e74431890a60fd1923cf8df5043791ca040a5.json) | DR-0006 row 10 on the routed, DRC-clean, LVS-matched core (issue #103): 0.052838 mm², target missed, within fallback. |
+| [CPU core area](cpu-core-area-2026-12-30-1c8da806f1864e5d8e847c614fdd33f6999543df966b7bf88a2b362d7b87d4fc.json) | DR-0006 row 10 on the route repaired after placement and clock-tree synthesis (issue #107): 0.052838 mm², target missed, within fallback. |
+| [Previous route](cpu-core-area-2026-12-29-33454ee7f28be1ab3bbbfccc870e74431890a60fd1923cf8df5043791ca040a5.json) | DR-0006 row 10 on the routed, DRC-clean, LVS-matched core (issue #103): 0.052838 mm², target missed, within fallback. |
 | [Earlier attempt](cpu-core-area-2026-12-28.json) | Attempted outline of the unrouted core (issue #86). Superseded by the record above: the core now routes. |
 
 ## CPU placement core

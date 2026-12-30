@@ -17,7 +17,7 @@
         "role": "testbench",
         "path": "Makefile",
         "passed": true,
-        "content_hash": "sha256:632be61d41d0c2f7c07f5b201c25ee04e51179d747f595ed45e38d72cd3509cc"
+        "content_hash": "sha256:13a07f18d4c31dcf0647e4a1989361273d4a7b0d112fd011fcae1aa2d1dc1fd8"
       },
       {
         "check": "present",
@@ -164,7 +164,7 @@
         "role": "testbench",
         "path": "tools/check_no_adder.py",
         "passed": true,
-        "content_hash": "sha256:1c8a0a4bef42e1f276052c1cb91880ff6b96611752cc2b35b569db5d8b23b013"
+        "content_hash": "sha256:f64767fdc2278c939f36a5267150f5c46618a374c6d68cf1513237d656eaa935"
       },
       {
         "check": "present",
@@ -584,7 +584,7 @@
         "role": "testbench",
         "path": "tools/test_check_no_adder.py",
         "passed": true,
-        "content_hash": "sha256:6d41162184f252adf57b10560298a075f454095bb43e0ca49baa5e9eb0344bef"
+        "content_hash": "sha256:a98cce7ff990bf46f9dcb65ce5771d50b34e10e2d13c6eabfd5523ce4474a2bd"
       },
       {
         "check": "present",

@@ -1033,8 +1033,10 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
                                  "FV_VENV=venv", "flow-cpu-par", "flow-cpu-par-write"],
                                 cwd=self.tmp, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(result.stdout.splitlines(), ["flow/flow_physical.py --venv venv",
-                                                     "flow/flow_physical.py --venv venv --write"])
+        self.assertEqual([line.rstrip() for line in result.stdout.splitlines()],
+                         [f"flow/{script}.py --venv venv{flag}"
+                          for flag in ("", " --write")
+                          for script in ("flow_physical", "routed_checks")])
 
     def test_missing_pin_command_blocks_before_any_step(self):
         p = self.run_flow("clean", engines=False)
@@ -1044,6 +1046,30 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
 
 def venv_dir(tmp):
     return tmp / "venv"
+
+
+class RepairTargets(unittest.TestCase):
+    """request-par.json's repair targets against the DR-0006 budgets the
+    sign-off STA grades (flow_cpu.sdc)."""
+
+    def test_repair_targets_follow_the_dr0006_budgets(self):
+        with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
+            from flow_cpu import sdc
+        budgets = sdc(0.05, 1.0)
+        got = json.loads((REPO / "flow/request-par.json").read_text())["constraints"]
+        inputs = dict(budgets["input_delays"])
+        del inputs["irq"]  # the excepted asynchronous input: not repaired
+        self.assertEqual(got["input_delays"], inputs)
+        outputs = budgets["output_delays"]
+        self.assertEqual(set(got["output_delays"]), set(outputs))
+        for port, bound in got["output_delays"].items():
+            if port.startswith("select["):
+                # tighter than the budget, for the load P&R cannot set
+                self.assertGreater(bound["max_ns"], outputs[port]["max_ns"])
+                self.assertEqual(bound["min_ns"], outputs[port]["min_ns"])
+            elif port != "data_oe":  # data_oe aims at its release deadline
+                self.assertEqual(bound, outputs[port], port)
+        self.assertGreater(got["hold_margin_ns"], budgets["clock_uncertainty_ns"])
 
 
 if __name__ == "__main__":

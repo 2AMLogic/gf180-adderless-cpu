@@ -189,11 +189,19 @@ flow-cpu-write: $(FV_VENV)/bin/klt
 # openroad on PATH and the installed gf180mcu PDK; the route step alone
 # runs for over an hour when detailed routing does not converge
 # (flow/README.md, "CPU physical flow").
+# The routed netlist's no-adder, directed and agreement checks
+# (flow/routed_checks.py) follow unless the physical run is BLOCKED, and
+# the worse of the two exit codes is the target's.
+RUN_CPU_PAR = "$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)" $(1); \
+	status=$$?; [ $$status -ge 2 ] && exit $$status; \
+	"$(FV_VENV)/bin/python" flow/routed_checks.py --venv "$(FV_VENV)" $(1); \
+	routed=$$?; [ $$routed -gt $$status ] && status=$$routed; exit $$status
+
 flow-cpu-par: $(FV_VENV)/bin/klt
-	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)"
+	$(call RUN_CPU_PAR,)
 
 flow-cpu-par-write: $(FV_VENV)/bin/klt
-	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)" --write
+	$(call RUN_CPU_PAR,--write)
 
 # DF.13_MV / DF.14_MV on the routed DEF flow-cpu-par leaves behind, which
 # the DRC deck only approximates.  Check mode against
