@@ -52,9 +52,10 @@ def suite(klt: Path, env: dict, name: str, smap: Path, models: Path,
 
 def observe(klt: Path, env: dict) -> dict:
     na = cpu.load_module("check_no_adder", REPO / "tools/check_no_adder.py")
-    agr = cpu.load_module("agreement_runner", REPO / "tools/agreement.py")
     from agreement import traces
+    from agreement.suite import Suite
 
+    programs = Suite().programs
     par = json.loads((cpu.EVID / "cpu-par.json").read_text())["flow"]
     synth, log = SYNTH / "adderless_core_synth.v", SYNTH / "synth_adderless_core.run.log"
     for path in (NETLIST, synth, log):
@@ -100,11 +101,12 @@ def observe(klt: Path, env: dict) -> dict:
         reasons.append(f"directed tests failed: {bad}")
 
     tdir = WORK / "agreement-traces"
-    for program in agr.LOADED.programs.values():
+    for program in programs.values():
         traces.write(tdir, program.name, "sim", traces.sim_records(program))
     agreement = suite(klt, env, "agreement", smap, models,
                       module=cpu.AGREEMENT_MODULE, traces=tdir)
-    astatus, areasons, rows = cpu.agreement_verdict(agreement, tdir, False, agr)
+    astatus, areasons, rows = cpu.agreement_verdict(
+        agreement, tdir, False, list(programs))
     if astatus == "BLOCKED":
         raise Blocked("; ".join(areasons))
     reasons += areasons if astatus != "PASS" else []

@@ -596,17 +596,16 @@ AGREEMENT_MODULE = "test_agreement"
 
 
 def agreement_verdict(report: dict, trace_dir: Path, control: bool,
-                      runner) -> tuple:
+                      programs: list[str]) -> tuple:
     """The DR-0005 rule on a mapped core.  Golden: every test passes and
     the core's traces agree with the simulator's and reproduce the
-    committed RTL ones.  Control: tools/agreement.py's named tests fail
-    on a comparator report (its missed_named_tests, the check its
-    control_verdict runs).  -> (status, reasons, rows compared); the
-    module ran `runner.MUST_FAIL` tests."""
+    committed RTL ones.  For the mutant, each required test must fail
+    on a comparator report.  Return the status, reasons and row count."""
     from agreement import suite, traces
+    from agreement.control import missed_named_tests
+
     tests = {t["name"].removeprefix(AGREEMENT_MODULE + "."): t
              for t in report.get("tests", [])}
-    programs = list(runner.LOADED.programs)
     if len(tests) != len(programs) + 2:
         return "BLOCKED", [f"{len(tests)} agreement tests ran; report "
                            f"status {report.get('status')}"], 0
@@ -615,7 +614,7 @@ def agreement_verdict(report: dict, trace_dir: Path, control: bool,
         if report.get("status") != "pass" or bad:
             return "FAIL", [f"agreement tests failed: {bad}"], 0
     else:
-        missed = runner.missed_named_tests(tests)
+        missed = missed_named_tests(tests)
         if missed:
             return "FAIL", [f"mutant did not fail on a trace mismatch: "
                             f"{missed}"], 0
@@ -1116,8 +1115,9 @@ def main() -> int:
         print(f"BLOCKED: host engine(s) not on PATH: {', '.join(missing)}")
         return EXIT["BLOCKED"]
     na = load_module("check_no_adder", REPO / "tools/check_no_adder.py")
-    agr = load_module("agreement_runner", REPO / "tools/agreement.py")
-    from agreement import traces as atraces
+    from agreement import suite, traces
+
+    programs = suite.Suite().programs
     try:
         pdk = pdk_libs(klt, env) / "verilog"
         models = {n: sha256(pdk / n) for n in ("primitives.v", f"{LIB}.v")}
@@ -1334,9 +1334,8 @@ def main() -> int:
         # (module docstring, "Mapped agreement")
         tdir = sdir / "agreement-traces"
         shutil.rmtree(tdir, ignore_errors=True)
-        for program in agr.LOADED.programs.values():
-            atraces.write(tdir, program.name, "sim",
-                          atraces.sim_records(program))
+        for program in programs.values():
+            traces.write(tdir, program.name, "sim", traces.sim_records(program))
         areq = fv_request(sdir / "request-agreement.json", rep["netlist"],
                           smap_path, pdk_models, module=AGREEMENT_MODULE,
                           traces=tdir)
@@ -1352,7 +1351,7 @@ def main() -> int:
             sha256(smap_path), request_identity(areq, pdk_models), models,
             s["sha"], {"ADDERLESS_TRACE_DIR": "<build>/agreement-traces"})
         astatus, areasons, arows = agreement_verdict(
-            areport, tdir, step == "sim_control", agr)
+            areport, tdir, step == "sim_control", list(programs))
         arec = json.loads(json.dumps(arec).replace(str(REPO) + "/", ""))
         status = worse(status, astatus)
         reasons = reasons + areasons
