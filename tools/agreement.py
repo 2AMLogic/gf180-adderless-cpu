@@ -26,7 +26,6 @@ compared no trace row is BLOCKED, never a pass, in either mode.
 """
 
 import os
-import re
 import shutil
 import sys
 import tempfile
@@ -37,6 +36,7 @@ sys.path.insert(0, str(REPO / "verification"))
 
 import smoke  # noqa: E402
 from agreement import suite, traces  # noqa: E402
+from agreement.control import MUST_FAIL, missed_named_tests  # noqa: E402
 
 smoke.REQUEST = smoke.EVID / "agreement-request.json"
 smoke.REPORT = smoke.EVID / "agreement.json"
@@ -53,15 +53,6 @@ smoke.CONTROL_CLAIM = (
     "negative control: the ADDERLESS_MUTATE core (taken conditional branch "
     "one cycle short) fails every agreement program that takes a "
     "conditional branch, each on a comparator report naming the cycle")
-
-# Every program with a taken conditional branch, and the comparator's own
-# controls (they start from traces that agree).
-MUST_FAIL = ("agree_taken_jz", "agree_control_flow", "agree_helper_ret",
-             "agree_cmp_branch_irq", "agree_reserved_operand",
-             "agree_wrap_fetch", "comparator_rejects_altered_traces")
-# What a comparator report looks like (agreement.compare): the cycle, and
-# the field or the row shift.
-REPORT = re.compile(r"cycle \d+(, field [\w\[\]]+|: the RTL trace)")
 
 COMMITTED = suite.TRACES
 LOADED = suite.Suite()
@@ -109,29 +100,6 @@ def compare(committed, fresh, current_hashes):
     if tstatus != "PASS":
         return tstatus, reasons + treasons
     return status, reasons
-
-
-def missed_named_tests(tests: dict, excerpt=str) -> dict:
-    """The MUST_FAIL tests that did not fail on a comparator report,
-    keyed by name with the reason: absent, another status, or "failed
-    for another reason: <excerpt>".  `tests` are keyed by name.  A
-    missing or null message is an empty string, for the match and for
-    the excerpt alike.  `excerpt` formats the first 120 characters of
-    the message (flow/flow_cpu.py's mapped control shares this check
-    and keeps the excerpt plain; the RTL control quotes it)."""
-    missed = {}
-    for name in MUST_FAIL:
-        test = tests.get(name)
-        if test is None:
-            missed[name] = "absent"
-            continue
-        message = test.get("error_message") or ""
-        if test["status"] != "failed":
-            missed[name] = test["status"]
-        elif not REPORT.search(message):
-            missed[name] = (f"failed for another reason: "
-                            f"{excerpt(message[:120])}")
-    return missed
 
 
 def control_verdict(report: dict) -> tuple:

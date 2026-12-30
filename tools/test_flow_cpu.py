@@ -11,7 +11,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import types
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -28,6 +27,9 @@ def load(name, rel):
 
 
 flow = load("flow_cpu", "flow/flow_cpu.py")
+
+from agreement import suite
+from agreement.control import MUST_FAIL, missed_named_tests
 
 
 def load_bench():
@@ -690,15 +692,12 @@ class Evidence(unittest.TestCase):
 
     def test_missing_reference_trace_blocks_the_mapped_agreement(self):
         programs = ["taken_jz"]
-        runner = types.SimpleNamespace(
-            LOADED=types.SimpleNamespace(programs=dict.fromkeys(programs)))
         report = {"status": "pass", "tests": [
             {"name": f"t{i}", "status": "passed"}
             for i in range(len(programs) + 2)]}
-        from agreement import suite
         with mock.patch.object(suite, "TRACES", self.root / "committed"):
             status, reasons, rows = flow.agreement_verdict(
-                report, self.root / "fresh", False, runner)
+                report, self.root / "fresh", False, programs)
         self.assertEqual((status, rows), ("BLOCKED", 0))
         self.assertIn("taken_jz", reasons[0])
         self.assertEqual(flow.worse("PASS", status), "BLOCKED")
@@ -714,6 +713,21 @@ class Evidence(unittest.TestCase):
         self.assertEqual(self.check(records, published), 0)
         flow.dump(path, {"provenance": {"netlist_sha256": "b"}})
         self.assertEqual(self.check(records, published), 1)
+
+    def test_check_reports_the_first_eight_drift_paths_in_order(self):
+        path = self.root / "cpu-mapped.json"
+        flow.dump(path, {"views": [0] * 10, "cells": []})
+        fresh = {"views": [1] * 10, "cells": ["buf"]}
+        records = {"sim": flow.finish({}, "PASS")}
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            flow.write_evidence(records)
+            status = flow.check(records, {"mapped": (path, fresh)})
+
+        expected = ["/cells", *(f"/views/{i}" for i in range(7))]
+        self.assertEqual(status, 1)
+        self.assertIn("mapped: committed evidence FAILS to reproduce at "
+                      + ", ".join(expected), output.getvalue().splitlines())
 
     def test_reinstall_time_is_not_drift_but_the_pdk_revision_is(self):
         def synth(synced, version):
@@ -838,11 +852,24 @@ class RequestWriter(unittest.TestCase):
                                  record["provenance"]["request_sha256"], name)
 
 
+class RoutedPreflight(unittest.TestCase):
+    def test_missing_route_record_preserves_smoke_configuration(self):
+        routed = load("routed_checks", "flow/routed_checks.py")
+        import smoke
+
+        before = vars(smoke).copy()
+        with tempfile.TemporaryDirectory() as empty, \
+                mock.patch.object(routed.cpu, "EVID", Path(empty)):
+            with self.assertRaises(FileNotFoundError) as raised:
+                routed.observe(Path("klt"), {})
+            self.assertEqual(Path(raised.exception.filename), Path(empty) / "cpu-par.json")
+        for name, value in before.items():
+            self.assertIs(getattr(smoke, name), value, name)
+
+
 class MappedAgreementControl(unittest.TestCase):
-    """The mapped control runs the RTL runner's own named-test check
-    (tools/agreement.py missed_named_tests) on the committed mapped
-    control report, the committed RTL traces standing in for the mapped
-    mutant's (issue #93)."""
+    """The mapped control uses the shared named-test check on the committed
+    mapped control report, with committed RTL traces for row counting."""
 
     # how one named test is broken -> the reason it is missed with
     BROKEN = (("absent", "absent"), ("passed", "passed"),
@@ -852,15 +879,14 @@ class MappedAgreementControl(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.runner = flow.load_module("agreement_runner",
-                                      REPO / "tools" / "agreement.py")
+        cls.programs = list(suite.Suite().programs)
         cls.report = json.loads((REPO / "verification" / "evidence" /
                                  "cpu-mapped-agreement-control.json")
                                 .read_text(encoding="utf-8"))
         cls.traces = REPO / "verification" / "agreement" / "traces"
 
     def verdict(self, report, trace_dir):
-        return flow.agreement_verdict(report, trace_dir, True, self.runner)
+        return flow.agreement_verdict(report, trace_dir, True, self.programs)
 
     def no_traces(self):
         """A trace directory with no file in it."""
@@ -871,7 +897,7 @@ class MappedAgreementControl(unittest.TestCase):
     def with_messages(self, message):
         """The committed control report with every named test's
         message replaced by `message`."""
-        return self.broken(self.report["tests"], self.runner.MUST_FAIL,
+        return self.broken(self.report["tests"], MUST_FAIL,
                            "unrelated", message)
 
     @staticmethod
@@ -912,7 +938,7 @@ class MappedAgreementControl(unittest.TestCase):
             self.assertEqual(len(reasons), 1)
             self.assertIn("mutant did not fail on a trace mismatch",
                           reasons[0])
-            for name in self.runner.MUST_FAIL:
+            for name in MUST_FAIL:
                 self.assertIn(f"'{name}': 'failed for another reason: ",
                               reasons[0])
 
@@ -932,24 +958,24 @@ class MappedAgreementControl(unittest.TestCase):
 
     def test_each_named_test_is_missed_on_its_own(self):
         tests = {t["name"]: t for t in self.report["tests"]}
-        self.assertEqual(self.runner.missed_named_tests(tests), {})
-        for name in self.runner.MUST_FAIL:
+        self.assertEqual(missed_named_tests(tests), {})
+        for name in MUST_FAIL:
             for how, reason in self.BROKEN:
                 copy = {t["name"]: t for t in self.broken(
                     self.report["tests"], [name], how)}
-                self.assertEqual(self.runner.missed_named_tests(copy),
+                self.assertEqual(missed_named_tests(copy),
                                  {name: reason}, (name, how))
 
     def test_each_caller_formats_its_own_excerpt(self):
         # the RTL control quotes the first 120 characters; the mapped
         # control keeps them plain
-        name = self.runner.MUST_FAIL[0]
+        name = MUST_FAIL[0]
         tests = {t["name"]: t for t in self.broken(
             self.report["tests"], [name], "unrelated", "x" * 200)}
-        self.assertEqual(self.runner.missed_named_tests(tests, repr),
+        self.assertEqual(missed_named_tests(tests, repr),
                          {name: "failed for another reason: "
                                 + repr("x" * 120)})
-        self.assertEqual(self.runner.missed_named_tests(tests),
+        self.assertEqual(missed_named_tests(tests),
                          {name: "failed for another reason: " + "x" * 120})
 
 

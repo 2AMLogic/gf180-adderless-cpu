@@ -145,3 +145,68 @@ worst slack at `ff_n40C_5v50`, 10 fF, the lower of the two slews.
 `max_fanout` 16 is the lead not yet followed up: it meets the release with
 0.27 ns to spare and needs 0.09 ns of hold on `data_oe`. Lowering the
 request's `data_oe` `min_ns` did not change a pre-route hold estimate.
+
+## A route that passes extracted timing (not yet adopted)
+
+One hand-run route passes the extracted timing that
+`flow/flow_physical.py` grades. It is **not** recorded evidence: the committed
+netlist, request, route and records are unchanged, so
+`evidence/cpu-sta-extracted.json` still reads FAIL.
+
+It differs from the committed route in two ways:
+
+- `floorplan.utilization_pct` is 65 instead of 70.
+- In the hold-repaired netlist, `data_oe_stage3` is `clkinv_8` instead of
+  `inv_1` and `data_oe_stage4` is `clkinv_20` instead of `inv_8`. No
+  connection changes. The netlist is `e24fa808…`.
+
+Branch `wip/issue-107-oe-resize` (not for merge) makes both changes. Its hold
+step resizes the two cells after the last repair, and the netlist it wrote is
+byte for byte the one routed here. Place-and-route kept both sizes.
+
+Readings below are from that route, graded with `flow_physical.py`'s own
+extraction, `klt sta` and clock-slew pass at all five views. Both the
+minimum-RC and maximum-RC conditions returned PASS, including the ACK, vector
+capture and IRQ second-stage paths.
+
+| Load / input slew | `data_oe` release, maximum RC (budget 4.5 ns) | worst setup slack |
+| --- | ---: | ---: |
+| 10 fF / 0.1 ns | 4.319 ns | 0.000 |
+| 10 fF / 1.0 ns | 4.436 ns | 0.000 |
+| 50 fF / 0.1 ns | 4.360 ns | 0.000 |
+| 50 fF / 1.0 ns | 4.477 ns | 0.000 |
+
+The worst minimum-RC hold slack is +0.005 ns (`klt sta`, 10 fF) and +0.019 ns
+with the clock slew applied. DRC is clean (0 violations) and LVS with power
+connectivity matches. The placement core is 242.48 x 239.12 um, 0.057982 mm²:
+over the 0.05 mm² target, within the 0.08 mm² fallback.
+
+Not run on it: ERC, the missing-strap control, tap distance, the routed-netlist
+checks, SDF simulation, `make flow-equiv`, and the pre-route netlist
+estimates (`make flow-cpu`).
+
+### Why the resize has to follow hold repair
+
+With `clkinv_8 -> clkinv_20` given to the hold step from the start, repair
+added one more delay cell next to the pin stage. That netlist routed with
+release met and `data_oe` hold missed (-0.072 ns at 65 %, -0.076 ns at 66 %,
+`klt sta`).
+
+### Other routes screened
+
+Release is at `ss_125C_4v50`, maximum RC, 50 fF / 1.0 ns. Hold is `data_oe`
+at `ff_n40C_5v50`, minimum RC, `klt sta`. All use seed 3 and the committed
+netlist unless stated.
+
+| Change | release slack | hold slack |
+| --- | ---: | ---: |
+| none (reproduces the committed reading) | -0.102 | +0.021 |
+| `max_fanout` 20 | +0.037 | -0.043 |
+| `max_fanout` 24 | +0.210 | -0.090 |
+| utilization 65 | +0.086 | -0.054 |
+| utilization 75 | +0.237 | -0.101 |
+
+These trade about 3 ns of release for 1 ns of hold, so none of those request
+changes closed both. Swapping cell sizes in OpenROAD on a finished route's
+SPEF (seconds per variant) suggested the larger inverter pair; the routed
+result above then confirmed it.

@@ -73,6 +73,7 @@ from flow_cpu import pdk_libs  # noqa: E402
 import flow_smoke as smoke  # noqa: E402
 
 REPO = smoke.REPO
+load_json = smoke.load_json
 EVID = smoke.EVID
 BUILD_REL = smoke.BUILD_REL
 WORK = BUILD_REL / "physical"
@@ -148,10 +149,6 @@ def spef_digest(path: Path) -> str:
 
 def rtl_hashes() -> dict:
     return {rel: sha256(REPO / rel) for rel in RTL}
-
-
-def load_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def dump(path: Path, doc: dict) -> None:
