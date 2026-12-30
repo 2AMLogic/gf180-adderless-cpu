@@ -51,8 +51,12 @@ renames the nets it splits, so each state map is still derived from the
 netlist as synthesized (same flip-flop instances, their names intact)
 and names that netlist's sha256.
 
-OUT release (`sta`).  The first hold view buffers data_oe separately to
-meet both hold and the DR-0003 release deadline.  At each electrical
+OUT release (`sta`).  The first hold view gives the data_oe port its own
+copy of the output-enable flip-flop and a delay stage (`OE_BUFFERS`), so
+that the pin's timing does not depend on the internal loads of the enable.
+The two buffers hold the pin in these pre-layout estimates, which have no
+clock tree; place-and-route removes them, and keeps the two inverters,
+which its repair does not remove.  At each electrical
 endpoint, OpenROAD checks the falling enable on the final netlist in
 addition to klt's setup and hold estimates.
 
@@ -109,7 +113,9 @@ CORNERS = ["ss_n40C_4v50", "ss_125C_4v50", "tt_025C_5v00",
            "ff_n40C_5v50", "ff_125C_5v50"]
 CLOCK_NS = 100.0
 OUT_RELEASE_NS = 5.0  # DR-0003: release after the OUT capture edge
-OE_BUFFERS = ("clkbuf_1", "buf_20", "buf_1", "buf_20")
+# The data_oe pin's own stage, from its flip-flop to the port
+# (split_oe_register): two buffers, then two inverters.
+OE_BUFFERS = ("clkbuf_1", "buf_20", "inv_1", "inv_16")
 # Hold is worst at the fastest launch: the fast views first, then the
 # typical and slow ones (their flip-flops need longer hold times).
 HOLD_ORDER = ["ff_n40C_5v50", "ff_125C_5v50", "tt_025C_5v00",
@@ -927,6 +933,37 @@ def select_checks(netlist, pdk, work):
             report, errors + misses)
 
 
+def split_oe_register() -> list:
+    """Tcl that duplicates the flip-flop driving `data_oe`.  The copy
+    (same cell, CLK, D and RN) drives the port alone, through the cells of
+    OE_BUFFERS in order; the original moves to `data_oe_int` with every
+    internal load."""
+    L = ["set block [ord::get_db_block]",
+         "set port_net [$block findNet data_oe]",
+         "set loads {}",
+         "foreach it [$port_net getITerms] {",
+         "  if {[$it isOutputSignal]} { set q $it } else { lappend loads $it }",
+         "}",
+         "set ff [$q getInst]",
+         "set copy [odb::dbInst_create $block [$ff getMaster] data_oe_pin_ff]",
+         "set internal [odb::dbNet_create $block data_oe_int]",
+         "foreach it [concat $loads [list $q]] "
+         "{ $it disconnect; $it connect $internal }",
+         "foreach pin {CLK D RN} {",
+         "  [$copy findITerm $pin] connect [[$ff findITerm $pin] getNet]",
+         "}",
+         "set src [$copy findITerm Q]"]
+    for i, cell in enumerate(OE_BUFFERS, 1):
+        out = "ZN" if cell.startswith("inv_") else "Z"
+        L += [f"set gate [odb::dbInst_create $block "
+              f"[[ord::get_db] findMaster {LIB}__{cell}] data_oe_stage{i}]",
+              f"set net [odb::dbNet_create $block data_oe_pin{i}]",
+              "$src connect $net",
+              "[$gate findITerm I] connect $net",
+              f"set src [$gate findITerm {out}]"]
+    return L + ["$src connect $port_net"]
+
+
 def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
                 netlist: Path, out: Path) -> Path:
     """Repair at the hold-worst electrical endpoint, then report the
@@ -936,13 +973,9 @@ def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
     L += ['puts "=== HOLD BEFORE ==="',
           "report_check_types -min_delay -violators -format end -digits 4"]
     # The generic dlyc_1 holds data_oe but releases late at ss_125C.
-    # Buffer this output once, before the first repair.  The strong final
-    # driver sees the pin load and the strobe fanout.
+    # Give the pin its own flip-flop and stage once, before the first repair.
     if corner == HOLD_ORDER[0]:
-        for i, cell in enumerate(OE_BUFFERS, 1):
-            L.append(f"insert_buffer -net [get_nets data_oe] "
-                     f"-buffer_cell {LIB}__{cell} "
-                     f"-buffer_name oe_buf{i} -net_name oe_net{i}")
+        L += split_oe_register()
     L += ["repair_timing -hold -hold_margin 0.0",
           'puts "=== HOLD AFTER ==="',
           "report_check_types -min_delay -violators -format end -digits 4",
