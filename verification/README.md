@@ -173,6 +173,38 @@ The mapped timing bench (`tb_select_timing.v`) checks the full DR-0003
 aperture and the gaps between consecutive reads with SDF cell delays.
 Its evidence is in [the CPU flow](../flow/README.md#in-select).
 
+## Routed CPU suite (digital T1 item 7)
+
+`make cpu-routed` reproduces the CPU route, extracts max-RC parasitics
+and runs every directed test in `test_cpu.py` through `klt functional-verification`.
+It checks the result against [cpu-routed.json](evidence/cpu-routed.json).
+Use the pinned klt and cocotb, gf180mcuC, Yosys, OpenROAD and Icarus 13.0.
+The [physical flow record](../flow/evidence/cpu-par.json) lists the engine builds.
+To reuse a completed route, run `make cpu-routed ROUTED_FLAGS=--from-par`.
+`make cpu-routed-write` publishes a fresh passing report.
+
+The run checks the routed Verilog and DEF hashes against
+`flow/evidence/cpu-par.json` and the date-independent SPEF hash against
+the max-RC extraction in `cpu-sta-extracted.json`. OpenROAD writes SDF at
+`tt_025C_5v00`, with a propagated 100 ns clock, 50 fF output load and
+1 ns input slew. The SPEF reader must report full parasitics for every
+driver with a load. The report counts any unloaded outputs separately.
+Icarus selects the maximum delay column. The directed
+suite uses its combinational ROM and external bus drivers. The report
+records each test result, both SDF hashes and the extraction inputs.
+Generated netlists, SDF, requests and simulator logs are under
+`flow/build/routed-sim/`.
+
+Icarus 13 cannot annotate every load on a vector bit. Yosys splits the
+routed core's wires and ports into scalar bits for simulation. The runner
+checks each cell type, instance and pin connection against the routed
+Verilog, then reconnects the original bus interface. Each routed
+source/load pair must appear exactly once in SDF. Renaming port bits keeps
+the original rise and fall wire delays. Cell delays use the mapped
+select bench's envelope over every characterized path for a pin pair.
+The report discloses Icarus's unsupported `TIMINGCHECK` sections.
+Extracted STA grades setup and hold separately.
+
 ## The adder-ref variant's suites (issue #87)
 
 The with-adder baseline of DR-0006 ([variants/adder_ref/](../variants/adder_ref/README.md))

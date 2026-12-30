@@ -1,0 +1,352 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "routed_bench",
+  "testbench": "test_cpu",
+  "status": "pass",
+  "test_count": 35,
+  "passed_count": 35,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "reset_state",
+      "status": "passed",
+      "sim_time_ns": 389.001,
+      "real_time_s": 0.837
+    },
+    {
+      "name": "dr0005_taken_jz_table",
+      "status": "passed",
+      "sim_time_ns": 970.0000000000001,
+      "real_time_s": 0.031
+    },
+    {
+      "name": "dr0005_wrapping_call_ret_table",
+      "status": "passed",
+      "sim_time_ns": 1270.0,
+      "real_time_s": 0.046
+    },
+    {
+      "name": "dr0005_rei_table",
+      "status": "passed",
+      "sim_time_ns": 870.0,
+      "real_time_s": 0.034
+    },
+    {
+      "name": "dr0005_handler_helper_ret",
+      "status": "passed",
+      "sim_time_ns": 2969.9999999999995,
+      "real_time_s": 0.113
+    },
+    {
+      "name": "dr0005_handler_helper_early_rei",
+      "status": "passed",
+      "sim_time_ns": 2970.0,
+      "real_time_s": 0.128
+    },
+    {
+      "name": "dr0005_out_in_table",
+      "status": "passed",
+      "sim_time_ns": 870.0,
+      "real_time_s": 0.054
+    },
+    {
+      "name": "dr0005_reserved_f8_table",
+      "status": "passed",
+      "sim_time_ns": 1440.0,
+      "real_time_s": 0.052
+    },
+    {
+      "name": "all_reserved_bytes_halt",
+      "status": "passed",
+      "sim_time_ns": 43500.0,
+      "real_time_s": 1.557
+    },
+    {
+      "name": "reserved_byte_at_top_of_rom_wraps",
+      "status": "passed",
+      "sim_time_ns": 3480.0,
+      "real_time_s": 0.114
+    },
+    {
+      "name": "reserved_values_are_data_as_operands",
+      "status": "passed",
+      "sim_time_ns": 45600.049999999996,
+      "real_time_s": 1.494
+    },
+    {
+      "name": "dr0005_halt_beats_eligible_irq",
+      "status": "passed",
+      "sim_time_ns": 2970.0,
+      "real_time_s": 0.08
+    },
+    {
+      "name": "dr0005_legal_nop_counterpart_enters_handler",
+      "status": "passed",
+      "sim_time_ns": 1270.0,
+      "real_time_s": 0.05
+    },
+    {
+      "name": "dr0005_conditional_branch_tables",
+      "status": "passed",
+      "sim_time_ns": 4960.0,
+      "real_time_s": 0.355
+    },
+    {
+      "name": "dr0005_jmp_call_ret_tables",
+      "status": "passed",
+      "sim_time_ns": 2880.0,
+      "real_time_s": 0.083
+    },
+    {
+      "name": "every_defined_opcode",
+      "status": "passed",
+      "sim_time_ns": 172240.41199999998,
+      "real_time_s": 10.051
+    },
+    {
+      "name": "boundary_values",
+      "status": "passed",
+      "sim_time_ns": 130900.34999999998,
+      "real_time_s": 5.683
+    },
+    {
+      "name": "inc_dec_exhaustive",
+      "status": "passed",
+      "sim_time_ns": 51540.00200000004,
+      "real_time_s": 0.858
+    },
+    {
+      "name": "cmp_random_pairs",
+      "status": "passed",
+      "sim_time_ns": 400170.001,
+      "real_time_s": 10.621
+    },
+    {
+      "name": "pc_visits_every_address",
+      "status": "passed",
+      "sim_time_ns": 205170.0,
+      "real_time_s": 2.658
+    },
+    {
+      "name": "dr0001_mask_cases",
+      "status": "passed",
+      "sim_time_ns": 2010.003000000026,
+      "real_time_s": 0.067
+    },
+    {
+      "name": "register_file_independence",
+      "status": "passed",
+      "sim_time_ns": 2470.000999999931,
+      "real_time_s": 0.052
+    },
+    {
+      "name": "mov_r0_r0_before_any_write",
+      "status": "passed",
+      "sim_time_ns": 832.0009999999311,
+      "real_time_s": 0.052
+    },
+    {
+      "name": "stack_overflow_and_underflow",
+      "status": "passed",
+      "sim_time_ns": 4970.001000000164,
+      "real_time_s": 0.1
+    },
+    {
+      "name": "ret_underflow_keeps_index",
+      "status": "passed",
+      "sim_time_ns": 4970.000999999931,
+      "real_time_s": 0.112
+    },
+    {
+      "name": "rei_underflow_keeps_index",
+      "status": "passed",
+      "sim_time_ns": 5070.000999999931,
+      "real_time_s": 0.139
+    },
+    {
+      "name": "rei_underflow",
+      "status": "passed",
+      "sim_time_ns": 770.0,
+      "real_time_s": 0.041
+    },
+    {
+      "name": "interrupt_interleaved_with_calls",
+      "status": "passed",
+      "sim_time_ns": 5670.000999999931,
+      "real_time_s": 0.143
+    },
+    {
+      "name": "wai_enabled_and_masked",
+      "status": "passed",
+      "sim_time_ns": 4140.0,
+      "real_time_s": 0.09
+    },
+    {
+      "name": "cmp_branch_survives_interrupt",
+      "status": "passed",
+      "sim_time_ns": 3970.0,
+      "real_time_s": 0.42
+    },
+    {
+      "name": "entry_bound_across_request_phases",
+      "status": "passed",
+      "sim_time_ns": 61880.0,
+      "real_time_s": 3.292
+    },
+    {
+      "name": "pulse_masked_is_lost_and_level_reenters",
+      "status": "passed",
+      "sim_time_ns": 5540.0,
+      "real_time_s": 0.112
+    },
+    {
+      "name": "every_out_port_and_repeats",
+      "status": "passed",
+      "sim_time_ns": 4970.0,
+      "real_time_s": 0.117
+    },
+    {
+      "name": "every_in_port_and_turnarounds",
+      "status": "passed",
+      "sim_time_ns": 4970.0,
+      "real_time_s": 0.171
+    },
+    {
+      "name": "bus_monitor_reports_equal_value_second_driver",
+      "status": "passed",
+      "sim_time_ns": 570.0,
+      "real_time_s": 0.026
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:7c3eb4317a5bc68f5bdff8384e3ce168bd06165913e29cf75de150a4453d21bc",
+      "request_dir_path": "run/results_icarus.xml"
+    },
+    "test_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:c449ec10aa65eed8ac30adce9b56fe268ced4747fd23dc48d5131dd8ec3eddde",
+      "request_dir_path": "run/test_icarus.log"
+    },
+    "build_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:91c0c857be8ab4429c4d41d7e5f7d0234161c13f435f0bd66bf8c3f9b675e9e6",
+      "request_dir_path": "run/build_icarus.log"
+    },
+    "random_seed": 1,
+    "source_defines": [],
+    "env": {
+      "ADDERLESS_ROUTED": "1",
+      "ADDERLESS_STATE_MAP": "../state-map.json"
+    },
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": {
+      "file": {
+        "path": null,
+        "scope": "external",
+        "sha256": "sha256:427922c49f6957ca4c320222b45a18eaec03a56c9e71537fd564b01c5e41936b"
+      },
+      "corner": "max",
+      "entries": "all",
+      "scope": "bench.u_cpu.u_core.scalar",
+      "annotated": true,
+      "partial": true,
+      "dropped": {
+        "timingcheck": {
+          "count": 240,
+          "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
+        }
+      },
+      "interconnect_delays": {
+        "total": 3240,
+        "non_zero": 3240,
+        "unclassified": 0
+      },
+      "model_path_delays_in_force": null,
+      "timescale": "1ns",
+      "time_unit": "1ns"
+    },
+    "sources": [
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "6ddd8043dc25c0a75bcdb2673ab42296e1ec9c4ef45139886f673be5789883f7"
+      },
+      {
+        "path": "rtl/adderless_cpu.v",
+        "scope": "repo",
+        "sha256": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+      },
+      {
+        "path": "verification/tb_cpu.v",
+        "scope": "repo",
+        "sha256": "f8a9d0cab59a621e02dbdc8a8efda9b41ad4cf51651ea44fd15b37e0dec7c234"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "8a7cb952bbb66ace68af459a663ac445c351fe9119556fd1c4063e2c9f6e9818"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "0ea6eb36d96f8bbcf5c5d369a809f13645ecf2d7a8b5fca8a7977aff041228ac"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f",
+    "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:fdcac797d4e82f604158211b58ac54b27a90409c566d0a8eda6a8ba9b7b1cd9b"
+    },
+    "request_sha256": "ff660a939c71d9888c469f42ce4a35fe8f3921fb6dbf1a2a004a07b4b68dbb92",
+    "sdf_sha256": "427922c49f6957ca4c320222b45a18eaec03a56c9e71537fd564b01c5e41936b"
+  },
+  "routed_simulation": {
+    "route_artifacts": {
+      "adderless_core.v": "81135c4edf8cf2843870f00c518e4a9bd8c909bdd3b4ee62043d99c7d5da368a",
+      "adderless_core.def": "a7fa37d17a5ec0b195bc8b904bccc72b3b06d1eabe45e54de7ac97a3d27a1d65"
+    },
+    "liberty_corner": "tt_025C_5v00",
+    "liberty_sha256": "330aa9439255e3870ad7adfb987cd4d7bcfa7b6f9fb0cd0a712400e9bd80e38a",
+    "rc_corner": "max",
+    "rc_rules_sha256": "072d051c1cd879c9de267d2d05c754ab335fa01dab7fe6474deff50c8acf348f",
+    "spef_content_sha256": "c1ba32bbf570f5baeaa28d2201cb525ba425a2a0c3048b5a1a6b14ee1187f0c3",
+    "clock_period_ns": 100.0,
+    "load_pf": 0.05,
+    "slew_ns": 1.0,
+    "raw_sdf_sha256": "80aa8c4616e6628e149ef89ca0ce13a9a1d5042707f5d62cb0538f162f9cc382",
+    "unloaded_drivers_without_parasitics": 16,
+    "original_models_sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b",
+    "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba",
+    "cell_arcs_merged": 4964,
+    "timed_cells": 1202,
+    "test_cpu_sha256": "a4bc6ed8b35fb75ff35ab3bf109f84eb778ed4241554e969dd123af4ff26edde",
+    "cpu_bench_sha256": "66aeab16791d5a0ea0355c98fa5c86ceb986008bbf82a25d668ef1ba29832c0c"
+  }
+}
