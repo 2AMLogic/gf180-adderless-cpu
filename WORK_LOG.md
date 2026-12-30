@@ -10,8 +10,20 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-30
+
+- **PR #120**: Repair the routed CPU's timing after placement and CTS
+- **PR #119**: Verify the routed CPU with extracted SDF across all 35 directed tests
+- **PR #118**: Grade the routed CPU physical evidence in signoff
+- **Issue #113** (closed): Re-run the CPU test suite on the routed netlist with SDF timing
+- **Issue #112** (closed): Cite layout, DRC, LVS and power-delivery evidence in the signoff manifest
+
 ### 2026-12-29
 
+- **PR #106**: Route the CPU core: widen the tap pitch and move the klt pin
+- **PR #116**: Add a block manifest and graded signoff baseline for the processor
+- **Issue #103** (closed): Clear the 29 Metal1 shorts so the processor core routes, then run its checks
+- **Issue #110** (closed): Add a block manifest and a graded signoff baseline for the processor
 - **PR #105**: Compare the processor with its simulator on random programs
 - **Issue #104** (closed): Compare the processor with its simulator on random programs
 
