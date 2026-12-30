@@ -464,9 +464,8 @@ deadline, so the request differs from `sdc()` as follows:
 `tools/test_flow_physical.py` checks the request against `sdc()`.
 
 `repair_design` also removes the two buffers of the netlist's `data_oe`
-stage and keeps the two inverters, resized, so the pin does not load the
-enable's internal loads' driver directly. Two more request fields come from
-trial routes: `library.cts_buffer` is `buf_8` (klt's default is `buf_4`),
+stage and keeps the two inverters, resized, so the pin still has its own
+stage. Two more request fields come from trial routes: `library.cts_buffer` is `buf_8` (klt's default is `buf_4`),
 which shortens the clock insertion delay, and `seed` is 3. See the miss
 below.
 
