@@ -2,18 +2,18 @@
   "die_um": [
     0.0,
     0.0,
-    241.335,
-    241.335
+    242.365,
+    242.365
   ],
   "core_um": [
     4.48,
     7.84,
-    236.88,
+    238.0,
     235.2
   ],
-  "die_width_um": 241.335,
-  "die_height_um": 241.335,
-  "core_width_um": 232.4,
+  "die_width_um": 242.365,
+  "die_height_um": 242.365,
+  "core_width_um": 233.52,
   "core_height_um": 227.36,
   "row_count": 58,
   "site_height_um": {
@@ -22,8 +22,8 @@
   "source": "adderless_core.def",
   "routed": true,
   "requested_utilization_pct": 70,
-  "utilization_pct": 78.8326,
-  "instance_count": 3223,
+  "utilization_pct": 78.7894,
+  "instance_count": 3263,
   "tapcells": 360,
   "flow": {
     "step": "area",
@@ -36,36 +36,37 @@
       "klt": "klt 0.10.15.dev589+g1d6a1014936f"
     },
     "request": "flow/request-par.json",
-    "request_sha256": "291a6fdc54c3bb1f75afd29a424420bd7bc4bd438c7583200f8f480b1bc4ef50",
+    "request_sha256": "2c69e86e936249701a7db6d5bc32a1219c6ea56a70647760bee64c7e66069283",
     "rtl_sha256": {
       "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
       "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
     },
-    "generated_at": "2026-12-30T02:50:26+00:00",
+    "generated_at": "2026-12-30T15:58:26+00:00",
     "elapsed_s": 0.0,
     "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
-    "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+    "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
     "hold_cells_added": {
-      "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+      "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+      "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
       "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-      "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 54,
-      "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2
+      "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
+      "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 62
     },
     "request_overrides": {},
     "verdict": "FAIL",
     "gate": "area_recorded",
     "gates": {
-      "core_area_mm2": 0.052838,
-      "klt_core_area_um2": 52838.5,
-      "klt_die_area_um2": 58242.6,
+      "core_area_mm2": 0.053093,
+      "klt_core_area_um2": 53093.1,
+      "klt_die_area_um2": 58740.8,
       "within_target": false,
       "within_fallback": true,
       "within_stretch": false,
       "establishes_achieved_area": true
     },
     "reasons": [
-      "row 10 target missed: 0.052838 mm\u00b2 > 0.05 mm\u00b2 (within fallback: True)"
+      "row 10 target missed: 0.053093 mm\u00b2 > 0.05 mm\u00b2 (within fallback: True)"
     ],
-    "measurement": "measurements/cpu-core-area-2026-12-30-1c8da806f1864e5d8e847c614fdd33f6999543df966b7bf88a2b362d7b87d4fc.json"
+    "measurement": "measurements/cpu-core-area-2026-12-30-c6053e4cee6f2a266c581f1a27fd356e6043a6d2f833ea80e45bacf11a03d805.json"
   }
 }

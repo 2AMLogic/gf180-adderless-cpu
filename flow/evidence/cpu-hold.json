@@ -1,9 +1,10 @@
 {
  "cells_added": {
-  "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-  "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+  "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-  "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 54
+  "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 62,
+  "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+  "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1
  },
  "constraints": {
   "clock_period_ns": 100.0,
@@ -246,8 +247,8 @@
  "data_oe_buffers": [
   "clkbuf_1",
   "buf_20",
-  "buf_1",
-  "buf_20"
+  "inv_1",
+  "inv_8"
  ],
  "data_oe_release_deadline_ns": 5.0,
  "engine": "openroad repair_timing -hold -hold_margin 0.0",
@@ -262,15 +263,15 @@
   },
   "verdict": "PASS"
  },
- "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+ "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
  "placement": "none",
  "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
  "views": [
   {
-   "area_delta": "+8.4%",
+   "area_delta": "+9.7%",
    "corner": "ff_n40C_5v50",
    "endpoints_openroad_found": 50,
-   "hold_buffers_inserted": 54,
+   "hold_buffers_inserted": 62,
    "input_transition_ns": 0.1,
    "load_pf": 0.01,
    "remaining_after": [],
@@ -281,7 +282,7 @@
     "prog_addr[3] (-1.0144)",
     "prog_addr[4] (-1.0144)"
    ],
-   "worst_hold_slack_after_ns": 0.0024
+   "worst_hold_slack_after_ns": 0.0005
   },
   {
    "area_delta": null,

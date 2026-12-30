@@ -25,9 +25,9 @@ make signoff-check signoff-tests   # the drift check and its failing cases
 |---|---|---|
 | 1 Design sources | `rtl/adderless_core.v`, `rtl/adderless_cpu.v`, the synthesis request and the two netlists in `flow/netlists/` (as synthesized, and hold-repaired), by the digests `flow/evidence/cpu-synth.json` and `cpu-hold.json` recorded | Synthesis is not re-run. This item does not check equivalence of netlist and RTL; that is a separate [proof record](../flow/evidence/cpu-equiv.json) (`make flow-equiv`), with its own stale gate, `make equiv-current` |
 | 3 DRC clean | Zero violations in the 84 rules the curated gf180mcu deck evaluated. See [DRC coverage](#drc-coverage) for the gaps | Full foundry DRC |
-| 4 LVS clean | KLayout gate-level LVS matches the routed Verilog. The VDD/VSS pin-to-net check also matches across 3,223 instances | Transistor-level cell internals, IR drop and electromigration |
+| 4 LVS clean | KLayout gate-level LVS matches the routed Verilog. The VDD/VSS pin-to-net check also matches across 3,263 instances | Transistor-level cell internals, IR drop and electromigration |
 | 7 Post-layout verification | All 35 directed CPU tests pass with extracted max-RC SDF at 10 MHz. [Report](../verification/evidence/cpu-routed.json), [reproduction](../verification/README.md#routed-cpu-suite-digital-t1-item-7) | Other PVT views and extracted setup/hold closure (#107) |
-| 9 Testbenches shipped | The CPU benches in `item9-inventory.json`, the files they use, and each bench's `make` cold start | `make select-bench` needs the PDK and OpenROAD, `make flow-equiv` also needs Yosys, and `make adder-ref-rtl` the PDK cell models. The mapped-netlist suites run only inside `make flow-cpu` and `make compare`, which exit 1 on the recorded `sta-min` hold miss (-0.002 ns), so no mapped run is a listed cold start. The cold starts ran at attestation; the check does not re-run them |
+| 9 Testbenches shipped | The CPU benches in `item9-inventory.json`, the files they use, and each bench's `make` cold start | `make select-bench` needs the PDK and OpenROAD, `make flow-equiv` also needs Yosys, and `make adder-ref-rtl` the PDK cell models. The mapped-netlist suites run only inside `make flow-cpu` and `make compare`, which exit 1 on the recorded `sta-min` hold miss (-0.017 ns), so no mapped run is a listed cold start. The cold starts ran at attestation; the check does not re-run them |
 | 10 Repo hygiene | `LICENSE`, `README.md`, the target table, the verification and flow pages and the CI workflow, by raw bytes; the pin check and its failing cases | What the pages say |
 
 Item 9 attests the benches listed and no others. Someone who adds a bench must
@@ -38,8 +38,8 @@ bench that was never listed.
 
 The P&R record identifies the hold-repaired netlist it read and the GDS, DEF
 and Verilog it produced. DRC, LVS and ERC all record the same GDS digest
-(`b60ecfe4…03c73240`). Both the baseline LVS and the missing-strap control
-record the routed Verilog digest (`bd0f35c7…8ca55eed`). The streams and
+(`59cba383…e6eecea3`). Both the baseline LVS and the missing-strap control
+record the routed Verilog digest (`b528120b…6f9427f6`). The streams and
 routed Verilog are build outputs. A fresh checkout can compare the recorded
 digests and grade the reports. Re-hashing those outputs requires the build
 artifacts. [P&R record](../flow/evidence/cpu-par.json)
@@ -61,7 +61,7 @@ IDs. [Manifest](block-manifest.json) · [CPU DRC record](../flow/evidence/cpu-dr
 Two medium-voltage tap-distance rules, DF.13_MV and DF.14_MV, have
 whole-polygon and voltage-selection approximations in the deck. A separate
 every-point measurement on the same DEF placement bounds the maximum
-distances at 8.89 µm for PMOS and 8.775 µm for NMOS against the 15 µm limit.
+distances at 8.89 µm for PMOS and 8.765 µm for NMOS against the 15 µm limit.
 Removing all 360 tap cells makes the control fail.
 [Tap-distance record](../flow/evidence/cpu-tap-distance.json)
 
@@ -73,7 +73,7 @@ and have the specific grading reasons below.
 | Item | Why it is unmet | Closes with |
 |---|---|---|
 | 2 Layout | `partial_coverage`. The route finished with zero unrouted nets and zero detailed-route violations. OpenROAD skipped `LEF58_EOLENCLOSURE` on Via1–Via4, so the P&R report is `ok_partial`. The repository stores the GDS digest only | A committed, reproducible routed stream and its item-2 attestation |
-| 5 Corner verification vs a ratified spec | `cpu-sta-extracted.json` records `data_oe` release and hold misses. The functional suite passes (`verification/evidence/cpu.json`) and covers the functional part of this item | #107, then #114 |
+| 5 Corner verification vs a ratified spec | `cpu-sta-extracted.json` records a `data_oe` release miss. The functional suite passes (`verification/evidence/cpu.json`) and covers the functional part of this item | #107, then #114 |
 | 6 Monte Carlo | No report, and no statement that no spec row is statistical | #114 |
 | 8 Characterization report | No report | #115 |
 | 11 Power delivery | `supply_spec_incomplete`. The ERC record retains the spec digest and the flow command, but drops the top-level `spec` path the grader uses to open the supply declaration. The P&R part also reports `ok_partial` | A gradeable ERC envelope naming the hashed spec and a passing P&R citation |

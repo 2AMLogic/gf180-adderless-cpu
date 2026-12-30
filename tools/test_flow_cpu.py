@@ -601,8 +601,12 @@ Path Type: min
         self.assertIn("set_load 0.01 [all_outputs]", text)
         self.assertIn("set_false_path -from [get_ports irq]", text)
         self.assertEqual(text.count("repair_timing -hold"), 1)
-        self.assertEqual(text.count("insert_buffer -net [get_nets data_oe]"), 4)
-        self.assertLess(text.index("insert_buffer"), text.index("repair_timing"))
+        # data_oe gets its own stage, once, before the repair, and no state
+        self.assertNotIn("findITerm CLK", text)
+        self.assertEqual(
+            re.findall(r"findMaster gf180mcu_fd_sc_mcu7t5v0__(\w+)\]", text),
+            ["clkbuf_1", "buf_20", "inv_1", "inv_8"])
+        self.assertLess(text.index("data_oe_stage1"), text.index("repair_timing"))
         self.assertIn("write_verilog /l/out.v", text)
         self.assertNotIn("set_input_delay", text.split("set_false_path")[1])
 
@@ -617,7 +621,7 @@ Path Type: min
             cons = json.loads(req.read_text())["constraints"]
             later = flow.hold_script(tmp / "later.tcl", "ss_125C_4v50",
                                      tmp / "x.lib", tmp, tmp / "n.v", tmp / "out.v")
-            self.assertNotIn("insert_buffer", later.read_text())
+            self.assertNotIn("data_oe_stage", later.read_text())
         self.assertEqual(cons, flow.sdc(flow.HOLD_LOAD_PF, flow.HOLD_SLEW_NS))
 
 

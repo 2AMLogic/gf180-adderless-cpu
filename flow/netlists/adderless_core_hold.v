@@ -922,10 +922,15 @@ module adderless_core (ack,
  wire _0897_;
  wire c;
  wire c_d;
+ wire data_oe_int;
+ wire data_oe_pin1;
+ wire data_oe_pin2;
+ wire data_oe_pin3;
  wire ie;
  wire ie_d;
  wire irq_s1;
  wire irq_s2;
+ wire net1;
  wire net10;
  wire net11;
  wire net12;
@@ -936,6 +941,7 @@ module adderless_core (ack,
  wire net17;
  wire net18;
  wire net19;
+ wire net2;
  wire net20;
  wire net21;
  wire net22;
@@ -946,6 +952,7 @@ module adderless_core (ack,
  wire net27;
  wire net28;
  wire net29;
+ wire net3;
  wire net30;
  wire net31;
  wire net32;
@@ -956,15 +963,16 @@ module adderless_core (ack,
  wire net37;
  wire net38;
  wire net39;
+ wire net4;
+ wire net40;
+ wire net41;
+ wire net42;
+ wire net43;
  wire net5;
  wire net6;
  wire net7;
  wire net8;
  wire net9;
- wire oe_net11;
- wire oe_net22;
- wire oe_net33;
- wire oe_net44;
  wire saved_c;
  wire saved_z;
  wire sel_in;
@@ -1107,56 +1115,56 @@ module adderless_core (ack,
     .B(_0514_),
     .C(port_oh[0]),
     .ZN(_0000_[0]));
- gf180mcu_fd_sc_mcu7t5v0__and2_1 _0931_ (.A1(net9),
-    .A2(data_oe),
-    .Z(strobe[6]));
- gf180mcu_fd_sc_mcu7t5v0__and2_1 _0932_ (.A1(net8),
-    .A2(data_oe),
-    .Z(strobe[5]));
- gf180mcu_fd_sc_mcu7t5v0__and2_1 _0933_ (.A1(net7),
-    .A2(data_oe),
-    .Z(strobe[4]));
- gf180mcu_fd_sc_mcu7t5v0__and2_1 _0934_ (.A1(net14),
-    .A2(data_oe),
-    .Z(strobe[3]));
- gf180mcu_fd_sc_mcu7t5v0__and2_1 _0935_ (.A1(net13),
-    .A2(data_oe),
-    .Z(strobe[2]));
- gf180mcu_fd_sc_mcu7t5v0__and2_1 _0936_ (.A1(net12),
-    .A2(data_oe),
-    .Z(strobe[1]));
+ gf180mcu_fd_sc_mcu7t5v0__and2_1 _0931_ (.A1(net7),
+    .A2(data_oe_int),
+    .Z(net8));
+ gf180mcu_fd_sc_mcu7t5v0__and2_1 _0932_ (.A1(net5),
+    .A2(data_oe_int),
+    .Z(net6));
+ gf180mcu_fd_sc_mcu7t5v0__and2_1 _0933_ (.A1(net3),
+    .A2(data_oe_int),
+    .Z(net4));
+ gf180mcu_fd_sc_mcu7t5v0__and2_1 _0934_ (.A1(net17),
+    .A2(data_oe_int),
+    .Z(net18));
+ gf180mcu_fd_sc_mcu7t5v0__and2_1 _0935_ (.A1(net15),
+    .A2(data_oe_int),
+    .Z(net16));
+ gf180mcu_fd_sc_mcu7t5v0__and2_1 _0936_ (.A1(net13),
+    .A2(data_oe_int),
+    .Z(net14));
  gf180mcu_fd_sc_mcu7t5v0__and2_1 _0937_ (.A1(net11),
-    .A2(data_oe),
-    .Z(strobe[0]));
- gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 _0938_ (.I(net23),
+    .A2(data_oe_int),
+    .Z(net12));
+ gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 _0938_ (.I(net27),
     .Z(_0525_));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _0939_ (.A1(select_latched[6]),
     .A2(_0525_),
-    .A3(net21),
+    .A3(net25),
     .Z(select[6]));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _0940_ (.A1(_0525_),
     .A2(select_latched[5]),
-    .A3(net20),
+    .A3(net24),
     .Z(select[5]));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _0941_ (.A1(_0525_),
     .A2(select_latched[4]),
-    .A3(net19),
+    .A3(net23),
     .Z(select[4]));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _0942_ (.A1(_0525_),
     .A2(select_latched[3]),
-    .A3(net18),
+    .A3(net22),
     .Z(select[3]));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _0943_ (.A1(_0525_),
     .A2(select_latched[2]),
-    .A3(net17),
+    .A3(net21),
     .Z(select[2]));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _0944_ (.A1(_0525_),
     .A2(select_latched[1]),
-    .A3(net16),
+    .A3(net20),
     .Z(select[1]));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _0945_ (.A1(_0525_),
     .A2(select_latched[0]),
-    .A3(net15),
+    .A3(net19),
     .Z(select[0]));
  gf180mcu_fd_sc_mcu7t5v0__buf_1 _0946_ (.I(state[0]),
     .Z(_0526_));
@@ -1304,7 +1312,7 @@ module adderless_core (ack,
     .A2(state[3]),
     .ZN(_0563_));
  gf180mcu_fd_sc_mcu7t5v0__nor3_1 _0991_ (.A1(sel_in),
-    .A2(data_oe),
+    .A2(data_oe_int),
     .A3(state[11]),
     .ZN(_0564_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _0992_ (.A1(_0563_),
@@ -1423,12 +1431,12 @@ module adderless_core (ack,
     .A3(state[11]),
     .ZN(_0593_));
  gf180mcu_fd_sc_mcu7t5v0__nor2_1 _1026_ (.A1(state[5]),
-    .A2(net6),
+    .A2(net2),
     .ZN(_0594_));
  gf180mcu_fd_sc_mcu7t5v0__buf_1 _1027_ (.I(_0594_),
     .Z(_0595_));
- gf180mcu_fd_sc_mcu7t5v0__nor2_1 _1028_ (.A1(data_oe),
-    .A2(net5),
+ gf180mcu_fd_sc_mcu7t5v0__nor2_1 _1028_ (.A1(data_oe_int),
+    .A2(net1),
     .ZN(_0596_));
  gf180mcu_fd_sc_mcu7t5v0__nand3_1 _1029_ (.A1(_0593_),
     .A2(_0595_),
@@ -1525,7 +1533,7 @@ module adderless_core (ack,
  gf180mcu_fd_sc_mcu7t5v0__and2_1 _1054_ (.A1(_0582_),
     .A2(_0607_),
     .Z(_0005_));
- gf180mcu_fd_sc_mcu7t5v0__buf_1 _1055_ (.I(net6),
+ gf180mcu_fd_sc_mcu7t5v0__buf_1 _1055_ (.I(net2),
     .Z(_0621_));
  gf180mcu_fd_sc_mcu7t5v0__or2_1 _1056_ (.A1(state[5]),
     .A2(_0621_),
@@ -1536,7 +1544,7 @@ module adderless_core (ack,
  gf180mcu_fd_sc_mcu7t5v0__nor2_1 _1058_ (.A1(_0560_),
     .A2(_0623_),
     .ZN(_0624_));
- gf180mcu_fd_sc_mcu7t5v0__nor2_1 _1059_ (.A1(net5),
+ gf180mcu_fd_sc_mcu7t5v0__nor2_1 _1059_ (.A1(net1),
     .A2(_0624_),
     .ZN(_0625_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1060_ (.A1(_0587_),
@@ -2268,12 +2276,12 @@ module adderless_core (ack,
     .B(_0514_),
     .C(port_oh[7]),
     .ZN(_0000_[7]));
- gf180mcu_fd_sc_mcu7t5v0__and2_1 _1252_ (.A1(data_oe),
-    .A2(net10),
-    .Z(strobe[7]));
+ gf180mcu_fd_sc_mcu7t5v0__and2_1 _1252_ (.A1(data_oe_int),
+    .A2(net9),
+    .Z(net10));
  gf180mcu_fd_sc_mcu7t5v0__and3_1 _1253_ (.A1(_0525_),
     .A2(select_latched[7]),
-    .A3(net22),
+    .A3(net26),
     .Z(select[7]));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1254_ (.A1(_0525_),
     .A2(clk),
@@ -2293,7 +2301,7 @@ module adderless_core (ack,
     .ZN(_0809_));
  gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1259_ (.I(rst_n),
     .ZN(_0810_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1260_ (.I(net6),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1260_ (.I(net2),
     .ZN(_0811_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1261_ (.A1(ir[6]),
     .A2(state[3]),
@@ -4027,7 +4035,7 @@ module adderless_core (ack,
     .B(_0348_),
     .C(_0452_),
     .ZN(_0453_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1703_ (.I(net34),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1703_ (.I(net38),
     .ZN(_0454_));
  gf180mcu_fd_sc_mcu7t5v0__oai32_1 _1704_ (.A1(state[8]),
     .A2(_0454_),
@@ -4288,13 +4296,13 @@ module adderless_core (ack,
     .ZN(_0470_));
  gf180mcu_fd_sc_mcu7t5v0__buf_1 _1768_ (.I(_0467_),
     .Z(_0471_));
- gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1769_ (.A1(net30),
+ gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1769_ (.A1(net34),
     .A2(_0471_),
     .ZN(_0472_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1770_ (.A1(_0470_),
     .A2(_0472_),
     .ZN(_0183_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1771_ (.I(net31),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1771_ (.I(net35),
     .ZN(_0473_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1772_ (.A1(_0627_),
     .A2(_0379_),
@@ -4310,7 +4318,7 @@ module adderless_core (ack,
     .B1(_0474_),
     .B2(_0475_),
     .ZN(_0184_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1775_ (.I(net28),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1775_ (.I(net32),
     .ZN(_0476_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1776_ (.A1(_0627_),
     .A2(_0389_),
@@ -4326,7 +4334,7 @@ module adderless_core (ack,
     .B1(_0477_),
     .B2(_0478_),
     .ZN(_0185_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1779_ (.I(net27),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1779_ (.I(net31),
     .ZN(_0479_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1780_ (.A1(_0627_),
     .A2(_0402_),
@@ -4342,7 +4350,7 @@ module adderless_core (ack,
     .B1(_0480_),
     .B2(_0481_),
     .ZN(_0186_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1783_ (.I(net26),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1783_ (.I(net30),
     .ZN(_0482_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1784_ (.A1(_0627_),
     .A2(_0410_),
@@ -4358,7 +4366,7 @@ module adderless_core (ack,
     .B1(_0483_),
     .B2(_0484_),
     .ZN(_0187_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1787_ (.I(net33),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1787_ (.I(net37),
     .ZN(_0485_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1788_ (.A1(_0627_),
     .A2(_0422_),
@@ -4374,7 +4382,7 @@ module adderless_core (ack,
     .B1(_0486_),
     .B2(_0487_),
     .ZN(_0188_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1791_ (.I(net32),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1791_ (.I(net36),
     .ZN(_0488_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1792_ (.A1(_0627_),
     .A2(_0433_),
@@ -4390,7 +4398,7 @@ module adderless_core (ack,
     .B1(_0489_),
     .B2(_0490_),
     .ZN(_0189_));
- gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1795_ (.I(net29),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_1 _1795_ (.I(net33),
     .ZN(_0491_));
  gf180mcu_fd_sc_mcu7t5v0__nand2_1 _1796_ (.A1(_0627_),
     .A2(_0444_),
@@ -5237,7 +5245,7 @@ module adderless_core (ack,
  gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2041_ (.D(_0008_),
     .RN(rst_n),
     .CLK(clk),
-    .Q(net6));
+    .Q(net2));
  gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2042_ (.D(_0009_),
     .RN(rst_n),
     .CLK(clk),
@@ -5245,12 +5253,12 @@ module adderless_core (ack,
  gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2043_ (.D(_0010_),
     .RN(rst_n),
     .CLK(clk),
-    .Q(oe_net11));
+    .Q(data_oe_int));
  gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2044_ (.D(_0002_),
     .RN(rst_n),
     .CLK(clk),
-    .Q(net5));
- gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2045_ (.D(net25),
+    .Q(net1));
+ gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2045_ (.D(net29),
     .RN(rst_n),
     .CLK(clk),
     .Q(state[11]));
@@ -5326,7 +5334,7 @@ module adderless_core (ack,
     .RN(rst_n),
     .CLK(clk),
     .Q(irq_s1));
- gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2066_ (.D(net24),
+ gf180mcu_fd_sc_mcu7t5v0__dffrnq_1 _2066_ (.D(net28),
     .RN(rst_n),
     .CLK(clk),
     .Q(irq_s2));
@@ -5346,120 +5354,136 @@ module adderless_core (ack,
     .RN(rst_n),
     .CLK(clk),
     .Q(_0014_));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold10 (.I(pc[9]),
-    .Z(prog_addr[9]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold11 (.I(pc[1]),
-    .Z(prog_addr[1]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold12 (.I(net6),
-    .Z(ack));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold13 (.I(pc[5]),
-    .Z(prog_addr[5]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold14 (.I(pc[0]),
+ gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 data_oe_stage1 (.I(data_oe_int),
+    .Z(data_oe_pin1));
+ gf180mcu_fd_sc_mcu7t5v0__buf_20 data_oe_stage2 (.I(data_oe_pin1),
+    .Z(data_oe_pin2));
+ gf180mcu_fd_sc_mcu7t5v0__inv_1 data_oe_stage3 (.I(data_oe_pin2),
+    .ZN(data_oe_pin3));
+ gf180mcu_fd_sc_mcu7t5v0__inv_8 data_oe_stage4 (.I(data_oe_pin3),
+    .ZN(data_oe));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold1 (.I(net39),
+    .Z(prog_addr[2]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold10 (.I(pc[0]),
     .Z(prog_addr[0]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold15 (.I(a[7]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold11 (.I(a[7]),
     .Z(data_o[7]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold16 (.I(a[3]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold12 (.I(a[3]),
     .Z(data_o[3]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold17 (.I(a[5]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold13 (.I(a[5]),
     .Z(data_o[5]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold18 (.I(a[4]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold14 (.I(a[4]),
     .Z(data_o[4]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold19 (.I(a[0]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold15 (.I(a[0]),
     .Z(data_o[0]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold20 (.I(a[1]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold16 (.I(a[1]),
     .Z(data_o[1]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold21 (.I(pc[7]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold17 (.I(pc[7]),
     .Z(prog_addr[7]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold22 (.I(pc[8]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold18 (.I(pc[8]),
     .Z(prog_addr[8]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold23 (.I(a[2]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold19 (.I(a[2]),
     .Z(data_o[2]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold24 (.I(pc[10]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold2 (.I(net40),
+    .Z(prog_addr[3]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold20 (.I(pc[10]),
     .Z(prog_addr[10]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold25 (.I(a[6]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold21 (.I(a[6]),
     .Z(data_o[6]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold26 (.I(port_oh[4]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold22 (.I(port_oh[4]),
+    .Z(net3));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold23 (.I(net4),
+    .Z(strobe[4]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold24 (.I(port_oh[5]),
+    .Z(net5));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold25 (.I(net6),
+    .Z(strobe[5]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold26 (.I(port_oh[6]),
     .Z(net7));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold27 (.I(port_oh[5]),
-    .Z(net8));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold28 (.I(port_oh[6]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold27 (.I(net8),
+    .Z(strobe[6]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold28 (.I(port_oh[7]),
     .Z(net9));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold29 (.I(port_oh[7]),
-    .Z(net10));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold29 (.I(net10),
+    .Z(strobe[7]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold3 (.I(net41),
+    .Z(prog_addr[4]));
  gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold30 (.I(port_oh[0]),
     .Z(net11));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold31 (.I(port_oh[1]),
-    .Z(net12));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold32 (.I(port_oh[2]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold31 (.I(net12),
+    .Z(strobe[0]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold32 (.I(port_oh[1]),
     .Z(net13));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold33 (.I(port_oh[3]),
-    .Z(net14));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold34 (.I(select_keep[0]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold33 (.I(net14),
+    .Z(strobe[1]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold34 (.I(port_oh[2]),
     .Z(net15));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold35 (.I(select_keep[1]),
-    .Z(net16));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold36 (.I(select_keep[2]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold35 (.I(net16),
+    .Z(strobe[2]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold36 (.I(port_oh[3]),
     .Z(net17));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold37 (.I(select_keep[3]),
-    .Z(net18));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold38 (.I(select_keep[4]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold37 (.I(net18),
+    .Z(strobe[3]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold38 (.I(select_keep[0]),
     .Z(net19));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold39 (.I(select_keep[5]),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold39 (.I(select_keep[1]),
     .Z(net20));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold40 (.I(select_keep[6]),
-    .Z(net21));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold41 (.I(select_keep[7]),
-    .Z(net22));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold42 (.I(rst_n),
-    .Z(net23));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold43 (.I(irq_s1),
-    .Z(net24));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold44 (.I(state[5]),
-    .Z(net25));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold45 (.I(target[4]),
-    .Z(net26));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold46 (.I(target[5]),
-    .Z(net27));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold47 (.I(target[6]),
-    .Z(net28));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold48 (.I(target[1]),
-    .Z(net29));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold49 (.I(target[8]),
-    .Z(net30));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold5 (.I(net35),
-    .Z(prog_addr[2]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold50 (.I(target[7]),
-    .Z(net31));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold51 (.I(target[2]),
-    .Z(net32));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold52 (.I(target[3]),
-    .Z(net33));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold53 (.I(target[0]),
-    .Z(net34));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold54 (.I(pc[2]),
-    .Z(net35));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold55 (.I(pc[3]),
-    .Z(net36));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold56 (.I(pc[4]),
-    .Z(net37));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold57 (.I(pc[6]),
-    .Z(net38));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold58 (.I(net5),
-    .Z(net39));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold6 (.I(net36),
-    .Z(prog_addr[3]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold7 (.I(net37),
-    .Z(prog_addr[4]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold8 (.I(net38),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold4 (.I(net42),
     .Z(prog_addr[6]));
- gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold9 (.I(net39),
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold40 (.I(select_keep[2]),
+    .Z(net21));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold41 (.I(select_keep[3]),
+    .Z(net22));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold42 (.I(select_keep[4]),
+    .Z(net23));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold43 (.I(select_keep[5]),
+    .Z(net24));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold44 (.I(select_keep[6]),
+    .Z(net25));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold45 (.I(select_keep[7]),
+    .Z(net26));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold46 (.I(rst_n),
+    .Z(net27));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold47 (.I(irq_s1),
+    .Z(net28));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold48 (.I(state[5]),
+    .Z(net29));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold49 (.I(target[4]),
+    .Z(net30));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold5 (.I(net43),
     .Z(halt));
- gf180mcu_fd_sc_mcu7t5v0__clkbuf_1 oe_buf11 (.I(oe_net11),
-    .Z(oe_net22));
- gf180mcu_fd_sc_mcu7t5v0__buf_20 oe_buf22 (.I(oe_net22),
-    .Z(oe_net33));
- gf180mcu_fd_sc_mcu7t5v0__buf_1 oe_buf33 (.I(oe_net33),
-    .Z(oe_net44));
- gf180mcu_fd_sc_mcu7t5v0__buf_20 oe_buf44 (.I(oe_net44),
-    .Z(data_oe));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold50 (.I(target[5]),
+    .Z(net31));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold51 (.I(target[6]),
+    .Z(net32));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold52 (.I(target[1]),
+    .Z(net33));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold53 (.I(target[8]),
+    .Z(net34));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold54 (.I(target[7]),
+    .Z(net35));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold55 (.I(target[2]),
+    .Z(net36));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold56 (.I(target[3]),
+    .Z(net37));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold57 (.I(target[0]),
+    .Z(net38));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold58 (.I(pc[2]),
+    .Z(net39));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold59 (.I(pc[3]),
+    .Z(net40));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold6 (.I(pc[9]),
+    .Z(prog_addr[9]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold60 (.I(pc[4]),
+    .Z(net41));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold61 (.I(pc[6]),
+    .Z(net42));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold62 (.I(net1),
+    .Z(net43));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold7 (.I(pc[1]),
+    .Z(prog_addr[1]));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold8 (.I(net2),
+    .Z(ack));
+ gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold9 (.I(pc[5]),
+    .Z(prog_addr[5]));
 endmodule

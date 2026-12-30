@@ -14,7 +14,7 @@
    {
     "path": null,
     "scope": "external",
-    "sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+    "sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28"
    },
    {
     "path": "rtl/adderless_cpu.v",
@@ -43,10 +43,11 @@
  "flow": {
   "hold_repair": {
    "cells_added": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 54
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 62,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1
    },
    "remaining_violators": [],
    "views": [
