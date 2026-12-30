@@ -2,29 +2,29 @@
   "die_um": [
     0.0,
     0.0,
-    242.365,
-    242.365
+    251.475,
+    251.475
   ],
   "core_um": [
     4.48,
     7.84,
-    238.0,
-    235.2
+    246.96,
+    246.96
   ],
-  "die_width_um": 242.365,
-  "die_height_um": 242.365,
-  "core_width_um": 233.52,
-  "core_height_um": 227.36,
-  "row_count": 58,
+  "die_width_um": 251.475,
+  "die_height_um": 251.475,
+  "core_width_um": 242.48,
+  "core_height_um": 239.12,
+  "row_count": 61,
   "site_height_um": {
     "GF018hv5v_mcu_sc7": 3.92
   },
   "source": "adderless_core.def",
   "routed": true,
-  "requested_utilization_pct": 70,
-  "utilization_pct": 78.7894,
-  "instance_count": 3263,
-  "tapcells": 360,
+  "requested_utilization_pct": 65,
+  "utilization_pct": 72.3204,
+  "instance_count": 3714,
+  "tapcells": 409,
   "flow": {
     "step": "area",
     "claim": "the hold-repaired adderless_core is placed and routed with its power grid on gf180mcuC, 7-track, and read by klt for DRC, gate-level LVS with power connectivity, supply ERC, the DR-0006 row-10 core outline and the five-view extracted timing",
@@ -36,37 +36,37 @@
       "klt": "klt 0.10.15.dev589+g1d6a1014936f"
     },
     "request": "flow/request-par.json",
-    "request_sha256": "2c69e86e936249701a7db6d5bc32a1219c6ea56a70647760bee64c7e66069283",
+    "request_sha256": "c2b2f4d17a7bb89276b27164bed3cc4080f53ecb36b938c69bfb6dfa355d0724",
     "rtl_sha256": {
       "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
       "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
     },
-    "generated_at": "2026-12-30T15:58:26+00:00",
+    "generated_at": "2026-12-30T21:41:30+00:00",
     "elapsed_s": 0.0,
     "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
-    "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
+    "netlist_sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5",
     "hold_cells_added": {
-      "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-      "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
       "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
       "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
+      "gf180mcu_fd_sc_mcu7t5v0__clkinv_8": 1,
+      "gf180mcu_fd_sc_mcu7t5v0__clkinv_20": 1,
       "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 62
     },
     "request_overrides": {},
     "verdict": "FAIL",
     "gate": "area_recorded",
     "gates": {
-      "core_area_mm2": 0.053093,
-      "klt_core_area_um2": 53093.1,
-      "klt_die_area_um2": 58740.8,
+      "core_area_mm2": 0.057982,
+      "klt_core_area_um2": 57981.8,
+      "klt_die_area_um2": 63239.7,
       "within_target": false,
       "within_fallback": true,
       "within_stretch": false,
       "establishes_achieved_area": true
     },
     "reasons": [
-      "row 10 target missed: 0.053093 mm\u00b2 > 0.05 mm\u00b2 (within fallback: True)"
+      "row 10 target missed: 0.057982 mm\u00b2 > 0.05 mm\u00b2 (within fallback: True)"
     ],
-    "measurement": "measurements/cpu-core-area-2026-12-30-c6053e4cee6f2a266c581f1a27fd356e6043a6d2f833ea80e45bacf11a03d805.json"
+    "measurement": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json"
   }
 }

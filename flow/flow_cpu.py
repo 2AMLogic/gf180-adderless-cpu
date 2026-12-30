@@ -56,7 +56,10 @@ between the output-enable flip-flop and the data_oe port; the internal
 loads of the enable stay on the flip-flop, behind the stage.  The two
 buffers hold the pin in these pre-layout estimates, which have no clock
 tree; place-and-route removes them, and keeps the two inverters, which its
-repair does not remove.  At each electrical
+repair does not remove.  The last hold view then
+resizes those two inverters (`OE_RESIZE`) for the routed pin's release;
+resizing them before repair makes it add delay that misses extracted
+hold (flow/data-oe-trials.md).  At each electrical
 endpoint, OpenROAD checks the falling enable on the final netlist in
 addition to klt's setup and hold estimates.
 
@@ -116,6 +119,9 @@ OUT_RELEASE_NS = 5.0  # DR-0003: release after the OUT capture edge
 # The data_oe pin's own stage, from its flip-flop to the port
 # (oe_pin_stage): two buffers, then two inverters.
 OE_BUFFERS = ("clkbuf_1", "buf_20", "inv_1", "inv_8")
+# Cells of that stage resized after the last hold repair, so that the resize
+# changes no repair decision.
+OE_RESIZE = {"data_oe_stage3": "clkinv_8", "data_oe_stage4": "clkinv_20"}
 # Hold is worst at the fastest launch: the fast views first, then the
 # typical and slow ones (their flip-flops need longer hold times).
 HOLD_ORDER = ["ff_n40C_5v50", "ff_125C_5v50", "tt_025C_5v00",
@@ -967,8 +973,11 @@ def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
     # Give the pin its own stage once, before the first repair.
     if corner == HOLD_ORDER[0]:
         L += oe_pin_stage()
-    L += ["repair_timing -hold -hold_margin 0.0",
-          'puts "=== HOLD AFTER ==="',
+    L += ["repair_timing -hold -hold_margin 0.0"]
+    if corner == HOLD_ORDER[-1]:
+        L += [f"replace_cell {inst} {LIB}__{cell}"
+              for inst, cell in OE_RESIZE.items()]
+    L += ['puts "=== HOLD AFTER ==="',
           "report_check_types -min_delay -violators -format end -digits 4",
           "report_checks -path_delay min -format full_clock_expanded "
           "-fields {slew cap} -group_count 1 -endpoint_count 1 -digits 4",
@@ -1180,6 +1189,7 @@ def main() -> int:
             "synth_netlist_sha256": hr["synth_sha"],
             "netlist_sha256": hr["sha"], "cells_added": hr["cells_added"],
             "data_oe_buffers": OE_BUFFERS,
+            "data_oe_resize": OE_RESIZE,
             "data_oe_release_deadline_ns": OUT_RELEASE_NS,
             "views": hr["views"],
             "constraints": sdc(HOLD_LOAD_PF, HOLD_SLEW_NS),

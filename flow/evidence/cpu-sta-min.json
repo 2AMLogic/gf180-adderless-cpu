@@ -66,10 +66,10 @@
    },
    "corner": "ss_n40C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 3.005,
+    "arrival_ns": 2.723,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 1.495,
+    "slack_ns": 1.777,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -230,9 +230,9 @@
      }
     },
     "internal": 1.60116,
-    "leakage": 0.00018492,
+    "leakage": 0.000185317,
     "switching": 0.321304,
-    "total": 1.92264
+    "total": 1.92265
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -379,10 +379,10 @@
    },
    "corner": "ss_125C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 4.124,
+    "arrival_ns": 3.751,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 0.3761,
+    "slack_ns": 0.7486,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -519,7 +519,7 @@
      },
      "combinational": {
       "internal": 0.42,
-      "leakage": 0.000661,
+      "leakage": 0.000662,
       "switching": 0.245,
       "total": 0.666
      },
@@ -543,8 +543,8 @@
      }
     },
     "internal": 1.68468,
-    "leakage": 0.00094354,
-    "switching": 0.324082,
+    "leakage": 0.000944425,
+    "switching": 0.324083,
     "total": 2.0097
    },
    "sdf": null,
@@ -692,10 +692,10 @@
    },
    "corner": "tt_025C_5v00",
    "data_oe_release_path": {
-    "arrival_ns": 2.312,
+    "arrival_ns": 2.095,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.188,
+    "slack_ns": 2.405,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -832,7 +832,7 @@
      },
      "combinational": {
       "internal": 0.532,
-      "leakage": 0.000137,
+      "leakage": 0.000138,
       "switching": 0.297,
       "total": 0.829
      },
@@ -856,8 +856,8 @@
      }
     },
     "internal": 2.05703,
-    "leakage": 0.000236684,
-    "switching": 0.392907,
+    "leakage": 0.000237182,
+    "switching": 0.392908,
     "total": 2.45017
    },
    "sdf": null,
@@ -966,7 +966,7 @@
    "clock_skew_ns": 0.5,
    "clock_slew_hold_path": {
     "endpoint": "data_oe",
-    "slack_ns": 0.000465,
+    "slack_ns": -0.144,
     "startpoint": "_2043_/Q",
     "status": "ok"
    },
@@ -1005,10 +1005,10 @@
    },
    "corner": "ff_n40C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 1.5,
+    "arrival_ns": 1.356,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 3.0,
+    "slack_ns": 3.144,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -1145,7 +1145,7 @@
      },
      "combinational": {
       "internal": 0.677,
-      "leakage": 0.000165,
+      "leakage": 0.000166,
       "switching": 0.358,
       "total": 1.04
      },
@@ -1169,15 +1169,15 @@
      }
     },
     "internal": 2.53635,
-    "leakage": 0.000286354,
-    "switching": 0.47295,
+    "leakage": 0.000286955,
+    "switching": 0.472951,
     "total": 3.00959
    },
    "sdf": null,
    "setup_violation_count": 0,
    "spef_annotation": null,
    "timing_status": "constrained",
-   "total_negative_hold_slack_ns": -0.01871,
+   "total_negative_hold_slack_ns": -0.1632,
    "total_negative_slack_ns": 0,
    "wire_load": {
     "mode": null,
@@ -1192,12 +1192,12 @@
     "endpoint_register_net": null,
     "engine_check_role": "output hold",
     "reason": null,
-    "slack_ns": -0.0168,
+    "slack_ns": -0.16128,
     "startpoint": "_2043_/Q",
     "startpoint_register_net": "data_oe_int",
     "status": "ok"
    },
-   "worst_hold_slack_ns": -0.0168,
+   "worst_hold_slack_ns": -0.16128,
    "worst_paths_by_group": {
     "hold": [
      {
@@ -1205,7 +1205,7 @@
       "endpoint": "data_oe",
       "endpoint_register_net": null,
       "engine_check_role": "output hold",
-      "slack_ns": -0.0168,
+      "slack_ns": -0.16128,
       "startpoint": "_2043_/Q",
       "startpoint_register_net": "data_oe_int"
      },
@@ -1318,10 +1318,10 @@
    },
    "corner": "ff_125C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 2.028,
+    "arrival_ns": 1.855,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.472,
+    "slack_ns": 2.645,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -1458,7 +1458,7 @@
      },
      "combinational": {
       "internal": 0.743,
-      "leakage": 0.00621,
+      "leakage": 0.00625,
       "switching": 0.357,
       "total": 1.11
      },
@@ -1482,9 +1482,9 @@
      }
     },
     "internal": 2.67578,
-    "leakage": 0.0113922,
-    "switching": 0.472297,
-    "total": 3.15947
+    "leakage": 0.0114255,
+    "switching": 0.472298,
+    "total": 3.15951
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -1596,7 +1596,8 @@
  ],
  "flow": {
   "reasons": [
-   "ff_n40C_5v50: worst_hold_path slack -0.017 ns"
+   "ff_n40C_5v50: worst_hold_path slack -0.161 ns",
+   "ff_n40C_5v50: clock_slew_hold_path slack -0.144 ns"
   ],
   "step": "sta-min",
   "tool_versions": {
@@ -1620,7 +1621,7 @@
   "geometry_source": "netlist_estimate",
   "input_transition_ns": 0.1,
   "load_pf": 0.01,
-  "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
+  "netlist_sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5",
   "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
  },
  "geometry_source": "netlist_estimate",

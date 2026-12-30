@@ -210,3 +210,16 @@ These trade about 3 ns of release for 1 ns of hold, so none of those request
 changes closed both. Swapping cell sizes in OpenROAD on a finished route's
 SPEF (seconds per variant) suggested the larger inverter pair; the routed
 result above then confirmed it.
+
+## The resized route, adopted (issue #107)
+
+The route above is now the committed one: `flow_cpu.py` resizes the two
+cells after the last hold repair (`OE_RESIZE`), `request-par.json` uses
+65 % utilization, and every dependent record was regenerated. It reproduces
+the readings in the previous section. The statements there that nothing
+committed changed, and which checks had not been run, describe the earlier
+screening run; see [the current results](README.md#what-the-committed-evidence-says).
+
+One correction: place-and-route does not keep both sizes. In the as-built
+netlist `data_oe_stage3` is `clkinv_12` (upsized from `clkinv_8`) and
+`data_oe_stage4` is `clkinv_20`.

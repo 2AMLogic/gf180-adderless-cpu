@@ -5358,9 +5358,9 @@ module adderless_core (ack,
     .Z(data_oe_pin1));
  gf180mcu_fd_sc_mcu7t5v0__buf_20 data_oe_stage2 (.I(data_oe_pin1),
     .Z(data_oe_pin2));
- gf180mcu_fd_sc_mcu7t5v0__inv_1 data_oe_stage3 (.I(data_oe_pin2),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_8 data_oe_stage3 (.I(data_oe_pin2),
     .ZN(data_oe_pin3));
- gf180mcu_fd_sc_mcu7t5v0__inv_8 data_oe_stage4 (.I(data_oe_pin3),
+ gf180mcu_fd_sc_mcu7t5v0__clkinv_20 data_oe_stage4 (.I(data_oe_pin3),
     .ZN(data_oe));
  gf180mcu_fd_sc_mcu7t5v0__dlyc_1 hold1 (.I(net39),
     .Z(prog_addr[2]));
