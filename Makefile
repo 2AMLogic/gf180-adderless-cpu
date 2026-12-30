@@ -2,9 +2,7 @@
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
-	flow-equiv flow-equiv-write equiv-current equiv-tests \
-
-	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write flow-cpu-tap \
+	flow-equiv flow-equiv-write equiv-current equiv-tests flow-cpu-tap \
 	tap-distance-tests cpu-routed cpu-routed-write \
 	adder-ref-tests compare compare-write random random-write random-control \
 	random-ci random-seed select-bench adder-ref-rtl signoff-check signoff-tests clean

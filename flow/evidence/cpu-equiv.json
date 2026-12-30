@@ -861,13 +861,14 @@
   },
   "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
   "prover_sha256": {
-   "flow/flow_equiv.py": "bba40ec2c02c7d56264e56896cc6d2eef0e6bb0f5bbda8a37a0f39022d6439ec",
-   "tools/equiv.py": "5e964bb3ac93acbbd7a879808a6b3d288eadd7c65349eccb08c6e76e280e3832"
+   "flow/flow_equiv.py": "fb6183217f235f43fb212a13bf2f773d48c9bc581d59fc54faea7f88bb85792f",
+   "tools/equiv.py": "1baca556eba1e1ee8eb9b9af6880048646bc9db87ed06a239c17d30afcb0bd76"
   },
   "rtl_sha256": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
+  "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba",
   "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
  },
- "generated_at": "2026-12-30T01:59:01+00:00",
+ "generated_at": "2026-12-30T02:34:01+00:00",
  "product": {
   "counts": {
    "async_control": {
@@ -1903,7 +1904,6 @@
  },
  "reasons": [],
  "schema": "adderless.equivalence/1",
- "state_map_sha256": "4692d42fe87a7297cb578f6c1c5a6fdf46da6e8c6f80b759de9adb7acc8a01a3",
  "tool_versions": {
   "klt": "klt 0.10.15.dev589+g1d6a1014936f",
   "openroad": "26Q3-1510-g6cb3f2b704",

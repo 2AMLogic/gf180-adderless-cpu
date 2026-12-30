@@ -63,22 +63,46 @@ SEQUENTIAL = {
 }
 
 
+# cell -> the statements of its PDK wrapper module: the proof replaces the
+# whole wrapper with a black box, so its ports and the connections to the
+# `_func` body have to be the reviewed ones too.
+WRAPPERS = {
+    f"{LIB}__{name}_1": [
+        f"module {LIB}__{name}_1({ports})", f"input {inputs}", "output Q",
+        "reg notifier",
+        f"{LIB}__{name}_func {LIB}__{name}_inst("
+        + ",".join(f".{p}({p})" for p in (*ports.split(","), "notifier"))
+        + ")"]
+    for name, ports, inputs in (
+        ("dffq", "CLK,D,Q", "CLK,D"),
+        ("dffrnq", "CLK,D,RN,Q", "CLK,D,RN"),
+        ("dffsnq", "CLK,D,SETN,Q", "CLK,D,SETN"),
+        ("latq", "E,D,Q", "D,E"))
+}
+
+
 class Blocked(Exception):
     """The proof could not be set up or run: never a pass."""
 
 
+def statements(module: str) -> list:
+    """A module's `;` separated statements with whitespace normalised."""
+    out = [re.sub(r"\s*([(),])\s*", r"\1", " ".join(s.split()))
+           for s in module.split(";")]
+    return [s for s in out if s and s != "endmodule"]
+
+
 def check_sequential_models(models: str, cells) -> None:
-    """Each used sequential cell's PDK functional body is the one whose
-    semantics SEQUENTIAL encodes."""
+    """Each used sequential cell's PDK wrapper and functional body are the
+    ones whose semantics SEQUENTIAL encodes."""
     text = preprocess(models, {"FUNCTIONAL"})
     for cell in sorted(cells):
         base = re.sub(r"_\d+$", "", cell) + "_func"
-        if f"{base} " not in module_text(text, cell):
-            raise Blocked(f"unsupported cell: {cell} does not use {base}")
-        body = [re.sub(r"\s*([(),])\s*", r"\1", " ".join(s.split()))
-                for s in module_text(text, base).split(";")[1:]]
-        body = [s for s in body if s and s != "endmodule"
-                and not s.startswith(("input ", "output ", "inout "))]
+        if statements(module_text(text, cell)) != WRAPPERS[cell]:
+            raise Blocked(f"unsupported cell model: {cell} is not the "
+                          "expected wrapper")
+        body = [s for s in statements(module_text(text, base))[1:]
+                if not s.startswith(("input ", "output ", "inout "))]
         if body != SEQUENTIAL[cell][3]:
             raise Blocked(f"unsupported cell model: {cell} is not the "
                           "expected functional body")
@@ -185,6 +209,23 @@ def elaborate_gate(netlist: Path, models: Path, work: Path) -> dict:
           f"hierarchy -check -top {TOP}\nflatten\nopt_clean\n"
           "write_json gate.json\n", work, work / "gate.log")
     return module_of(work / "gate.json", TOP)
+
+
+def interface(module: dict) -> dict:
+    """port -> (direction, width, first index, ascending)."""
+    return {n: (p["direction"], len(p["bits"]), p.get("offset", 0),
+                p.get("upto", 0)) for n, p in module["ports"].items()}
+
+
+def check_interfaces(rtl: dict, netlist: dict, what: str) -> None:
+    """The miter takes its port widths from the RTL, and Yosys silently
+    resizes a mismatched connection, so require identical interfaces."""
+    want, got = interface(rtl), interface(netlist)
+    differs = sorted(n for n in set(want) | set(got)
+                     if want.get(n) != got.get(n))
+    if differs:
+        raise Blocked(f"the {what} netlist's ports differ from the RTL's: "
+                      + ", ".join(differs))
 
 
 def public_names(module: dict) -> dict:
@@ -694,16 +735,58 @@ def control_verdict(proof: dict) -> tuple:
                        + "; ".join(proof["reasons"])]
 
 
+def control_record(control: dict, expected: dict) -> list:
+    """-> reasons a recorded control's counts and named mismatches do not
+    support its PASS verdict (`expected`: the product's points)."""
+    counts = control.get("counts") or {}
+    failing = control.get("failing") or []
+    reasons = []
+    if control.get("verdict") != "PASS":
+        reasons.append("verdict is not PASS")
+    if control.get("proof_verdict") != "FAIL":
+        reasons.append("its proof did not fail")
+    if sorted(counts) != sorted(CATEGORIES):
+        reasons.append("categories are missing")
+    if any(f.get("category") not in counts or f.get("result") != "mismatch"
+           or not f.get("point") for f in failing):
+        reasons.append("a failing point is not a named mismatch")
+    if len({(f.get("category"), f.get("point")) for f in failing}) \
+            != len(failing):
+        reasons.append("a failing point is listed twice")
+    for name, c in sorted(counts.items()):
+        named = [f for f in failing if f.get("category") == name]
+        if c.get("expected") != expected.get(name) \
+                or any(c.get(k) != 0 for k in ("unresolved", "skipped")) \
+                or c.get("proved", -1) < 0 \
+                or c.get("proved", 0) + c.get("mismatch", 0) \
+                != c.get("expected") \
+                or c.get("mismatch") != len(named):
+            reasons.append(f"{name}: counts and failing points disagree")
+        elif named and not any(f.get("counterexample") for f in named):
+            reasons.append(f"{name}: no counterexample")
+    if not failing:
+        reasons.append("no mismatching point is named")
+    return reasons
+
+
 def stale(record: dict, current: dict) -> list:
     """-> reasons committed evidence does not cover the current inputs."""
     recorded = record.get("digests") or {}
     reasons = [f"stale evidence: {key} differs" for key in sorted(current)
                if recorded.get(key) != current[key]]
-    reasons += complete(record.get("product") or {})
+    product = record.get("product") or {}
+    reasons += complete(product)
+    if product.get("failing") != [] or product.get("reasons") != [] \
+            or record.get("reasons") != []:
+        reasons.append("a passing record lists failing points or reasons")
+    expected = {n: c.get("expected")
+                for n, c in (product.get("counts") or {}).items()}
     controls = record.get("controls") or {}
     for name in CONTROLS:
-        if (controls.get(name) or {}).get("verdict") != "PASS":
-            reasons.append(f"control {name} is not shown to fail")
+        why = control_record(controls.get(name) or {}, expected)
+        if why:
+            reasons.append(f"control {name} is not shown to fail: "
+                           + "; ".join(why))
     if record.get("verdict") != "PASS":
         reasons.append(f"evidence verdict is {record.get('verdict')!r}")
     return reasons
@@ -723,6 +806,8 @@ def prove(rtl: Path, netlist: Path, models: Path, smap: dict,
     rtl_mod = elaborate_rtl(rtl, work / "rtl")
     gate_mod = elaborate_gate(netlist, models, work / "gate")
     base_mod = elaborate_gate(synth_netlist, models, work / "synth")
+    check_interfaces(rtl_mod, gate_mod, "proved")
+    check_interfaces(rtl_mod, base_mod, "synthesized")
     gels = gate_elements(gate_mod)
     registers = {n for n in rtl_mod["netnames"]
                  if n in smap["registers"] or n.startswith("stack[")}

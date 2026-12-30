@@ -37,6 +37,11 @@ HOLD = Path("flow/evidence/cpu-hold.json")
 MAPPED = Path("verification/evidence/cpu-mapped.json")
 RTL_CORE = "rtl/adderless_core.v"
 PROVER = ("tools/equiv.py", "flow/flow_equiv.py")
+# digest key -> the shipped netlist whose bytes have to have it
+NETLISTS = {
+    "netlist_sha256": "flow/netlists/adderless_core_hold.v",
+    "synth_netlist_sha256": "flow/netlists/adderless_core_synth.v",
+}
 SUBSTITUTE = ("nand2_1", "nor2_1")  # same pins, different function
 ASSUMPTIONS = [
     "Zero-delay, two-valued logic. Timing, setup/hold, recovery/removal and "
@@ -64,6 +69,23 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def netlist_reasons(root: Path, netlist: Path | None) -> list:
+    """-> reasons the netlist files are not the ones the flow recorded."""
+    hold = json.loads((root / HOLD).read_text())
+    mapped = json.loads((root / MAPPED).read_text())["provenance"]
+    reasons = []
+    for key, name in NETLISTS.items():
+        path = netlist if netlist and key == "netlist_sha256" else root / name
+        if sha256(path) != hold[key]:
+            reasons.append(f"stale evidence: {path.name} is not the netlist "
+                           f"{HOLD} names")
+    if mapped["state_map_derived_from_netlist_sha256"] \
+            != hold["synth_netlist_sha256"]:
+        reasons.append("stale evidence: the state map is not of the "
+                       "synthesized netlist")
+    return reasons
+
+
 def current_digests(root: Path, netlist: Path | None = None) -> dict:
     """The inputs in the checkout that committed evidence has to name."""
     hold = json.loads((root / HOLD).read_text())
@@ -74,6 +96,7 @@ def current_digests(root: Path, netlist: Path | None = None) -> dict:
         else hold["netlist_sha256"],
         "synth_netlist_sha256": hold["synth_netlist_sha256"],
         "cell_models_sha256": mapped["provenance"]["cell_models_sha256"],
+        "state_map_sha256": mapped["provenance"]["state_map_sha256"],
         "prover_sha256": {p: sha256(root / p) for p in PROVER},
     }
 
@@ -82,6 +105,7 @@ def current(root: Path, netlist: Path | None) -> int:
     try:
         record = json.loads((root / EVIDENCE).read_text())
         reasons = equiv.stale(record, current_digests(root, netlist))
+        reasons += netlist_reasons(root, netlist)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"BLOCKED: cannot read the evidence or its inputs: {exc!r}")
         return equiv.EXIT["BLOCKED"]
@@ -90,6 +114,13 @@ def current(root: Path, netlist: Path | None) -> int:
     if not reasons:
         print("PASS: the equivalence evidence covers the current artifacts")
     return equiv.EXIT["FAIL" if reasons else "PASS"]
+
+
+def state_map_sha256(smap: dict, work: Path) -> str:
+    """The digest of the state map as flow_cpu writes it, which is the one
+    verification/evidence/cpu-mapped.json names."""
+    cpu.dump(work / "state-map.json", smap)
+    return sha256(work / "state-map.json")
 
 
 def build(klt: Path, env: dict, na, libs: Path, work: Path,
@@ -112,8 +143,7 @@ def build(klt: Path, env: dict, na, libs: Path, work: Path,
         raise equiv.Blocked(f"missing mapping: {exc}") from exc
     return {"netlist": repaired["netlist"], "synth": s["netlist"],
             "sha": repaired["sha"], "synth_sha": s["sha"], "smap": smap,
-            "smap_sha": hashlib.sha256(json.dumps(
-                smap, sort_keys=True).encode()).hexdigest()}
+            "smap_sha": state_map_sha256(smap, work)}
 
 
 def substitute(netlist: Path, out: Path) -> dict:
@@ -129,6 +159,17 @@ def substitute(netlist: Path, out: Path) -> dict:
                    + text[found.end():], encoding="utf-8")
     return {"instance": found.group(1), "from": old, "to": new,
             "netlist_sha256": sha256(out)}
+
+
+def tool_versions(klt: Path) -> dict:
+    """The tools the proof runs; unlike flow_cpu.versions, not iverilog."""
+    out = {}
+    for name, argv in (("klt", [str(klt), "--version"]),
+                       ("yosys", ["yosys", "-V"]),
+                       ("openroad", ["openroad", "-version"])):
+        proc = subprocess.run(argv, capture_output=True, text=True)
+        out[name] = (proc.stdout + proc.stderr).strip().splitlines()[0][:160]
+    return out
 
 
 def run_proofs(klt: Path, env: dict, pdk: Path, work: Path) -> dict:
@@ -170,6 +211,9 @@ def run_proofs(klt: Path, env: dict, pdk: Path, work: Path) -> dict:
               f"({len(got['failing'])} failing points)")
 
     digests = current_digests(REPO)
+    if golden["smap_sha"] != digests["state_map_sha256"]:
+        reasons.append(f"rebuilt state map is not the one {MAPPED} names")
+    digests.update(state_map_sha256=golden["smap_sha"])
     digests.update(netlist_sha256=golden["sha"],
                    synth_netlist_sha256=golden["synth_sha"],
                    cell_models_sha256={
@@ -184,7 +228,7 @@ def run_proofs(klt: Path, env: dict, pdk: Path, work: Path) -> dict:
     status = "BLOCKED" if "BLOCKED" in statuses else \
         "FAIL" if "FAIL" in statuses else "PASS"
     return {"verdict": status, "reasons": product["reasons"] + reasons,
-            "digests": digests, "state_map_sha256": golden["smap_sha"],
+            "digests": digests,
             "assumptions": ASSUMPTIONS, "product": product,
             "controls": controls}
 
@@ -227,8 +271,7 @@ def main(argv=None) -> int:
         lock = cpu.build_lock()  # noqa: F841 -- held until main returns
         work = REPO / cpu.BUILD_REL / "equiv"
         shutil.rmtree(work, ignore_errors=True)
-        versions = {k: v for k, v in cpu.versions(klt).items()
-                    if k != "iverilog"}
+        versions = tool_versions(klt)
         record = run_proofs(klt, env, pdk, work)
     except (equiv.Blocked, OSError, subprocess.SubprocessError,
             ValueError, KeyError) as exc:

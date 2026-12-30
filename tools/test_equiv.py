@@ -115,6 +115,52 @@ class Setup(unittest.TestCase):
             equiv.combinational_model(models, f"{equiv.LIB}__absent_1")
 
 
+class Wrappers(unittest.TestCase):
+    """Models holding the reviewed wrappers and functional bodies."""
+
+    def models(self):
+        out = []
+        for cell, wrapper in equiv.WRAPPERS.items():
+            func = cell[:-2] + "_func"
+            body = equiv.SEQUENTIAL[cell][3]
+            out.append(";\n".join(wrapper) + ";\nendmodule\n")
+            out.append(f"module {func}(Q);\n" + ";\n".join(body)
+                       + ";\nendmodule\n")
+        return "".join(out)
+
+    def test_reviewed_wrappers_are_accepted(self):
+        equiv.check_sequential_models(self.models(), equiv.WRAPPERS)
+
+    def test_changed_wrapper_is_blocked(self):
+        for cell in equiv.WRAPPERS:
+            pin = "E" if "latq" in cell else "CLK"
+            for old, new in ((".D(D)", ".D(1'b0)"),
+                             (f".{pin}({pin})", f".{pin}(D)")):
+                models = self.models()
+                start = models.index(f"module {cell}(")
+                changed = models[:start] + models[start:].replace(old, new, 1)
+                self.assertNotEqual(changed, models)
+                with self.assertRaisesRegex(equiv.Blocked, "wrapper"):
+                    equiv.check_sequential_models(changed, [cell])
+
+
+class Interface(unittest.TestCase):
+    def test_port_differences_are_blocked(self):
+        def module(**ports):
+            return {"ports": {n: {"direction": d, "bits": list(range(w))}
+                              for n, (d, w) in ports.items()}}
+
+        rtl = module(prog_data=("input", 8), halt=("output", 1))
+        equiv.check_interfaces(rtl, copy.deepcopy(rtl), "x")
+        for other in (module(prog_data=("input", 9), halt=("output", 1)),
+                      module(prog_data=("output", 8), halt=("output", 1)),
+                      module(prog_data=("input", 8)),
+                      module(prog_data=("input", 8), halt=("output", 1),
+                             extra=("input", 1))):
+            with self.assertRaisesRegex(equiv.Blocked, "ports differ"):
+                equiv.check_interfaces(rtl, other, "x")
+
+
 class Current(unittest.TestCase):
     """The committed evidence against a copy of the files it names."""
 
@@ -123,7 +169,8 @@ class Current(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         for name in (flow_equiv.EVIDENCE, flow_equiv.HOLD, flow_equiv.MAPPED,
-                     flow_equiv.RTL_CORE, *flow_equiv.PROVER):
+                     flow_equiv.RTL_CORE, *flow_equiv.PROVER,
+                     *flow_equiv.NETLISTS.values()):
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / name, self.root / name)
 
@@ -154,6 +201,39 @@ class Current(unittest.TestCase):
         netlist = self.root / "changed.v"
         netlist.write_text("module adderless_core; endmodule\n")
         self.assertEqual(self.check("--netlist", str(netlist))[0], 1)
+
+    def test_shipped_netlist_change_is_stale(self):
+        for name in flow_equiv.NETLISTS.values():
+            original = (self.root / name).read_bytes()
+            (self.root / name).write_bytes(original + b"\n")
+            code, out = self.check()
+            self.assertEqual(code, 1, name)
+            self.assertIn("is not the netlist", out)
+            (self.root / name).write_bytes(original)
+
+    def test_contradictory_evidence_fails(self):
+        original = json.loads((REPO / flow_equiv.EVIDENCE).read_text())
+
+        def proved_control(d):
+            for c in d["controls"].values():
+                c.update(proof_verdict="PASS", failing=[],
+                         counts=d["product"]["counts"])
+
+        for change in (
+                proved_control,
+                lambda d: d["digests"].pop("state_map_sha256"),
+                lambda d: d["controls"]["mutant"].update(failing=[]),
+                lambda d: d["controls"]["mutant"]["failing"].pop(),
+                lambda d: d["controls"]["substitution"].update(
+                    proof_verdict="PASS"),
+                lambda d: [f.pop("counterexample", None) for f in
+                           d["controls"]["substitution"]["failing"]],
+                lambda d: d["product"].update(
+                    failing=d["controls"]["mutant"]["failing"])):
+            doc = copy.deepcopy(original)
+            change(doc)
+            (self.root / flow_equiv.EVIDENCE).write_text(json.dumps(doc))
+            self.assertEqual(self.check()[0], 1)
 
     def test_rtl_and_prover_changes_are_stale(self):
         for name in (flow_equiv.RTL_CORE, flow_equiv.PROVER[0]):

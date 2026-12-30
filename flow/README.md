@@ -347,11 +347,13 @@ point is a Yosys `sat -prove` obligation (64 at a time, split if a group is
 not proved). Combinational cells are the PDK's `_func` modules; the four
 sequential cells are UDP based, which Yosys cannot read, so their semantics
 are written in the prover and accepted only for the reviewed functional
-bodies and `primitives.v`.
+wrappers and functional bodies and `primitives.v`. The netlists' top-level
+ports must match the RTL's in name, direction and width.
 
-**Why not `klt equiv`.** The pinned klt 0.9.2 engine is combinational only.
-A trial of klt `0.10.16.dev285+gf591fef18ab6` with `yosys-sequential` and an
-FSM encoding map on this netlist returned `inconclusive`
+**Why not `klt equiv`.** The pinned klt (`0.10.15.dev589+g1d6a1014936f`)
+documents a `yosys-sequential` engine with an FSM encoding map; it has not
+been tried on this netlist. A trial of the later `0.10.16.dev285+gf591fef18ab6`
+with that engine and map returned `inconclusive`
 ([klayout-tools #12095](https://github.com/2AMLogic/klayout-tools/issues/12095)).
 
 **State relation.** The flow's state map, plus `port_oh`, `select_keep` and
@@ -384,13 +386,15 @@ proof, as is the tri-state wrapper (see Boundaries below).
 **Controls**, both required to mismatch with a counterexample: the
 `ADDERLESS_MUTATE` core, synthesized and hold-repaired the same way, against
 the clean RTL (20 failing points, e.g. `pc` and `saved_c`); and the product
-netlist with its first `nand2_1` (`_0908_`) replaced by `nor2_1` (61 failing
+netlist with its first `nand2_1` (`_0905_`) replaced by `nor2_1` (61 failing
 points, e.g. `select[0]`). A missing mapping, unsupported cell, unresolved or
 missing point, or tool failure is `BLOCKED`, never a pass.
 
 **Stale evidence.** `make equiv-current` (run in CI, no tools needed) fails
-when the RTL, `cpu-hold.json`'s netlist digests, the cell-model digests or the
-prover differ from the record. After any of those changes, run
+when the RTL, the netlist digests, the cell-model or state-map digests or the
+prover differ from the record, when either file in `netlists/` is not the one
+`cpu-hold.json` names, or when the record's counts and failing points do not
+support its verdicts. After any of those changes, run
 `make flow-equiv-write`. To check a netlist file directly:
 `python3 flow/flow_equiv.py --current --netlist <file>`.
 
