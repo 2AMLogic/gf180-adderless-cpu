@@ -12,6 +12,13 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ### 2026-12-30
 
+- **PR #127**: Record an inverter-stage data_oe attempt on the routed CPU
+- **PR #117**: Prove the mapped processor netlist equivalent to its RTL
+- **Issue #109** (closed): Prove the mapped processor netlist equivalent to its RTL
+- **PR #125**: Record a data_oe register-split attempt on the routed CPU
+- **PR #123**: Record unclosed data_oe timing trials on the routed CPU
+- **PR #124**: docs: Guide document maintenance update
+
 - **PR #120**: Repair the routed CPU's timing after placement and CTS
 - **PR #119**: Verify the routed CPU with extracted SDF across all 35 directed tests
 - **PR #118**: Grade the routed CPU physical evidence in signoff
