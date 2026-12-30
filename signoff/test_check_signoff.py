@@ -71,6 +71,8 @@ CASES = [
      "verification/test_cpu.py"),
     ("bench dependency, one byte", "verification/cpu_bench.py", one_byte,
      "verification/cpu_bench.py"),
+    ("equivalence record, one byte", "flow/evidence/cpu-equiv.json", one_byte,
+     "item 9: signoff/envelopes/item9.json no longer reproduces: flow/evidence/cpu-equiv.json"),
     ("mismatched SDF", "verification/evidence/cpu-routed.json",
      replace('"sdf_sha256": "', '"sdf_sha256": "0'), "annotated SDF differs"),
     ("SDF cell delay dropped", "verification/evidence/cpu-routed.json",

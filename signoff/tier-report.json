@@ -5,11 +5,10 @@
   "tier": null,
   "t1_item_count": 11,
   "build_t1_item_count": 11,
-  "t1_met_count": 5,
+  "t1_met_count": 6,
   "unmet_reason_counts": {
     "no_evidence": 3,
     "partial_coverage": 1,
-    "stale_evidence": 1,
     "supply_spec_incomplete": 1
   },
   "source_doc": "docs/design-evidence-tiers.md",
@@ -372,10 +371,36 @@
       "partition": null,
       "text": "every claimed measurement's testbench committed, with a documented cold-start invocation a third party can run; pinned PDK revision.",
       "notes": [],
-      "status": "unmet",
-      "reason": "stale_evidence",
+      "status": "met",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": {
+        "file": "signoff/envelopes/item9.json",
+        "command": null,
+        "kind": "generic",
+        "check_status": "pass",
+        "content_hash": "sha256:8b705bff2171195b17d1731c3fc8dad6b7992fcb2902d930c41934d40817c4bd",
+        "input_verified": true,
+        "exit_status": 0,
+        "artifact_binding": {
+          "t1_item": 9,
+          "path": {
+            "path": "signoff/item9-inventory.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:8b705bff2171195b17d1731c3fc8dad6b7992fcb2902d930c41934d40817c4bd",
+          "input_verified": true,
+          "summary": "T1 item 9 (Testbenches shipped): 455/455 attestation checks passed (klt signoff --attest)",
+          "source": "signoff/item9-inventory.json",
+          "attestation": {
+            "producer": "klt signoff --attest",
+            "inventory_schema_version": 1,
+            "check_count": 455,
+            "passed_count": 455,
+            "description": "The CPU testbenches and the files they run. Each testbench carries its cold start; those are local_only, so they ran when the item was attested and --check carries the outcome. A plain path is a file the benches use, bound by content. The top-level cold_start is the one command --check re-runs."
+          }
+        }
+      }
     },
     {
       "tier": "T1",
