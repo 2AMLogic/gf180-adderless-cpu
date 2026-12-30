@@ -1112,10 +1112,22 @@ def transparent_cell(info):
 
 
 def latch_enables(text, cells, top_name):
-    """-> the distinct (enable function, enable nets) the netlist's latches use."""
+    """-> the distinct (enable function, enable nets) the netlist's latches use.
+    A net is followed back through assignments and non-inverting buffers
+    (place-and-route buffers an enable tree), which cannot change which
+    latches are open together."""
     mods = Parser(text).modules()
     _, _, gates, aliases = flatten(mods, mods[top_name])
     source = dict(aliases)
+    for cell, _, pins in gates:
+        outputs = cells.get(cell, {}).get("outputs") or {}
+        if len(outputs) != 1:
+            continue
+        (out, function), = outputs.items()
+        wanted = function.strip("() ")
+        if re.fullmatch(r"[A-Za-z_]\w*", wanted) and set(pins) == {out, wanted} \
+                and pins[out] and pins[wanted]:
+            source[pins[out][0]] = pins[wanted][0]
 
     def root(bit):
         seen = set()

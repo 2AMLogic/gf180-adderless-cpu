@@ -220,6 +220,21 @@ class NegativeControls(unittest.TestCase):
         self.assertIn("latch transparency",
                       [i["check"] for i in inventory["incomplete"]])
 
+    def test_buffered_copies_of_one_latch_enable_are_one_enable(self):
+        # a clock-tree-buffered enable is the same enable; an inverted one
+        # is not
+        for cell, pin, same in (("buf_4", "Z", True), ("inv_1", "ZN", False)):
+            with self.subTest(cell):
+                text = self.two_bit_latch_adder("en2").replace(
+                    "  wire h;\n",
+                    f"  wire h, en2;\n  {LIB}{cell} eb (.I(en), .{pin}(en2));\n"
+                ).replace("en, en2;", "en;").replace(", en2)", ")")
+                failures, _ = check(text)
+                self.assertEqual(
+                    not [f for f in failures if "different enables" in f], same,
+                    failures)
+                self.assertTrue([f for f in failures if "carry" in f], failures)
+
     def test_parity_and_majority_are_unclassified(self):
         xor3 = small(f"  {LIB}xor3_1 u (.A1(a), .A2(b), .A3(c), .Z(y));")
         majority = small(

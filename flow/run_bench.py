@@ -11,10 +11,8 @@ sta-min hold miss.  Writes no evidence; exit 0 only on PASS.
 """
 
 import argparse
-import json
 import os
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -27,12 +25,7 @@ WORK = REPO / flow_cpu.BUILD_REL / "bench"
 
 
 def models(env) -> Path:
-    found = subprocess.run(
-        [str(KLT), "pdk", "find", "--format", "json", "--pdk",
-         flow_cpu.PDK_VARIANT], capture_output=True, text=True, check=True,
-        env=env)
-    return (Path(json.loads(found.stdout)["root"]) / flow_cpu.PDK_VARIANT
-            / "libs.ref" / flow_cpu.LIB / "verilog")
+    return flow_cpu.pdk_libs(KLT, env) / "verilog"
 
 
 def select(env) -> tuple:

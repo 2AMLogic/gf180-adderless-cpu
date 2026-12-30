@@ -69,6 +69,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import flow_cpu as cpu  # noqa: E402
+from flow_cpu import pdk_libs  # noqa: E402
 import flow_smoke as smoke  # noqa: E402
 
 REPO = smoke.REPO
@@ -346,20 +347,6 @@ def prepare_netlist(klt: Path, env: dict) -> dict:
     return {"netlist": hr["netlist"], "sha": hr["sha"],
             "synth_sha": hr["synth_sha"], "cells_added": hr["cells_added"],
             "why": ""}
-
-
-def pdk_libs(klt: Path, env: dict) -> Path:
-    """The PDK's standard-cell directory; ValueError with klt's diagnostic."""
-    proc = subprocess.run(
-        [str(klt), "pdk", "find", "--format", "json", "--pdk", PDK_VARIANT],
-        capture_output=True, text=True, env=env)
-    try:
-        if proc.returncode:
-            raise ValueError
-        return Path(json.loads(proc.stdout)["root"]) / PDK_VARIANT / "libs.ref" / LIB
-    except (ValueError, KeyError, TypeError):
-        raise ValueError(f"klt pdk find exit {proc.returncode}: "
-                         f"{smoke.tail((proc.stderr or proc.stdout)[-600:])}") from None
 
 
 def identity_reasons(net: dict) -> list:

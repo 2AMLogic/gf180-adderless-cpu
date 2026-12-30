@@ -203,6 +203,7 @@
     "flow/netlists/adderless_core_synth.v",
     "flow/request-synth-adder-ref.json",
     "flow/request-synth-cpu.json",
+    "flow/routed_checks.py",
     "flow/routed_sim.py",
     "flow/run_bench.py",
     "flow/select_timing.py",

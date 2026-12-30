@@ -95,7 +95,7 @@ class TapDistance(unittest.TestCase):
     def test_the_default_cell_gds_is_where_klt_finds_the_pdk(self):
         with tempfile.TemporaryDirectory() as tmp:
             klt = Path(tmp) / "klt"
-            klt.write_text("#!/bin/sh\necho '{\"root\": \"/somewhere\"}'\n")
+            klt.write_text("#!/bin/sh\necho '{\"assets\": {\"libs_ref\": \"/somewhere/gf180mcuC/libs.ref\"}}'\n")
             klt.chmod(0o755)
             self.assertEqual(td.cell_gds(klt, None),
                              Path("/somewhere/gf180mcuC") / td.CELL_GDS)

@@ -5,10 +5,11 @@
   "tier": null,
   "t1_item_count": 11,
   "build_t1_item_count": 11,
-  "t1_met_count": 6,
+  "t1_met_count": 5,
   "unmet_reason_counts": {
     "no_evidence": 3,
     "partial_coverage": 1,
+    "stale_evidence": 1,
     "supply_spec_incomplete": 1
   },
   "source_doc": "docs/design-evidence-tiers.md",
@@ -147,7 +148,7 @@
         "command": null,
         "kind": "drc",
         "check_status": "clean",
-        "content_hash": "sha256:86b83eb1592d08a25c802c124fe2b207e8027111290f8a614011fec076d5839c",
+        "content_hash": "sha256:b60ecfe4a85d1e72aba5edfc83b81a15f18bd54530faa9c2885224ba03c73240",
         "input_verified": null,
         "exit_status": 0,
         "coverage": {
@@ -283,7 +284,7 @@
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:86b83eb1592d08a25c802c124fe2b207e8027111290f8a614011fec076d5839c",
+        "content_hash": "sha256:b60ecfe4a85d1e72aba5edfc83b81a15f18bd54530faa9c2885224ba03c73240",
         "input_verified": null,
         "exit_status": 0,
         "deck_drift": {
@@ -295,7 +296,7 @@
         "reference_drift": {
           "state": "unverifiable",
           "reference": null,
-          "cited_reference_sha256": "81135c4edf8cf2843870f00c518e4a9bd8c909bdd3b4ee62043d99c7d5da368a",
+          "cited_reference_sha256": "bd0f35c7952b02d8c48655f90fd736ee8d0a536331493a18bd7bdbb78ca55eed",
           "current_reference_sha256": null
         }
       }
@@ -347,7 +348,7 @@
         "command": null,
         "kind": "functional-verification",
         "check_status": "pass",
-        "content_hash": "sha256:fdcac797d4e82f604158211b58ac54b27a90409c566d0a8eda6a8ba9b7b1cd9b",
+        "content_hash": "sha256:a50246a1301c37640bf15ccbd77f0c6d54f0270c2ed8e18c560a9ba567add5d6",
         "input_verified": null,
         "exit_status": 0
       }
@@ -371,36 +372,10 @@
       "partition": null,
       "text": "every claimed measurement's testbench committed, with a documented cold-start invocation a third party can run; pinned PDK revision.",
       "notes": [],
-      "status": "met",
-      "reason": null,
+      "status": "unmet",
+      "reason": "stale_evidence",
       "graded_by_build": true,
-      "citation": {
-        "file": "signoff/envelopes/item9.json",
-        "command": null,
-        "kind": "generic",
-        "check_status": "pass",
-        "content_hash": "sha256:ce2fcd75ddd2afda247d2dbd335298b87fed8d7a46e5185259e47591e50fa43f",
-        "input_verified": true,
-        "exit_status": 0,
-        "artifact_binding": {
-          "t1_item": 9,
-          "path": {
-            "path": "signoff/item9-inventory.json",
-            "scope": "repo"
-          },
-          "content_hash": "sha256:ce2fcd75ddd2afda247d2dbd335298b87fed8d7a46e5185259e47591e50fa43f",
-          "input_verified": true,
-          "summary": "T1 item 9 (Testbenches shipped): 445/445 attestation checks passed (klt signoff --attest)",
-          "source": "signoff/item9-inventory.json",
-          "attestation": {
-            "producer": "klt signoff --attest",
-            "inventory_schema_version": 1,
-            "check_count": 445,
-            "passed_count": 445,
-            "description": "The CPU testbenches and the files they run. Each testbench carries its cold start; those are local_only, so they ran when the item was attested and --check carries the outcome. A plain path is a file the benches use, bound by content. The top-level cold_start is the one command --check re-runs."
-          }
-        }
-      }
+      "citation": null
     },
     {
       "tier": "T1",
