@@ -9,9 +9,38 @@
    "ADDERLESS_STATE_MAP": "<build>/state map"
   },
   "initial_state": null,
+  "parameters": {},
+  "plusargs": [],
   "random_seed": 1,
   "sdf": null,
-  "source_defines": {},
+  "source_defines": [],
+  "sources": [
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "3d6b5c4cfb9cd721c81506905a2461c1f78421a003ebd7a0537e6bb2bceaa768"
+   },
+   {
+    "path": "rtl/adderless_cpu.v",
+    "scope": "repo",
+    "sha256": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+   },
+   {
+    "path": "verification/tb_cpu.v",
+    "scope": "repo",
+    "sha256": "f8a9d0cab59a621e02dbdc8a8efda9b41ad4cf51651ea44fd15b37e0dec7c234"
+   },
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+   },
+   {
+    "path": null,
+    "scope": "external",
+    "sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b"
+   }
+  ],
   "tools": []
  },
  "failed_count": 4,
@@ -26,13 +55,13 @@
   "defines": {
    "ADDERLESS_MUTATE": null
   },
-  "klt_version": "klt 0.9.2",
-  "netlist_sha256": "aa3ad91f84676ea0235efb2059ebd6d0c7ba4d0a8fb8a43440a03e97b0dd4605",
+  "klt_version": "klt 0.10.15.dev589+g1d6a1014936f",
+  "netlist_sha256": "3d6b5c4cfb9cd721c81506905a2461c1f78421a003ebd7a0537e6bb2bceaa768",
   "request_sha256": "57c505c9e587efacef193a98bdf0d871c6e0107a57fbacc23a629b84268eca46",
-  "state_map_derived_from_netlist_sha256": "e361a27f08278c419802bd6b7a94d4e39040cf5e5b996c6205bf464677ac469b",
-  "state_map_sha256": "778333e85ccbcaf1481c84cbbc511d9bf77d55e4dcb221755a38c3fd2f94f61d"
+  "state_map_derived_from_netlist_sha256": "394ddf44fc6b92c5660154213714e009869f0381cbcd238d88c61a1d679ae3b9",
+  "state_map_sha256": "7f8ce770d8599370b00f0d2964b6a16d0e42691fd38f6513220dea8b693116e9"
  },
- "schema_version": 2,
+ "schema_version": 4,
  "skipped_count": 0,
  "status": "fail",
  "test_count": 35,

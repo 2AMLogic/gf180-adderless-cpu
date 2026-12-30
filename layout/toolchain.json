@@ -73,9 +73,23 @@
     "functional-verification and sta, the two commands flow/flow_cpu.py adds",
     "to synthesize for the CPU lane (the mapped CPU suite and the five-view",
     "DR-0006 netlist timing estimates). The version pin is unchanged at",
-    "klayout-tools==0.9.2."
+    "klayout-tools==0.9.2.",
+    "PIN RECORD (issue #103, 2026-12-29): the pin moves from klayout-tools==0.9.2",
+    "to commit 1d6a1014936fddbfec7eaa828c49dd3ea37963bc, the merge of",
+    "klayout-tools PR #11693 (route_detailed_iterations and",
+    "route_disable_via_gen). No release carries it (the latest, v0.10.14,",
+    "predates it), so klt_install and FV_PINS name the commit; klt reports",
+    "that build as 0.10.15.dev589+g1d6a1014936f, and layout/toolchain_pin.py",
+    "matches the +g suffix against the pinned commit. The same move brings",
+    "klayout-tools #9782: a place stage that leaves cells illegal (OpenROAD",
+    "DPL-0701) now fails instead of routing on, which is how the CPU core's",
+    "old route was found to start from an illegal placement. klt_required_commands",
+    "is unchanged.",
+    "PIN RECORD (issue #103, 2026-12-29, later): klt_required_commands grows by",
+    "tap-distance, which flow/tap_distance.py invokes. The version pin is",
+    "unchanged."
   ],
-  "klt_install": "klayout-tools==0.9.2",
+  "klt_install": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
   "klt_required_commands": [
     "drc",
     "lvs",
@@ -83,8 +97,9 @@
     "synthesize",
     "place-and-route",
     "functional-verification",
-    "sta"
+    "sta",
+    "tap-distance"
   ],
-  "klt_last_verified_commit": "046ba74652fc096bd97071fc3237f7159dd40183",
+  "klt_last_verified_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
   "klayout_package_min": "0.30"
 }

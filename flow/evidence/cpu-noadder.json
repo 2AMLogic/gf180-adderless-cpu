@@ -3,7 +3,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1476_",
+   "gate": "_1473_",
    "net": "_0265_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -21,7 +21,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai221_1",
-   "gate": "_1477_",
+   "gate": "_1474_",
    "net": "_0266_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -39,7 +39,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi21_1",
-   "gate": "_1478_",
+   "gate": "_1475_",
    "net": "_0267_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -57,7 +57,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai22_1",
-   "gate": "_1479_",
+   "gate": "_1476_",
    "net": "_0268_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -75,7 +75,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi22_1",
-   "gate": "_1480_",
+   "gate": "_1477_",
    "net": "_0269_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -93,7 +93,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai221_1",
-   "gate": "_1468_",
+   "gate": "_1465_",
    "net": "_0258_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -111,7 +111,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__aoi21_1",
-   "gate": "_1469_",
+   "gate": "_1466_",
    "net": "_0259_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -129,7 +129,7 @@
   {
    "aliases": [],
    "cell": "gf180mcu_fd_sc_mcu7t5v0__oai221_1",
-   "gate": "_1729_",
+   "gate": "_1726_",
    "net": "_0151_",
    "reason": "operands are two bits of one word",
    "sources": [
@@ -681,6 +681,127 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
+   "output": "_1831_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 7,
+    "wire": 8
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
+   },
+   "class": "mux",
+   "gates": 14,
+   "output": "_1831_.D",
+   "register": "stack[7][0]",
+   "select": "rst_n",
+   "sources": [
+    "stack[7][0]",
+    "pc[0]",
+    "rst_n",
+    "net6",
+    "ir[6]",
+    "state[3]",
+    "sp[2]",
+    "sp[0]",
+    "sp[1]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1832_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 7,
+    "wire": 8
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
+   },
+   "class": "mux",
+   "gates": 14,
+   "output": "_1832_.D",
+   "register": "stack[7][1]",
+   "select": "rst_n",
+   "sources": [
+    "stack[7][1]",
+    "pc[1]",
+    "rst_n",
+    "net6",
+    "ir[6]",
+    "state[3]",
+    "sp[2]",
+    "sp[0]",
+    "sp[1]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1833_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 7,
+    "wire": 8
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
+   },
+   "class": "mux",
+   "gates": 14,
+   "output": "_1833_.D",
+   "register": "stack[7][2]",
+   "select": "rst_n",
+   "sources": [
+    "stack[7][2]",
+    "pc[2]",
+    "rst_n",
+    "net6",
+    "ir[6]",
+    "state[3]",
+    "sp[2]",
+    "sp[0]",
+    "sp[1]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
    "output": "_1834_.CLK",
    "sources": [
     "clk"
@@ -702,11 +823,11 @@
    "class": "mux",
    "gates": 14,
    "output": "_1834_.D",
-   "register": "stack[7][0]",
+   "register": "stack[7][3]",
    "select": "rst_n",
    "sources": [
-    "stack[7][0]",
-    "pc[0]",
+    "stack[7][3]",
+    "pc[3]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -733,8 +854,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
@@ -743,11 +863,11 @@
    "class": "mux",
    "gates": 14,
    "output": "_1835_.D",
-   "register": "stack[7][1]",
+   "register": "stack[7][4]",
    "select": "rst_n",
    "sources": [
-    "stack[7][1]",
-    "pc[1]",
+    "stack[7][4]",
+    "pc[4]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -783,11 +903,11 @@
    "class": "mux",
    "gates": 14,
    "output": "_1836_.D",
-   "register": "stack[7][2]",
+   "register": "stack[7][5]",
    "select": "rst_n",
    "sources": [
-    "stack[7][2]",
-    "pc[2]",
+    "stack[7][5]",
+    "pc[5]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -823,11 +943,11 @@
    "class": "mux",
    "gates": 14,
    "output": "_1837_.D",
-   "register": "stack[7][3]",
+   "register": "stack[7][6]",
    "select": "rst_n",
    "sources": [
-    "stack[7][3]",
-    "pc[3]",
+    "stack[7][6]",
+    "pc[6]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -854,20 +974,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 14,
+   "gates": 13,
    "output": "_1838_.D",
-   "register": "stack[7][4]",
+   "register": "stack[7][7]",
    "select": "rst_n",
    "sources": [
-    "stack[7][4]",
-    "pc[4]",
+    "stack[7][7]",
+    "pc[7]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -894,20 +1014,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 14,
+   "gates": 13,
    "output": "_1839_.D",
-   "register": "stack[7][5]",
+   "register": "stack[7][8]",
    "select": "rst_n",
    "sources": [
-    "stack[7][5]",
-    "pc[5]",
+    "stack[7][8]",
+    "pc[8]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -943,11 +1063,11 @@
    "class": "mux",
    "gates": 14,
    "output": "_1840_.D",
-   "register": "stack[7][6]",
+   "register": "stack[7][9]",
    "select": "rst_n",
    "sources": [
-    "stack[7][6]",
-    "pc[6]",
+    "stack[7][9]",
+    "pc[9]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -974,20 +1094,19 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 13,
+   "gates": 12,
    "output": "_1841_.D",
-   "register": "stack[7][7]",
+   "register": "stack[7][10]",
    "select": "rst_n",
    "sources": [
-    "stack[7][7]",
-    "pc[7]",
+    "stack[7][10]",
+    "pc[10]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1013,21 +1132,21 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
    "gates": 13,
    "output": "_1842_.D",
-   "register": "stack[7][8]",
+   "register": "stack[6][0]",
    "select": "rst_n",
    "sources": [
-    "stack[7][8]",
-    "pc[8]",
+    "pc[0]",
+    "stack[6][0]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1053,21 +1172,22 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 14,
+   "gates": 13,
    "output": "_1843_.D",
-   "register": "stack[7][9]",
+   "register": "stack[6][1]",
    "select": "rst_n",
    "sources": [
-    "stack[7][9]",
-    "pc[9]",
+    "pc[1]",
+    "stack[6][1]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1093,20 +1213,21 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 13,
    "output": "_1844_.D",
-   "register": "stack[7][10]",
+   "register": "stack[6][2]",
    "select": "rst_n",
    "sources": [
-    "stack[7][10]",
-    "pc[10]",
+    "pc[2]",
+    "stack[6][2]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1142,11 +1263,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1845_.D",
-   "register": "stack[6][0]",
+   "register": "stack[6][3]",
    "select": "rst_n",
    "sources": [
-    "pc[0]",
-    "stack[6][0]",
+    "pc[3]",
+    "stack[6][3]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1173,8 +1294,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -1183,11 +1303,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1846_.D",
-   "register": "stack[6][1]",
+   "register": "stack[6][4]",
    "select": "rst_n",
    "sources": [
-    "pc[1]",
-    "stack[6][1]",
+    "pc[4]",
+    "stack[6][4]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1223,11 +1343,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1847_.D",
-   "register": "stack[6][2]",
+   "register": "stack[6][5]",
    "select": "rst_n",
    "sources": [
-    "pc[2]",
-    "stack[6][2]",
+    "pc[5]",
+    "stack[6][5]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1263,11 +1383,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1848_.D",
-   "register": "stack[6][3]",
+   "register": "stack[6][6]",
    "select": "rst_n",
    "sources": [
-    "pc[3]",
-    "stack[6][3]",
+    "pc[6]",
+    "stack[6][6]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1294,20 +1414,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 13,
+   "gates": 12,
    "output": "_1849_.D",
-   "register": "stack[6][4]",
+   "register": "stack[6][7]",
    "select": "rst_n",
    "sources": [
-    "pc[4]",
-    "stack[6][4]",
+    "pc[7]",
+    "stack[6][7]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1334,20 +1454,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 13,
+   "gates": 12,
    "output": "_1850_.D",
-   "register": "stack[6][5]",
+   "register": "stack[6][8]",
    "select": "rst_n",
    "sources": [
-    "pc[5]",
-    "stack[6][5]",
+    "pc[8]",
+    "stack[6][8]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1383,11 +1503,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1851_.D",
-   "register": "stack[6][6]",
+   "register": "stack[6][9]",
    "select": "rst_n",
    "sources": [
-    "pc[6]",
-    "stack[6][6]",
+    "pc[9]",
+    "stack[6][9]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1414,20 +1534,19 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1852_.D",
-   "register": "stack[6][7]",
+   "register": "stack[6][10]",
    "select": "rst_n",
    "sources": [
-    "pc[7]",
-    "stack[6][7]",
+    "pc[10]",
+    "stack[6][10]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1454,20 +1573,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 13,
    "output": "_1853_.D",
-   "register": "stack[6][8]",
+   "register": "stack[5][0]",
    "select": "rst_n",
    "sources": [
-    "pc[8]",
-    "stack[6][8]",
+    "pc[0]",
+    "stack[5][0]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1494,7 +1613,8 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -1503,11 +1623,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1854_.D",
-   "register": "stack[6][9]",
+   "register": "stack[5][1]",
    "select": "rst_n",
    "sources": [
-    "pc[9]",
-    "stack[6][9]",
+    "pc[1]",
+    "stack[5][1]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1534,19 +1654,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 13,
    "output": "_1855_.D",
-   "register": "stack[6][10]",
+   "register": "stack[5][2]",
    "select": "rst_n",
    "sources": [
-    "pc[10]",
-    "stack[6][10]",
+    "pc[2]",
+    "stack[5][2]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1582,11 +1703,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1856_.D",
-   "register": "stack[5][0]",
+   "register": "stack[5][3]",
    "select": "rst_n",
    "sources": [
-    "pc[0]",
-    "stack[5][0]",
+    "pc[3]",
+    "stack[5][3]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1613,8 +1734,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -1623,11 +1743,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1857_.D",
-   "register": "stack[5][1]",
+   "register": "stack[5][4]",
    "select": "rst_n",
    "sources": [
-    "pc[1]",
-    "stack[5][1]",
+    "pc[4]",
+    "stack[5][4]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1663,11 +1783,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1858_.D",
-   "register": "stack[5][2]",
+   "register": "stack[5][5]",
    "select": "rst_n",
    "sources": [
-    "pc[2]",
-    "stack[5][2]",
+    "pc[5]",
+    "stack[5][5]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1703,11 +1823,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1859_.D",
-   "register": "stack[5][3]",
+   "register": "stack[5][6]",
    "select": "rst_n",
    "sources": [
-    "pc[3]",
-    "stack[5][3]",
+    "pc[6]",
+    "stack[5][6]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1734,20 +1854,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 13,
+   "gates": 12,
    "output": "_1860_.D",
-   "register": "stack[5][4]",
+   "register": "stack[5][7]",
    "select": "rst_n",
    "sources": [
-    "pc[4]",
-    "stack[5][4]",
+    "pc[7]",
+    "stack[5][7]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1774,20 +1894,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 13,
+   "gates": 12,
    "output": "_1861_.D",
-   "register": "stack[5][5]",
+   "register": "stack[5][8]",
    "select": "rst_n",
    "sources": [
-    "pc[5]",
-    "stack[5][5]",
+    "pc[8]",
+    "stack[5][8]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1823,11 +1943,11 @@
    "class": "mux",
    "gates": 13,
    "output": "_1862_.D",
-   "register": "stack[5][6]",
+   "register": "stack[5][9]",
    "select": "rst_n",
    "sources": [
-    "pc[6]",
-    "stack[5][6]",
+    "pc[9]",
+    "stack[5][9]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1854,20 +1974,19 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1863_.D",
-   "register": "stack[5][7]",
+   "register": "stack[5][10]",
    "select": "rst_n",
    "sources": [
-    "pc[7]",
-    "stack[5][7]",
+    "pc[10]",
+    "stack[5][10]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1893,21 +2012,21 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
    "gates": 12,
    "output": "_1864_.D",
-   "register": "stack[5][8]",
+   "register": "stack[4][0]",
    "select": "rst_n",
    "sources": [
-    "pc[8]",
-    "stack[5][8]",
+    "stack[4][0]",
+    "pc[0]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1933,21 +2052,22 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 13,
+   "gates": 12,
    "output": "_1865_.D",
-   "register": "stack[5][9]",
+   "register": "stack[4][1]",
    "select": "rst_n",
    "sources": [
-    "pc[9]",
-    "stack[5][9]",
+    "stack[4][1]",
+    "pc[1]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -1973,20 +2093,21 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 12,
    "output": "_1866_.D",
-   "register": "stack[5][10]",
+   "register": "stack[4][2]",
    "select": "rst_n",
    "sources": [
-    "pc[10]",
-    "stack[5][10]",
+    "stack[4][2]",
+    "pc[2]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2022,11 +2143,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1867_.D",
-   "register": "stack[4][0]",
+   "register": "stack[4][3]",
    "select": "rst_n",
    "sources": [
-    "stack[4][0]",
-    "pc[0]",
+    "stack[4][3]",
+    "pc[3]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2053,8 +2174,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
@@ -2063,11 +2183,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1868_.D",
-   "register": "stack[4][1]",
+   "register": "stack[4][4]",
    "select": "rst_n",
    "sources": [
-    "stack[4][1]",
-    "pc[1]",
+    "stack[4][4]",
+    "pc[4]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2103,11 +2223,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1869_.D",
-   "register": "stack[4][2]",
+   "register": "stack[4][5]",
    "select": "rst_n",
    "sources": [
-    "stack[4][2]",
-    "pc[2]",
+    "stack[4][5]",
+    "pc[5]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2143,11 +2263,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1870_.D",
-   "register": "stack[4][3]",
+   "register": "stack[4][6]",
    "select": "rst_n",
    "sources": [
-    "stack[4][3]",
-    "pc[3]",
+    "stack[4][6]",
+    "pc[6]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2174,20 +2294,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1871_.D",
-   "register": "stack[4][4]",
+   "register": "stack[4][7]",
    "select": "rst_n",
    "sources": [
-    "stack[4][4]",
-    "pc[4]",
+    "stack[4][7]",
+    "pc[7]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2214,20 +2334,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1872_.D",
-   "register": "stack[4][5]",
+   "register": "stack[4][8]",
    "select": "rst_n",
    "sources": [
-    "stack[4][5]",
-    "pc[5]",
+    "stack[4][8]",
+    "pc[8]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2263,11 +2383,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1873_.D",
-   "register": "stack[4][6]",
+   "register": "stack[4][9]",
    "select": "rst_n",
    "sources": [
-    "stack[4][6]",
-    "pc[6]",
+    "stack[4][9]",
+    "pc[9]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2294,20 +2414,19 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 10,
    "output": "_1874_.D",
-   "register": "stack[4][7]",
+   "register": "stack[4][10]",
    "select": "rst_n",
    "sources": [
-    "stack[4][7]",
-    "pc[7]",
+    "stack[4][10]",
+    "pc[10]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2333,21 +2452,21 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 12,
    "output": "_1875_.D",
-   "register": "stack[4][8]",
+   "register": "stack[3][0]",
    "select": "rst_n",
    "sources": [
-    "stack[4][8]",
-    "pc[8]",
+    "stack[3][0]",
+    "pc[0]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2373,21 +2492,22 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
    "gates": 12,
    "output": "_1876_.D",
-   "register": "stack[4][9]",
+   "register": "stack[3][1]",
    "select": "rst_n",
    "sources": [
-    "stack[4][9]",
-    "pc[9]",
+    "stack[3][1]",
+    "pc[1]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2413,20 +2533,21 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 10,
+   "gates": 12,
    "output": "_1877_.D",
-   "register": "stack[4][10]",
+   "register": "stack[3][2]",
    "select": "rst_n",
    "sources": [
-    "stack[4][10]",
-    "pc[10]",
+    "stack[3][2]",
+    "pc[2]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2462,11 +2583,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1878_.D",
-   "register": "stack[3][0]",
+   "register": "stack[3][3]",
    "select": "rst_n",
    "sources": [
-    "stack[3][0]",
-    "pc[0]",
+    "stack[3][3]",
+    "pc[3]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2493,8 +2614,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -2503,11 +2623,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1879_.D",
-   "register": "stack[3][1]",
+   "register": "stack[3][4]",
    "select": "rst_n",
    "sources": [
-    "stack[3][1]",
-    "pc[1]",
+    "stack[3][4]",
+    "pc[4]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2543,11 +2663,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1880_.D",
-   "register": "stack[3][2]",
+   "register": "stack[3][5]",
    "select": "rst_n",
    "sources": [
-    "stack[3][2]",
-    "pc[2]",
+    "stack[3][5]",
+    "pc[5]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2583,11 +2703,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1881_.D",
-   "register": "stack[3][3]",
+   "register": "stack[3][6]",
    "select": "rst_n",
    "sources": [
-    "stack[3][3]",
-    "pc[3]",
+    "stack[3][6]",
+    "pc[6]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2614,20 +2734,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1882_.D",
-   "register": "stack[3][4]",
+   "register": "stack[3][7]",
    "select": "rst_n",
    "sources": [
-    "stack[3][4]",
-    "pc[4]",
+    "stack[3][7]",
+    "pc[7]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2654,20 +2774,20 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1883_.D",
-   "register": "stack[3][5]",
+   "register": "stack[3][8]",
    "select": "rst_n",
    "sources": [
-    "stack[3][5]",
-    "pc[5]",
+    "stack[3][8]",
+    "pc[8]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2703,11 +2823,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1884_.D",
-   "register": "stack[3][6]",
+   "register": "stack[3][9]",
    "select": "rst_n",
    "sources": [
-    "stack[3][6]",
-    "pc[6]",
+    "stack[3][9]",
+    "pc[9]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2734,20 +2854,19 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 10,
    "output": "_1885_.D",
-   "register": "stack[3][7]",
+   "register": "stack[3][10]",
    "select": "rst_n",
    "sources": [
-    "stack[3][7]",
-    "pc[7]",
+    "stack[3][10]",
+    "pc[10]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2773,28 +2892,28 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 12,
    "output": "_1886_.D",
-   "register": "stack[3][8]",
+   "register": "stack[2][0]",
    "select": "rst_n",
    "sources": [
-    "stack[3][8]",
-    "pc[8]",
+    "pc[0]",
+    "stack[2][0]",
     "rst_n",
     "net6",
     "ir[6]",
     "state[3]",
-    "sp[2]",
     "sp[0]",
-    "sp[1]"
+    "sp[1]",
+    "sp[2]"
    ]
   },
   {
@@ -2813,28 +2932,29 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
    "gates": 12,
    "output": "_1887_.D",
-   "register": "stack[3][9]",
+   "register": "stack[2][1]",
    "select": "rst_n",
    "sources": [
-    "stack[3][9]",
-    "pc[9]",
+    "pc[1]",
+    "stack[2][1]",
     "rst_n",
     "net6",
     "ir[6]",
     "state[3]",
-    "sp[2]",
     "sp[0]",
-    "sp[1]"
+    "sp[1]",
+    "sp[2]"
    ]
   },
   {
@@ -2853,27 +2973,28 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 10,
+   "gates": 12,
    "output": "_1888_.D",
-   "register": "stack[3][10]",
+   "register": "stack[2][2]",
    "select": "rst_n",
    "sources": [
-    "stack[3][10]",
-    "pc[10]",
+    "pc[2]",
+    "stack[2][2]",
     "rst_n",
     "net6",
     "ir[6]",
     "state[3]",
-    "sp[2]",
     "sp[0]",
-    "sp[1]"
+    "sp[1]",
+    "sp[2]"
    ]
   },
   {
@@ -2902,11 +3023,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1889_.D",
-   "register": "stack[2][0]",
+   "register": "stack[2][3]",
    "select": "rst_n",
    "sources": [
-    "pc[0]",
-    "stack[2][0]",
+    "pc[3]",
+    "stack[2][3]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2932,8 +3053,7 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -2943,11 +3063,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1890_.D",
-   "register": "stack[2][1]",
+   "register": "stack[2][4]",
    "select": "rst_n",
    "sources": [
-    "pc[1]",
-    "stack[2][1]",
+    "pc[4]",
+    "stack[2][4]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -2983,11 +3103,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1891_.D",
-   "register": "stack[2][2]",
+   "register": "stack[2][5]",
    "select": "rst_n",
    "sources": [
-    "pc[2]",
-    "stack[2][2]",
+    "pc[5]",
+    "stack[2][5]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3023,11 +3143,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1892_.D",
-   "register": "stack[2][3]",
+   "register": "stack[2][6]",
    "select": "rst_n",
    "sources": [
-    "pc[3]",
-    "stack[2][3]",
+    "pc[6]",
+    "stack[2][6]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3053,7 +3173,7 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3061,13 +3181,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1893_.D",
-   "register": "stack[2][4]",
+   "register": "stack[2][7]",
    "select": "rst_n",
    "sources": [
-    "pc[4]",
-    "stack[2][4]",
+    "pc[7]",
+    "stack[2][7]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3093,7 +3213,7 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3101,13 +3221,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1894_.D",
-   "register": "stack[2][5]",
+   "register": "stack[2][8]",
    "select": "rst_n",
    "sources": [
-    "pc[5]",
-    "stack[2][5]",
+    "pc[8]",
+    "stack[2][8]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3143,11 +3263,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1895_.D",
-   "register": "stack[2][6]",
+   "register": "stack[2][9]",
    "select": "rst_n",
    "sources": [
-    "pc[6]",
-    "stack[2][6]",
+    "pc[9]",
+    "stack[2][9]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3173,7 +3293,6 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3181,13 +3300,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 10,
    "output": "_1896_.D",
-   "register": "stack[2][7]",
+   "register": "stack[2][10]",
    "select": "rst_n",
    "sources": [
-    "pc[7]",
-    "stack[2][7]",
+    "pc[10]",
+    "stack[2][10]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3213,7 +3332,7 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3221,13 +3340,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 12,
    "output": "_1897_.D",
-   "register": "stack[2][8]",
+   "register": "stack[1][0]",
    "select": "rst_n",
    "sources": [
-    "pc[8]",
-    "stack[2][8]",
+    "pc[0]",
+    "stack[1][0]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3253,7 +3372,8 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3263,11 +3383,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1898_.D",
-   "register": "stack[2][9]",
+   "register": "stack[1][1]",
    "select": "rst_n",
    "sources": [
-    "pc[9]",
-    "stack[2][9]",
+    "pc[1]",
+    "stack[1][1]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3293,6 +3413,7 @@
     "wire": 8
    },
    "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3300,13 +3421,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 10,
+   "gates": 12,
    "output": "_1899_.D",
-   "register": "stack[2][10]",
+   "register": "stack[1][2]",
    "select": "rst_n",
    "sources": [
-    "pc[10]",
-    "stack[2][10]",
+    "pc[2]",
+    "stack[1][2]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3342,11 +3463,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1900_.D",
-   "register": "stack[1][0]",
+   "register": "stack[1][3]",
    "select": "rst_n",
    "sources": [
-    "pc[0]",
-    "stack[1][0]",
+    "pc[3]",
+    "stack[1][3]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3372,8 +3493,7 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3383,11 +3503,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1901_.D",
-   "register": "stack[1][1]",
+   "register": "stack[1][4]",
    "select": "rst_n",
    "sources": [
-    "pc[1]",
-    "stack[1][1]",
+    "pc[4]",
+    "stack[1][4]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3423,11 +3543,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1902_.D",
-   "register": "stack[1][2]",
+   "register": "stack[1][5]",
    "select": "rst_n",
    "sources": [
-    "pc[2]",
-    "stack[1][2]",
+    "pc[5]",
+    "stack[1][5]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3463,11 +3583,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1903_.D",
-   "register": "stack[1][3]",
+   "register": "stack[1][6]",
    "select": "rst_n",
    "sources": [
-    "pc[3]",
-    "stack[1][3]",
+    "pc[6]",
+    "stack[1][6]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3493,7 +3613,7 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3501,13 +3621,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1904_.D",
-   "register": "stack[1][4]",
+   "register": "stack[1][7]",
    "select": "rst_n",
    "sources": [
-    "pc[4]",
-    "stack[1][4]",
+    "pc[7]",
+    "stack[1][7]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3533,7 +3653,7 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3541,13 +3661,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 11,
    "output": "_1905_.D",
-   "register": "stack[1][5]",
+   "register": "stack[1][8]",
    "select": "rst_n",
    "sources": [
-    "pc[5]",
-    "stack[1][5]",
+    "pc[8]",
+    "stack[1][8]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3583,11 +3703,11 @@
    "class": "mux",
    "gates": 12,
    "output": "_1906_.D",
-   "register": "stack[1][6]",
+   "register": "stack[1][9]",
    "select": "rst_n",
    "sources": [
-    "pc[6]",
-    "stack[1][6]",
+    "pc[9]",
+    "stack[1][9]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3613,7 +3733,6 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
@@ -3621,13 +3740,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 10,
    "output": "_1907_.D",
-   "register": "stack[1][7]",
+   "register": "stack[1][10]",
    "select": "rst_n",
    "sources": [
-    "pc[7]",
-    "stack[1][7]",
+    "pc[10]",
+    "stack[1][10]",
     "rst_n",
     "net6",
     "ir[6]",
@@ -3653,28 +3772,29 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
    "gates": 11,
    "output": "_1908_.D",
-   "register": "stack[1][8]",
-   "select": "rst_n",
+   "register": "stack[0][0]",
+   "select": "sp[0]",
    "sources": [
-    "pc[8]",
-    "stack[1][8]",
+    "stack[0][0]",
+    "pc[0]",
+    "sp[0]",
+    "sp[1]",
+    "sp[2]",
     "rst_n",
     "net6",
     "ir[6]",
-    "state[3]",
-    "sp[0]",
-    "sp[1]",
-    "sp[2]"
+    "state[3]"
    ]
   },
   {
@@ -3693,28 +3813,29 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 12,
+   "gates": 10,
    "output": "_1909_.D",
-   "register": "stack[1][9]",
-   "select": "rst_n",
+   "register": "stack[0][1]",
+   "select": "sp[0]",
    "sources": [
-    "pc[9]",
-    "stack[1][9]",
+    "stack[0][1]",
+    "pc[1]",
+    "sp[0]",
+    "sp[1]",
+    "sp[2]",
     "rst_n",
     "net6",
     "ir[6]",
-    "state[3]",
-    "sp[0]",
-    "sp[1]",
-    "sp[2]"
+    "state[3]"
    ]
   },
   {
@@ -3733,27 +3854,29 @@
     "wire": 8
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 10,
+   "gates": 11,
    "output": "_1910_.D",
-   "register": "stack[1][10]",
-   "select": "rst_n",
+   "register": "stack[0][2]",
+   "select": "sp[0]",
    "sources": [
-    "pc[10]",
-    "stack[1][10]",
+    "stack[0][2]",
+    "pc[2]",
+    "sp[0]",
+    "sp[1]",
+    "sp[2]",
     "rst_n",
     "net6",
     "ir[6]",
-    "state[3]",
-    "sp[0]",
-    "sp[1]",
-    "sp[2]"
+    "state[3]"
    ]
   },
   {
@@ -3783,11 +3906,11 @@
    "class": "mux",
    "gates": 11,
    "output": "_1911_.D",
-   "register": "stack[0][0]",
+   "register": "stack[0][3]",
    "select": "sp[0]",
    "sources": [
-    "stack[0][0]",
-    "pc[0]",
+    "stack[0][3]",
+    "pc[3]",
     "sp[0]",
     "sp[1]",
     "sp[2]",
@@ -3814,7 +3937,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
@@ -3822,13 +3945,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 10,
+   "gates": 11,
    "output": "_1912_.D",
-   "register": "stack[0][1]",
+   "register": "stack[0][4]",
    "select": "sp[0]",
    "sources": [
-    "stack[0][1]",
-    "pc[1]",
+    "stack[0][4]",
+    "pc[4]",
     "sp[0]",
     "sp[1]",
     "sp[2]",
@@ -3865,11 +3988,11 @@
    "class": "mux",
    "gates": 11,
    "output": "_1913_.D",
-   "register": "stack[0][2]",
+   "register": "stack[0][5]",
    "select": "sp[0]",
    "sources": [
-    "stack[0][2]",
-    "pc[2]",
+    "stack[0][5]",
+    "pc[5]",
     "sp[0]",
     "sp[1]",
     "sp[2]",
@@ -3906,11 +4029,11 @@
    "class": "mux",
    "gates": 11,
    "output": "_1914_.D",
-   "register": "stack[0][3]",
+   "register": "stack[0][6]",
    "select": "sp[0]",
    "sources": [
-    "stack[0][3]",
-    "pc[3]",
+    "stack[0][6]",
+    "pc[6]",
     "sp[0]",
     "sp[1]",
     "sp[2]",
@@ -3937,7 +4060,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
@@ -3945,13 +4068,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 10,
    "output": "_1915_.D",
-   "register": "stack[0][4]",
+   "register": "stack[0][7]",
    "select": "sp[0]",
    "sources": [
-    "stack[0][4]",
-    "pc[4]",
+    "stack[0][7]",
+    "pc[7]",
     "sp[0]",
     "sp[1]",
     "sp[2]",
@@ -3978,7 +4101,7 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
@@ -3986,13 +4109,13 @@
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
    },
    "class": "mux",
-   "gates": 11,
+   "gates": 10,
    "output": "_1916_.D",
-   "register": "stack[0][5]",
+   "register": "stack[0][8]",
    "select": "sp[0]",
    "sources": [
-    "stack[0][5]",
-    "pc[5]",
+    "stack[0][8]",
+    "pc[8]",
     "sp[0]",
     "sp[1]",
     "sp[2]",
@@ -4029,11 +4152,11 @@
    "class": "mux",
    "gates": 11,
    "output": "_1917_.D",
-   "register": "stack[0][6]",
+   "register": "stack[0][9]",
    "select": "sp[0]",
    "sources": [
-    "stack[0][6]",
-    "pc[6]",
+    "stack[0][9]",
+    "pc[9]",
     "sp[0]",
     "sp[1]",
     "sp[2]",
@@ -4070,129 +4193,6 @@
    "class": "mux",
    "gates": 10,
    "output": "_1918_.D",
-   "register": "stack[0][7]",
-   "select": "sp[0]",
-   "sources": [
-    "stack[0][7]",
-    "pc[7]",
-    "sp[0]",
-    "sp[1]",
-    "sp[2]",
-    "rst_n",
-    "net6",
-    "ir[6]",
-    "state[3]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1919_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 7,
-    "wire": 8
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
-   },
-   "class": "mux",
-   "gates": 10,
-   "output": "_1919_.D",
-   "register": "stack[0][8]",
-   "select": "sp[0]",
-   "sources": [
-    "stack[0][8]",
-    "pc[8]",
-    "sp[0]",
-    "sp[1]",
-    "sp[2]",
-    "rst_n",
-    "net6",
-    "ir[6]",
-    "state[3]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1920_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 7,
-    "wire": 8
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
-   },
-   "class": "mux",
-   "gates": 11,
-   "output": "_1920_.D",
-   "register": "stack[0][9]",
-   "select": "sp[0]",
-   "sources": [
-    "stack[0][9]",
-    "pc[9]",
-    "sp[0]",
-    "sp[1]",
-    "sp[2]",
-    "rst_n",
-    "net6",
-    "ir[6]",
-    "state[3]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1921_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 7,
-    "wire": 8
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1
-   },
-   "class": "mux",
-   "gates": 10,
-   "output": "_1921_.D",
    "register": "stack[0][10]",
    "select": "sp[0]",
    "sources": [
@@ -4212,7 +4212,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1922_.CLK",
+   "output": "_1919_.CLK",
    "sources": [
     "clk"
    ]
@@ -4255,7 +4255,7 @@
    },
    "class": "mux",
    "gates": 81,
-   "output": "_1922_.D",
+   "output": "_1919_.D",
    "register": "a[0]",
    "select": "prog_data[7]",
    "sources": [
@@ -4294,7 +4294,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1922_.RN",
+   "output": "_1919_.RN",
    "sources": [
     "rst_n"
    ]
@@ -4304,7 +4304,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1923_.CLK",
+   "output": "_1920_.CLK",
    "sources": [
     "clk"
    ]
@@ -4355,7 +4355,7 @@
    },
    "class": "mux",
    "gates": 96,
-   "output": "_1923_.D",
+   "output": "_1920_.D",
    "register": "a[1]",
    "select": "prog_data[7]",
    "sources": [
@@ -4395,7 +4395,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1923_.RN",
+   "output": "_1920_.RN",
    "sources": [
     "rst_n"
    ]
@@ -4405,7 +4405,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1924_.CLK",
+   "output": "_1921_.CLK",
    "sources": [
     "clk"
    ]
@@ -4455,7 +4455,7 @@
    },
    "class": "mux",
    "gates": 100,
-   "output": "_1924_.D",
+   "output": "_1921_.D",
    "register": "a[2]",
    "select": "prog_data[7]",
    "sources": [
@@ -4496,7 +4496,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1924_.RN",
+   "output": "_1921_.RN",
    "sources": [
     "rst_n"
    ]
@@ -4506,7 +4506,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1925_.CLK",
+   "output": "_1922_.CLK",
    "sources": [
     "clk"
    ]
@@ -4558,7 +4558,7 @@
    },
    "class": "mux",
    "gates": 108,
-   "output": "_1925_.D",
+   "output": "_1922_.D",
    "register": "a[3]",
    "select": "prog_data[7]",
    "sources": [
@@ -4600,7 +4600,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1925_.RN",
+   "output": "_1922_.RN",
    "sources": [
     "rst_n"
    ]
@@ -4610,7 +4610,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1926_.CLK",
+   "output": "_1923_.CLK",
    "sources": [
     "clk"
    ]
@@ -4664,7 +4664,7 @@
    },
    "class": "mux",
    "gates": 112,
-   "output": "_1926_.D",
+   "output": "_1923_.D",
    "register": "a[4]",
    "select": "prog_data[7]",
    "sources": [
@@ -4707,7 +4707,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1926_.RN",
+   "output": "_1923_.RN",
    "sources": [
     "rst_n"
    ]
@@ -4717,7 +4717,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1927_.CLK",
+   "output": "_1924_.CLK",
    "sources": [
     "clk"
    ]
@@ -4770,7 +4770,7 @@
    },
    "class": "mux",
    "gates": 116,
-   "output": "_1927_.D",
+   "output": "_1924_.D",
    "register": "a[5]",
    "select": "prog_data[7]",
    "sources": [
@@ -4814,7 +4814,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1927_.RN",
+   "output": "_1924_.RN",
    "sources": [
     "rst_n"
    ]
@@ -4824,7 +4824,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1928_.CLK",
+   "output": "_1925_.CLK",
    "sources": [
     "clk"
    ]
@@ -4880,7 +4880,7 @@
    },
    "class": "mux",
    "gates": 123,
-   "output": "_1928_.D",
+   "output": "_1925_.D",
    "register": "a[6]",
    "select": "prog_data[7]",
    "sources": [
@@ -4925,7 +4925,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1928_.RN",
+   "output": "_1925_.RN",
    "sources": [
     "rst_n"
    ]
@@ -4935,7 +4935,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1929_.CLK",
+   "output": "_1926_.CLK",
    "sources": [
     "clk"
    ]
@@ -4993,7 +4993,7 @@
    },
    "class": "mux",
    "gates": 135,
-   "output": "_1929_.D",
+   "output": "_1926_.D",
    "register": "a[7]",
    "select": "prog_data[7]",
    "sources": [
@@ -5038,7 +5038,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1929_.RN",
+   "output": "_1926_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5048,7 +5048,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1930_.CLK",
+   "output": "_1927_.CLK",
    "sources": [
     "clk"
    ]
@@ -5079,7 +5079,7 @@
    },
    "class": "mux",
    "gates": 50,
-   "output": "_1930_.D",
+   "output": "_1927_.D",
    "register": "target[0]",
    "select": "state[5]",
    "sources": [
@@ -5115,7 +5115,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1930_.RN",
+   "output": "_1927_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5125,7 +5125,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1931_.CLK",
+   "output": "_1928_.CLK",
    "sources": [
     "clk"
    ]
@@ -5155,7 +5155,7 @@
    },
    "class": "mux",
    "gates": 46,
-   "output": "_1931_.D",
+   "output": "_1928_.D",
    "register": "target[1]",
    "select": "state[5]",
    "sources": [
@@ -5184,6 +5184,235 @@
     "valid[1]",
     "data_i[1]",
     "prog_data[1]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1928_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1929_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 8,
+    "mux": 26,
+    "reduction": 16,
+    "wire": 3
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi221_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 14,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 7,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 1
+   },
+   "class": "mux",
+   "gates": 49,
+   "output": "_1929_.D",
+   "register": "target[2]",
+   "select": "state[5]",
+   "sources": [
+    "target[2]",
+    "state[6]",
+    "state[5]",
+    "net6",
+    "sp[2]",
+    "stack[3][2]",
+    "stack[0][2]",
+    "sp[0]",
+    "sp[1]",
+    "stack[2][2]",
+    "stack[1][2]",
+    "stack[7][2]",
+    "stack[6][2]",
+    "stack[4][2]",
+    "stack[5][2]",
+    "valid[7]",
+    "valid[0]",
+    "valid[6]",
+    "valid[2]",
+    "valid[5]",
+    "valid[3]",
+    "valid[4]",
+    "valid[1]",
+    "data_i[2]",
+    "prog_data[2]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1929_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1930_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 8,
+    "mux": 26,
+    "reduction": 16,
+    "wire": 3
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi221_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 16,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 7,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__xnor2_1": 1
+   },
+   "class": "mux",
+   "gates": 51,
+   "output": "_1930_.D",
+   "register": "target[3]",
+   "select": "state[5]",
+   "sources": [
+    "target[3]",
+    "state[6]",
+    "state[5]",
+    "net6",
+    "stack[7][3]",
+    "sp[0]",
+    "sp[1]",
+    "stack[5][3]",
+    "stack[4][3]",
+    "stack[6][3]",
+    "sp[2]",
+    "stack[3][3]",
+    "stack[2][3]",
+    "stack[0][3]",
+    "stack[1][3]",
+    "valid[7]",
+    "valid[0]",
+    "valid[6]",
+    "valid[2]",
+    "valid[5]",
+    "valid[3]",
+    "valid[4]",
+    "valid[1]",
+    "data_i[3]",
+    "prog_data[3]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1930_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1931_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 8,
+    "mux": 26,
+    "reduction": 16,
+    "wire": 3
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi221_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 13,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 7,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 1
+   },
+   "class": "mux",
+   "gates": 48,
+   "output": "_1931_.D",
+   "register": "target[4]",
+   "select": "state[5]",
+   "sources": [
+    "target[4]",
+    "state[6]",
+    "state[5]",
+    "net6",
+    "sp[2]",
+    "stack[3][4]",
+    "stack[0][4]",
+    "sp[0]",
+    "sp[1]",
+    "stack[1][4]",
+    "stack[2][4]",
+    "stack[4][4]",
+    "stack[7][4]",
+    "stack[6][4]",
+    "stack[5][4]",
+    "valid[7]",
+    "valid[0]",
+    "valid[6]",
+    "valid[2]",
+    "valid[5]",
+    "valid[3]",
+    "valid[4]",
+    "valid[1]",
+    "data_i[4]",
+    "prog_data[4]"
    ]
   },
   {
@@ -5221,7 +5450,7 @@
     "gf180mcu_fd_sc_mcu7t5v0__aoi221_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 14,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 13,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
@@ -5231,237 +5460,8 @@
     "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 1
    },
    "class": "mux",
-   "gates": 49,
+   "gates": 48,
    "output": "_1932_.D",
-   "register": "target[2]",
-   "select": "state[5]",
-   "sources": [
-    "target[2]",
-    "state[6]",
-    "state[5]",
-    "net6",
-    "sp[2]",
-    "stack[3][2]",
-    "stack[0][2]",
-    "sp[0]",
-    "sp[1]",
-    "stack[2][2]",
-    "stack[1][2]",
-    "stack[7][2]",
-    "stack[6][2]",
-    "stack[4][2]",
-    "stack[5][2]",
-    "valid[7]",
-    "valid[0]",
-    "valid[6]",
-    "valid[2]",
-    "valid[5]",
-    "valid[3]",
-    "valid[4]",
-    "valid[1]",
-    "data_i[2]",
-    "prog_data[2]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1932_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1933_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 8,
-    "mux": 26,
-    "reduction": 16,
-    "wire": 3
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 5,
-    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi221_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 6,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 16,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 7,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__xnor2_1": 1
-   },
-   "class": "mux",
-   "gates": 51,
-   "output": "_1933_.D",
-   "register": "target[3]",
-   "select": "state[5]",
-   "sources": [
-    "target[3]",
-    "state[6]",
-    "state[5]",
-    "net6",
-    "stack[7][3]",
-    "sp[0]",
-    "sp[1]",
-    "stack[5][3]",
-    "stack[4][3]",
-    "stack[6][3]",
-    "sp[2]",
-    "stack[3][3]",
-    "stack[2][3]",
-    "stack[0][3]",
-    "stack[1][3]",
-    "valid[7]",
-    "valid[0]",
-    "valid[6]",
-    "valid[2]",
-    "valid[5]",
-    "valid[3]",
-    "valid[4]",
-    "valid[1]",
-    "data_i[3]",
-    "prog_data[3]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1933_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1934_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 8,
-    "mux": 26,
-    "reduction": 16,
-    "wire": 3
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi221_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 13,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 7,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 1
-   },
-   "class": "mux",
-   "gates": 48,
-   "output": "_1934_.D",
-   "register": "target[4]",
-   "select": "state[5]",
-   "sources": [
-    "target[4]",
-    "state[6]",
-    "state[5]",
-    "net6",
-    "sp[2]",
-    "stack[3][4]",
-    "stack[0][4]",
-    "sp[0]",
-    "sp[1]",
-    "stack[1][4]",
-    "stack[2][4]",
-    "stack[4][4]",
-    "stack[7][4]",
-    "stack[6][4]",
-    "stack[5][4]",
-    "valid[7]",
-    "valid[0]",
-    "valid[6]",
-    "valid[2]",
-    "valid[5]",
-    "valid[3]",
-    "valid[4]",
-    "valid[1]",
-    "data_i[4]",
-    "prog_data[4]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1934_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1935_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 8,
-    "mux": 26,
-    "reduction": 16,
-    "wire": 3
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi221_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 13,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 7,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__xor2_1": 1
-   },
-   "class": "mux",
-   "gates": 48,
-   "output": "_1935_.D",
    "register": "target[5]",
    "select": "state[5]",
    "sources": [
@@ -5497,7 +5497,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1935_.RN",
+   "output": "_1932_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5507,7 +5507,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1936_.CLK",
+   "output": "_1933_.CLK",
    "sources": [
     "clk"
    ]
@@ -5538,7 +5538,7 @@
    },
    "class": "mux",
    "gates": 50,
-   "output": "_1936_.D",
+   "output": "_1933_.D",
    "register": "target[6]",
    "select": "state[5]",
    "sources": [
@@ -5574,7 +5574,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1936_.RN",
+   "output": "_1933_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5584,7 +5584,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1937_.CLK",
+   "output": "_1934_.CLK",
    "sources": [
     "clk"
    ]
@@ -5615,7 +5615,7 @@
    },
    "class": "mux",
    "gates": 49,
-   "output": "_1937_.D",
+   "output": "_1934_.D",
    "register": "target[7]",
    "select": "state[5]",
    "sources": [
@@ -5651,7 +5651,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1937_.RN",
+   "output": "_1934_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5661,7 +5661,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1938_.CLK",
+   "output": "_1935_.CLK",
    "sources": [
     "clk"
    ]
@@ -5692,7 +5692,7 @@
    },
    "class": "mux",
    "gates": 50,
-   "output": "_1938_.D",
+   "output": "_1935_.D",
    "register": "target[8]",
    "select": "net6",
    "sources": [
@@ -5727,7 +5727,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1938_.RN",
+   "output": "_1935_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5737,7 +5737,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1939_.CLK",
+   "output": "_1936_.CLK",
    "sources": [
     "clk"
    ]
@@ -5768,7 +5768,7 @@
    },
    "class": "mux",
    "gates": 43,
-   "output": "_1939_.D",
+   "output": "_1936_.D",
    "register": "target[9]",
    "select": "net6",
    "sources": [
@@ -5803,7 +5803,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1939_.RN",
+   "output": "_1936_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5813,7 +5813,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1940_.CLK",
+   "output": "_1937_.CLK",
    "sources": [
     "clk"
    ]
@@ -5844,7 +5844,7 @@
    },
    "class": "mux",
    "gates": 44,
-   "output": "_1940_.D",
+   "output": "_1937_.D",
    "register": "target[10]",
    "select": "net6",
    "sources": [
@@ -5879,7 +5879,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1940_.RN",
+   "output": "_1937_.RN",
    "sources": [
     "rst_n"
    ]
@@ -5889,7 +5889,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1941_.CLK",
+   "output": "_1938_.CLK",
    "sources": [
     "clk"
    ]
@@ -5934,7 +5934,7 @@
    },
    "class": "mux",
    "gates": 84,
-   "output": "_1941_.D",
+   "output": "_1938_.D",
    "register": "r2[0]",
    "select": "rst_n",
    "sources": [
@@ -5974,7 +5974,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1942_.CLK",
+   "output": "_1939_.CLK",
    "sources": [
     "clk"
    ]
@@ -6025,7 +6025,7 @@
    },
    "class": "mux",
    "gates": 99,
-   "output": "_1942_.D",
+   "output": "_1939_.D",
    "register": "r2[1]",
    "select": "rst_n",
    "sources": [
@@ -6068,7 +6068,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1943_.CLK",
+   "output": "_1940_.CLK",
    "sources": [
     "clk"
    ]
@@ -6119,7 +6119,7 @@
    },
    "class": "mux",
    "gates": 103,
-   "output": "_1943_.D",
+   "output": "_1940_.D",
    "register": "r2[2]",
    "select": "rst_n",
    "sources": [
@@ -6167,7 +6167,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1944_.CLK",
+   "output": "_1941_.CLK",
    "sources": [
     "clk"
    ]
@@ -6220,7 +6220,7 @@
    },
    "class": "mux",
    "gates": 111,
-   "output": "_1944_.D",
+   "output": "_1941_.D",
    "register": "r2[3]",
    "select": "rst_n",
    "sources": [
@@ -6271,7 +6271,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1945_.CLK",
+   "output": "_1942_.CLK",
    "sources": [
     "clk"
    ]
@@ -6327,7 +6327,7 @@
    },
    "class": "mux",
    "gates": 115,
-   "output": "_1945_.D",
+   "output": "_1942_.D",
    "register": "r2[4]",
    "select": "rst_n",
    "sources": [
@@ -6382,7 +6382,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1946_.CLK",
+   "output": "_1943_.CLK",
    "sources": [
     "clk"
    ]
@@ -6436,7 +6436,7 @@
    },
    "class": "mux",
    "gates": 119,
-   "output": "_1946_.D",
+   "output": "_1943_.D",
    "register": "r2[5]",
    "select": "rst_n",
    "sources": [
@@ -6495,7 +6495,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1947_.CLK",
+   "output": "_1944_.CLK",
    "sources": [
     "clk"
    ]
@@ -6552,7 +6552,7 @@
    },
    "class": "mux",
    "gates": 126,
-   "output": "_1947_.D",
+   "output": "_1944_.D",
    "register": "r2[6]",
    "select": "rst_n",
    "sources": [
@@ -6597,7 +6597,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1948_.CLK",
+   "output": "_1945_.CLK",
    "sources": [
     "clk"
    ]
@@ -6657,7 +6657,7 @@
    },
    "class": "mux",
    "gates": 138,
-   "output": "_1948_.D",
+   "output": "_1945_.D",
    "register": "r2[7]",
    "select": "rst_n",
    "sources": [
@@ -6724,7 +6724,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1949_.CLK",
+   "output": "_1946_.CLK",
    "sources": [
     "clk"
    ]
@@ -6766,7 +6766,7 @@
    },
    "class": "mux",
    "gates": 79,
-   "output": "_1949_.D",
+   "output": "_1946_.D",
    "register": "r4[0]",
    "select": "rst_n",
    "sources": [
@@ -6806,7 +6806,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1950_.CLK",
+   "output": "_1947_.CLK",
    "sources": [
     "clk"
    ]
@@ -6854,7 +6854,7 @@
    },
    "class": "mux",
    "gates": 94,
-   "output": "_1950_.D",
+   "output": "_1947_.D",
    "register": "r4[1]",
    "select": "rst_n",
    "sources": [
@@ -6898,7 +6898,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1951_.CLK",
+   "output": "_1948_.CLK",
    "sources": [
     "clk"
    ]
@@ -6947,7 +6947,7 @@
    },
    "class": "mux",
    "gates": 98,
-   "output": "_1951_.D",
+   "output": "_1948_.D",
    "register": "r4[2]",
    "select": "rst_n",
    "sources": [
@@ -6993,7 +6993,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1952_.CLK",
+   "output": "_1949_.CLK",
    "sources": [
     "clk"
    ]
@@ -7044,7 +7044,7 @@
    },
    "class": "mux",
    "gates": 106,
-   "output": "_1952_.D",
+   "output": "_1949_.D",
    "register": "r4[3]",
    "select": "rst_n",
    "sources": [
@@ -7095,7 +7095,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1953_.CLK",
+   "output": "_1950_.CLK",
    "sources": [
     "clk"
    ]
@@ -7148,7 +7148,7 @@
    },
    "class": "mux",
    "gates": 110,
-   "output": "_1953_.D",
+   "output": "_1950_.D",
    "register": "r4[4]",
    "select": "rst_n",
    "sources": [
@@ -7203,7 +7203,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1954_.CLK",
+   "output": "_1951_.CLK",
    "sources": [
     "clk"
    ]
@@ -7254,7 +7254,7 @@
    },
    "class": "mux",
    "gates": 114,
-   "output": "_1954_.D",
+   "output": "_1951_.D",
    "register": "r4[5]",
    "select": "rst_n",
    "sources": [
@@ -7313,7 +7313,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1955_.CLK",
+   "output": "_1952_.CLK",
    "sources": [
     "clk"
    ]
@@ -7367,7 +7367,7 @@
    },
    "class": "mux",
    "gates": 121,
-   "output": "_1955_.D",
+   "output": "_1952_.D",
    "register": "r4[6]",
    "select": "rst_n",
    "sources": [
@@ -7412,7 +7412,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1956_.CLK",
+   "output": "_1953_.CLK",
    "sources": [
     "clk"
    ]
@@ -7469,7 +7469,7 @@
    },
    "class": "mux",
    "gates": 133,
-   "output": "_1956_.D",
+   "output": "_1953_.D",
    "register": "r4[7]",
    "select": "rst_n",
    "sources": [
@@ -7536,7 +7536,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1957_.CLK",
+   "output": "_1954_.CLK",
    "sources": [
     "clk"
    ]
@@ -7554,13 +7554,145 @@
    },
    "class": "mux",
    "gates": 4,
-   "output": "_1957_.D",
+   "output": "_1954_.D",
    "select": "state[0]",
    "sources": [
     "port_oh[0]",
     "prog_data[0]",
     "prog_data[1]",
     "prog_data[2]",
+    "state[0]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1954_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1955_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 1,
+    "reduction": 1,
+    "wire": 1
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_4": 1
+   },
+   "class": "mux",
+   "gates": 5,
+   "output": "_1955_.D",
+   "select": "state[0]",
+   "sources": [
+    "port_oh[1]",
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "state[0]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1955_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1956_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 1,
+    "reduction": 1,
+    "wire": 1
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_4": 1
+   },
+   "class": "mux",
+   "gates": 5,
+   "output": "_1956_.D",
+   "select": "state[0]",
+   "sources": [
+    "port_oh[2]",
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "state[0]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1956_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1957_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 1,
+    "reduction": 1,
+    "wire": 1
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_2": 1
+   },
+   "class": "mux",
+   "gates": 5,
+   "output": "_1957_.D",
+   "select": "state[0]",
+   "sources": [
+    "port_oh[3]",
+    "prog_data[2]",
+    "prog_data[0]",
+    "prog_data[1]",
     "state[0]"
    ]
   },
@@ -7591,21 +7723,21 @@
     "wire": 1
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_4": 1
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
    },
    "class": "mux",
-   "gates": 5,
+   "gates": 9,
    "output": "_1958_.D",
    "select": "state[0]",
    "sources": [
-    "port_oh[1]",
     "prog_data[0]",
     "prog_data[1]",
+    "state[0]",
     "prog_data[2]",
-    "state[0]"
+    "port_oh[4]"
    ]
   },
   {
@@ -7635,21 +7767,22 @@
     "wire": 1
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_4": 1
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
    },
    "class": "mux",
-   "gates": 5,
+   "gates": 9,
    "output": "_1959_.D",
    "select": "state[0]",
    "sources": [
-    "port_oh[2]",
     "prog_data[0]",
     "prog_data[1]",
+    "state[0]",
     "prog_data[2]",
-    "state[0]"
+    "port_oh[5]"
    ]
   },
   {
@@ -7679,21 +7812,22 @@
     "wire": 1
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_2": 1
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
    },
    "class": "mux",
-   "gates": 5,
+   "gates": 9,
    "output": "_1960_.D",
    "select": "state[0]",
    "sources": [
-    "port_oh[3]",
-    "prog_data[2]",
     "prog_data[0]",
     "prog_data[1]",
-    "state[0]"
+    "state[0]",
+    "prog_data[2]",
+    "port_oh[6]"
    ]
   },
   {
@@ -7723,21 +7857,22 @@
     "wire": 1
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1
    },
    "class": "mux",
-   "gates": 9,
+   "gates": 8,
    "output": "_1961_.D",
    "select": "state[0]",
    "sources": [
+    "state[0]",
+    "port_oh[7]",
     "prog_data[0]",
     "prog_data[1]",
-    "state[0]",
-    "prog_data[2]",
-    "port_oh[4]"
+    "prog_data[2]"
    ]
   },
   {
@@ -7756,141 +7891,6 @@
    "gates": 0,
    "inverted": false,
    "output": "_1962_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 1,
-    "reduction": 1,
-    "wire": 1
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
-   },
-   "class": "mux",
-   "gates": 9,
-   "output": "_1962_.D",
-   "select": "state[0]",
-   "sources": [
-    "prog_data[0]",
-    "prog_data[1]",
-    "state[0]",
-    "prog_data[2]",
-    "port_oh[5]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1962_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1963_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 1,
-    "reduction": 1,
-    "wire": 1
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
-   },
-   "class": "mux",
-   "gates": 9,
-   "output": "_1963_.D",
-   "select": "state[0]",
-   "sources": [
-    "prog_data[0]",
-    "prog_data[1]",
-    "state[0]",
-    "prog_data[2]",
-    "port_oh[6]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1963_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1964_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 1,
-    "reduction": 1,
-    "wire": 1
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1
-   },
-   "class": "mux",
-   "gates": 8,
-   "output": "_1964_.D",
-   "select": "state[0]",
-   "sources": [
-    "state[0]",
-    "port_oh[7]",
-    "prog_data[0]",
-    "prog_data[1]",
-    "prog_data[2]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1964_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1965_.CLK",
    "sources": [
     "clk"
    ]
@@ -7933,7 +7933,7 @@
    },
    "class": "mux",
    "gates": 84,
-   "output": "_1965_.D",
+   "output": "_1962_.D",
    "register": "r0[0]",
    "select": "rst_n",
    "sources": [
@@ -7973,7 +7973,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1966_.CLK",
+   "output": "_1963_.CLK",
    "sources": [
     "clk"
    ]
@@ -8022,7 +8022,7 @@
    },
    "class": "mux",
    "gates": 99,
-   "output": "_1966_.D",
+   "output": "_1963_.D",
    "register": "r0[1]",
    "select": "rst_n",
    "sources": [
@@ -8064,7 +8064,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1967_.CLK",
+   "output": "_1964_.CLK",
    "sources": [
     "clk"
    ]
@@ -8114,7 +8114,7 @@
    },
    "class": "mux",
    "gates": 103,
-   "output": "_1967_.D",
+   "output": "_1964_.D",
    "register": "r0[2]",
    "select": "rst_n",
    "sources": [
@@ -8158,7 +8158,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1968_.CLK",
+   "output": "_1965_.CLK",
    "sources": [
     "clk"
    ]
@@ -8211,7 +8211,7 @@
    },
    "class": "mux",
    "gates": 111,
-   "output": "_1968_.D",
+   "output": "_1965_.D",
    "register": "r0[3]",
    "select": "rst_n",
    "sources": [
@@ -8256,7 +8256,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1969_.CLK",
+   "output": "_1966_.CLK",
    "sources": [
     "clk"
    ]
@@ -8310,7 +8310,7 @@
    },
    "class": "mux",
    "gates": 115,
-   "output": "_1969_.D",
+   "output": "_1966_.D",
    "register": "r0[4]",
    "select": "rst_n",
    "sources": [
@@ -8357,7 +8357,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1970_.CLK",
+   "output": "_1967_.CLK",
    "sources": [
     "clk"
    ]
@@ -8409,7 +8409,7 @@
    },
    "class": "mux",
    "gates": 119,
-   "output": "_1970_.D",
+   "output": "_1967_.D",
    "register": "r0[5]",
    "select": "rst_n",
    "sources": [
@@ -8458,7 +8458,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1971_.CLK",
+   "output": "_1968_.CLK",
    "sources": [
     "clk"
    ]
@@ -8513,7 +8513,7 @@
    },
    "class": "mux",
    "gates": 126,
-   "output": "_1971_.D",
+   "output": "_1968_.D",
    "register": "r0[6]",
    "select": "rst_n",
    "sources": [
@@ -8558,7 +8558,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1972_.CLK",
+   "output": "_1969_.CLK",
    "sources": [
     "clk"
    ]
@@ -8616,7 +8616,7 @@
    },
    "class": "mux",
    "gates": 138,
-   "output": "_1972_.D",
+   "output": "_1969_.D",
    "register": "r0[7]",
    "select": "rst_n",
    "sources": [
@@ -8669,7 +8669,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1973_.CLK",
+   "output": "_1970_.CLK",
    "sources": [
     "clk"
    ]
@@ -8695,7 +8695,7 @@
    },
    "class": "mux",
    "gates": 28,
-   "output": "_1973_.D",
+   "output": "_1970_.D",
    "register": "sp[0]",
    "select": "net6",
    "sources": [
@@ -8722,7 +8722,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1973_.RN",
+   "output": "_1970_.RN",
    "sources": [
     "rst_n"
    ]
@@ -8732,7 +8732,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1974_.CLK",
+   "output": "_1971_.CLK",
    "sources": [
     "clk"
    ]
@@ -8760,7 +8760,7 @@
    },
    "class": "mux",
    "gates": 34,
-   "output": "_1974_.D",
+   "output": "_1971_.D",
    "register": "sp[1]",
    "select": "net6",
    "sources": [
@@ -8783,7 +8783,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1974_.RN",
+   "output": "_1971_.RN",
    "sources": [
     "rst_n"
    ]
@@ -8793,7 +8793,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1975_.CLK",
+   "output": "_1972_.CLK",
    "sources": [
     "clk"
    ]
@@ -8823,7 +8823,7 @@
    },
    "class": "mux",
    "gates": 35,
-   "output": "_1975_.D",
+   "output": "_1972_.D",
    "register": "sp[2]",
    "select": "net6",
    "sources": [
@@ -8837,6 +8837,128 @@
     "state[8]",
     "valid[7]",
     "valid[3]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1972_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1973_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 1,
+    "wire": 2
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
+   },
+   "class": "mux",
+   "gates": 4,
+   "output": "_1973_.D",
+   "register": "ir[0]",
+   "select": "state[0]",
+   "sources": [
+    "ir[0]",
+    "prog_data[0]",
+    "state[0]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1973_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1974_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 1,
+    "wire": 2
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
+   },
+   "class": "mux",
+   "gates": 4,
+   "output": "_1974_.D",
+   "register": "ir[1]",
+   "select": "state[0]",
+   "sources": [
+    "ir[1]",
+    "prog_data[1]",
+    "state[0]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1974_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_1975_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "mux": 1,
+    "wire": 2
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
+   },
+   "class": "mux",
+   "gates": 7,
+   "output": "_1975_.D",
+   "register": "ir[2]",
+   "select": "state[0]",
+   "sources": [
+    "state[0]",
+    "ir[2]",
+    "prog_data[2]"
    ]
   },
   {
@@ -8865,17 +8987,17 @@
     "wire": 2
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
    },
    "class": "mux",
-   "gates": 4,
+   "gates": 6,
    "output": "_1976_.D",
-   "register": "ir[0]",
+   "register": "ir[3]",
    "select": "state[0]",
    "sources": [
-    "ir[0]",
-    "prog_data[0]",
+    "ir[3]",
+    "prog_data[3]",
     "state[0]"
    ]
   },
@@ -8905,17 +9027,17 @@
     "wire": 2
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
    },
    "class": "mux",
-   "gates": 4,
+   "gates": 5,
    "output": "_1977_.D",
-   "register": "ir[1]",
+   "register": "ir[4]",
    "select": "state[0]",
    "sources": [
-    "ir[1]",
-    "prog_data[1]",
+    "ir[4]",
+    "prog_data[4]",
     "state[0]"
    ]
   },
@@ -8946,19 +9068,17 @@
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
+    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
    },
    "class": "mux",
-   "gates": 7,
+   "gates": 5,
    "output": "_1978_.D",
-   "register": "ir[2]",
+   "register": "ir[5]",
    "select": "state[0]",
    "sources": [
-    "state[0]",
-    "ir[2]",
-    "prog_data[2]"
+    "ir[5]",
+    "prog_data[5]",
+    "state[0]"
    ]
   },
   {
@@ -8987,17 +9107,17 @@
     "wire": 2
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
    },
    "class": "mux",
-   "gates": 6,
+   "gates": 5,
    "output": "_1979_.D",
-   "register": "ir[3]",
+   "register": "ir[6]",
    "select": "state[0]",
    "sources": [
-    "ir[3]",
-    "prog_data[3]",
+    "ir[6]",
+    "prog_data[6]",
     "state[0]"
    ]
   },
@@ -9027,17 +9147,17 @@
     "wire": 2
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
    },
    "class": "mux",
-   "gates": 5,
+   "gates": 4,
    "output": "_1980_.D",
-   "register": "ir[4]",
+   "register": "ir[7]",
    "select": "state[0]",
    "sources": [
-    "ir[4]",
-    "prog_data[4]",
+    "ir[7]",
+    "prog_data[7]",
     "state[0]"
    ]
   },
@@ -9057,126 +9177,6 @@
    "gates": 0,
    "inverted": false,
    "output": "_1981_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 1,
-    "wire": 2
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
-   },
-   "class": "mux",
-   "gates": 5,
-   "output": "_1981_.D",
-   "register": "ir[5]",
-   "select": "state[0]",
-   "sources": [
-    "ir[5]",
-    "prog_data[5]",
-    "state[0]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1981_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1982_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 1,
-    "wire": 2
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
-   },
-   "class": "mux",
-   "gates": 5,
-   "output": "_1982_.D",
-   "register": "ir[6]",
-   "select": "state[0]",
-   "sources": [
-    "ir[6]",
-    "prog_data[6]",
-    "state[0]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1982_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1983_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "mux": 1,
-    "wire": 2
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 1
-   },
-   "class": "mux",
-   "gates": 4,
-   "output": "_1983_.D",
-   "register": "ir[7]",
-   "select": "state[0]",
-   "sources": [
-    "ir[7]",
-    "prog_data[7]",
-    "state[0]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1983_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_1984_.CLK",
    "sources": [
     "clk"
    ]
@@ -9240,7 +9240,7 @@
    },
    "class": "mux",
    "gates": 183,
-   "output": "_1984_.D",
+   "output": "_1981_.D",
    "register": "saved_c",
    "select": "irq_s2",
    "sources": [
@@ -9341,7 +9341,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1984_.RN",
+   "output": "_1981_.RN",
    "sources": [
     "rst_n"
    ]
@@ -9351,7 +9351,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1985_.CLK",
+   "output": "_1982_.CLK",
    "sources": [
     "clk"
    ]
@@ -9394,7 +9394,7 @@
    },
    "class": "mux",
    "gates": 78,
-   "output": "_1985_.D",
+   "output": "_1982_.D",
    "register": "r3[0]",
    "select": "rst_n",
    "sources": [
@@ -9434,7 +9434,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1986_.CLK",
+   "output": "_1983_.CLK",
    "sources": [
     "clk"
    ]
@@ -9482,7 +9482,7 @@
    },
    "class": "mux",
    "gates": 93,
-   "output": "_1986_.D",
+   "output": "_1983_.D",
    "register": "r3[1]",
    "select": "rst_n",
    "sources": [
@@ -9524,7 +9524,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1987_.CLK",
+   "output": "_1984_.CLK",
    "sources": [
     "clk"
    ]
@@ -9573,7 +9573,7 @@
    },
    "class": "mux",
    "gates": 97,
-   "output": "_1987_.D",
+   "output": "_1984_.D",
    "register": "r3[2]",
    "select": "rst_n",
    "sources": [
@@ -9617,7 +9617,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1988_.CLK",
+   "output": "_1985_.CLK",
    "sources": [
     "clk"
    ]
@@ -9668,7 +9668,7 @@
    },
    "class": "mux",
    "gates": 105,
-   "output": "_1988_.D",
+   "output": "_1985_.D",
    "register": "r3[3]",
    "select": "rst_n",
    "sources": [
@@ -9713,7 +9713,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1989_.CLK",
+   "output": "_1986_.CLK",
    "sources": [
     "clk"
    ]
@@ -9766,7 +9766,7 @@
    },
    "class": "mux",
    "gates": 109,
-   "output": "_1989_.D",
+   "output": "_1986_.D",
    "register": "r3[4]",
    "select": "rst_n",
    "sources": [
@@ -9813,7 +9813,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1990_.CLK",
+   "output": "_1987_.CLK",
    "sources": [
     "clk"
    ]
@@ -9864,7 +9864,7 @@
    },
    "class": "mux",
    "gates": 113,
-   "output": "_1990_.D",
+   "output": "_1987_.D",
    "register": "r3[5]",
    "select": "rst_n",
    "sources": [
@@ -9913,7 +9913,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1991_.CLK",
+   "output": "_1988_.CLK",
    "sources": [
     "clk"
    ]
@@ -9967,7 +9967,7 @@
    },
    "class": "mux",
    "gates": 120,
-   "output": "_1991_.D",
+   "output": "_1988_.D",
    "register": "r3[6]",
    "select": "rst_n",
    "sources": [
@@ -10012,7 +10012,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1992_.CLK",
+   "output": "_1989_.CLK",
    "sources": [
     "clk"
    ]
@@ -10069,7 +10069,7 @@
    },
    "class": "mux",
    "gates": 132,
-   "output": "_1992_.D",
+   "output": "_1989_.D",
    "register": "r3[7]",
    "select": "rst_n",
    "sources": [
@@ -10122,7 +10122,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1993_.CLK",
+   "output": "_1990_.CLK",
    "sources": [
     "clk"
    ]
@@ -10157,7 +10157,7 @@
    },
    "class": "mux",
    "gates": 61,
-   "output": "_1993_.D",
+   "output": "_1990_.D",
    "register": "pc[0]",
    "select": "state[8]",
    "sources": [
@@ -10201,7 +10201,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1993_.RN",
+   "output": "_1990_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10211,7 +10211,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1994_.CLK",
+   "output": "_1991_.CLK",
    "sources": [
     "clk"
    ]
@@ -10247,7 +10247,7 @@
    },
    "class": "mux",
    "gates": 57,
-   "output": "_1994_.D",
+   "output": "_1991_.D",
    "register": "pc[1]",
    "select": "state[8]",
    "sources": [
@@ -10292,7 +10292,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1994_.RN",
+   "output": "_1991_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10302,7 +10302,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1995_.CLK",
+   "output": "_1992_.CLK",
    "sources": [
     "clk"
    ]
@@ -10337,7 +10337,7 @@
    },
    "class": "mux",
    "gates": 63,
-   "output": "_1995_.D",
+   "output": "_1992_.D",
    "register": "pc[2]",
    "select": "state[8]",
    "sources": [
@@ -10383,7 +10383,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1995_.RN",
+   "output": "_1992_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10393,7 +10393,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1996_.CLK",
+   "output": "_1993_.CLK",
    "sources": [
     "clk"
    ]
@@ -10426,7 +10426,7 @@
    },
    "class": "mux",
    "gates": 65,
-   "output": "_1996_.D",
+   "output": "_1993_.D",
    "register": "pc[3]",
    "select": "state[8]",
    "sources": [
@@ -10473,7 +10473,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1996_.RN",
+   "output": "_1993_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10483,7 +10483,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1997_.CLK",
+   "output": "_1994_.CLK",
    "sources": [
     "clk"
    ]
@@ -10517,7 +10517,7 @@
    },
    "class": "mux",
    "gates": 65,
-   "output": "_1997_.D",
+   "output": "_1994_.D",
    "register": "pc[4]",
    "select": "state[8]",
    "sources": [
@@ -10565,7 +10565,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1997_.RN",
+   "output": "_1994_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10575,7 +10575,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1998_.CLK",
+   "output": "_1995_.CLK",
    "sources": [
     "clk"
    ]
@@ -10611,7 +10611,7 @@
    },
    "class": "mux",
    "gates": 64,
-   "output": "_1998_.D",
+   "output": "_1995_.D",
    "register": "pc[5]",
    "select": "state[8]",
    "sources": [
@@ -10660,7 +10660,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1998_.RN",
+   "output": "_1995_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10670,7 +10670,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1999_.CLK",
+   "output": "_1996_.CLK",
    "sources": [
     "clk"
    ]
@@ -10705,7 +10705,7 @@
    },
    "class": "mux",
    "gates": 66,
-   "output": "_1999_.D",
+   "output": "_1996_.D",
    "register": "pc[6]",
    "select": "state[8]",
    "sources": [
@@ -10755,7 +10755,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_1999_.RN",
+   "output": "_1996_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10765,7 +10765,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2000_.CLK",
+   "output": "_1997_.CLK",
    "sources": [
     "clk"
    ]
@@ -10801,7 +10801,7 @@
    },
    "class": "mux",
    "gates": 66,
-   "output": "_2000_.D",
+   "output": "_1997_.D",
    "register": "pc[7]",
    "select": "state[8]",
    "sources": [
@@ -10852,7 +10852,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2000_.RN",
+   "output": "_1997_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10862,7 +10862,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2001_.CLK",
+   "output": "_1998_.CLK",
    "sources": [
     "clk"
    ]
@@ -10897,7 +10897,7 @@
    },
    "class": "mux",
    "gates": 67,
-   "output": "_2001_.D",
+   "output": "_1998_.D",
    "register": "pc[8]",
    "select": "state[8]",
    "sources": [
@@ -10949,7 +10949,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2001_.RN",
+   "output": "_1998_.RN",
    "sources": [
     "rst_n"
    ]
@@ -10959,7 +10959,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2002_.CLK",
+   "output": "_1999_.CLK",
    "sources": [
     "clk"
    ]
@@ -10995,7 +10995,7 @@
    },
    "class": "mux",
    "gates": 67,
-   "output": "_2002_.D",
+   "output": "_1999_.D",
    "register": "pc[9]",
    "select": "state[8]",
    "sources": [
@@ -11048,7 +11048,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2002_.RN",
+   "output": "_1999_.RN",
    "sources": [
     "rst_n"
    ]
@@ -11058,7 +11058,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2003_.CLK",
+   "output": "_2000_.CLK",
    "sources": [
     "clk"
    ]
@@ -11095,7 +11095,7 @@
    },
    "class": "mux",
    "gates": 58,
-   "output": "_2003_.D",
+   "output": "_2000_.D",
    "register": "pc[10]",
    "select": "state[8]",
    "sources": [
@@ -11149,7 +11149,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2003_.RN",
+   "output": "_2000_.RN",
    "sources": [
     "rst_n"
    ]
@@ -11159,7 +11159,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2004_.CLK",
+   "output": "_2001_.CLK",
    "sources": [
     "clk"
    ]
@@ -11202,7 +11202,7 @@
    },
    "class": "mux",
    "gates": 84,
-   "output": "_2004_.D",
+   "output": "_2001_.D",
    "register": "r1[0]",
    "select": "rst_n",
    "sources": [
@@ -11242,7 +11242,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2005_.CLK",
+   "output": "_2002_.CLK",
    "sources": [
     "clk"
    ]
@@ -11291,7 +11291,7 @@
    },
    "class": "mux",
    "gates": 99,
-   "output": "_2005_.D",
+   "output": "_2002_.D",
    "register": "r1[1]",
    "select": "rst_n",
    "sources": [
@@ -11333,7 +11333,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2006_.CLK",
+   "output": "_2003_.CLK",
    "sources": [
     "clk"
    ]
@@ -11383,7 +11383,7 @@
    },
    "class": "mux",
    "gates": 103,
-   "output": "_2006_.D",
+   "output": "_2003_.D",
    "register": "r1[2]",
    "select": "rst_n",
    "sources": [
@@ -11427,7 +11427,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2007_.CLK",
+   "output": "_2004_.CLK",
    "sources": [
     "clk"
    ]
@@ -11480,7 +11480,7 @@
    },
    "class": "mux",
    "gates": 111,
-   "output": "_2007_.D",
+   "output": "_2004_.D",
    "register": "r1[3]",
    "select": "rst_n",
    "sources": [
@@ -11525,7 +11525,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2008_.CLK",
+   "output": "_2005_.CLK",
    "sources": [
     "clk"
    ]
@@ -11579,7 +11579,7 @@
    },
    "class": "mux",
    "gates": 115,
-   "output": "_2008_.D",
+   "output": "_2005_.D",
    "register": "r1[4]",
    "select": "rst_n",
    "sources": [
@@ -11626,7 +11626,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2009_.CLK",
+   "output": "_2006_.CLK",
    "sources": [
     "clk"
    ]
@@ -11678,7 +11678,7 @@
    },
    "class": "mux",
    "gates": 119,
-   "output": "_2009_.D",
+   "output": "_2006_.D",
    "register": "r1[5]",
    "select": "rst_n",
    "sources": [
@@ -11727,7 +11727,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2010_.CLK",
+   "output": "_2007_.CLK",
    "sources": [
     "clk"
    ]
@@ -11782,7 +11782,7 @@
    },
    "class": "mux",
    "gates": 126,
-   "output": "_2010_.D",
+   "output": "_2007_.D",
    "register": "r1[6]",
    "select": "rst_n",
    "sources": [
@@ -11827,7 +11827,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2011_.CLK",
+   "output": "_2008_.CLK",
    "sources": [
     "clk"
    ]
@@ -11885,7 +11885,7 @@
    },
    "class": "mux",
    "gates": 138,
-   "output": "_2011_.D",
+   "output": "_2008_.D",
    "register": "r1[7]",
    "select": "rst_n",
    "sources": [
@@ -11938,7 +11938,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2012_.CLK",
+   "output": "_2009_.CLK",
    "sources": [
     "clk"
    ]
@@ -12005,7 +12005,7 @@
    },
    "class": "mux",
    "gates": 204,
-   "output": "_2012_.D",
+   "output": "_2009_.D",
    "register": "saved_z",
    "select": "irq_s2",
    "sources": [
@@ -12114,7 +12114,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2012_.RN",
+   "output": "_2009_.RN",
    "sources": [
     "rst_n"
    ]
@@ -12124,7 +12124,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2013_.CLK",
+   "output": "_2010_.CLK",
    "sources": [
     "clk"
    ]
@@ -12151,7 +12151,7 @@
    },
    "class": "mux",
    "gates": 29,
-   "output": "_2013_.D",
+   "output": "_2010_.D",
    "register": "valid[0]",
    "select": "sp[1]",
    "sources": [
@@ -12164,6 +12164,176 @@
     "state[5]",
     "state[8]",
     "valid[0]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2010_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2011_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 5,
+    "mux": 9,
+    "reduction": 4,
+    "wire": 1
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
+   },
+   "class": "mux",
+   "gates": 29,
+   "output": "_2011_.D",
+   "register": "valid[1]",
+   "select": "sp[2]",
+   "sources": [
+    "sp[0]",
+    "sp[1]",
+    "sp[2]",
+    "net6",
+    "ir[6]",
+    "state[3]",
+    "state[5]",
+    "state[8]",
+    "valid[1]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2011_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2012_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 3,
+    "mux": 8,
+    "reduction": 4,
+    "wire": 2
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
+   },
+   "class": "mux",
+   "gates": 29,
+   "output": "_2012_.D",
+   "register": "valid[2]",
+   "select": "sp[2]",
+   "sources": [
+    "sp[2]",
+    "sp[0]",
+    "sp[1]",
+    "net6",
+    "ir[6]",
+    "state[3]",
+    "state[5]",
+    "state[8]",
+    "valid[2]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2012_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2013_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 6,
+    "mux": 9,
+    "reduction": 4
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
+   },
+   "class": "mux",
+   "gates": 29,
+   "output": "_2013_.D",
+   "register": "valid[3]",
+   "select": "net6",
+   "sources": [
+    "sp[2]",
+    "sp[0]",
+    "sp[1]",
+    "net6",
+    "ir[6]",
+    "state[3]",
+    "state[5]",
+    "state[8]",
+    "valid[3]"
    ]
   },
   {
@@ -12188,10 +12358,10 @@
   },
   {
    "branch_classes": {
-    "constant": 5,
-    "mux": 9,
+    "constant": 3,
+    "mux": 8,
     "reduction": 4,
-    "wire": 1
+    "wire": 2
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
@@ -12209,18 +12379,18 @@
    "class": "mux",
    "gates": 29,
    "output": "_2014_.D",
-   "register": "valid[1]",
+   "register": "valid[4]",
    "select": "sp[2]",
    "sources": [
+    "sp[2]",
     "sp[0]",
     "sp[1]",
-    "sp[2]",
     "net6",
     "ir[6]",
     "state[3]",
     "state[5]",
     "state[8]",
-    "valid[1]"
+    "valid[4]"
    ]
   },
   {
@@ -12245,10 +12415,10 @@
   },
   {
    "branch_classes": {
-    "constant": 3,
-    "mux": 8,
+    "constant": 5,
+    "mux": 9,
     "reduction": 4,
-    "wire": 2
+    "wire": 1
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
@@ -12266,7 +12436,7 @@
    "class": "mux",
    "gates": 29,
    "output": "_2015_.D",
-   "register": "valid[2]",
+   "register": "valid[5]",
    "select": "sp[2]",
    "sources": [
     "sp[2]",
@@ -12277,7 +12447,7 @@
     "state[3]",
     "state[5]",
     "state[8]",
-    "valid[2]"
+    "valid[5]"
    ]
   },
   {
@@ -12302,9 +12472,10 @@
   },
   {
    "branch_classes": {
-    "constant": 6,
-    "mux": 9,
-    "reduction": 4
+    "constant": 3,
+    "mux": 8,
+    "reduction": 4,
+    "wire": 2
    },
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
@@ -12322,8 +12493,8 @@
    "class": "mux",
    "gates": 29,
    "output": "_2016_.D",
-   "register": "valid[3]",
-   "select": "net6",
+   "register": "valid[6]",
+   "select": "sp[2]",
    "sources": [
     "sp[2]",
     "sp[0]",
@@ -12333,7 +12504,7 @@
     "state[3]",
     "state[5]",
     "state[8]",
-    "valid[3]"
+    "valid[6]"
    ]
   },
   {
@@ -12358,177 +12529,6 @@
   },
   {
    "branch_classes": {
-    "constant": 3,
-    "mux": 8,
-    "reduction": 4,
-    "wire": 2
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 6,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
-   },
-   "class": "mux",
-   "gates": 29,
-   "output": "_2017_.D",
-   "register": "valid[4]",
-   "select": "sp[2]",
-   "sources": [
-    "sp[2]",
-    "sp[0]",
-    "sp[1]",
-    "net6",
-    "ir[6]",
-    "state[3]",
-    "state[5]",
-    "state[8]",
-    "valid[4]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2017_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2018_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 5,
-    "mux": 9,
-    "reduction": 4,
-    "wire": 1
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 6,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
-   },
-   "class": "mux",
-   "gates": 29,
-   "output": "_2018_.D",
-   "register": "valid[5]",
-   "select": "sp[2]",
-   "sources": [
-    "sp[2]",
-    "sp[0]",
-    "sp[1]",
-    "net6",
-    "ir[6]",
-    "state[3]",
-    "state[5]",
-    "state[8]",
-    "valid[5]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2018_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2019_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 3,
-    "mux": 8,
-    "reduction": 4,
-    "wire": 2
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__and4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi222_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 6,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1
-   },
-   "class": "mux",
-   "gates": 29,
-   "output": "_2019_.D",
-   "register": "valid[6]",
-   "select": "sp[2]",
-   "sources": [
-    "sp[2]",
-    "sp[0]",
-    "sp[1]",
-    "net6",
-    "ir[6]",
-    "state[3]",
-    "state[5]",
-    "state[8]",
-    "valid[6]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2019_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2020_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
     "constant": 6,
     "mux": 9,
     "reduction": 4
@@ -12548,7 +12548,7 @@
    },
    "class": "mux",
    "gates": 29,
-   "output": "_2020_.D",
+   "output": "_2017_.D",
    "register": "valid[7]",
    "select": "net6",
    "sources": [
@@ -12568,7 +12568,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2020_.RN",
+   "output": "_2017_.RN",
    "sources": [
     "rst_n"
    ]
@@ -12578,7 +12578,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2021_.CLK",
+   "output": "_2018_.CLK",
    "sources": [
     "clk"
    ]
@@ -12620,7 +12620,7 @@
    },
    "class": "mux",
    "gates": 80,
-   "output": "_2021_.D",
+   "output": "_2018_.D",
    "register": "r6[0]",
    "select": "rst_n",
    "sources": [
@@ -12660,7 +12660,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2022_.CLK",
+   "output": "_2019_.CLK",
    "sources": [
     "clk"
    ]
@@ -12708,7 +12708,7 @@
    },
    "class": "mux",
    "gates": 95,
-   "output": "_2022_.D",
+   "output": "_2019_.D",
    "register": "r6[1]",
    "select": "rst_n",
    "sources": [
@@ -12753,7 +12753,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2023_.CLK",
+   "output": "_2020_.CLK",
    "sources": [
     "clk"
    ]
@@ -12802,7 +12802,7 @@
    },
    "class": "mux",
    "gates": 99,
-   "output": "_2023_.D",
+   "output": "_2020_.D",
    "register": "r6[2]",
    "select": "rst_n",
    "sources": [
@@ -12852,7 +12852,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2024_.CLK",
+   "output": "_2021_.CLK",
    "sources": [
     "clk"
    ]
@@ -12903,7 +12903,7 @@
    },
    "class": "mux",
    "gates": 107,
-   "output": "_2024_.D",
+   "output": "_2021_.D",
    "register": "r6[3]",
    "select": "rst_n",
    "sources": [
@@ -12966,7 +12966,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2025_.CLK",
+   "output": "_2022_.CLK",
    "sources": [
     "clk"
    ]
@@ -13019,7 +13019,7 @@
    },
    "class": "mux",
    "gates": 111,
-   "output": "_2025_.D",
+   "output": "_2022_.D",
    "register": "r6[4]",
    "select": "rst_n",
    "sources": [
@@ -13090,7 +13090,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2026_.CLK",
+   "output": "_2023_.CLK",
    "sources": [
     "clk"
    ]
@@ -13141,7 +13141,7 @@
    },
    "class": "mux",
    "gates": 115,
-   "output": "_2026_.D",
+   "output": "_2023_.D",
    "register": "r6[5]",
    "select": "rst_n",
    "sources": [
@@ -13220,7 +13220,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2027_.CLK",
+   "output": "_2024_.CLK",
    "sources": [
     "clk"
    ]
@@ -13274,7 +13274,7 @@
    },
    "class": "mux",
    "gates": 122,
-   "output": "_2027_.D",
+   "output": "_2024_.D",
    "register": "r6[6]",
    "select": "rst_n",
    "sources": [
@@ -13319,7 +13319,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2028_.CLK",
+   "output": "_2025_.CLK",
    "sources": [
     "clk"
    ]
@@ -13376,7 +13376,7 @@
    },
    "class": "mux",
    "gates": 134,
-   "output": "_2028_.D",
+   "output": "_2025_.D",
    "register": "r6[7]",
    "select": "rst_n",
    "sources": [
@@ -13471,7 +13471,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2029_.CLK",
+   "output": "_2026_.CLK",
    "sources": [
     "clk"
    ]
@@ -13513,7 +13513,7 @@
    },
    "class": "mux",
    "gates": 79,
-   "output": "_2029_.D",
+   "output": "_2026_.D",
    "register": "r5[0]",
    "select": "rst_n",
    "sources": [
@@ -13553,7 +13553,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2030_.CLK",
+   "output": "_2027_.CLK",
    "sources": [
     "clk"
    ]
@@ -13601,7 +13601,7 @@
    },
    "class": "mux",
    "gates": 94,
-   "output": "_2030_.D",
+   "output": "_2027_.D",
    "register": "r5[1]",
    "select": "rst_n",
    "sources": [
@@ -13644,7 +13644,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2031_.CLK",
+   "output": "_2028_.CLK",
    "sources": [
     "clk"
    ]
@@ -13693,7 +13693,7 @@
    },
    "class": "mux",
    "gates": 98,
-   "output": "_2031_.D",
+   "output": "_2028_.D",
    "register": "r5[2]",
    "select": "rst_n",
    "sources": [
@@ -13739,7 +13739,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2032_.CLK",
+   "output": "_2029_.CLK",
    "sources": [
     "clk"
    ]
@@ -13790,7 +13790,7 @@
    },
    "class": "mux",
    "gates": 106,
-   "output": "_2032_.D",
+   "output": "_2029_.D",
    "register": "r5[3]",
    "select": "rst_n",
    "sources": [
@@ -13841,7 +13841,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2033_.CLK",
+   "output": "_2030_.CLK",
    "sources": [
     "clk"
    ]
@@ -13894,7 +13894,7 @@
    },
    "class": "mux",
    "gates": 110,
-   "output": "_2033_.D",
+   "output": "_2030_.D",
    "register": "r5[4]",
    "select": "rst_n",
    "sources": [
@@ -13949,7 +13949,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2034_.CLK",
+   "output": "_2031_.CLK",
    "sources": [
     "clk"
    ]
@@ -14000,7 +14000,7 @@
    },
    "class": "mux",
    "gates": 114,
-   "output": "_2034_.D",
+   "output": "_2031_.D",
    "register": "r5[5]",
    "select": "rst_n",
    "sources": [
@@ -14059,7 +14059,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2035_.CLK",
+   "output": "_2032_.CLK",
    "sources": [
     "clk"
    ]
@@ -14113,7 +14113,7 @@
    },
    "class": "mux",
    "gates": 121,
-   "output": "_2035_.D",
+   "output": "_2032_.D",
    "register": "r5[6]",
    "select": "rst_n",
    "sources": [
@@ -14158,7 +14158,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2036_.CLK",
+   "output": "_2033_.CLK",
    "sources": [
     "clk"
    ]
@@ -14215,7 +14215,7 @@
    },
    "class": "mux",
    "gates": 133,
-   "output": "_2036_.D",
+   "output": "_2033_.D",
    "register": "r5[7]",
    "select": "rst_n",
    "sources": [
@@ -14282,7 +14282,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2037_.CLK",
+   "output": "_2034_.CLK",
    "sources": [
     "clk"
    ]
@@ -14321,7 +14321,7 @@
    },
    "class": "mux",
    "gates": 100,
-   "output": "_2037_.D",
+   "output": "_2034_.D",
    "register": "state[0]",
    "select": "state[4]",
    "sources": [
@@ -14364,7 +14364,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2037_.SETN",
+   "output": "_2034_.SETN",
    "sources": [
     "rst_n"
    ]
@@ -14374,7 +14374,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2038_.CLK",
+   "output": "_2035_.CLK",
    "sources": [
     "clk"
    ]
@@ -14412,7 +14412,7 @@
    },
    "class": "mux",
    "gates": 99,
-   "output": "_2038_.D",
+   "output": "_2035_.D",
    "register": "state[8]",
    "select": "state[1]",
    "sources": [
@@ -14453,7 +14453,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2038_.RN",
+   "output": "_2035_.RN",
    "sources": [
     "rst_n"
    ]
@@ -14463,7 +14463,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2039_.CLK",
+   "output": "_2036_.CLK",
    "sources": [
     "clk"
    ]
@@ -14496,7 +14496,7 @@
    },
    "class": "mux",
    "gates": 61,
-   "output": "_2039_.D",
+   "output": "_2036_.D",
    "register": "state[4]",
    "select": "state[0]",
    "sources": [
@@ -14504,6 +14504,191 @@
     "prog_data[3]",
     "prog_data[4]",
     "prog_data[5]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "state[1]",
+    "state[8]",
+    "state[3]",
+    "sel_in",
+    "oe_net11",
+    "state[11]",
+    "state[6]",
+    "ir[3]",
+    "c",
+    "z",
+    "ir[5]",
+    "ir[4]",
+    "ir[6]",
+    "ir[7]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2036_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2037_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "bitwise": 8,
+    "constant": 42,
+    "mux": 69,
+    "reduction": 20
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__and3_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 11,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1
+   },
+   "class": "mux",
+   "gates": 58,
+   "output": "_2037_.D",
+   "register": "state[2]",
+   "select": "state[1]",
+   "sources": [
+    "prog_data[7]",
+    "prog_data[6]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[2]",
+    "prog_data[1]",
+    "prog_data[3]",
+    "state[0]",
+    "state[1]",
+    "state[8]",
+    "state[3]",
+    "sel_in",
+    "oe_net11",
+    "state[11]",
+    "state[6]",
+    "ir[3]",
+    "c",
+    "z",
+    "ir[5]",
+    "ir[4]",
+    "ir[6]",
+    "ir[7]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2037_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2038_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1
+   },
+   "class": "wire",
+   "gates": 1,
+   "inverted": false,
+   "output": "_2038_.D",
+   "register": "state[10]",
+   "sources": [
+    "net6"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2038_.RN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2039_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 21,
+    "mux": 24,
+    "reduction": 4
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and3_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 10,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 12,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 10,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1
+   },
+   "class": "mux",
+   "gates": 63,
+   "output": "_2039_.D",
+   "register": "state[6]",
+   "select": "prog_data[3]",
+   "sources": [
+    "prog_data[3]",
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "state[0]",
     "prog_data[7]",
     "prog_data[6]",
     "state[1]",
@@ -14544,44 +14729,42 @@
   },
   {
    "branch_classes": {
-    "bitwise": 8,
-    "constant": 42,
-    "mux": 69,
-    "reduction": 20
+    "bitwise": 1,
+    "constant": 136,
+    "mux": 205,
+    "reduction": 69
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__and3_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 11,
     "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
     "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 11,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 20,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 15,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nor4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 2
    },
    "class": "mux",
-   "gates": 58,
+   "gates": 96,
    "output": "_2040_.D",
-   "register": "state[2]",
-   "select": "state[1]",
+   "register": "state[1]",
+   "select": "state[6]",
    "sources": [
-    "prog_data[7]",
-    "prog_data[6]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[2]",
-    "prog_data[1]",
-    "prog_data[3]",
-    "state[0]",
     "state[1]",
     "state[8]",
     "state[3]",
@@ -14595,7 +14778,24 @@
     "ir[5]",
     "ir[4]",
     "ir[6]",
-    "ir[7]"
+    "ir[7]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[2]",
+    "prog_data[1]",
+    "prog_data[3]",
+    "state[0]",
+    "prog_data[0]",
+    "ie",
+    "irq_s2",
+    "state[5]",
+    "net6",
+    "_0013_",
+    "_0012_",
+    "_0011_",
+    "_0014_"
    ]
   },
   {
@@ -14619,16 +14819,60 @@
    ]
   },
   {
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1
+   "branch_classes": {
+    "bitwise": 9,
+    "constant": 48,
+    "mux": 76,
+    "reduction": 20
    },
-   "class": "wire",
-   "gates": 1,
-   "inverted": false,
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__and3_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 11,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 10,
+    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1
+   },
+   "class": "mux",
+   "gates": 58,
    "output": "_2041_.D",
-   "register": "state[10]",
+   "register": "state[9]",
+   "select": "irq_s2",
    "sources": [
-    "net6"
+    "prog_data[7]",
+    "prog_data[6]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[2]",
+    "prog_data[1]",
+    "prog_data[3]",
+    "state[0]",
+    "state[1]",
+    "state[8]",
+    "state[3]",
+    "sel_in",
+    "oe_net11",
+    "state[11]",
+    "state[6]",
+    "ir[3]",
+    "c",
+    "z",
+    "ir[5]",
+    "ir[4]",
+    "ir[6]",
+    "ir[7]",
+    "ie",
+    "irq_s2"
    ]
   },
   {
@@ -14666,20 +14910,20 @@
     "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
     "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 12,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 10,
     "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1
+    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__or3_2": 1
    },
    "class": "mux",
-   "gates": 63,
+   "gates": 62,
    "output": "_2042_.D",
-   "register": "state[6]",
+   "register": "state[5]",
    "select": "prog_data[3]",
    "sources": [
     "prog_data[3]",
@@ -14729,250 +14973,6 @@
   },
   {
    "branch_classes": {
-    "bitwise": 1,
-    "constant": 136,
-    "mux": 205,
-    "reduction": 69
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__and3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 5,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 11,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 20,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 15,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__nor4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 2
-   },
-   "class": "mux",
-   "gates": 96,
-   "output": "_2043_.D",
-   "register": "state[1]",
-   "select": "state[6]",
-   "sources": [
-    "state[1]",
-    "state[8]",
-    "state[3]",
-    "sel_in",
-    "oe_net11",
-    "state[11]",
-    "state[6]",
-    "ir[3]",
-    "c",
-    "z",
-    "ir[5]",
-    "ir[4]",
-    "ir[6]",
-    "ir[7]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[2]",
-    "prog_data[1]",
-    "prog_data[3]",
-    "state[0]",
-    "prog_data[0]",
-    "ie",
-    "irq_s2",
-    "state[5]",
-    "net6",
-    "_0013_",
-    "_0012_",
-    "_0011_",
-    "_0014_"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2043_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2044_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "bitwise": 9,
-    "constant": 48,
-    "mux": 76,
-    "reduction": 20
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 11,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 10,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1
-   },
-   "class": "mux",
-   "gates": 58,
-   "output": "_2044_.D",
-   "register": "state[9]",
-   "select": "irq_s2",
-   "sources": [
-    "prog_data[7]",
-    "prog_data[6]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[2]",
-    "prog_data[1]",
-    "prog_data[3]",
-    "state[0]",
-    "state[1]",
-    "state[8]",
-    "state[3]",
-    "sel_in",
-    "oe_net11",
-    "state[11]",
-    "state[6]",
-    "ir[3]",
-    "c",
-    "z",
-    "ir[5]",
-    "ir[4]",
-    "ir[6]",
-    "ir[7]",
-    "ie",
-    "irq_s2"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2044_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2045_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 21,
-    "mux": 24,
-    "reduction": 4
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__and3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi211_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi21_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 10,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 12,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 10,
-    "gf180mcu_fd_sc_mcu7t5v0__nor3_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai21_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__or2_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__or3_2": 1
-   },
-   "class": "mux",
-   "gates": 62,
-   "output": "_2045_.D",
-   "register": "state[5]",
-   "select": "prog_data[3]",
-   "sources": [
-    "prog_data[3]",
-    "prog_data[0]",
-    "prog_data[1]",
-    "prog_data[2]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "state[0]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "state[1]",
-    "state[8]",
-    "state[3]",
-    "sel_in",
-    "oe_net11",
-    "state[11]",
-    "state[6]",
-    "ir[3]",
-    "c",
-    "z",
-    "ir[5]",
-    "ir[4]",
-    "ir[6]",
-    "ir[7]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2045_.RN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2046_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
     "constant": 18,
     "mux": 21,
     "reduction": 4
@@ -14997,7 +14997,7 @@
    },
    "class": "mux",
    "gates": 60,
-   "output": "_2046_.D",
+   "output": "_2043_.D",
    "register": "state[3]",
    "select": "prog_data[6]",
    "sources": [
@@ -15028,7 +15028,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2046_.RN",
+   "output": "_2043_.RN",
    "sources": [
     "rst_n"
    ]
@@ -15038,7 +15038,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2047_.CLK",
+   "output": "_2044_.CLK",
    "sources": [
     "clk"
    ]
@@ -15069,7 +15069,7 @@
    },
    "class": "mux",
    "gates": 48,
-   "output": "_2047_.D",
+   "output": "_2044_.D",
    "register": "state[11]",
    "select": "net5",
    "sources": [
@@ -15104,7 +15104,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2047_.RN",
+   "output": "_2044_.RN",
    "sources": [
     "rst_n"
    ]
@@ -15114,7 +15114,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2048_.CLK",
+   "output": "_2045_.CLK",
    "sources": [
     "clk"
    ]
@@ -15126,7 +15126,7 @@
    "class": "wire",
    "gates": 1,
    "inverted": false,
-   "output": "_2048_.D",
+   "output": "_2045_.D",
    "register": "state[7]",
    "sources": [
     "state[5]"
@@ -15137,7 +15137,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2048_.RN",
+   "output": "_2045_.RN",
    "sources": [
     "rst_n"
    ]
@@ -15162,7 +15162,7 @@
    },
    "class": "mux",
    "gates": 19,
-   "output": "_2049_.D",
+   "output": "_2046_.D",
    "select": "rst_n",
    "sources": [
     "prog_data[0]",
@@ -15177,6 +15177,166 @@
     "prog_data[6]",
     "sel_in",
     "port_oh[0]"
+   ]
+  },
+  {
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1
+   },
+   "class": "reduction",
+   "gates": 3,
+   "op": "or",
+   "output": "_2046_.E",
+   "sources": [
+    "rst_n",
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 2,
+    "mux": 10,
+    "reduction": 9
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1
+   },
+   "class": "mux",
+   "gates": 22,
+   "output": "_2047_.D",
+   "select": "rst_n",
+   "sources": [
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "state[0]",
+    "rst_n",
+    "prog_data[3]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "sel_in",
+    "port_oh[1]"
+   ]
+  },
+  {
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1
+   },
+   "class": "reduction",
+   "gates": 3,
+   "op": "or",
+   "output": "_2047_.E",
+   "sources": [
+    "rst_n",
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 2,
+    "mux": 10,
+    "reduction": 9
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1
+   },
+   "class": "mux",
+   "gates": 21,
+   "output": "_2048_.D",
+   "select": "rst_n",
+   "sources": [
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "state[0]",
+    "rst_n",
+    "prog_data[3]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "sel_in",
+    "port_oh[2]"
+   ]
+  },
+  {
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1
+   },
+   "class": "reduction",
+   "gates": 3,
+   "op": "or",
+   "output": "_2048_.E",
+   "sources": [
+    "rst_n",
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 2,
+    "mux": 10,
+    "reduction": 9
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 6,
+    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand4_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
+   },
+   "class": "mux",
+   "gates": 20,
+   "output": "_2049_.D",
+   "select": "rst_n",
+   "sources": [
+    "prog_data[2]",
+    "prog_data[0]",
+    "prog_data[1]",
+    "state[0]",
+    "rst_n",
+    "prog_data[3]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "sel_in",
+    "port_oh[3]"
    ]
   },
   {
@@ -15206,166 +15366,6 @@
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1
-   },
-   "class": "mux",
-   "gates": 22,
-   "output": "_2050_.D",
-   "select": "rst_n",
-   "sources": [
-    "prog_data[0]",
-    "prog_data[1]",
-    "prog_data[2]",
-    "state[0]",
-    "rst_n",
-    "prog_data[3]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "sel_in",
-    "port_oh[1]"
-   ]
-  },
-  {
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1
-   },
-   "class": "reduction",
-   "gates": 3,
-   "op": "or",
-   "output": "_2050_.E",
-   "sources": [
-    "rst_n",
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 2,
-    "mux": 10,
-    "reduction": 9
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai22_1": 1
-   },
-   "class": "mux",
-   "gates": 21,
-   "output": "_2051_.D",
-   "select": "rst_n",
-   "sources": [
-    "prog_data[0]",
-    "prog_data[1]",
-    "prog_data[2]",
-    "state[0]",
-    "rst_n",
-    "prog_data[3]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "sel_in",
-    "port_oh[2]"
-   ]
-  },
-  {
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1
-   },
-   "class": "reduction",
-   "gates": 3,
-   "op": "or",
-   "output": "_2051_.E",
-   "sources": [
-    "rst_n",
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 2,
-    "mux": 10,
-    "reduction": 9
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 6,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_4": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand4_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai32_1": 1
-   },
-   "class": "mux",
-   "gates": 20,
-   "output": "_2052_.D",
-   "select": "rst_n",
-   "sources": [
-    "prog_data[2]",
-    "prog_data[0]",
-    "prog_data[1]",
-    "state[0]",
-    "rst_n",
-    "prog_data[3]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "sel_in",
-    "port_oh[3]"
-   ]
-  },
-  {
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 1
-   },
-   "class": "reduction",
-   "gates": 3,
-   "op": "or",
-   "output": "_2052_.E",
-   "sources": [
-    "rst_n",
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 2,
-    "mux": 10,
-    "reduction": 9
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 6,
-    "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__nand4_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
@@ -15374,7 +15374,7 @@
    },
    "class": "mux",
    "gates": 21,
-   "output": "_2053_.D",
+   "output": "_2050_.D",
    "select": "rst_n",
    "sources": [
     "prog_data[2]",
@@ -15400,7 +15400,7 @@
    "class": "reduction",
    "gates": 3,
    "op": "or",
-   "output": "_2053_.E",
+   "output": "_2050_.E",
    "sources": [
     "rst_n",
     "clk"
@@ -15427,7 +15427,7 @@
    },
    "class": "mux",
    "gates": 22,
-   "output": "_2054_.D",
+   "output": "_2051_.D",
    "select": "rst_n",
    "sources": [
     "prog_data[0]",
@@ -15453,7 +15453,7 @@
    "class": "reduction",
    "gates": 3,
    "op": "or",
-   "output": "_2054_.E",
+   "output": "_2051_.E",
    "sources": [
     "rst_n",
     "clk"
@@ -15480,7 +15480,7 @@
    },
    "class": "mux",
    "gates": 22,
-   "output": "_2055_.D",
+   "output": "_2052_.D",
    "select": "rst_n",
    "sources": [
     "prog_data[0]",
@@ -15506,7 +15506,7 @@
    "class": "reduction",
    "gates": 3,
    "op": "or",
-   "output": "_2055_.E",
+   "output": "_2052_.E",
    "sources": [
     "rst_n",
     "clk"
@@ -15534,7 +15534,7 @@
    },
    "class": "mux",
    "gates": 22,
-   "output": "_2056_.D",
+   "output": "_2053_.D",
    "select": "rst_n",
    "sources": [
     "port_oh[7]",
@@ -15560,7 +15560,7 @@
    "class": "reduction",
    "gates": 3,
    "op": "or",
-   "output": "_2056_.E",
+   "output": "_2053_.E",
    "sources": [
     "rst_n",
     "clk"
@@ -15571,7 +15571,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2057_.CLK",
+   "output": "_2054_.CLK",
    "sources": [
     "clk"
    ]
@@ -15594,7 +15594,7 @@
    },
    "class": "mux",
    "gates": 14,
-   "output": "_2057_.D",
+   "output": "_2054_.D",
    "select": "sel_in",
    "sources": [
     "prog_data[3]",
@@ -15609,6 +15609,173 @@
     "prog_data[2]",
     "sel_in",
     "port_oh[0]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2054_.SETN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2055_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 10,
+    "mux": 10,
+    "reduction": 1
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
+   },
+   "class": "mux",
+   "gates": 17,
+   "output": "_2055_.D",
+   "select": "sel_in",
+   "sources": [
+    "prog_data[3]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "ie",
+    "irq_s2",
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "sel_in",
+    "port_oh[1]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2055_.SETN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2056_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 10,
+    "mux": 10,
+    "reduction": 1
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
+   },
+   "class": "mux",
+   "gates": 16,
+   "output": "_2056_.D",
+   "select": "sel_in",
+   "sources": [
+    "prog_data[3]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "ie",
+    "irq_s2",
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "sel_in",
+    "port_oh[2]"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2056_.SETN",
+   "sources": [
+    "rst_n"
+   ]
+  },
+  {
+   "cells": {},
+   "class": "wire",
+   "gates": 0,
+   "inverted": false,
+   "output": "_2057_.CLK",
+   "sources": [
+    "clk"
+   ]
+  },
+  {
+   "branch_classes": {
+    "constant": 10,
+    "mux": 10,
+    "reduction": 1
+   },
+   "cells": {
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
+   },
+   "class": "mux",
+   "gates": 17,
+   "output": "_2057_.D",
+   "select": "sel_in",
+   "sources": [
+    "prog_data[3]",
+    "prog_data[4]",
+    "prog_data[5]",
+    "prog_data[7]",
+    "prog_data[6]",
+    "ie",
+    "irq_s2",
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
+    "sel_in",
+    "port_oh[3]"
    ]
   },
   {
@@ -15641,15 +15808,14 @@
     "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__nor2_2": 1,
     "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
    },
    "class": "mux",
-   "gates": 17,
+   "gates": 16,
    "output": "_2058_.D",
    "select": "sel_in",
    "sources": [
@@ -15660,11 +15826,11 @@
     "prog_data[6]",
     "ie",
     "irq_s2",
+    "prog_data[2]",
     "prog_data[0]",
     "prog_data[1]",
-    "prog_data[2]",
     "sel_in",
-    "port_oh[1]"
+    "port_oh[4]"
    ]
   },
   {
@@ -15694,18 +15860,17 @@
     "reduction": 1
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
     "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
    },
    "class": "mux",
-   "gates": 16,
+   "gates": 17,
    "output": "_2059_.D",
    "select": "sel_in",
    "sources": [
@@ -15720,7 +15885,7 @@
     "prog_data[1]",
     "prog_data[2]",
     "sel_in",
-    "port_oh[2]"
+    "port_oh[5]"
    ]
   },
   {
@@ -15753,7 +15918,7 @@
     "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
     "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
@@ -15764,6 +15929,9 @@
    "output": "_2060_.D",
    "select": "sel_in",
    "sources": [
+    "prog_data[0]",
+    "prog_data[1]",
+    "prog_data[2]",
     "prog_data[3]",
     "prog_data[4]",
     "prog_data[5]",
@@ -15771,11 +15939,8 @@
     "prog_data[6]",
     "ie",
     "irq_s2",
-    "prog_data[0]",
-    "prog_data[1]",
-    "prog_data[2]",
     "sel_in",
-    "port_oh[3]"
+    "port_oh[6]"
    ]
   },
   {
@@ -15805,171 +15970,6 @@
     "reduction": 1
    },
    "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 4,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_2": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
-   },
-   "class": "mux",
-   "gates": 16,
-   "output": "_2061_.D",
-   "select": "sel_in",
-   "sources": [
-    "prog_data[3]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "ie",
-    "irq_s2",
-    "prog_data[2]",
-    "prog_data[0]",
-    "prog_data[1]",
-    "sel_in",
-    "port_oh[4]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2061_.SETN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2062_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 10,
-    "mux": 10,
-    "reduction": 1
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
-   },
-   "class": "mux",
-   "gates": 17,
-   "output": "_2062_.D",
-   "select": "sel_in",
-   "sources": [
-    "prog_data[3]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "ie",
-    "irq_s2",
-    "prog_data[0]",
-    "prog_data[1]",
-    "prog_data[2]",
-    "sel_in",
-    "port_oh[5]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2062_.SETN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2063_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 10,
-    "mux": 10,
-    "reduction": 1
-   },
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 5,
-    "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 3,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_3": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__nand2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nand3_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__nor2_1": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__oai211_1": 1
-   },
-   "class": "mux",
-   "gates": 17,
-   "output": "_2063_.D",
-   "select": "sel_in",
-   "sources": [
-    "prog_data[0]",
-    "prog_data[1]",
-    "prog_data[2]",
-    "prog_data[3]",
-    "prog_data[4]",
-    "prog_data[5]",
-    "prog_data[7]",
-    "prog_data[6]",
-    "ie",
-    "irq_s2",
-    "sel_in",
-    "port_oh[6]"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2063_.SETN",
-   "sources": [
-    "rst_n"
-   ]
-  },
-  {
-   "cells": {},
-   "class": "wire",
-   "gates": 0,
-   "inverted": false,
-   "output": "_2064_.CLK",
-   "sources": [
-    "clk"
-   ]
-  },
-  {
-   "branch_classes": {
-    "constant": 10,
-    "mux": 10,
-    "reduction": 1
-   },
-   "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__buf_1": 3,
     "gf180mcu_fd_sc_mcu7t5v0__clkinv_1": 4,
     "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
@@ -15983,7 +15983,7 @@
    },
    "class": "mux",
    "gates": 17,
-   "output": "_2064_.D",
+   "output": "_2061_.D",
    "select": "sel_in",
    "sources": [
     "prog_data[3]",
@@ -16005,7 +16005,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2064_.SETN",
+   "output": "_2061_.SETN",
    "sources": [
     "rst_n"
    ]
@@ -16015,7 +16015,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2065_.CLK",
+   "output": "_2062_.CLK",
    "sources": [
     "clk"
    ]
@@ -16074,7 +16074,7 @@
    },
    "class": "mux",
    "gates": 146,
-   "output": "_2065_.D",
+   "output": "_2062_.D",
    "register": "c",
    "select": "state[0]",
    "sources": [
@@ -16161,7 +16161,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2065_.RN",
+   "output": "_2062_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16171,7 +16171,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2066_.CLK",
+   "output": "_2063_.CLK",
    "sources": [
     "clk"
    ]
@@ -16232,7 +16232,7 @@
    },
    "class": "mux",
    "gates": 160,
-   "output": "_2066_.D",
+   "output": "_2063_.D",
    "register": "z",
    "select": "prog_data[7]",
    "sources": [
@@ -16333,7 +16333,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2066_.RN",
+   "output": "_2063_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16343,7 +16343,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2067_.CLK",
+   "output": "_2064_.CLK",
    "sources": [
     "clk"
    ]
@@ -16376,7 +16376,7 @@
    },
    "class": "mux",
    "gates": 60,
-   "output": "_2067_.D",
+   "output": "_2064_.D",
    "register": "ie",
    "select": "state[11]",
    "sources": [
@@ -16411,7 +16411,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2067_.RN",
+   "output": "_2064_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16421,7 +16421,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2068_.CLK",
+   "output": "_2065_.CLK",
    "sources": [
     "clk"
    ]
@@ -16431,7 +16431,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2068_.D",
+   "output": "_2065_.D",
    "register": "irq_s1",
    "sources": [
     "irq"
@@ -16442,7 +16442,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2068_.RN",
+   "output": "_2065_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16452,7 +16452,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2069_.CLK",
+   "output": "_2066_.CLK",
    "sources": [
     "clk"
    ]
@@ -16464,7 +16464,7 @@
    "class": "wire",
    "gates": 1,
    "inverted": false,
-   "output": "_2069_.D",
+   "output": "_2066_.D",
    "register": "irq_s2",
    "sources": [
     "irq_s1"
@@ -16475,7 +16475,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2069_.RN",
+   "output": "_2066_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16485,7 +16485,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2070_.CLK",
+   "output": "_2067_.CLK",
    "sources": [
     "clk"
    ]
@@ -16525,7 +16525,7 @@
    },
    "class": "mux",
    "gates": 113,
-   "output": "_2070_.D",
+   "output": "_2067_.D",
    "select": "state[5]",
    "sources": [
     "state[1]",
@@ -16567,7 +16567,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2070_.RN",
+   "output": "_2067_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16577,7 +16577,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2071_.CLK",
+   "output": "_2068_.CLK",
    "sources": [
     "clk"
    ]
@@ -16613,7 +16613,7 @@
    },
    "class": "mux",
    "gates": 76,
-   "output": "_2071_.D",
+   "output": "_2068_.D",
    "select": "state[5]",
    "sources": [
     "prog_data[3]",
@@ -16649,7 +16649,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2071_.RN",
+   "output": "_2068_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16659,7 +16659,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2072_.CLK",
+   "output": "_2069_.CLK",
    "sources": [
     "clk"
    ]
@@ -16692,7 +16692,7 @@
    },
    "class": "mux",
    "gates": 67,
-   "output": "_2072_.D",
+   "output": "_2069_.D",
    "select": "state[5]",
    "sources": [
     "prog_data[4]",
@@ -16725,7 +16725,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2072_.RN",
+   "output": "_2069_.RN",
    "sources": [
     "rst_n"
    ]
@@ -16735,7 +16735,7 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2073_.CLK",
+   "output": "_2070_.CLK",
    "sources": [
     "clk"
    ]
@@ -16774,7 +16774,7 @@
    },
    "class": "mux",
    "gates": 106,
-   "output": "_2073_.D",
+   "output": "_2070_.D",
    "select": "state[1]",
    "sources": [
     "prog_data[7]",
@@ -16815,37 +16815,10 @@
    "class": "wire",
    "gates": 0,
    "inverted": false,
-   "output": "_2073_.RN",
+   "output": "_2070_.RN",
    "sources": [
     "rst_n"
    ]
-  },
-  {
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__tieh": 1
-   },
-   "class": "constant",
-   "gates": 1,
-   "output": "unused gate output _0898_",
-   "value": 1
-  },
-  {
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__tieh": 1
-   },
-   "class": "constant",
-   "gates": 1,
-   "output": "unused gate output _0899_",
-   "value": 1
-  },
-  {
-   "cells": {
-    "gf180mcu_fd_sc_mcu7t5v0__tieh": 1
-   },
-   "class": "constant",
-   "gates": 1,
-   "output": "unused gate output _0900_",
-   "value": 1
   }
  ],
  "excluded_signatures": 8,
@@ -16856,7 +16829,7 @@
   "step": "noadder",
   "tool_versions": {
    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
-   "klt": "klt 0.9.2",
+   "klt": "klt 0.10.15.dev589+g1d6a1014936f",
    "openroad": "26Q3-1510-g6cb3f2b704",
    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
   },
@@ -16874,10 +16847,10 @@
   },
   "netlist": {
    "file": "adderless_core_hold.v",
-   "sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d"
+   "sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
   }
  },
- "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
+ "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
  "premapping": {
   "failures": [],
   "word_cells": {

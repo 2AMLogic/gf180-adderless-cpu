@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 10,
+  "summary": "T1 item 10 (Repo hygiene): 8/8 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item10-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 8,
+    "passed_count": 8,
+    "checks": [
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": ".github/workflows/ci.yml",
+        "passed": true,
+        "content_hash": "sha256:2943086d498dfafca87b836db50421cc80e438d85aeb91e9a4c20c34a5355a0e"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "LICENSE",
+        "passed": true,
+        "content_hash": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "README.md",
+        "passed": true,
+        "content_hash": "sha256:07150196b845db7c97125d545aabc1c6a37ac26d8d706e8f729302b161ac2565"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "flow/README.md",
+        "passed": true,
+        "content_hash": "sha256:ecde926e2ede3dba4afe5fdc252b9f75c35dadd7079bc79cf0018ae157801d72"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "spec/target-table.md",
+        "passed": true,
+        "content_hash": "sha256:7c3ed26bce78886dcc14afd63dcf17a50c732991c3a5d3eac0a71a1187b5c998"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "verification/README.md",
+        "passed": true,
+        "content_hash": "sha256:2f5cc357e832e1a07638371a60e28d71996ff0a562352853b33824c47384439a"
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "evidence-names-the-pin",
+        "argv": [
+          "python3",
+          "tools/check_pins.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "pin-check-fails-on-drift",
+        "argv": [
+          "python3",
+          "-I",
+          "tools/test_check_pins.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      }
+    ],
+    "description": "README, spec table, reproduction pages, license and the CI workflow, bound by raw bytes."
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f",
+    "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "signoff/item10-inventory.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:9acff40aef62ec1aba95b58593d3d57cd7d50f06dc5e0929a4c79b518cc36e71"
+    }
+  }
+}

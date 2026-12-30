@@ -26,6 +26,7 @@ Run: python3 tools/test_flow_physical.py
 
 import fcntl
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -43,8 +44,8 @@ with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
 
 TREE_DIRS = ("flow", "layout", "rtl", "tools", "verification")
 
-PROV = {"klt_version": "0.9.2", "klt_git_commit": "c0ffee",
-        "klt_reinstall_spec": "klayout-tools==0.9.2",
+PROV = {"klt_version": "0.10.15.dev589+g1d6a1014936f", "klt_git_commit": "c0ffee",
+        "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
         "pdk": {"name": "gf180mcuC", "source": "search root: ~/x"},
         "deck": {"name": "d", "content_hash": "sha256:deck"},
         "input": {"content_hash": "sha256:in", "role": "layout"}}
@@ -150,11 +151,11 @@ def emit(report, code=0):
     print(json.dumps(report)); sys.exit(code)
 scenario = os.environ.get("FLOW_TEST_SCENARIO", "clean")
 if "--version" in argv:
-    print("klt 0.9.2"); sys.exit(0)
+    print("klt 0.10.15.dev589+g1d6a1014936f"); sys.exit(0)
 if "--help" in argv:
     print("usage: klt [-h] [--version] <command> ...\n\npositional arguments:\n    "
           "drc\n    lvs\n    erc\n    synthesize\n    place-and-route\n    "
-          "functional-verification\n    sta\n    pdk\n    stats\n\n")
+          "functional-verification\n    sta\n    pdk\n    stats\n    tap-distance\n\n")
     sys.exit(0)
 cmd = argv[0]
 with open(os.environ["FLOW_TEST_LOG"], "a") as fh:
@@ -251,6 +252,12 @@ if cmd == "sta":
     from pathlib import Path
     req = Path(argv[1])
     view = json.loads(req.read_text())
+    if "spef" in view:
+        import hashlib
+        used = (req.parent / view["spef"]).read_bytes()
+        report["spef_content_hash"] = "sha256:" + hashlib.sha256(used).hexdigest()
+        if scenario == "wrong_spef_hash":
+            report["spef_content_hash"] = "sha256:" + "0" * 64
     if scenario == "rc_selective":
         model = (req.parent / view["spef"]).read_text().splitlines()[-1]
         irrelevant = {"MIN model": "worst_setup_path", "MAX model": "worst_hold_path"}[model]
@@ -769,6 +776,36 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(changed.returncode, 1, changed.stdout + changed.stderr)
         self.assertIn("spef_content_sha256", changed.stdout)
 
+    def test_a_view_that_names_another_spef_is_blocked_and_drifts(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        path = self.tmp / "flow" / "evidence" / "cpu-sta-extracted.json"
+        doc = json.loads(path.read_text())
+        other = doc["rc_conditions"]["max"]["views"][0]["klt_sta"]["spef_content_hash"]
+        doc["rc_conditions"]["min"]["views"][0]["klt_sta"]["spef_content_hash"] = other
+        path.write_text(json.dumps(doc))
+        drifted = self.run_flow()
+        self.assertEqual(drifted.returncode, 1, drifted.stdout + drifted.stderr)
+        self.assertIn("spef_content_hash", drifted.stdout)
+        p = self.run_flow("wrong_spef_hash", "--write")
+        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+        self.assertIn("does not identify this condition's SPEF",
+                      " ".join(self.evidence("sta")["flow"]["reasons"]))
+
+    def test_a_view_without_an_engine_version_does_not_drift(self):
+        spec = importlib.util.spec_from_file_location(
+            "flow_physical", REPO / "flow/flow_physical.py")
+        physical = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(physical)
+
+        def compared(**reading):
+            return physical.comparable("sta", {
+                "flow": {"engine_versions": {"openroad": "OpenROAD 26Q3"}},
+                "rc_conditions": {"min": {"views": [{"klt_sta": reading}]}}})
+
+        self.assertEqual(compared(), compared(engine_version=None))
+        self.assertEqual(compared(), compared(engine_version="26Q3"))
+        self.assertNotEqual(compared(), compared(engine_version="24Q1"))
+
     def test_replay_rejects_changed_physical_inputs(self):
         self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
         tlef = (self.tmp / "gf180mcuC/libs.ref/gf180mcu_fd_sc_mcu7t5v0/techlef"
@@ -871,9 +908,18 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
 
     def test_legacy_measurement_keeps_support_when_latest_is_replaced(self):
         measurements = self.tmp / "measurements"
-        shutil.copytree(REPO / "measurements", measurements)
+        measurements.mkdir(exist_ok=True)
         old = measurements / "cpu-core-area-2026-12-28.json"
+        shutil.copy(REPO / "measurements" / old.name, old)
         saved = old.read_bytes()
+        # The tree as it was when only the date-named record existed: the
+        # step records the runner bundled alongside it on replacing them.
+        bundle, = (REPO / "measurements").glob("cpu-core-area-2026-12-28-*.json")
+        for name, rec in json.loads(bundle.read_text())["evidence"].items():
+            file = {"control": "cpu-supply-control", "sta": "cpu-sta-extracted"}.get(name, f"cpu-{name}")
+            path = self.tmp / "flow" / "evidence" / f"{file}.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(rec))
         par = self.evidence("par")
         p = self.run_flow("clean", "--write")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)

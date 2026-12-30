@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 1,
+  "summary": "T1 item 1 (Design sources): 7/7 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item1-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 7,
+    "passed_count": 7,
+    "checks": [
+      {
+        "check": "present",
+        "role": "source",
+        "path": "flow/request-synth-cpu.json",
+        "passed": true,
+        "content_hash": "sha256:586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/adderless_core.v",
+        "passed": true,
+        "content_hash": "sha256:e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/adderless_cpu.v",
+        "passed": true,
+        "content_hash": "sha256:4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+      },
+      {
+        "check": "present",
+        "role": "derived",
+        "path": "flow/netlists/adderless_core_hold.v",
+        "passed": true,
+        "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+      },
+      {
+        "check": "present",
+        "role": "derived",
+        "path": "flow/netlists/adderless_core_synth.v",
+        "passed": true,
+        "content_hash": "sha256:d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
+      },
+      {
+        "check": "recorded_hash",
+        "role": "freshness",
+        "target": "flow/netlists/adderless_core_hold.v",
+        "generator": "openroad repair_timing -hold (flow/flow_cpu.py, step hold)",
+        "passed": true
+      },
+      {
+        "check": "recorded_hash",
+        "role": "freshness",
+        "target": "flow/netlists/adderless_core_synth.v",
+        "generator": "klt synthesize (flow/flow_cpu.py, step synth)",
+        "passed": true
+      }
+    ],
+    "description": "The CPU RTL, its synthesis request, the netlist as synthesized and the hold-repaired netlist. The recorded digests are those of flow/evidence/cpu-synth.json and cpu-hold.json, which signoff/check_signoff.py requires. rtl/smoke_reg.v is a toolchain exercise, not part of the block."
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f",
+    "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "paths": [
+        {
+          "path": {
+            "path": "flow/netlists/adderless_core_hold.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+        },
+        {
+          "path": {
+            "path": "flow/netlists/adderless_core_synth.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
+        },
+        {
+          "path": {
+            "path": "flow/request-synth-cpu.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703"
+        },
+        {
+          "path": {
+            "path": "rtl/adderless_core.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019"
+        },
+        {
+          "path": {
+            "path": "rtl/adderless_cpu.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+        },
+        {
+          "path": {
+            "path": "signoff/item1-inventory.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:b65fd4342787b4afec8bdca147ed32d8a0bec24829a1f3a72382b93da14eed5a"
+        }
+      ],
+      "content_hash": "sha256:c8573bf119e19bf5c3bde9944d608e886cc9aa2dc9fc2fe2a965825842142e24"
+    }
+  }
+}

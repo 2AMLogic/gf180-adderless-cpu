@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 9,
+  "description": "The CPU testbenches and the files they run. Each testbench carries its cold start; those are local_only, so they ran when the item was attested and --check carries the outcome. A plain path is a file the benches use, bound by content. The top-level cold_start is the one command --check re-runs.",
+  "testbenches": [
+    {
+      "path": "verification/test_cpu.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "cpu"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "verification/test_agreement.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "agreement"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "verification/test_random_programs.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "random"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "verification/tb_select_timing.v",
+      "cold_start": {
+        "argv": [
+          "make",
+          "select-bench"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "verification/test_agreement_suite.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "agreement-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "verification/test_agreement_random.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "agreement-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "sim/test_conformance.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "sim/test_controls.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "sim/test_interrupt.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "sim/test_trace_tables.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "asm/test_asm.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "asm-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "tools/test_check_rtl.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "check-rtl"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "tools/test_check_no_adder.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "no-adder-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "variants/adder_ref/test_adder_ref.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "adder-ref-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "variants/adder_ref/test_adder_ref_cpu.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "adder-ref-rtl"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    "Makefile",
+    "asm/adderless_asm.py",
+    "flow/flow_compare.py",
+    "flow/flow_cpu.py",
+    "flow/flow_physical.py",
+    "flow/flow_smoke.py",
+    "flow/netlists/adderless_core_hold.v",
+    "flow/request-synth-adder-ref.json",
+    "flow/request-synth-cpu.json",
+    "flow/routed_sim.py",
+    "flow/run_bench.py",
+    "flow/select_timing.py",
+    "layout/toolchain.json",
+    "layout/toolchain_pin.py",
+    "sim/adderless_sim.py",
+    "sim/bench.py",
+    "sim/run.py",
+    "sim/simtest.py",
+    "tools/agreement.py",
+    "tools/check_no_adder.py",
+    "tools/check_pins.py",
+    "tools/check_rtl.py",
+    "tools/cpu.py",
+    "tools/no_adder/cells.json",
+    "tools/no_adder/circuits/borrow_only.v",
+    "tools/no_adder/circuits/borrow_only_pruned.v",
+    "tools/no_adder/circuits/carry_select.v",
+    "tools/no_adder/circuits/cla_adder.v",
+    "tools/no_adder/circuits/comparator.v",
+    "tools/no_adder/circuits/decode_parity.v",
+    "tools/no_adder/circuits/decoder_adder.v",
+    "tools/no_adder/circuits/decrementer.v",
+    "tools/no_adder/circuits/incrementer.v",
+    "tools/no_adder/circuits/mux_adder.v",
+    "tools/no_adder/circuits/muxed_ops.v",
+    "tools/no_adder/circuits/ripple_adder.v",
+    "tools/no_adder/circuits/shifted_adder.v",
+    "tools/no_adder/circuits/subtract_complement.v",
+    "tools/no_adder/circuits/subtractor.v",
+    "tools/no_adder/circuits/word_add.v",
+    "tools/no_adder/circuits/word_sub.v",
+    "tools/no_adder/elaborated/borrow_only.json",
+    "tools/no_adder/elaborated/borrow_only_pruned.json",
+    "tools/no_adder/elaborated/carry_select.json",
+    "tools/no_adder/elaborated/cla_adder.json",
+    "tools/no_adder/elaborated/comparator.json",
+    "tools/no_adder/elaborated/decode_parity.json",
+    "tools/no_adder/elaborated/decoder_adder.json",
+    "tools/no_adder/elaborated/decrementer.json",
+    "tools/no_adder/elaborated/incrementer.json",
+    "tools/no_adder/elaborated/mux_adder.json",
+    "tools/no_adder/elaborated/muxed_ops.json",
+    "tools/no_adder/elaborated/ripple_adder.json",
+    "tools/no_adder/elaborated/shifted_adder.json",
+    "tools/no_adder/elaborated/subtract_complement.json",
+    "tools/no_adder/elaborated/subtractor.json",
+    "tools/no_adder/elaborated/word_add.json",
+    "tools/no_adder/elaborated/word_sub.json",
+    "tools/no_adder/extract_cells.py",
+    "tools/no_adder/generate.py",
+    "tools/no_adder/netlists/PROVENANCE.json",
+    "tools/no_adder/netlists/borrow_only.v",
+    "tools/no_adder/netlists/borrow_only_pruned.v",
+    "tools/no_adder/netlists/carry_select.v",
+    "tools/no_adder/netlists/cla_adder.v",
+    "tools/no_adder/netlists/comparator.v",
+    "tools/no_adder/netlists/decode_parity.v",
+    "tools/no_adder/netlists/decoder_adder.v",
+    "tools/no_adder/netlists/decrementer.v",
+    "tools/no_adder/netlists/incrementer.v",
+    "tools/no_adder/netlists/mux_adder.v",
+    "tools/no_adder/netlists/muxed_ops.v",
+    "tools/no_adder/netlists/ripple_adder.v",
+    "tools/no_adder/netlists/shifted_adder.v",
+    "tools/no_adder/netlists/subtract_complement.v",
+    "tools/no_adder/netlists/subtractor.v",
+    "tools/no_adder/netlists/word_add.v",
+    "tools/no_adder/netlists/word_sub.v",
+    "tools/random_agreement.py",
+    "variants/adder_ref/adder_ref_asm.py",
+    "variants/adder_ref/adder_ref_core.v",
+    "variants/adder_ref/adder_ref_sim.py",
+    "variants/adder_ref/agreement.json",
+    "variants/adder_ref/agreement_ref.py",
+    "variants/adder_ref/generate.py",
+    "variants/adder_ref/programs/add_admission.asm",
+    "variants/adder_ref/programs/add_irq.asm",
+    "variants/adder_ref/programs/add_loop.asm",
+    "variants/adder_ref/programs/add_registers.asm",
+    "variants/adder_ref/programs/add_unwritten.asm",
+    "variants/adder_ref/programs/add_wrap.asm",
+    "variants/adder_ref/programs/shr_alias.asm",
+    "variants/adder_ref/ref_bench.py",
+    "variants/adder_ref/test_adder_ref_agreement.py",
+    "variants/adder_ref/traces/add_admission.rtl.json",
+    "variants/adder_ref/traces/add_admission.sim.json",
+    "variants/adder_ref/traces/add_irq.rtl.json",
+    "variants/adder_ref/traces/add_irq.sim.json",
+    "variants/adder_ref/traces/add_loop.rtl.json",
+    "variants/adder_ref/traces/add_loop.sim.json",
+    "variants/adder_ref/traces/add_registers.rtl.json",
+    "variants/adder_ref/traces/add_registers.sim.json",
+    "variants/adder_ref/traces/add_unwritten.rtl.json",
+    "variants/adder_ref/traces/add_unwritten.sim.json",
+    "variants/adder_ref/traces/add_wrap.rtl.json",
+    "variants/adder_ref/traces/add_wrap.sim.json",
+    "variants/adder_ref/traces/shr_alias.rtl.json",
+    "variants/adder_ref/traces/shr_alias.sim.json",
+    "variants/adder_ref/workloads.py",
+    "verification/agreement/__init__.py",
+    "verification/agreement/compare.py",
+    "verification/agreement/coverage.py",
+    "verification/agreement/programs/cmp_branch_irq.asm",
+    "verification/agreement/programs/control_flow.asm",
+    "verification/agreement/programs/first_write.asm",
+    "verification/agreement/programs/halt_vs_irq.asm",
+    "verification/agreement/programs/helper_early_rei.asm",
+    "verification/agreement/programs/helper_ret.asm",
+    "verification/agreement/programs/legal_nop_counterpart.asm",
+    "verification/agreement/programs/opcodes.asm",
+    "verification/agreement/programs/out_in.asm",
+    "verification/agreement/programs/ports.asm",
+    "verification/agreement/programs/rei.asm",
+    "verification/agreement/programs/reserved_f8.asm",
+    "verification/agreement/programs/reserved_halt.asm",
+    "verification/agreement/programs/reserved_operand.asm",
+    "verification/agreement/programs/reserved_wrap.asm",
+    "verification/agreement/programs/shift_alias.asm",
+    "verification/agreement/programs/stack.asm",
+    "verification/agreement/programs/taken_jz.asm",
+    "verification/agreement/programs/unwritten_read.asm",
+    "verification/agreement/programs/unwritten_read_alu.asm",
+    "verification/agreement/programs/wai.asm",
+    "verification/agreement/programs/wai_masked.asm",
+    "verification/agreement/programs/wrap_fetch.asm",
+    "verification/agreement/programs/wrapping_call_ret.asm",
+    "verification/agreement/randprog.py",
+    "verification/agreement/rtl_bench.py",
+    "verification/agreement/suite.json",
+    "verification/agreement/suite.py",
+    "verification/agreement/traces.py",
+    "verification/agreement/traces/cmp_branch_irq.rtl.json",
+    "verification/agreement/traces/cmp_branch_irq.sim.json",
+    "verification/agreement/traces/control_flow.rtl.json",
+    "verification/agreement/traces/control_flow.sim.json",
+    "verification/agreement/traces/first_write.rtl.json",
+    "verification/agreement/traces/first_write.sim.json",
+    "verification/agreement/traces/halt_vs_irq.rtl.json",
+    "verification/agreement/traces/halt_vs_irq.sim.json",
+    "verification/agreement/traces/helper_early_rei.rtl.json",
+    "verification/agreement/traces/helper_early_rei.sim.json",
+    "verification/agreement/traces/helper_ret.rtl.json",
+    "verification/agreement/traces/helper_ret.sim.json",
+    "verification/agreement/traces/legal_nop_counterpart.rtl.json",
+    "verification/agreement/traces/legal_nop_counterpart.sim.json",
+    "verification/agreement/traces/opcodes.rtl.json",
+    "verification/agreement/traces/opcodes.sim.json",
+    "verification/agreement/traces/out_in.rtl.json",
+    "verification/agreement/traces/out_in.sim.json",
+    "verification/agreement/traces/ports.rtl.json",
+    "verification/agreement/traces/ports.sim.json",
+    "verification/agreement/traces/rei.rtl.json",
+    "verification/agreement/traces/rei.sim.json",
+    "verification/agreement/traces/reserved_f8.rtl.json",
+    "verification/agreement/traces/reserved_f8.sim.json",
+    "verification/agreement/traces/reserved_halt.rtl.json",
+    "verification/agreement/traces/reserved_halt.sim.json",
+    "verification/agreement/traces/reserved_operand.rtl.json",
+    "verification/agreement/traces/reserved_operand.sim.json",
+    "verification/agreement/traces/reserved_wrap.rtl.json",
+    "verification/agreement/traces/reserved_wrap.sim.json",
+    "verification/agreement/traces/shift_alias.rtl.json",
+    "verification/agreement/traces/shift_alias.sim.json",
+    "verification/agreement/traces/stack.rtl.json",
+    "verification/agreement/traces/stack.sim.json",
+    "verification/agreement/traces/taken_jz.rtl.json",
+    "verification/agreement/traces/taken_jz.sim.json",
+    "verification/agreement/traces/unwritten_read.rtl.json",
+    "verification/agreement/traces/unwritten_read.sim.json",
+    "verification/agreement/traces/unwritten_read_alu.rtl.json",
+    "verification/agreement/traces/unwritten_read_alu.sim.json",
+    "verification/agreement/traces/wai.rtl.json",
+    "verification/agreement/traces/wai.sim.json",
+    "verification/agreement/traces/wai_masked.rtl.json",
+    "verification/agreement/traces/wai_masked.sim.json",
+    "verification/agreement/traces/wrap_fetch.rtl.json",
+    "verification/agreement/traces/wrap_fetch.sim.json",
+    "verification/agreement/traces/wrapping_call_ret.rtl.json",
+    "verification/agreement/traces/wrapping_call_ret.sim.json",
+    "verification/cpu_bench.py",
+    "verification/evidence/agreement-request.json",
+    "verification/evidence/cpu-request.json",
+    "verification/evidence/random-request.json",
+    "verification/tb_cpu.v"
+  ],
+  "cold_start": {
+    "argv": [
+      "make",
+      "check-rtl"
+    ],
+    "local_only": false,
+    "timeout_s": 3600
+  },
+  "pins": {
+    "pdk": {
+      "name": "gf180mcuC",
+      "revision": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "tools": {
+      "klt": "0.10.15.dev589+g1d6a1014936f",
+      "cocotb": "2.1.0",
+      "iverilog": "13.0",
+      "yosys": "0.67+post",
+      "openroad": "26Q3-1510-g6cb3f2b704"
+    }
+  }
+}

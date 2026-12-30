@@ -6,6 +6,22 @@ on:
   pull_request:
 
 jobs:
+  signoff:
+    # The committed signoff tier report still follows from the files it binds
+    # (issue #110).  Pinned klt only: no PDK or simulator.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v7
+      - name: Signoff record must reproduce
+        run: make signoff-check
+      - name: Signoff check must fail on a changed file
+        run: make signoff-tests
+
   smoke:
     # The verification harness is the repo's first claim gate (issue #2):
     # every PR must keep the committed smoke evidence reproducible and the
@@ -91,6 +107,8 @@ jobs:
         run: make smoke
       - name: Negative control (mutant must fail)
         run: make smoke-control
+      - name: Tap-distance measurement tests (pinned klt)
+        run: make tap-distance-tests
       - name: CPU suite (committed evidence must reproduce)
         run: make cpu
       - name: CPU negative control (mutant core must fail)

@@ -27,8 +27,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 TREE_DIRS = ("flow", "layout", "rtl")
 
-PROV = {"klt_version": "0.9.2", "klt_git_commit": "c0ffee",
-        "klt_reinstall_spec": "klayout-tools==0.9.2",
+PROV = {"klt_version": "0.10.15.dev589+g1d6a1014936f", "klt_git_commit": "c0ffee",
+        "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
         "pdk": {"name": "gf180mcuC", "source": "search root: ~/x"},
         "deck": {"name": "d", "content_hash": "sha256:deck"},
         "input": {"content_hash": "sha256:in", "role": "layout"}}
@@ -90,7 +90,7 @@ def emit(report, code=0):
     print(json.dumps(report))
     sys.exit(code)
 if "--version" in argv:
-    print("klt 0.9.2")
+    print("klt 0.10.15.dev589+g1d6a1014936f")
     sys.exit(0)
 if "--help" in argv:
     print("usage: klt [-h] [--version] <command> ...\n\npositional "
@@ -99,7 +99,7 @@ if "--help" in argv:
           "           synthesize RTL\n    place-and-route\n              "
           "   place and route\n    functional-verification\n              "
           "          run a cocotb regression\n    sta      standalone "
-          "timing analysis\n\noptions:\n  -h, --help\n")
+          "timing analysis\n    tap-distance\n\noptions:\n  -h, --help\n")
     sys.exit(0)
 cmd = argv[0]
 scenario = os.environ.get("FLOW_TEST_SCENARIO", "clean")
@@ -194,6 +194,28 @@ class FlowExitCodeTests(unittest.TestCase):
         self.assertEqual(self.evidence("par")["flow"]["gates"]["gate1_pdn"], True)
         self.assertEqual(self.evidence("lvs")["flow"]["gates"]["gate2_lvs"], True)
         self.assertEqual(self.evidence("erc")["flow"]["gates"]["gate3_erc"], True)
+
+    def test_ok_partial_passes_only_for_rules_the_engine_lacks(self):
+        sys.path.insert(0, str(REPO / "flow"))
+        import flow_smoke
+        step = next(s for s in flow_smoke.STEPS if s.name == "par")
+        report = dict(REPORTS["place-and-route"], status="ok_partial")
+        rule = {"id": "lef_rule:via", "reason": "engine_unsupported_rule"}
+
+        def verdict(*skipped):
+            return flow_smoke.judge(step, dict(
+                report, lef_rule_coverage={"skipped": list(skipped)}))
+
+        self.assertEqual(verdict(rule)[0], "PASS")
+        self.assertEqual(verdict(rule)[1]["skipped_lef_rules"], [rule["id"]])
+        self.assertEqual(verdict()[0], "FAIL")
+        self.assertEqual(
+            verdict(rule, dict(rule, reason="parse_error"))[0], "FAIL")
+        for extra in ({"nothing_checked": True}, {"unknown": [rule]},
+                      {"nothing_checked_reasons": ["no scan"]}):
+            coverage = dict({"skipped": [rule]}, **extra)
+            self.assertEqual(flow_smoke.judge(step, dict(
+                report, lef_rule_coverage=coverage))[0], "FAIL", extra)
 
     def test_drc_violations_are_fail(self):
         p = self.run_flow("drc_violations", "--write")

@@ -1,0 +1,3193 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 9,
+  "summary": "T1 item 9 (Testbenches shipped): 437/437 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item9-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 437,
+    "passed_count": 437,
+    "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "Makefile",
+        "passed": true,
+        "content_hash": "sha256:edc947064b9a8fb7e47f9c6a2051dda65033d8920bc7465f1a0390e43e3764b4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "asm/adderless_asm.py",
+        "passed": true,
+        "content_hash": "sha256:e20bf5870a759fcf994fd748b2164566234d1447903efbf3d38ff3c8048f0b3e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "asm/test_asm.py",
+        "passed": true,
+        "content_hash": "sha256:faa0f44fb8090d57c922fc5d4332bfe08e2219ba6e7ecfb982737de1774bfdfc"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/flow_compare.py",
+        "passed": true,
+        "content_hash": "sha256:b45ed8f5cdfb1ea35d995e0d85af4a0be61f5bbd89dc521366639de59917e64a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/flow_cpu.py",
+        "passed": true,
+        "content_hash": "sha256:ce38db3dc1dc00e5775c259a8d19a38cd040f0b16b9c291830585b0f9b025b55"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/flow_physical.py",
+        "passed": true,
+        "content_hash": "sha256:b10c51a8a610683862a67711aed8b0ebe13b88a2199e1b4d23f51989e0cb3a0b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/flow_smoke.py",
+        "passed": true,
+        "content_hash": "sha256:f411cd0dcbe0d49f76aebdc4f86c3a015a2e74cd125735ccdedf428fe80369ad"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/netlists/adderless_core_hold.v",
+        "passed": true,
+        "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/request-synth-adder-ref.json",
+        "passed": true,
+        "content_hash": "sha256:ff740deab854f80d123b7847ace84cba60e67da5d849bb30e7f363a6e3b445ae"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/request-synth-cpu.json",
+        "passed": true,
+        "content_hash": "sha256:586441c23df401cf4af01b95d596fb8484b5c64ff6e2e861c2e7095567223703"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/routed_sim.py",
+        "passed": true,
+        "content_hash": "sha256:484fd8ac66a743ac89e611d7d3c5797309c0688278d5fc6913cc3b25b6f57579"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/run_bench.py",
+        "passed": true,
+        "content_hash": "sha256:424d27d2c24232bd5bfd19ddc98d1b4389d9d22e66bba11f307a4dc250d3a999"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/select_timing.py",
+        "passed": true,
+        "content_hash": "sha256:f1ca97054e7616d84b836e9790cfbe2970a243b03dba1df02bc420d053178838"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/toolchain.json",
+        "passed": true,
+        "content_hash": "sha256:e303b44d6403d286c7ade481683b7b20838b59644499123e98c77a48032e5f54"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/toolchain_pin.py",
+        "passed": true,
+        "content_hash": "sha256:bc48894d5ddb24dd98228f6c3fc83fff681a160bc05c7dd4136c82187c332df6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/adderless_sim.py",
+        "passed": true,
+        "content_hash": "sha256:a82edfa906ff499d327f2048d93de3c9fdd9ff51855cff494fae36aa8e3be351"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/bench.py",
+        "passed": true,
+        "content_hash": "sha256:a40289da3452a95fb1117c756448eadf4284725128f68f2c6178f9412043f161"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/run.py",
+        "passed": true,
+        "content_hash": "sha256:2a33ab34cd26b8f4a367330980e6ea6f4aa7dbe7573fe6601b2e5ae63b3769a4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/simtest.py",
+        "passed": true,
+        "content_hash": "sha256:2142f0d0504d00ce32628d32bc33801aaa29e9414a30f794b62cdb0da269887b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/test_conformance.py",
+        "passed": true,
+        "content_hash": "sha256:b67d09bee06b4cb0d63504bc447d71e1b5697da8c2297f9a52b4297a52d51c73"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/test_controls.py",
+        "passed": true,
+        "content_hash": "sha256:3e2fc9d38d67350060854b5fad77974d9cffcf9679f87a6f32a65db575408911"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/test_interrupt.py",
+        "passed": true,
+        "content_hash": "sha256:b40b6bbdd77b0c443b133c19872ac56c657ae79f7913ed03a3801e5a4019e807"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/test_trace_tables.py",
+        "passed": true,
+        "content_hash": "sha256:6e27990112fe8554c93cf61db566b1de9d384e6394d4e5f72243f677ffe12d1a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/agreement.py",
+        "passed": true,
+        "content_hash": "sha256:8a190d8545fdbe3d95d70fe5b4476d112377203cae3d3954f147e958062113ad"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/check_no_adder.py",
+        "passed": true,
+        "content_hash": "sha256:1c8a0a4bef42e1f276052c1cb91880ff6b96611752cc2b35b569db5d8b23b013"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/check_pins.py",
+        "passed": true,
+        "content_hash": "sha256:cd772efa1e9cd71e3aa9254976f9663d7b75741a4456a87432b5705774b57a7a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/check_rtl.py",
+        "passed": true,
+        "content_hash": "sha256:80b23caac9bc52fdc07fc961a86ebb221eb3d2290715354af9f20c13e5d013aa"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/cpu.py",
+        "passed": true,
+        "content_hash": "sha256:2c836202ccdd10c4fa977233ae41e2d2ccc373c967b8c1db0b76e4bf77c10b2e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/cells.json",
+        "passed": true,
+        "content_hash": "sha256:7f1a34e2ababa2c6a4d24d312a80a7b85d0a36172c71b89b57078f4e0fa2ba9f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/borrow_only.v",
+        "passed": true,
+        "content_hash": "sha256:11f085d00f249c4d404843cf385ec8ad59e345147f6eb51d2baeaa56795959ac"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/borrow_only_pruned.v",
+        "passed": true,
+        "content_hash": "sha256:099e285b2247ddafd1120a704031d80b416e70a67a8aa4b56f41f360bb709c00"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/carry_select.v",
+        "passed": true,
+        "content_hash": "sha256:b04cd0b7100343278cfb87f7c22ec7ee4965bf70d76e75b768a9d462c4d32aa8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/cla_adder.v",
+        "passed": true,
+        "content_hash": "sha256:fcf947082e3125e2432c3a21d8bd89f3f679e47101a650f51acebe116e453282"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/comparator.v",
+        "passed": true,
+        "content_hash": "sha256:49d7ed76d4c42ef6885a2edb1507b5caeb3004621f6f908d872f5790bf2359ae"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/decode_parity.v",
+        "passed": true,
+        "content_hash": "sha256:0f9a8bde1915fad0fb997536d5bc4eee14af430a9a774981a0a0efe31108bb1e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/decoder_adder.v",
+        "passed": true,
+        "content_hash": "sha256:2799ed1a99db44a34f1c901f43640131c10968f8ff6397c10e6eefc0477e6737"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/decrementer.v",
+        "passed": true,
+        "content_hash": "sha256:d242b956ab865634d7b28951ce98ef3693f20c0babd4cf9f1f69fbabf396f5e8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/incrementer.v",
+        "passed": true,
+        "content_hash": "sha256:ab3741132690eebfe605c2606c5072193fdeca497fa5c2b80c0f7256de04425a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/mux_adder.v",
+        "passed": true,
+        "content_hash": "sha256:f1b7552ca7e764172ce5d17891eea9f856c9656e7a5353822011f8041e918826"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/muxed_ops.v",
+        "passed": true,
+        "content_hash": "sha256:642fbd5b256bef41b4d3e07d1c2d943273378ab617f742e51723c01a7293faf1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/ripple_adder.v",
+        "passed": true,
+        "content_hash": "sha256:6a9b354e806e0a4205da925692832c41c2e8a74df3ef2aae5fc3c6911f7393f1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/shifted_adder.v",
+        "passed": true,
+        "content_hash": "sha256:0a913da8e88ddf2be28544bd42ca87bd4d338687c30ab079b11c367165fa87ac"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/subtract_complement.v",
+        "passed": true,
+        "content_hash": "sha256:65806ba63a8f99a0458dfe4448805dbfa623218f2c2e868dc665cb847615c72f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/subtractor.v",
+        "passed": true,
+        "content_hash": "sha256:1ab492d051b2eb936774e027bcc82ca93fb7ab3cf95026d51ab2e3229f44afe8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/word_add.v",
+        "passed": true,
+        "content_hash": "sha256:0b0f06b26e5ac61df2e3d52629bad6cbea280b1d4980a7f5c9a8d5c9996abb64"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/circuits/word_sub.v",
+        "passed": true,
+        "content_hash": "sha256:fbe3c6c11bce9f0a3fbe8e71218fcb0e9f2d7f1904f68ce52bbb2dc6bacd6a4c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/borrow_only.json",
+        "passed": true,
+        "content_hash": "sha256:75aa352c743cfacaa116f40449dc1caa40e0f3a4b6982156a87efd676d2e1ad7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/borrow_only_pruned.json",
+        "passed": true,
+        "content_hash": "sha256:15b4ace3960ea2cf8f999662241c4cc6e6771ae03ebee743741b54c7e2bfce00"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/carry_select.json",
+        "passed": true,
+        "content_hash": "sha256:92d923fdf72411f12236a57b16e52d787b9f78307adb37b534bf2f994a44b3ce"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/cla_adder.json",
+        "passed": true,
+        "content_hash": "sha256:3bf55764632ca3ced91d27fc48e74ab9acba63fdc392ce0a7be1913977cb5ce7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/comparator.json",
+        "passed": true,
+        "content_hash": "sha256:b1f85bcbd82677de327c2a5e7fc80d6f14bbcb600bff48bea457e1627c9f32c6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/decode_parity.json",
+        "passed": true,
+        "content_hash": "sha256:cbcee5390967d3a41e9b902675f17c3d1d4a33c6d0f455c8409766ec3787f286"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/decoder_adder.json",
+        "passed": true,
+        "content_hash": "sha256:5282a9945585969e1f8ad850d060e4ea4cfe6755ae42292f8a65c3d04b8fd6dc"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/decrementer.json",
+        "passed": true,
+        "content_hash": "sha256:de6e379a1615b18a0192a6c4aa146d11ca4dc9b464c304b9f15b9473212fbbd0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/incrementer.json",
+        "passed": true,
+        "content_hash": "sha256:c61a1bd98638a640d0430cd2b1b21760f3c4fcd1246b1648d1909bf4404f5bac"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/mux_adder.json",
+        "passed": true,
+        "content_hash": "sha256:68b0d739215853a6877d3bc3d667da51286ebd7797681685016ec5c64c844b39"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/muxed_ops.json",
+        "passed": true,
+        "content_hash": "sha256:845bfe1d0abda37216fea0b8f9e4c2b94c7cb04d228294b86198b4fbf8f9b952"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/ripple_adder.json",
+        "passed": true,
+        "content_hash": "sha256:44801e2efa1fc9c43cc47388d2f6d05d2a55f74b21f7497d1d70f358bbcac46f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/shifted_adder.json",
+        "passed": true,
+        "content_hash": "sha256:c8ad6ace16c0a3b47c90564b482c5440d6e22d3b1d95e1ce5d53309da04403e2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/subtract_complement.json",
+        "passed": true,
+        "content_hash": "sha256:a1f37e8c3bc92a2aa35b162d783e6cb4015d0d64191f9da4bb604e16b0c29465"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/subtractor.json",
+        "passed": true,
+        "content_hash": "sha256:a0b13cb2763bf95c8f7ba599a699eec54630376ff0f335122b6fc87f52d3f6fa"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/word_add.json",
+        "passed": true,
+        "content_hash": "sha256:681bee3c7b535ed0bedb74fbad5ecc2c085e5ed9e57ce622652ef6f976403f42"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/elaborated/word_sub.json",
+        "passed": true,
+        "content_hash": "sha256:7064c7a95cf8ba1563c9fd61d5affbe3c51a70e33c5fc5b8126d383a885e60fb"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/extract_cells.py",
+        "passed": true,
+        "content_hash": "sha256:250ba2b92f7620bd0ad00659b3461053b322ffc3b2bdc6d3736bbc0ea1ba0bb4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/generate.py",
+        "passed": true,
+        "content_hash": "sha256:858bef20c12a9c88232c076916c17079301d31b3ff07f85fbbb6a5acd0e62272"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/PROVENANCE.json",
+        "passed": true,
+        "content_hash": "sha256:c8d1ed08d5a5ecd1c79b57b55bbb6ed874911215a8136cbf2f3a3f6de49c0393"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/borrow_only.v",
+        "passed": true,
+        "content_hash": "sha256:bf0558181e4d1c410113284e27c742e29524f89d905a86c38261f7190f7c95d9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/borrow_only_pruned.v",
+        "passed": true,
+        "content_hash": "sha256:94b76f0479829846c35195d4d8c0788dc23cc35ec0ab69173d7b0485edb796a3"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/carry_select.v",
+        "passed": true,
+        "content_hash": "sha256:6b563e569a15ad46be577d9c55b91d55062f1b67cf73d21f7b5bcd9255eee571"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/cla_adder.v",
+        "passed": true,
+        "content_hash": "sha256:465f215604fd28114273ff4ae64269d46fb395c7ef1cdaba52bcdf529a69c586"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/comparator.v",
+        "passed": true,
+        "content_hash": "sha256:48422b2bfcb15e39ad6b7fdd84de9e34ce96ac421e83ba0231af79c7e85d80f9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/decode_parity.v",
+        "passed": true,
+        "content_hash": "sha256:70e957257b3671da5a106aaf9a5605e16f8306303447b6aafdaf9f41eeed8bea"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/decoder_adder.v",
+        "passed": true,
+        "content_hash": "sha256:e3664534f50d697db94229f5bfcf3cda60db9e3e383e7fde080fcfded8d07519"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/decrementer.v",
+        "passed": true,
+        "content_hash": "sha256:71113113811f998379a7b16184e17fee588211b136115dc95e8a25b9c735daa3"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/incrementer.v",
+        "passed": true,
+        "content_hash": "sha256:d5801b873996d967e5fa5cb0c9ce3060c165f6c33c3f010530d0b75edc23600a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/mux_adder.v",
+        "passed": true,
+        "content_hash": "sha256:829815204b317fc848d5c1d9c97d774e9caf7159d1d7117293757f180dc6ae6e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/muxed_ops.v",
+        "passed": true,
+        "content_hash": "sha256:606c7aea89c7998f59fccc096f9804906315bf59124c68d8da957f4de2d23f91"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/ripple_adder.v",
+        "passed": true,
+        "content_hash": "sha256:2f20ef77cdd5fbee72afd4f152cfe23afa79295259a56ba9c89e3ea6d49d7f64"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/shifted_adder.v",
+        "passed": true,
+        "content_hash": "sha256:1eccf9a7147efcc0c300ddcd9976eea245cd3481440f5273e0e31fb15534ac71"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/subtract_complement.v",
+        "passed": true,
+        "content_hash": "sha256:3f8bb8ce929f991c7118b5c7c2b3451f0f975736c931c7920564c8d96ce3035c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/subtractor.v",
+        "passed": true,
+        "content_hash": "sha256:1c4e61a94e51ca9e0ce228d67663241e82fa7b9e74a43dcf754e69fc8dce8239"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/word_add.v",
+        "passed": true,
+        "content_hash": "sha256:91d78e6bb76396171ab4b570f227ea524efafb4c06fb2522a05d7cdd68901f2e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/no_adder/netlists/word_sub.v",
+        "passed": true,
+        "content_hash": "sha256:154424d4d4e26b241c2be411b952d13cb2c68475d15427b162778518fa8d5422"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/random_agreement.py",
+        "passed": true,
+        "content_hash": "sha256:a4d80d943fba5beba0dfe73b2585bc0cf7bf3e7029acbe9d99c63140027521d6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/test_check_no_adder.py",
+        "passed": true,
+        "content_hash": "sha256:6d41162184f252adf57b10560298a075f454095bb43e0ca49baa5e9eb0344bef"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/test_check_rtl.py",
+        "passed": true,
+        "content_hash": "sha256:3a64842834ac6bd5e83d69f4ee537e36e6a97ec8bb60c6f61e3eb164b31e59e2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/adder_ref_asm.py",
+        "passed": true,
+        "content_hash": "sha256:d2333c4fa89f07e789d9dec838c624d85aa300c45e83413e9200d59cdf9b3580"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/adder_ref_core.v",
+        "passed": true,
+        "content_hash": "sha256:374e2e388b3096bdf71f543db4e045fa53677fbecf3a55c5bf4ab867474bcd6e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/adder_ref_sim.py",
+        "passed": true,
+        "content_hash": "sha256:4735f5ed1ed59f9e51b6c0d894bb40cc8453519e8d2a9f7ab0b6191cb5726300"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/agreement.json",
+        "passed": true,
+        "content_hash": "sha256:21d8f6f4aa22d0b54dc77ce68c753aaa22b7dcae12266da8039373034bedff54"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/agreement_ref.py",
+        "passed": true,
+        "content_hash": "sha256:a110c6d3e829d39af6f45ce7e85cffe689aea0db4a1d29a4b59f30698f01f1f7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/generate.py",
+        "passed": true,
+        "content_hash": "sha256:f7cf5d99bef8e8da421a62435179d773d522f4fd04b6508abd64c682f32d422c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/programs/add_admission.asm",
+        "passed": true,
+        "content_hash": "sha256:3f04a0c5ab856a50569cb28d1bfddc18a72799d042e59a0f8e60728ab90fcc16"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/programs/add_irq.asm",
+        "passed": true,
+        "content_hash": "sha256:6b3ad1abcaaef14d44b4fd693ae2f21e94cbadff5323da9a1f9c7857548188e3"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/programs/add_loop.asm",
+        "passed": true,
+        "content_hash": "sha256:8f605effabbf796a556975371dc35b516a63ceced927db29a324e5543ccaba69"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/programs/add_registers.asm",
+        "passed": true,
+        "content_hash": "sha256:60f67d09f0f56b20c1ec5f2f1dd69ec15fd3bd23642d50afb035b4a50362a844"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/programs/add_unwritten.asm",
+        "passed": true,
+        "content_hash": "sha256:c093a847b03dd8d6eb6e06eb00570da9458e31bd7008d2731ef8b35d652aaf64"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/programs/add_wrap.asm",
+        "passed": true,
+        "content_hash": "sha256:171cd11808e13b17eaeeebfca2f6097af1b6f1c6c11866277cedb68009cd0461"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/programs/shr_alias.asm",
+        "passed": true,
+        "content_hash": "sha256:8d8b4ab1c54b8e723af73dcd77bd9e17b176e1b46310416ce9e7e0e81eaff0f8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/ref_bench.py",
+        "passed": true,
+        "content_hash": "sha256:bbbff67565b79f383f56bb9fce8a0d89429d3c9fc83e365e5511c571ba76fef6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/test_adder_ref.py",
+        "passed": true,
+        "content_hash": "sha256:f542e78b069a27f98d858df0a5f801c9f3e732085156813dc35446caf2fb6b96"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/test_adder_ref_agreement.py",
+        "passed": true,
+        "content_hash": "sha256:60416b0cecd044cc2f79993efa8edcaa4c7ac2e9cf87fff9b8fcf0ad846933fa"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/test_adder_ref_cpu.py",
+        "passed": true,
+        "content_hash": "sha256:348ebfc0fb583e60df080f8df2e4c968b27b1d83db8a689171147a694bef0321"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_admission.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:1eb9ca4f945e44b3e4dfb66803d7774d601a08a0f4fc9f47b321191289008de1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_admission.sim.json",
+        "passed": true,
+        "content_hash": "sha256:1eb9ca4f945e44b3e4dfb66803d7774d601a08a0f4fc9f47b321191289008de1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_irq.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:d14d0713a126e87af1fae1bebf586422d20c755710197dfd4d9e77fd5724051d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_irq.sim.json",
+        "passed": true,
+        "content_hash": "sha256:d14d0713a126e87af1fae1bebf586422d20c755710197dfd4d9e77fd5724051d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_loop.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:bce408e6d735ecbe28c4c88c96723309d20ca43c264518fac53c8cb26aca086f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_loop.sim.json",
+        "passed": true,
+        "content_hash": "sha256:bce408e6d735ecbe28c4c88c96723309d20ca43c264518fac53c8cb26aca086f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_registers.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:89aa6df62a1c4ef19768ffaf64dc7a9b5a782ad3f1fd23ea712520065c4fb491"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_registers.sim.json",
+        "passed": true,
+        "content_hash": "sha256:89aa6df62a1c4ef19768ffaf64dc7a9b5a782ad3f1fd23ea712520065c4fb491"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_unwritten.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:ec804e5128ddabcd26a2d73058bc4bc4ecd34dcc29604665c964723991c713f7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_unwritten.sim.json",
+        "passed": true,
+        "content_hash": "sha256:7c13f3e0eb0f691494132af7e9f524ae615ea182f51b9d6ccda8cfc163a4987f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_wrap.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:4e82f65c5a2fd31efd5218eec6d815fbac19e5c7294f356bcf395fc0782e9fdf"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/add_wrap.sim.json",
+        "passed": true,
+        "content_hash": "sha256:4e82f65c5a2fd31efd5218eec6d815fbac19e5c7294f356bcf395fc0782e9fdf"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/shr_alias.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:f7ce460dc8bc208673387096199a62f94cacb31b49f9d988f121c823ba5b7f9f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/traces/shr_alias.sim.json",
+        "passed": true,
+        "content_hash": "sha256:f7ce460dc8bc208673387096199a62f94cacb31b49f9d988f121c823ba5b7f9f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "variants/adder_ref/workloads.py",
+        "passed": true,
+        "content_hash": "sha256:cf7ca12fca05c81f9fe92657740db4373e7190743d02978d6e9f6706b2549f3f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/__init__.py",
+        "passed": true,
+        "content_hash": "sha256:bbf4bd86d760ca6fe8a722260b17e3ee16926bbc5bab84cd23ac56bb472a20ce"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/compare.py",
+        "passed": true,
+        "content_hash": "sha256:5407744244f6afdc8873ed39444c8b77806cd361b470f172ad1cc934950954c6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/coverage.py",
+        "passed": true,
+        "content_hash": "sha256:79e0239ecf0d34d88758149ab69bb6a91086e3818398f0f8321fda589dc72103"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/cmp_branch_irq.asm",
+        "passed": true,
+        "content_hash": "sha256:661a8b0afdc189698c164876d898f46add54f6d341edc3eb35d00e61479bc122"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/control_flow.asm",
+        "passed": true,
+        "content_hash": "sha256:8809400735e14e632830ad68191308d79c9f656f8e965c6ab7b7419fca200a34"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/first_write.asm",
+        "passed": true,
+        "content_hash": "sha256:7802160752b204244293836929387a7adb84f27f1b6c4af6bac17c84cc922242"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/halt_vs_irq.asm",
+        "passed": true,
+        "content_hash": "sha256:dea14c2b7bc0fbf692c270f540d85ca756bf393d6cd6249466180858396fa0ab"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/helper_early_rei.asm",
+        "passed": true,
+        "content_hash": "sha256:2176989e5ae31aac9cffd7f7f8986daea64cc42f4873397c3311b04c46e4ad02"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/helper_ret.asm",
+        "passed": true,
+        "content_hash": "sha256:060c004ff7767806fbbe6444140563d3e03d396761605f8660f0cce0a121917a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/legal_nop_counterpart.asm",
+        "passed": true,
+        "content_hash": "sha256:dea14c2b7bc0fbf692c270f540d85ca756bf393d6cd6249466180858396fa0ab"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/opcodes.asm",
+        "passed": true,
+        "content_hash": "sha256:fde1b242d38db4937245943cd71134c31e80ffacecc274dce9dbe449f365a981"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/out_in.asm",
+        "passed": true,
+        "content_hash": "sha256:9f6546db2b6bf789389223a3dadca85ce0bed5f93145e35d6e0976ef0149a8e3"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/ports.asm",
+        "passed": true,
+        "content_hash": "sha256:7245f8cd074d75a0e8cca65978b594f33aab217270b23187e70e1d1902629eb8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/rei.asm",
+        "passed": true,
+        "content_hash": "sha256:dcc401cb71154863e94347aa9ef2695769c5bb980f640f29e30f08ee031523bf"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/reserved_f8.asm",
+        "passed": true,
+        "content_hash": "sha256:b898ae05611d63cd97b266559ec8e9ab3b5bef9442e5885f5ff86899852fb49a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/reserved_halt.asm",
+        "passed": true,
+        "content_hash": "sha256:aea8d4a8d567af08f211a6cc1fb14da463e0f233e90b1435b94c178218dcc122"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/reserved_operand.asm",
+        "passed": true,
+        "content_hash": "sha256:92661f471041f5b4cbb6a51796df643521869612eb50f4ce922199f953e624b1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/reserved_wrap.asm",
+        "passed": true,
+        "content_hash": "sha256:f629f2bf160fdf02480373da141510761eccf016c5837063f182fafb3e20a367"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/shift_alias.asm",
+        "passed": true,
+        "content_hash": "sha256:8f84a735ad8e1e35a637d0fc7021c7f4719c386d06ac4048fbd550383cd1f11b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/stack.asm",
+        "passed": true,
+        "content_hash": "sha256:aa99989454f17c18894ed5604cdfb490fdde04d20a312268a17d01dd656026b0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/taken_jz.asm",
+        "passed": true,
+        "content_hash": "sha256:aab9fef9632bfba19868f53f973a0562b40a2c7df097fe44f6e3901fd2f7488d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/unwritten_read.asm",
+        "passed": true,
+        "content_hash": "sha256:2ec5b56d52fdf9e79b0857bb5e73cb449b37f3055e0a725c02319675a929e274"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/unwritten_read_alu.asm",
+        "passed": true,
+        "content_hash": "sha256:e696c426d717052c3dc66c0b7f413d1ee2af559162c5823f64a118b326713234"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/wai.asm",
+        "passed": true,
+        "content_hash": "sha256:cad46064fb0f02d3c138d2384d31f3be60d7194b68f84ecb6a8d29577d1b16d7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/wai_masked.asm",
+        "passed": true,
+        "content_hash": "sha256:33d2272b943351b22b8ddba9cc41f25fe3049c649f6ab20431f7ade0e00b5a71"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/wrap_fetch.asm",
+        "passed": true,
+        "content_hash": "sha256:2eeecf1d4ff59d78d6936c34f1163a289bd6cc262d863a5d5586aa924b4b73c8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/programs/wrapping_call_ret.asm",
+        "passed": true,
+        "content_hash": "sha256:66fbfcca9216941e2882dbf38c3442b56f99fb2334f1e9df31067aa842bd3d89"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/randprog.py",
+        "passed": true,
+        "content_hash": "sha256:0afc63e8b6b0699f5475faa32a56cd9fea5f53c13b6ed99f4505766cef08d2e4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/rtl_bench.py",
+        "passed": true,
+        "content_hash": "sha256:51aee7936841aebe63195bc9bc1b3e694ac3d6956ce13be4abc79e11c133c5d2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/suite.json",
+        "passed": true,
+        "content_hash": "sha256:08cf4281bdda04ec990052f6f72bb5ac25f81aa6098c0edf58fa65bbadc2fd47"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/suite.py",
+        "passed": true,
+        "content_hash": "sha256:b7a68c16e416399e55663ba6632710cc09771093e981c2505e81926d80a34ce8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces.py",
+        "passed": true,
+        "content_hash": "sha256:e2c16e7cefc88c46027bde6532f61bd38f524c406df507c07ad63601990ee39e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/cmp_branch_irq.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:4a8cdb53c1fb3b9bb146460f3849dbbed37a1e7d87a187207f35b61716231bf6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/cmp_branch_irq.sim.json",
+        "passed": true,
+        "content_hash": "sha256:4a8cdb53c1fb3b9bb146460f3849dbbed37a1e7d87a187207f35b61716231bf6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/control_flow.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:b91a3ca901b0bcf16265dbd845f03e46e0a40e04407322cc70342e5f9a1a08b9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/control_flow.sim.json",
+        "passed": true,
+        "content_hash": "sha256:b91a3ca901b0bcf16265dbd845f03e46e0a40e04407322cc70342e5f9a1a08b9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/first_write.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:f9863d9a469038106c898bf0629ec50fe1062d5b53cebe6b178f73f67e9d2175"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/first_write.sim.json",
+        "passed": true,
+        "content_hash": "sha256:f9863d9a469038106c898bf0629ec50fe1062d5b53cebe6b178f73f67e9d2175"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/halt_vs_irq.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:943c5fcf5d6dbb124d9d593616a2e9ae68dd72c1b0c62bdc7da8e04d690ca8c7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/halt_vs_irq.sim.json",
+        "passed": true,
+        "content_hash": "sha256:943c5fcf5d6dbb124d9d593616a2e9ae68dd72c1b0c62bdc7da8e04d690ca8c7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/helper_early_rei.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:560d939da584be64c45265e2eba7ad01cc839cbbd9f21ba2aa051b6757048809"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/helper_early_rei.sim.json",
+        "passed": true,
+        "content_hash": "sha256:560d939da584be64c45265e2eba7ad01cc839cbbd9f21ba2aa051b6757048809"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/helper_ret.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:ba37200bc4e9e478b2079d84a720763f99d9ff615d2ce3016c8b7e87c10b7bcf"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/helper_ret.sim.json",
+        "passed": true,
+        "content_hash": "sha256:ba37200bc4e9e478b2079d84a720763f99d9ff615d2ce3016c8b7e87c10b7bcf"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/legal_nop_counterpart.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:75d2198116918efb0d01504e7e4b507e8daaf5655d0d9aba4aa6c70204b01c1a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/legal_nop_counterpart.sim.json",
+        "passed": true,
+        "content_hash": "sha256:75d2198116918efb0d01504e7e4b507e8daaf5655d0d9aba4aa6c70204b01c1a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/opcodes.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:f026583531a3d577ae3c58c0128016352c34ebdac6eb08f726b320b0945fa1d7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/opcodes.sim.json",
+        "passed": true,
+        "content_hash": "sha256:f026583531a3d577ae3c58c0128016352c34ebdac6eb08f726b320b0945fa1d7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/out_in.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:9659fcff3e3a8079a15b45576e5f74f319334792a54664b70118739e0804352e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/out_in.sim.json",
+        "passed": true,
+        "content_hash": "sha256:9659fcff3e3a8079a15b45576e5f74f319334792a54664b70118739e0804352e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/ports.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:2249e5c6a6b21fa71925d1db29c8e48746affd19e59fd9c3baab0160591a14e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/ports.sim.json",
+        "passed": true,
+        "content_hash": "sha256:2249e5c6a6b21fa71925d1db29c8e48746affd19e59fd9c3baab0160591a14e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/rei.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:265bb9d941bfa042322ddfd092635b4077eb618ccd17363a184a1a9e68f548c5"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/rei.sim.json",
+        "passed": true,
+        "content_hash": "sha256:265bb9d941bfa042322ddfd092635b4077eb618ccd17363a184a1a9e68f548c5"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_f8.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:1ec007af82003eb4f8b87539f2b225c27f27eca95729060f1b5c107fb410de6f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_f8.sim.json",
+        "passed": true,
+        "content_hash": "sha256:1ec007af82003eb4f8b87539f2b225c27f27eca95729060f1b5c107fb410de6f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_halt.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:619d6c18cb105ff0a1985ded00e8e62b7ec90306023aa2f4cea41fe12f73d5bd"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_halt.sim.json",
+        "passed": true,
+        "content_hash": "sha256:619d6c18cb105ff0a1985ded00e8e62b7ec90306023aa2f4cea41fe12f73d5bd"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_operand.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:0ad31da73648ffdf88c7b27dab72ebed207b6d4572fcefc2a03f0d4e6f0c316e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_operand.sim.json",
+        "passed": true,
+        "content_hash": "sha256:0ad31da73648ffdf88c7b27dab72ebed207b6d4572fcefc2a03f0d4e6f0c316e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_wrap.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:9d362f7a3fb43395c66088b51a625362fab0d68c60bb516f9b9e06bc5dda288c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/reserved_wrap.sim.json",
+        "passed": true,
+        "content_hash": "sha256:9d362f7a3fb43395c66088b51a625362fab0d68c60bb516f9b9e06bc5dda288c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/shift_alias.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:0dc547e61a55a661de24e9ba49552866b62d4c5a6763e473ee481bf62044375a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/shift_alias.sim.json",
+        "passed": true,
+        "content_hash": "sha256:0dc547e61a55a661de24e9ba49552866b62d4c5a6763e473ee481bf62044375a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/stack.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:75bb8d3237f36bb78be404b69f9b8042c5e306589b31d57d4b35130093634e0e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/stack.sim.json",
+        "passed": true,
+        "content_hash": "sha256:75bb8d3237f36bb78be404b69f9b8042c5e306589b31d57d4b35130093634e0e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/taken_jz.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:08b11c6ae84a4065eb875cc71837fa0c9bbca827d81e6e6fb4ead037ffc8c90c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/taken_jz.sim.json",
+        "passed": true,
+        "content_hash": "sha256:08b11c6ae84a4065eb875cc71837fa0c9bbca827d81e6e6fb4ead037ffc8c90c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/unwritten_read.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:d1ef2c867f742c8789f2024748266d6f518e72dd6c8ed3b363c4b0f3b03015f8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/unwritten_read.sim.json",
+        "passed": true,
+        "content_hash": "sha256:5e032e40b75c869e70751571479182f04969e782ca9f812fa19dde9eb98e761e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/unwritten_read_alu.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:540fa05c3ad307964720cae6391ac2d869bb3e1b92ee583992fd36c3a092a1a7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/unwritten_read_alu.sim.json",
+        "passed": true,
+        "content_hash": "sha256:71198b0b1d998cac114ed39a1fb737979226929e6ebfb3032b43195240bbc189"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wai.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:75ac537dae81491f77b9808c271ade0a0b7c6940ee6d68a3ff57d4d5ae5f2441"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wai.sim.json",
+        "passed": true,
+        "content_hash": "sha256:75ac537dae81491f77b9808c271ade0a0b7c6940ee6d68a3ff57d4d5ae5f2441"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wai_masked.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:295969461723436fac47207326cdfb32dd87ca2f0bf05d0d740aba04d33b8410"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wai_masked.sim.json",
+        "passed": true,
+        "content_hash": "sha256:295969461723436fac47207326cdfb32dd87ca2f0bf05d0d740aba04d33b8410"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wrap_fetch.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:9dc5724bce77d98f4c53ed8c23bd763f24ed202ccce368db9febd5aa74fe4560"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wrap_fetch.sim.json",
+        "passed": true,
+        "content_hash": "sha256:9dc5724bce77d98f4c53ed8c23bd763f24ed202ccce368db9febd5aa74fe4560"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wrapping_call_ret.rtl.json",
+        "passed": true,
+        "content_hash": "sha256:d5f4d677cc017ffca15bbf0b0ce23738516a80fa24a7cc947d85c8d4e42dcafe"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/agreement/traces/wrapping_call_ret.sim.json",
+        "passed": true,
+        "content_hash": "sha256:d5f4d677cc017ffca15bbf0b0ce23738516a80fa24a7cc947d85c8d4e42dcafe"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/cpu_bench.py",
+        "passed": true,
+        "content_hash": "sha256:66aeab16791d5a0ea0355c98fa5c86ceb986008bbf82a25d668ef1ba29832c0c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/evidence/agreement-request.json",
+        "passed": true,
+        "content_hash": "sha256:62b6c1d5302473ffac40470c229e7443ec41cbe8e574465c5bfd39dc30332935"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/evidence/cpu-request.json",
+        "passed": true,
+        "content_hash": "sha256:9536443a4ad630cc511196dc82f7257db5641737b2868d307049aebe861bae6a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/evidence/random-request.json",
+        "passed": true,
+        "content_hash": "sha256:58b4de773e6215fa0f698faa7a5036b0bf56ac20d6774ce422540186e74f3935"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tb_cpu.v",
+        "passed": true,
+        "content_hash": "sha256:f8a9d0cab59a621e02dbdc8a8efda9b41ad4cf51651ea44fd15b37e0dec7c234"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tb_select_timing.v",
+        "passed": true,
+        "content_hash": "sha256:f5ee99ec068a134298b386e02c01549f974914707963e904b94e0a84a571fd07"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test_agreement.py",
+        "passed": true,
+        "content_hash": "sha256:f0c4b1366c19c7b9f04792b58ca40f3e83af77fce280d39cd54a8789fdfb6221"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test_agreement_random.py",
+        "passed": true,
+        "content_hash": "sha256:cbf38abf7219f9becfe234d116432352fb72f2aefabc7588be1f13907951d6b0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test_agreement_suite.py",
+        "passed": true,
+        "content_hash": "sha256:b5ad12cdbb2cdccbaba278cf5447b17c5c2c10aabef2996928f0db4bb340bcd0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test_cpu.py",
+        "passed": true,
+        "content_hash": "sha256:a4bc6ed8b35fb75ff35ab3bf109f84eb778ed4241554e969dd123af4ff26edde"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test_random_programs.py",
+        "passed": true,
+        "content_hash": "sha256:4368df65315c24abbdf596fcb7cd9324d7ef8e037f9c63e92b193449b308578e"
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "argv": [
+          "make",
+          "check-rtl"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "asm/test_asm.py",
+        "argv": [
+          "make",
+          "asm-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/test_conformance.py",
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/test_controls.py",
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/test_interrupt.py",
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/test_trace_tables.py",
+        "argv": [
+          "make",
+          "sim-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "tools/test_check_no_adder.py",
+        "argv": [
+          "make",
+          "no-adder-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "tools/test_check_rtl.py",
+        "argv": [
+          "make",
+          "check-rtl"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "variants/adder_ref/test_adder_ref.py",
+        "argv": [
+          "make",
+          "adder-ref-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "variants/adder_ref/test_adder_ref_cpu.py",
+        "argv": [
+          "make",
+          "adder-ref-rtl"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tb_select_timing.v",
+        "argv": [
+          "make",
+          "select-bench"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/test_agreement.py",
+        "argv": [
+          "make",
+          "agreement"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/test_agreement_random.py",
+        "argv": [
+          "make",
+          "agreement-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/test_agreement_suite.py",
+        "argv": [
+          "make",
+          "agreement-tests"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/test_cpu.py",
+        "argv": [
+          "make",
+          "cpu"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/test_random_programs.py",
+        "argv": [
+          "make",
+          "random"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "Makefile",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "asm/adderless_asm.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "asm/test_asm.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/flow_compare.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/flow_cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/flow_physical.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/flow_smoke.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/netlists/adderless_core_hold.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/request-synth-adder-ref.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/request-synth-cpu.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/routed_sim.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/run_bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/select_timing.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/toolchain.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/toolchain_pin.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/adderless_sim.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/run.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/simtest.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/test_conformance.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/test_controls.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/test_interrupt.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/test_trace_tables.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/agreement.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/check_no_adder.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/check_pins.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/check_rtl.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/cells.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/borrow_only.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/borrow_only_pruned.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/carry_select.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/cla_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/comparator.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/decode_parity.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/decoder_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/decrementer.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/incrementer.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/mux_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/muxed_ops.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/ripple_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/shifted_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/subtract_complement.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/subtractor.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/word_add.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/circuits/word_sub.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/borrow_only.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/borrow_only_pruned.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/carry_select.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/cla_adder.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/comparator.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/decode_parity.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/decoder_adder.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/decrementer.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/incrementer.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/mux_adder.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/muxed_ops.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/ripple_adder.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/shifted_adder.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/subtract_complement.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/subtractor.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/word_add.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/elaborated/word_sub.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/extract_cells.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/generate.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/PROVENANCE.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/borrow_only.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/borrow_only_pruned.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/carry_select.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/cla_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/comparator.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/decode_parity.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/decoder_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/decrementer.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/incrementer.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/mux_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/muxed_ops.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/ripple_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/shifted_adder.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/subtract_complement.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/subtractor.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/word_add.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/no_adder/netlists/word_sub.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/random_agreement.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/test_check_no_adder.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/test_check_rtl.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/adder_ref_asm.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/adder_ref_core.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/adder_ref_sim.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/agreement.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/agreement_ref.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/generate.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/programs/add_admission.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/programs/add_irq.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/programs/add_loop.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/programs/add_registers.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/programs/add_unwritten.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/programs/add_wrap.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/programs/shr_alias.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/ref_bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/test_adder_ref.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/test_adder_ref_agreement.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/test_adder_ref_cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_admission.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_admission.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_irq.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_irq.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_loop.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_loop.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_registers.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_registers.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_unwritten.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_unwritten.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_wrap.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/add_wrap.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/shr_alias.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/traces/shr_alias.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "variants/adder_ref/workloads.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/__init__.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/compare.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/coverage.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/cmp_branch_irq.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/control_flow.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/first_write.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/halt_vs_irq.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/helper_early_rei.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/helper_ret.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/legal_nop_counterpart.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/opcodes.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/out_in.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/ports.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/rei.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/reserved_f8.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/reserved_halt.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/reserved_operand.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/reserved_wrap.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/shift_alias.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/stack.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/taken_jz.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/unwritten_read.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/unwritten_read_alu.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/wai.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/wai_masked.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/wrap_fetch.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/programs/wrapping_call_ret.asm",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/randprog.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/rtl_bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/suite.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/suite.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/cmp_branch_irq.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/cmp_branch_irq.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/control_flow.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/control_flow.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/first_write.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/first_write.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/halt_vs_irq.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/halt_vs_irq.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/helper_early_rei.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/helper_early_rei.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/helper_ret.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/helper_ret.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/legal_nop_counterpart.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/legal_nop_counterpart.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/opcodes.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/opcodes.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/out_in.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/out_in.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/ports.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/ports.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/rei.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/rei.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_f8.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_f8.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_halt.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_halt.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_operand.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_operand.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_wrap.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/reserved_wrap.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/shift_alias.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/shift_alias.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/stack.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/stack.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/taken_jz.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/taken_jz.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/unwritten_read.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/unwritten_read.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/unwritten_read_alu.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/unwritten_read_alu.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wai.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wai.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wai_masked.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wai_masked.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wrap_fetch.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wrap_fetch.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wrapping_call_ret.rtl.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/agreement/traces/wrapping_call_ret.sim.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/cpu_bench.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/evidence/agreement-request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/evidence/cpu-request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/evidence/random-request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tb_cpu.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tb_select_timing.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test_agreement.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test_agreement_random.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test_agreement_suite.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test_cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test_random_programs.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "pin",
+        "role": "pdk",
+        "passed": true,
+        "value": {
+          "name": "gf180mcuC",
+          "revision": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tools",
+        "passed": true,
+        "value": {
+          "cocotb": "2.1.0",
+          "iverilog": "13.0",
+          "klt": "0.10.15.dev589+g1d6a1014936f",
+          "openroad": "26Q3-1510-g6cb3f2b704",
+          "yosys": "0.67+post"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tool_version",
+        "tool": "klt",
+        "passed": true,
+        "value": "0.10.15.dev589+g1d6a1014936f"
+      }
+    ],
+    "description": "The CPU testbenches and the files they run. Each testbench carries its cold start; those are local_only, so they ran when the item was attested and --check carries the outcome. A plain path is a file the benches use, bound by content. The top-level cold_start is the one command --check re-runs."
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f",
+    "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "signoff/item9-inventory.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:1069d6ba31713638443808b216f245dfe767ef4d84b2c8ebe14d0587e827e934"
+    }
+  }
+}

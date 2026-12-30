@@ -47,17 +47,17 @@ async def reset_state(dut):
         getattr(b.core, name).value = 1
     await b.settle()
     await b.reset({0: [0xD8]}, scrub=False)     # IN #0 at the reset vector
-    await b.settle()
-    assert int(dut.prog_addr.value) == 0
+    await b.settle_pins()
+    assert int(b.dut.prog_addr.value) == 0
     assert b.reg(0) == 0 and b.flags() == (0, 0, 0)
-    assert int(dut.halt.value) == 0 and int(dut.ack.value) == 0
-    assert int(dut.strobe.value) == 0
+    assert int(b.dut.halt.value) == 0 and int(b.dut.ack.value) == 0
+    assert int(b.dut.strobe.value) == 0
     for name in ("saved_z", "saved_c", "irq_s1", "irq_s2", "valid"):
         assert int(getattr(b.core, name).value) == 0, name
     assert b.reg(1) == 0x3C, "R0 must have no reset (DR-0002)"
-    dut.rst_n.value = 0
-    await b.settle()
-    assert int(dut.select.value) == 0, "select asserted during reset"
+    b.dut.rst_n.value = 0
+    await b.settle_pins()
+    assert int(b.dut.select.value) == 0, "select asserted during reset"
     assert b.state() == FETCH
 
 
@@ -593,7 +593,7 @@ async def stack_overflow_and_underflow(dut):
     for _ in range(9):
         await b.run(2)
         await b.settle()
-        popped.append(int(dut.prog_addr.value))
+        popped.append(int(b.dut.prog_addr.value))
     assert popped == returns[:0:-1] + [0x000], popped
     assert b.valid_stack() == E
     # The stack stays usable after the empty pop (ROM 0x000 is CALL again).
@@ -614,9 +614,9 @@ async def underflow_then_push(dut, pop_opcode):
     await b.reset(image)
     await b.run(9 * 3 + 8 * 2)
     await b.settle()
-    assert (int(dut.prog_addr.value), b.valid_stack()) == (0x012, E)
+    assert (int(b.dut.prog_addr.value), b.valid_stack()) == (0x012, E)
     await b.run_instruction()
-    assert (int(dut.prog_addr.value), b.valid_stack()) == (0x000, E)
+    assert (int(b.dut.prog_addr.value), b.valid_stack()) == (0x000, E)
     await b.run_instruction()                            # CALL again
     assert b.valid_stack() == {1: 0x002}, b.valid_stack()
 
@@ -659,7 +659,7 @@ async def interrupt_interleaved_with_calls(dut):
     assert pushed == 0x091
     # Handler's CALL is the ninth push: it overwrites the oldest (0x004).
     await b.settle()
-    assert int(dut.prog_addr.value) == 0x0A0
+    assert int(b.dut.prog_addr.value) == 0x0A0
     stack = b.valid_stack()
     assert len(stack) == 8 and stack[0] == 0x702
     pops = []
@@ -668,7 +668,7 @@ async def interrupt_interleaved_with_calls(dut):
         if s.byte in (0xE0, 0xE1) and s.state == FETCH:
             await b.run(1 if s.byte == 0xE0 else 2)
             await b.settle()
-            pops.append(int(dut.prog_addr.value))
+            pops.append(int(b.dut.prog_addr.value))
             if pops[-1] == 0:
                 break
     assert pops == [0x702, 0x091, 0x082, 0x072, 0x062, 0x052, 0x042,
@@ -829,10 +829,10 @@ async def bus_monitor_reports_equal_value_second_driver(dut):
     await b.run(3)
     assert not b.monitor.violations
     b.auto_check = False
-    dut.spare_do.value = 0xA5
-    dut.spare_oe.value = 1
+    b.dut.spare_do.value = 0xA5
+    b.dut.spare_oe.value = 1
     s = await b.cycle()                 # OUT cycle 2
-    dut.spare_oe.value = 0
+    b.dut.spare_oe.value = 0
     assert s.bus == 0xA5, "equal drivers must leave the value clean"
     assert any("two bus drivers" in v for v in b.monitor.violations), \
         "monitor missed a second driver with equal data"

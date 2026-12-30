@@ -1,0 +1,46 @@
+{
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f"
+  },
+  "verdict": "PASS",
+  "limit_um": 15.0,
+  "def_sha256": "a7fa37d17a5ec0b195bc8b904bccc72b3b06d1eabe45e54de7ac97a3d27a1d65",
+  "cell_gds_sha256": "1c2ee263c15c175ed8ed823659c2b9a588aa21c3e4193936b8ee242544260d55",
+  "reading": {
+    "pmos": {
+      "status": "pass",
+      "reason": null,
+      "wells": 29,
+      "untapped": 0,
+      "max_um": 8.89,
+      "uncovered_um2": 0.0
+    },
+    "nmos": {
+      "status": "pass",
+      "reason": null,
+      "wells": 1,
+      "untapped": 0,
+      "max_um": 8.765
+    }
+  },
+  "control": {
+    "tap_instances_removed": 360,
+    "reading": {
+      "pmos": {
+        "status": "fail",
+        "reason": null,
+        "wells": 41,
+        "untapped": 10,
+        "max_um": 115.482,
+        "uncovered_um2": 6275.895825
+      },
+      "nmos": {
+        "status": "fail",
+        "reason": null,
+        "wells": 1,
+        "untapped": 0,
+        "max_um": 115.401
+      }
+    }
+  }
+}

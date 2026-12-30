@@ -3,15 +3,18 @@
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write \
 	flow-equiv flow-equiv-write equiv-current equiv-tests \
+
+	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write flow-cpu-tap \
+	tap-distance-tests cpu-routed cpu-routed-write \
 	adder-ref-tests compare compare-write random random-write random-control \
-	random-ci random-seed clean
+	random-ci random-seed select-bench adder-ref-rtl signoff-check signoff-tests clean
 
 # Smoke verification harness (issue #2).  Pattern copied from
 # 2AMLogic/gf180-dx7 @ 69f0464147172f3d4a5506fc2a0c555008d3f36e (its FV
 # targets).  Creates a throwaway .venv-fv in this checkout; no host tool
 # is installed.  See verification/README.md.
 FV_VENV ?= .venv-fv
-FV_PINS = "klayout-tools==0.9.2" "cocotb==2.1.0"
+FV_PINS = "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc" "cocotb==2.1.0"
 
 $(FV_VENV)/bin/klt:
 	uv venv $(FV_VENV)
@@ -71,6 +74,7 @@ flow-tests:
 	python3 -I tools/test_flow_exits.py
 	python3 -I -B tools/test_flow_cpu.py
 	python3 -I -B tools/test_flow_physical.py
+	python3 -I -B tools/test_routed_sim.py
 
 # Instruction-level simulator (issue #65): the DR-0005 expected traces,
 # conformance, interrupt timing and the negative controls.  Standard
@@ -127,6 +131,22 @@ random-ci: $(FV_VENV)/bin/klt
 
 random-seed: $(FV_VENV)/bin/klt
 	$(RANDOM_RUN) --seeds $(SEED)
+
+# Single bench sets of the CPU flows (flow/run_bench.py); no evidence written.
+select-bench: $(FV_VENV)/bin/klt
+	python3 -B flow/run_bench.py select
+
+adder-ref-rtl: $(FV_VENV)/bin/klt
+	python3 -B flow/run_bench.py adder-ref
+
+# Signoff baseline (issue #110): the attestations and the graded tier report
+# under signoff/ must still follow from the tree; then the check's own failing
+# cases.  Pinned klt only; no PDK or simulator.  See signoff/README.md.
+signoff-check: $(FV_VENV)/bin/klt
+	KLT=$(FV_VENV)/bin/klt python3 signoff/check_signoff.py
+
+signoff-tests: $(FV_VENV)/bin/klt
+	KLT=$(FV_VENV)/bin/klt python3 signoff/test_check_signoff.py
 
 # Fast lane: the committed evidence must name the pinned toolchain.
 check-pins:
@@ -198,6 +218,20 @@ equiv-current:
 
 equiv-tests:
 	python3 -I -B tools/test_equiv.py
+
+# Item 7. Reuse a saved route with ROUTED_FLAGS=--from-par.
+cpu-routed cpu-routed-write: $(FV_VENV)/bin/klt
+	"$(FV_VENV)/bin/python" flow/routed_sim.py --venv "$(FV_VENV)" $(ROUTED_FLAGS) $(if $(filter cpu-routed-write,$@),--write)
+
+# DF.13_MV / DF.14_MV on the routed DEF flow-cpu-par leaves behind, which
+# the DRC deck only approximates.  Check mode against
+# flow/evidence/cpu-tap-distance.json; includes a no-tap control.
+flow-cpu-tap: $(FV_VENV)/bin/klt
+	"$(FV_VENV)/bin/python" flow/tap_distance.py
+
+# Its regression tests: the pinned venv only, no PDK or engine.
+tap-distance-tests: $(FV_VENV)/bin/klt
+	"$(FV_VENV)/bin/python" -I -B tools/test_tap_distance.py
 
 # With-adder comparison (issue #87, DR-0006 row 11): the product core and
 # the adder-ref baseline (variants/adder_ref/) through one flow -- both
