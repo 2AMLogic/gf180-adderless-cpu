@@ -307,6 +307,7 @@
     "variants/adder_ref/workloads.py",
     "verification/agreement/__init__.py",
     "verification/agreement/compare.py",
+    "verification/agreement/control.py",
     "verification/agreement/coverage.py",
     "verification/agreement/programs/cmp_branch_irq.asm",
     "verification/agreement/programs/control_flow.asm",
