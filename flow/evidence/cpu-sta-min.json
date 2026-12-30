@@ -66,10 +66,10 @@
    },
    "corner": "ss_n40C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 3.112,
+    "arrival_ns": 3.005,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 1.388,
+    "slack_ns": 1.495,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -88,9 +88,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -111,8 +111,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -206,7 +206,7 @@
      },
      "combinational": {
       "internal": 0.381,
-      "leakage": 0.000108,
+      "leakage": 0.000109,
       "switching": 0.243,
       "total": 0.624
      },
@@ -229,8 +229,8 @@
       "total": 1.29
      }
     },
-    "internal": 1.60115,
-    "leakage": 0.000184085,
+    "internal": 1.60116,
+    "leakage": 0.00018492,
     "switching": 0.321304,
     "total": 1.92264
    },
@@ -379,10 +379,10 @@
    },
    "corner": "ss_125C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 4.289,
+    "arrival_ns": 4.124,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 0.211,
+    "slack_ns": 0.3761,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -401,9 +401,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -424,8 +424,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -519,7 +519,7 @@
      },
      "combinational": {
       "internal": 0.42,
-      "leakage": 0.000655,
+      "leakage": 0.000661,
       "switching": 0.245,
       "total": 0.666
      },
@@ -542,10 +542,10 @@
       "total": 1.34
      }
     },
-    "internal": 1.68467,
-    "leakage": 0.000937358,
+    "internal": 1.68468,
+    "leakage": 0.00094354,
     "switching": 0.324082,
-    "total": 2.00969
+    "total": 2.0097
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -692,10 +692,10 @@
    },
    "corner": "tt_025C_5v00",
    "data_oe_release_path": {
-    "arrival_ns": 2.396,
+    "arrival_ns": 2.312,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.104,
+    "slack_ns": 2.188,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -714,9 +714,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -737,8 +737,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -802,7 +802,7 @@
     },
     "parasitics_source": "none"
    },
-   "estimated_power_mw": 2.4501,
+   "estimated_power_mw": 2.4502,
    "fmax_mhz": 11.0357,
    "hold_violation_count": 0,
    "liberty_warnings": {
@@ -832,7 +832,7 @@
      },
      "combinational": {
       "internal": 0.532,
-      "leakage": 0.000136,
+      "leakage": 0.000137,
       "switching": 0.297,
       "total": 0.829
      },
@@ -855,10 +855,10 @@
       "total": 1.62
      }
     },
-    "internal": 2.05701,
-    "leakage": 0.000235628,
+    "internal": 2.05703,
+    "leakage": 0.000236684,
     "switching": 0.392907,
-    "total": 2.45015
+    "total": 2.45017
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -965,9 +965,9 @@
    "clock_propagation": null,
    "clock_skew_ns": 0.5,
    "clock_slew_hold_path": {
-    "endpoint": "_1937_/D",
-    "slack_ns": 0.002365,
-    "startpoint": "_1937_/Q",
+    "endpoint": "data_oe",
+    "slack_ns": 0.000465,
+    "startpoint": "_2043_/Q",
     "status": "ok"
    },
    "clock_slew_setup_path": {
@@ -1005,10 +1005,10 @@
    },
    "corner": "ff_n40C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 1.55,
+    "arrival_ns": 1.5,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.95,
+    "slack_ns": 3.0,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -1027,9 +1027,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -1050,8 +1050,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -1115,9 +1115,9 @@
     },
     "parasitics_source": "none"
    },
-   "estimated_power_mw": 3.0095,
+   "estimated_power_mw": 3.0096,
    "fmax_mhz": 11.1651,
-   "hold_violation_count": 1,
+   "hold_violation_count": 2,
    "liberty_warnings": {
     "by_code": {
      "STA-1253": 0,
@@ -1145,7 +1145,7 @@
      },
      "combinational": {
       "internal": 0.677,
-      "leakage": 0.000164,
+      "leakage": 0.000165,
       "switching": 0.358,
       "total": 1.04
      },
@@ -1168,16 +1168,16 @@
       "total": 1.97
      }
     },
-    "internal": 2.53632,
-    "leakage": 0.000285099,
+    "internal": 2.53635,
+    "leakage": 0.000286354,
     "switching": 0.47295,
-    "total": 3.00955
+    "total": 3.00959
    },
    "sdf": null,
    "setup_violation_count": 0,
    "spef_annotation": null,
    "timing_status": "constrained",
-   "total_negative_hold_slack_ns": -0.00191,
+   "total_negative_hold_slack_ns": -0.01871,
    "total_negative_slack_ns": 0,
    "wire_load": {
     "mode": null,
@@ -1188,26 +1188,26 @@
    "worst_hold_path": {
     "check_type": "output_hold",
     "consistent_with_aggregate": true,
-    "endpoint": "prog_addr[9]",
+    "endpoint": "data_oe",
     "endpoint_register_net": null,
     "engine_check_role": "output hold",
     "reason": null,
-    "slack_ns": -0.00191,
-    "startpoint": "_1999_/Q",
-    "startpoint_register_net": "pc[9]",
+    "slack_ns": -0.0168,
+    "startpoint": "_2043_/Q",
+    "startpoint_register_net": "data_oe_int",
     "status": "ok"
    },
-   "worst_hold_slack_ns": -0.00191,
+   "worst_hold_slack_ns": -0.0168,
    "worst_paths_by_group": {
     "hold": [
      {
       "check_type": "output_hold",
-      "endpoint": "prog_addr[9]",
+      "endpoint": "data_oe",
       "endpoint_register_net": null,
       "engine_check_role": "output hold",
-      "slack_ns": -0.00191,
-      "startpoint": "_1999_/Q",
-      "startpoint_register_net": "pc[9]"
+      "slack_ns": -0.0168,
+      "startpoint": "_2043_/Q",
+      "startpoint_register_net": "data_oe_int"
      },
      {
       "check_type": "clock_gating_hold",
@@ -1318,10 +1318,10 @@
    },
    "corner": "ff_125C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 2.122,
+    "arrival_ns": 2.028,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.378,
+    "slack_ns": 2.472,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -1340,9 +1340,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -1363,8 +1363,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -1428,7 +1428,7 @@
     },
     "parasitics_source": "none"
    },
-   "estimated_power_mw": 3.1594,
+   "estimated_power_mw": 3.1595,
    "fmax_mhz": 11.078,
    "hold_violation_count": 0,
    "liberty_warnings": {
@@ -1458,7 +1458,7 @@
      },
      "combinational": {
       "internal": 0.743,
-      "leakage": 0.00617,
+      "leakage": 0.00621,
       "switching": 0.357,
       "total": 1.11
      },
@@ -1481,10 +1481,10 @@
       "total": 2.05
      }
     },
-    "internal": 2.67575,
-    "leakage": 0.0113506,
+    "internal": 2.67578,
+    "leakage": 0.0113922,
     "switching": 0.472297,
-    "total": 3.1594
+    "total": 3.15947
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -1596,7 +1596,7 @@
  ],
  "flow": {
   "reasons": [
-   "ff_n40C_5v50: worst_hold_path slack -0.002 ns"
+   "ff_n40C_5v50: worst_hold_path slack -0.017 ns"
   ],
   "step": "sta-min",
   "tool_versions": {
@@ -1620,7 +1620,7 @@
   "geometry_source": "netlist_estimate",
   "input_transition_ns": 0.1,
   "load_pf": 0.01,
-  "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+  "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
   "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
  },
  "geometry_source": "netlist_estimate",

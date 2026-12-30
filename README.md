@@ -12,7 +12,7 @@ It is a deliberately minimal 8-bit control processor with no adder: it can incre
 ## Status
 
 ```
-Area (measured, post-layout): 0.052838 mm²
+Area (measured, post-layout): 0.053093 mm²
 Design stage: layout-DRC-LVS-clean
 ```
 
@@ -48,10 +48,10 @@ The routed core (`make flow-cpu-par`) has no detailed-route violations and
 no unrouted nets. DRC is clean, LVS matches for signals and supplies, and
 the supply ERC is clean. The DRC deck does not settle the 15 µm tap-distance
 rules; a [separate measurement](flow/README.md#tap-distance) does.
-The core placement area is **0.052838 mm²**, which misses the 0.05 mm²
+The core placement area is **0.053093 mm²**, which misses the 0.05 mm²
 target and is within the 0.08 mm² fallback. Extracted timing **fails** on one
-pin: `data_oe` releases 0.151 ns late at the slow view and misses hold by
-0.017 ns at a fast one
+pin: `data_oe` releases 0.102 ns late at the slow view. Hold passes at every
+view
 ([#107](https://github.com/2AMLogic/gf180-adderless-cpu/issues/107)). The
 routed netlist passes the no-adder check, the directed tests and the agreement
 suite at zero delay.

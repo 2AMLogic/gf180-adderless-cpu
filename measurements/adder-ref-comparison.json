@@ -57,7 +57,7 @@
    }
   },
   "hold": {
-   "cell_area_summed_um2": 38885.7728,
+   "cell_area_summed_um2": 39278.7136,
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 21,
     "gf180mcu_fd_sc_mcu7t5v0__and2_2": 1,
@@ -74,10 +74,10 @@
     "gf180mcu_fd_sc_mcu7t5v0__aoi222_4": 1,
     "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 86,
     "gf180mcu_fd_sc_mcu7t5v0__aoi22_2": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 51,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 50,
     "gf180mcu_fd_sc_mcu7t5v0__buf_12": 2,
     "gf180mcu_fd_sc_mcu7t5v0__buf_2": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
     "gf180mcu_fd_sc_mcu7t5v0__buf_3": 1,
     "gf180mcu_fd_sc_mcu7t5v0__buf_4": 1,
     "gf180mcu_fd_sc_mcu7t5v0__buf_8": 2,
@@ -86,10 +86,11 @@
     "gf180mcu_fd_sc_mcu7t5v0__dffq_1": 144,
     "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 79,
     "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 52,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 61,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__inv_2": 1,
     "gf180mcu_fd_sc_mcu7t5v0__inv_3": 3,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
     "gf180mcu_fd_sc_mcu7t5v0__latq_1": 8,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 145,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_2": 25,
@@ -130,10 +131,11 @@
     "gf180mcu_fd_sc_mcu7t5v0__xor2_2": 4
    },
    "cells_added": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 52
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 61,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1
    },
    "constraints": {
     "clock_period_ns": 100.0,
@@ -376,22 +378,22 @@
    "data_oe_buffers": [
     "clkbuf_1",
     "buf_20",
-    "buf_1",
-    "buf_20"
+    "inv_1",
+    "inv_8"
    ],
    "data_oe_release_deadline_ns": 5.0,
    "engine": "openroad repair_timing -hold -hold_margin 0.0",
-   "instance_count": 1244,
-   "netlist_sha256": "6b81241d7d641ea7ebfdf099b8969e82d4e506e8c18c1f87c186be1dd963b96b",
+   "instance_count": 1253,
+   "netlist_sha256": "e1067605760ed67a9b9816f6c9fad4249a758bafef0754d094ac989abcf907ce",
    "placement": "none",
    "reasons": [],
    "synth_netlist_sha256": "1a12562f414cb834f770525472e13a9b97d9bf84030e99570b922a9ef3c28d4b",
    "views": [
     {
-     "area_delta": "+7.9%",
+     "area_delta": "+9.3%",
      "corner": "ff_n40C_5v50",
-     "endpoints_openroad_found": 48,
-     "hold_buffers_inserted": 52,
+     "endpoints_openroad_found": 49,
+     "hold_buffers_inserted": 61,
      "input_transition_ns": 0.1,
      "load_pf": 0.01,
      "remaining_after": [],
@@ -714,7 +716,7 @@
     "unclassified cone: _2063_.D"
    ],
    "incomplete": 17,
-   "netlist_sha256": "6b81241d7d641ea7ebfdf099b8969e82d4e506e8c18c1f87c186be1dd963b96b",
+   "netlist_sha256": "e1067605760ed67a9b9816f6c9fad4249a758bafef0754d094ac989abcf907ce",
    "premapping": {
     "failures": [
      "elaborated cell $add in adderless_core ($add$variants/adder_ref/adder_ref_core.v:268$107) is arithmetic or unknown"
@@ -752,7 +754,7 @@
   },
   "sim": {
    "add_rows": 231,
-   "netlist_sha256": "6b81241d7d641ea7ebfdf099b8969e82d4e506e8c18c1f87c186be1dd963b96b",
+   "netlist_sha256": "e1067605760ed67a9b9816f6c9fad4249a758bafef0754d094ac989abcf907ce",
    "shared_rows": 1955,
    "state_map_from_netlist_sha256": "1a12562f414cb834f770525472e13a9b97d9bf84030e99570b922a9ef3c28d4b",
    "state_map_sha256": "63aca6b8e2ef918451d584387c1b2ebaf4e9cfda501769a8ff5ff465558d6862",
@@ -940,10 +942,10 @@
      },
      "corner": "ss_n40C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 3.299,
+      "arrival_ns": 5.416,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 1.201,
+      "slack_ns": -0.9156,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1003,10 +1005,10 @@
      },
      "corner": "ss_125C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 4.492,
+      "arrival_ns": 7.613,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 0.008257,
+      "slack_ns": -3.113,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1066,10 +1068,10 @@
      },
      "corner": "tt_025C_5v00",
      "data_oe_release_path": {
-      "arrival_ns": 2.543,
+      "arrival_ns": 4.153,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 1.957,
+      "slack_ns": 0.3473,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1129,10 +1131,10 @@
      },
      "corner": "ff_n40C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 1.664,
+      "arrival_ns": 2.615,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.836,
+      "slack_ns": 1.885,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1192,10 +1194,10 @@
      },
      "corner": "ff_125C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 2.247,
+      "arrival_ns": 3.597,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.253,
+      "slack_ns": 0.9028,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1247,8 +1249,11 @@
    "input_transition_ns": 1.0,
    "label": "sta-max",
    "load_pf": 0.05,
-   "netlist_sha256": "6b81241d7d641ea7ebfdf099b8969e82d4e506e8c18c1f87c186be1dd963b96b",
-   "reasons": [],
+   "netlist_sha256": "e1067605760ed67a9b9816f6c9fad4249a758bafef0754d094ac989abcf907ce",
+   "reasons": [
+    "ss_n40C_4v50: data_oe_release_path slack -0.916 ns",
+    "ss_125C_4v50: data_oe_release_path slack -3.113 ns"
+   ],
    "wire_parasitics": "none"
   },
   "sta-min": {
@@ -1271,10 +1276,10 @@
      },
      "corner": "ss_n40C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 3.109,
+      "arrival_ns": 5.159,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 1.391,
+      "slack_ns": -0.6593,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1334,10 +1339,10 @@
      },
      "corner": "ss_125C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 4.285,
+      "arrival_ns": 7.313,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 0.215,
+      "slack_ns": -2.813,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1397,10 +1402,10 @@
      },
      "corner": "tt_025C_5v00",
      "data_oe_release_path": {
-      "arrival_ns": 2.394,
+      "arrival_ns": 3.95,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.106,
+      "slack_ns": 0.5502,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
@@ -1460,16 +1465,16 @@
      },
      "corner": "ff_n40C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 1.549,
+      "arrival_ns": 2.465,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.951,
+      "slack_ns": 2.035,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
      },
      "deck_content_hash": "sha256:6e04fbedf4279c89a73d6caebe55de27bd760f1aa7c24a4c015489724e4c2439",
-     "estimated_power_mw": 3.1888,
+     "estimated_power_mw": 3.1887,
      "fmax_mhz": 11.1649,
      "hold_violation_count": 1,
      "power_basis": {
@@ -1523,16 +1528,16 @@
      },
      "corner": "ff_125C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 2.12,
+      "arrival_ns": 3.423,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.38,
+      "slack_ns": 1.077,
       "startpoint": "_2073_/Q",
       "status": "ok",
       "transition": "fall"
      },
      "deck_content_hash": "sha256:ed16198843afb3b0c4abbcdc109b55861273a773ba7eeaf01d9efe4059c43efe",
-     "estimated_power_mw": 3.3423,
+     "estimated_power_mw": 3.3424,
      "fmax_mhz": 11.0777,
      "hold_violation_count": 0,
      "power_basis": {
@@ -1578,8 +1583,10 @@
    "input_transition_ns": 0.1,
    "label": "sta-min",
    "load_pf": 0.01,
-   "netlist_sha256": "6b81241d7d641ea7ebfdf099b8969e82d4e506e8c18c1f87c186be1dd963b96b",
+   "netlist_sha256": "e1067605760ed67a9b9816f6c9fad4249a758bafef0754d094ac989abcf907ce",
    "reasons": [
+    "ss_n40C_4v50: data_oe_release_path slack -0.659 ns",
+    "ss_125C_4v50: data_oe_release_path slack -2.813 ns",
     "ff_n40C_5v50: worst_hold_path slack -0.002 ns"
    ],
    "wire_parasitics": "none"
@@ -1702,7 +1709,7 @@
  },
  "adderless": {
   "hold": {
-   "cell_area_summed_um2": 38110.8672,
+   "cell_area_summed_um2": 38448.928,
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__and2_1": 27,
     "gf180mcu_fd_sc_mcu7t5v0__and2_4": 1,
@@ -1719,8 +1726,8 @@
     "gf180mcu_fd_sc_mcu7t5v0__aoi222_2": 3,
     "gf180mcu_fd_sc_mcu7t5v0__aoi22_1": 71,
     "gf180mcu_fd_sc_mcu7t5v0__aoi22_2": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 50,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 49,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
     "gf180mcu_fd_sc_mcu7t5v0__buf_4": 1,
     "gf180mcu_fd_sc_mcu7t5v0__buf_8": 4,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 4,
@@ -1729,10 +1736,10 @@
     "gf180mcu_fd_sc_mcu7t5v0__dffq_1": 144,
     "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1": 79,
     "gf180mcu_fd_sc_mcu7t5v0__dffsnq_1": 9,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 54,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 62,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 2,
     "gf180mcu_fd_sc_mcu7t5v0__inv_3": 2,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 2,
     "gf180mcu_fd_sc_mcu7t5v0__latq_1": 8,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_1": 141,
     "gf180mcu_fd_sc_mcu7t5v0__mux2_2": 26,
@@ -1771,10 +1778,11 @@
     "gf180mcu_fd_sc_mcu7t5v0__xor2_2": 3
    },
    "cells_added": {
-    "gf180mcu_fd_sc_mcu7t5v0__buf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 2,
+    "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 54
+    "gf180mcu_fd_sc_mcu7t5v0__dlyc_1": 62,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1
    },
    "constraints": {
     "clock_period_ns": 100.0,
@@ -2017,22 +2025,22 @@
    "data_oe_buffers": [
     "clkbuf_1",
     "buf_20",
-    "buf_1",
-    "buf_20"
+    "inv_1",
+    "inv_8"
    ],
    "data_oe_release_deadline_ns": 5.0,
    "engine": "openroad repair_timing -hold -hold_margin 0.0",
-   "instance_count": 1231,
-   "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+   "instance_count": 1239,
+   "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
    "placement": "none",
    "reasons": [],
    "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
    "views": [
     {
-     "area_delta": "+8.4%",
+     "area_delta": "+9.7%",
      "corner": "ff_n40C_5v50",
      "endpoints_openroad_found": 50,
-     "hold_buffers_inserted": 54,
+     "hold_buffers_inserted": 62,
      "input_transition_ns": 0.1,
      "load_pf": 0.01,
      "remaining_after": [],
@@ -2043,7 +2051,7 @@
       "prog_addr[3] (-1.0144)",
       "prog_addr[4] (-1.0144)"
      ],
-     "worst_hold_slack_after_ns": 0.0024
+     "worst_hold_slack_after_ns": 0.0005
     },
     {
      "area_delta": null,
@@ -2120,7 +2128,7 @@
    "failure_count": 0,
    "failures_first": [],
    "incomplete": 0,
-   "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+   "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
    "premapping": {
     "failures": [],
     "word_cells": {
@@ -2151,7 +2159,7 @@
    "verdict": "pass"
   },
   "sim": {
-   "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+   "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
    "rows": 2053,
    "state_map_from_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
    "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba",
@@ -2314,10 +2322,10 @@
      },
      "corner": "ss_n40C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 3.302,
+      "arrival_ns": 3.261,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 1.198,
+      "slack_ns": 1.239,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
@@ -2377,10 +2385,10 @@
      },
      "corner": "ss_125C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 4.496,
+      "arrival_ns": 4.424,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 0.004174,
+      "slack_ns": 0.07599,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
@@ -2440,10 +2448,10 @@
      },
      "corner": "tt_025C_5v00",
      "data_oe_release_path": {
-      "arrival_ns": 2.546,
+      "arrival_ns": 2.514,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 1.954,
+      "slack_ns": 1.986,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
@@ -2503,10 +2511,10 @@
      },
      "corner": "ff_n40C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 1.665,
+      "arrival_ns": 1.651,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.835,
+      "slack_ns": 2.849,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
@@ -2566,10 +2574,10 @@
      },
      "corner": "ff_125C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 2.249,
+      "arrival_ns": 2.202,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.251,
+      "slack_ns": 2.298,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
@@ -2616,12 +2624,12 @@
     }
    ],
    "engine": "openroad",
-   "engine_version": null,
+   "engine_version": "26Q3-1510-g6cb3f2b704",
    "geometry_source": "netlist_estimate",
    "input_transition_ns": 1.0,
    "label": "sta-max",
    "load_pf": 0.05,
-   "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+   "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
    "reasons": [],
    "wire_parasitics": "none"
   },
@@ -2645,10 +2653,10 @@
      },
      "corner": "ss_n40C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 3.112,
+      "arrival_ns": 3.005,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 1.388,
+      "slack_ns": 1.495,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
@@ -2708,10 +2716,10 @@
      },
      "corner": "ss_125C_4v50",
      "data_oe_release_path": {
-      "arrival_ns": 4.289,
+      "arrival_ns": 4.124,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 0.211,
+      "slack_ns": 0.3761,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
@@ -2771,16 +2779,16 @@
      },
      "corner": "tt_025C_5v00",
      "data_oe_release_path": {
-      "arrival_ns": 2.396,
+      "arrival_ns": 2.312,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.104,
+      "slack_ns": 2.188,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
      },
      "deck_content_hash": "sha256:330aa9439255e3870ad7adfb987cd4d7bcfa7b6f9fb0cd0a712400e9bd80e38a",
-     "estimated_power_mw": 2.4501,
+     "estimated_power_mw": 2.4502,
      "fmax_mhz": 11.0357,
      "hold_violation_count": 0,
      "power_basis": {
@@ -2821,9 +2829,9 @@
     },
     {
      "clock_slew_hold_path": {
-      "endpoint": "_1937_/D",
-      "slack_ns": 0.002365,
-      "startpoint": "_1937_/Q",
+      "endpoint": "data_oe",
+      "slack_ns": 0.000465,
+      "startpoint": "_2043_/Q",
       "status": "ok"
      },
      "clock_slew_setup_path": {
@@ -2834,18 +2842,18 @@
      },
      "corner": "ff_n40C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 1.55,
+      "arrival_ns": 1.5,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.95,
+      "slack_ns": 3.0,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
      },
      "deck_content_hash": "sha256:6e04fbedf4279c89a73d6caebe55de27bd760f1aa7c24a4c015489724e4c2439",
-     "estimated_power_mw": 3.0095,
+     "estimated_power_mw": 3.0096,
      "fmax_mhz": 11.1651,
-     "hold_violation_count": 1,
+     "hold_violation_count": 2,
      "power_basis": {
       "activity": null,
       "activity_source": "engine_default",
@@ -2858,16 +2866,16 @@
      "worst_hold_path": {
       "check_type": "output_hold",
       "consistent_with_aggregate": true,
-      "endpoint": "prog_addr[9]",
+      "endpoint": "data_oe",
       "endpoint_register_net": null,
       "engine_check_role": "output hold",
       "reason": null,
-      "slack_ns": -0.00191,
-      "startpoint": "_1999_/Q",
-      "startpoint_register_net": "pc[9]",
+      "slack_ns": -0.0168,
+      "startpoint": "_2043_/Q",
+      "startpoint_register_net": "data_oe_int",
       "status": "ok"
      },
-     "worst_hold_slack_ns": -0.00191,
+     "worst_hold_slack_ns": -0.0168,
      "worst_setup_path": {
       "check_type": "latch_setup",
       "consistent_with_aggregate": true,
@@ -2897,16 +2905,16 @@
      },
      "corner": "ff_125C_5v50",
      "data_oe_release_path": {
-      "arrival_ns": 2.122,
+      "arrival_ns": 2.028,
       "endpoint": "data_oe",
       "required_ns": 4.5,
-      "slack_ns": 2.378,
+      "slack_ns": 2.472,
       "startpoint": "_2043_/Q",
       "status": "ok",
       "transition": "fall"
      },
      "deck_content_hash": "sha256:ed16198843afb3b0c4abbcdc109b55861273a773ba7eeaf01d9efe4059c43efe",
-     "estimated_power_mw": 3.1594,
+     "estimated_power_mw": 3.1595,
      "fmax_mhz": 11.078,
      "hold_violation_count": 0,
      "power_basis": {
@@ -2952,9 +2960,9 @@
    "input_transition_ns": 0.1,
    "label": "sta-min",
    "load_pf": 0.01,
-   "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+   "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
    "reasons": [
-    "ff_n40C_5v50: worst_hold_path slack -0.002 ns"
+    "ff_n40C_5v50: worst_hold_path slack -0.017 ns"
    ],
    "wire_parasitics": "none"
   },
@@ -3113,11 +3121,16 @@
    "verdict": "PASS"
   },
   "adder-ref/sta-max": {
-   "reasons": [],
-   "verdict": "PASS"
+   "reasons": [
+    "ss_n40C_4v50: data_oe_release_path slack -0.916 ns",
+    "ss_125C_4v50: data_oe_release_path slack -3.113 ns"
+   ],
+   "verdict": "FAIL"
   },
   "adder-ref/sta-min": {
    "reasons": [
+    "ss_n40C_4v50: data_oe_release_path slack -0.659 ns",
+    "ss_125C_4v50: data_oe_release_path slack -2.813 ns",
     "ff_n40C_5v50: worst_hold_path slack -0.002 ns"
    ],
    "verdict": "FAIL"
@@ -3148,7 +3161,7 @@
   },
   "adderless/sta-min": {
    "reasons": [
-    "ff_n40C_5v50: worst_hold_path slack -0.002 ns"
+    "ff_n40C_5v50: worst_hold_path slack -0.017 ns"
    ],
    "verdict": "FAIL"
   },
@@ -3169,10 +3182,10 @@
    "percent": -8.4
   },
   "area_um2_hold": {
-   "adder-ref": 38885.7728,
-   "adderless": 38110.8672,
-   "delta": -774.9055999999982,
-   "percent": -2.0
+   "adder-ref": 39278.7136,
+   "adderless": 38448.928,
+   "delta": -829.7856000000029,
+   "percent": -2.1
   },
   "area_um2_synth": {
    "adder-ref": 35733.4656,
@@ -3181,10 +3194,10 @@
    "percent": -2.5
   },
   "cells_hold": {
-   "adder-ref": 1244,
-   "adderless": 1231,
-   "delta": -13,
-   "percent": -1.0
+   "adder-ref": 1253,
+   "adderless": 1239,
+   "delta": -14,
+   "percent": -1.1
   },
   "cells_synth": {
    "adder-ref": 1188,
@@ -3224,9 +3237,9 @@
   },
   "hold_slack_ns_min": {
    "adder-ref": -0.00191,
-   "adderless": -0.00191,
-   "delta": 0.0,
-   "percent": -0.0
+   "adderless": -0.0168,
+   "delta": -0.014889999999999999,
+   "percent": 779.6
   },
   "power_mw_nominal_max_load": {
    "adder-ref": 2.6465,

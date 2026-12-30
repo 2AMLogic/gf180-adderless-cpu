@@ -92,7 +92,9 @@ from, its state map and the PDK cell models by SHA-256.
   on every output pin under 0.5 ns of uncertainty, 1.5 ns at the pin,
   and a bare `gf180mcu_fd_sc_mcu7t5v0` flip-flop launches in 0.4-1.0 ns:
   no RTL change holds a pin that is a register output. The first view
-  inserts four buffers on `data_oe` to meet both hold and release. Then
+  puts two buffers and two inverters (`clkbuf_1 -> buf_20 -> inv_1 ->
+  inv_8`) between the output-enable flip-flop and the `data_oe` port,
+  leaving the internal loads of the enable on the flip-flop. Then
   `openroad repair_timing -hold -hold_margin 0.0` runs once per view,
   worst view first, each run reading the previous netlist, under the
   same constraints the `sta` step times against (`sdc()` and the falling
@@ -156,7 +158,7 @@ from, its state map and the PDK cell models by SHA-256.
   ties may be absent. For each timed instance it checks the input, output,
   condition and number of occurrences of every IOPATH against the original
   PDK `specify` paths. A missing instance or arc makes the view `BLOCKED`.
-  The repaired core has 1,231 timed instances and no tie cells
+  The repaired core has 1,239 timed instances and no tie cells
   (under klt 0.9.2 it also had three ties, the whole of the change in cell
   count at the pin move).
 
@@ -194,15 +196,16 @@ the baseline, without clock slew. Slack is in ns.
 | `ss_n40C_4v50` | −6.31 / −0.21 | −4.69 / −0.52 | 0.000 / +0.585 | 0.000 / +0.570 |
 | `ss_125C_4v50` | −9.18 / +0.28 | −6.66 / −0.12 | 0.000 / +0.850 | 0.000 / +0.765 |
 | `tt_025C_5v00` | −5.26 / −0.51 | −3.82 / −0.76 | 0.000 / +0.332 | 0.000 / +0.316 |
-| `ff_n40C_5v50` | −3.51 / −0.87 | −2.58 / −1.03 | 0.000 / +0.024 | 0.000 / +0.002 |
+| `ff_n40C_5v50` | −3.51 / −0.87 | −2.58 / −1.03 | 0.000 / +0.024 | 0.000 / +0.000 |
 | `ff_125C_5v50` | −4.81 / −0.62 | −3.48 / −0.85 | 0.000 / +0.212 | 0.000 / +0.200 |
 
 **One recorded miss.** With zero clock slew (`klt sta`), the 10 fF view at
-`ff_n40C_5v50` misses hold by **0.002 ns** on `_2002_/Q -> prog_addr[9]`,
-so `sta-min` is recorded as `FAIL`. Cause: hold repair now runs with the
-specified 0.1 ns clock slew and `-hold_margin 0.0`, so it leaves no slack
-for the zero-slew case, which is outside DR-0006's 0.10-1.00 ns range.
-Every reading with the specified slew meets setup and hold.
+`ff_n40C_5v50` misses hold by **0.017 ns** on `_2043_/Q -> data_oe`,
+so `sta-min` is recorded as `FAIL`. The same path reads +0.000 ns with the
+specified 0.1 ns clock slew; zero slew is outside DR-0006's 0.10-1.00 ns
+range. Every reading with the specified slew meets setup and hold. Before
+the pin stage changed (netlist `cbed5bc5…`, as of `bb03c2c`) the miss was
+0.002 ns on `prog_addr[9]`.
 
 The baseline failed setup at all eight `strobe` endpoints. DR-0006
 allows the ROM until 75 ns after launch and requires the strobe by 75 ns
@@ -237,7 +240,7 @@ through the output path and checks it against the 87.5 ns setup
 deadline and 1 ns hold, with uncertainty. Worst select setup slack is
 **+4.526 ns** at `ss_125C_4v50`, 50 fF / 1.0 ns. Worst select hold slack
 is **+0.128 ns** at `ff_n40C_5v50`, 10 fF / 0.1 ns. The limiting hold
-path overall is the `_1940_` register feedback at +0.002 ns.
+path overall is `_2043_/Q -> data_oe` at +0.000 ns, in the same view.
 
 The mapped bench watches every pin transition from 12.5 ns before the
 fetch edge to 1 ns after the read edge. It keeps watching between
@@ -255,15 +258,23 @@ after the fetch edge.
 
 #### OUT release
 
-At `46703b9`, the generic hold repair on netlist `17193928…` inserted
-one `dlyc_1` on `data_oe`. At `ss_125C_4v50` the enable fell 5.380 ns
-after capture at maximum load and 4.917 ns at minimum load. The four
-stages now driving it are `clkbuf_1 → buf_20 → buf_1 → buf_20`. The
-weaker stages give hold delay and the strong final stage drives the pin
-and strobe fanout. The same falling-edge check measures this slack
-against the 5 ns release deadline with 0.5 ns uncertainty.
+The tables give slack in ns for falling `data_oe`. The 5 ns release
+deadline includes 0.5 ns of clock uncertainty, leaving 4.5 ns from
+capture to release. The two historical column pairs use different
+pin drivers and clock conditions.
 
-| View | 50 fF / 1.0 ns before | 10 fF / 0.1 ns before | 50 fF / 1.0 ns after | 10 fF / 0.1 ns after |
+- **Single delay cell** (netlist `17193928…` at `46703b9`). One `dlyc_1`
+  drove `data_oe`. Both columns use zero clock slew. The 1.0 ns and
+  0.1 ns in their headings apply to the non-clock inputs. At
+  `ss_125C_4v50` the pin fell 5.380 ns after capture at 50 fF and
+  4.917 ns at 10 fF. [Original release measurements](https://github.com/2AMLogic/gf180-adderless-cpu/blob/f9eb7868fb37b9466015627b18aa0b315b01e92d/flow/README.md#L271-L290)
+- **Four buffers** (netlist `cbed5bc5…` at `bb03c2c`). The final
+  `buf_20` in `clkbuf_1 → buf_20 → buf_1 → buf_20` drove both the pin
+  and the strobe gates. Each column applies its listed input slew to the
+  clock as well. In the same corner the pin fell at 4.496 ns and
+  4.289 ns, respectively. [50 fF record](https://github.com/2AMLogic/gf180-adderless-cpu/blob/bb03c2cf49261a83dc235b006efc88bc58b20e67/flow/evidence/cpu-sta-max.json) · [10 fF record](https://github.com/2AMLogic/gf180-adderless-cpu/blob/bb03c2cf49261a83dc235b006efc88bc58b20e67/flow/evidence/cpu-sta-min.json)
+
+| View | Single delay cell, 50 fF / 1.0 ns | Single delay cell, 10 fF / 0.1 ns | Four buffers, 50 fF / 1.0 ns | Four buffers, 10 fF / 0.1 ns |
 | --- | ---: | ---: | ---: | ---: |
 | `ss_n40C_4v50` | +0.771 | +1.109 | +1.198 | +1.388 |
 | `ss_125C_4v50` | −0.880 | −0.417 | +0.004 | +0.211 |
@@ -271,15 +282,27 @@ against the 5 ns release deadline with 0.5 ns uncertainty.
 | `ff_n40C_5v50` | +2.773 | +2.946 | +2.835 | +2.950 |
 | `ff_125C_5v50` | +2.041 | +2.284 | +2.251 | +2.378 |
 
-The `before` columns have no clock slew; the `after` columns do.
+In the current hold-repaired netlist (`d9815ec5…`), flip-flop
+`_2043_/Q` drives `data_oe_int`, which feeds the strobe gates and the
+input of `clkbuf_1 → buf_20 → inv_1 → inv_8`. The final `inv_8` drives
+only the `data_oe` port. The table uses 1.0 ns clock slew at 50 fF and
+0.1 ns at 10 fF. [Hold-repaired netlist](netlists/adderless_core_hold.v) · [50 fF record](evidence/cpu-sta-max.json) · [10 fF record](evidence/cpu-sta-min.json)
+
+| View | 50 fF / 1.0 ns | 10 fF / 0.1 ns |
+| --- | ---: | ---: |
+| `ss_n40C_4v50` | +1.239 | +1.495 |
+| `ss_125C_4v50` | +0.076 | +0.376 |
+| `tt_025C_5v00` | +1.986 | +2.188 |
+| `ff_n40C_5v50` | +2.849 | +3.000 |
+| `ff_125C_5v50` | +2.298 | +2.472 |
 
 #### Area, structure and functional evidence
 
 - At the typical Liberty view, the `c6ae140d` baseline maps to 1,130
   cells (33,110.2 µm²). The new core maps to **1,173 cells, 34,848.8 µm²**
   before hold repair (1,176 cells, 34,875.1 µm² under klt 0.9.2), including 232 flip-flops and eight latches.
-  OpenROAD adds 54 delay cells and the four release buffers. The repaired
-  netlist has **1,231 cells, 38,110.9 µm²**, summed from the same typical
+  OpenROAD adds 62 delay cells and the four cells of the `data_oe` stage. The
+  repaired netlist has **1,239 cells, 38,448.9 µm²**, summed from the same typical
   Liberty view. This exceeds the 35,000 µm² cell budget at 70% utilization.
   DR-0006 measures row 10 on the routed placement outline.
 - `noadder`: **PASS** (issue #84). The pre-mapping check passes (no word
@@ -305,8 +328,9 @@ The `before` columns have no clock slew; the `after` columns do.
   agreement tests fail on it.
 
 The netlist estimates model zero wire delay and zero clock insertion
-latency. The slowest OUT release has **0.004 ns** left, so there is
-effectively no margin for the wire and pad; routed timing must recover it.
+latency, so routed timing must be read from the extracted record. `sta-max`
+passes; `sta-min` misses `data_oe` hold by 0.017 ns at `ff_n40C_5v50` in
+the `klt sta` reading.
 The listed select and CPU hold margins are estimates for the ideal clock
 and netlist. DR-0006 row 8 requires extracted timing with propagated
 clocks and all four electrical combinations at each corner.
@@ -326,8 +350,11 @@ request and cell-model hashes included. The comparison leaves out the PDK's
 installation time (`pdk.install.synced`); its revision and hashes stay. klt's
 per-reading STA `engine_version` is optional: missing and matching compare
 alike, and one naming another engine than the run's OpenROAD is BLOCKED (the
-same holds for the extracted views and the with-adder comparison). `make flow-cpu` currently
-returns 1 for the `sta-min` hold miss recorded above.
+same holds for the extracted views and the with-adder comparison). The runner currently
+exits 1 for the `sta-min` hold miss recorded above (`data_oe`, -0.017 ns).
+GNU Make reports that as `Error 1` and `make flow-cpu` itself returns **2**,
+so a caller branching on `$?` sees 2 for a measured FAIL as well as for
+BLOCKED; read the runner's status line or evidence to tell them apart.
 
 ## Equivalence of the mapped core and the RTL (issue #109)
 
@@ -455,8 +482,11 @@ deadline, so the request differs from `sdc()` as follows:
 
 `tools/test_flow_physical.py` checks the request against `sdc()`.
 
-`repair_design` also removes the netlist's four-cell `data_oe` buffer chain
-and drives the pin from the flip-flop. `seed` is 2: see the miss below.
+`repair_design` also removes the two buffers of the netlist's `data_oe`
+stage and keeps the two inverters, resized, so the pin still has its own
+stage. Two more request fields come from trial routes: `library.cts_buffer` is `buf_8` (klt's default is `buf_4`),
+which shortens the clock insertion delay, and `seed` is 3. See the miss
+below.
 
 ### Checks on the routed netlist
 
@@ -478,7 +508,7 @@ directed tests with max-RC SDF from the same route.
 
 `request-par.json` is the starter filled in: `adderless_core`, the
 `hold` netlist under `flow/build/`, 7-track library and site, gf180mcuC,
-`Metal3`/`Metal4` pin layers, `clk` at 100 ns, seed 2. Its power block
+`Metal3`/`Metal4` pin layers, `clk` at 100 ns, seed 3. Its power block
 keeps the starter's 7-track PDN straps (ORFS's
 `pdn_grid_strategy_7t_6M.cfg`: a 0.60 µm Metal1 followpin on the 3.92 µm
 row pitch, Metal4 straps at 44.8 µm with 0.56 µm spacing, Metal5 straps
@@ -613,39 +643,34 @@ target is missed (issue #107).
 
 | Step | Verdict | Reading |
 | --- | --- | --- |
-| `par` | PASS | 0 detailed-route violations, no unrouted net, `power.pdn: true`; input netlist `cbed5bc5…` (1,231 cells), as-built netlist `bd0f35c7…` (1,239 cells), 360 `filltie`, utilization 78.8 %. `status` is `ok_partial` for the skipped `LEF58_EOLENCLOSURE` rules on Via1-Via4 only |
+| `par` | PASS | 0 detailed-route violations, no unrouted net, `power.pdn: true`; input netlist `d9815ec5…` (1,239 cells), as-built netlist `b528120b…` (1,221 cells), 360 `filltie`, utilization 78.8 %. `status` is `ok_partial` for the skipped `LEF58_EOLENCLOSURE` rules on Via1-Via4 only |
 | `drc` | PASS | clean |
 | `lvs` | PASS | signal and power connectivity both `match` |
 | `erc` | PASS | one island per supply, zero `missing_tie` |
 | `control` | PASS | with the VDD Metal4 stripes deleted, LVS reports `power.inconsistent_pin_net` on VDD |
-| `area` | FAIL | placement core 232.40 x 227.36 um, **0.052838 mm2**, from a DRC-clean, LVS-matched layout: misses the 0.05 mm2 target, within the 0.08 mm2 fallback, not the stretch |
-| `sta` | FAIL | extracted min/max RC, propagated clock; the two `data_oe` misses below |
+| `area` | FAIL | placement core 233.52 x 227.36 um, **0.053093 mm2**, from a DRC-clean, LVS-matched layout: misses the 0.05 mm2 target, within the 0.08 mm2 fallback, not the stretch |
+| `sta` | FAIL | extracted min/max RC, propagated clock; min RC passes, the `data_oe` release below misses at max RC |
 | routed checks | PASS | `evidence/cpu-routed.json`: no adder cell or two-word carry, 35 directed and 26 agreement tests pass |
 
-The extracted-timing misses, both on `_2043_/Q` to `data_oe`, worst over the
-20 views:
+The one extracted-timing miss, on `_2043_/Q` to `data_oe`:
 
-- **OUT release:** `data_oe` falls 4.651 ns after the edge at
-  `ss_125C_4v50`, 50 fF / 1.0 ns, against 4.5 ns (**-0.151 ns**; 4.535 ns at
-  50 fF / 0.1 ns).
-- **Hold:** **-0.017 ns** at `ff_n40C_5v50`, 10 fF, in the `klt sta` reading
-  (no clock input slew). The OpenROAD reading with the clock slew applied is
-  +0.001 ns.
+- **OUT release:** `data_oe` falls after the edge at `ss_125C_4v50` in
+  4.602 ns at 50 fF / 1.0 ns (**-0.102 ns** against 4.5 ns) and 4.502 ns at
+  10 fF / 1.0 ns (**-0.002 ns**). It passes at 0.1 ns slew (4.485 ns at
+  50 fF) and at the other four corners.
 
-Every other setup and hold reading is nonnegative, including `prog_data`
-(-1.399 ns before), the `irq` second stage (-0.160 ns before, +0.872 ns now)
-and `select` (-0.113 ns before).
+Every setup and hold reading is nonnegative. The smallest min-RC hold at
+`ff_n40C_5v50` is +0.021 ns on `data_oe` (`klt sta`, 10 fF).
 
-The two misses pull against each other: one flip-flop drives the pin and its
-eight internal loads, so a stronger drive or less delay helps the release at
-the slow view and costs hold at the fast one. A buffer that isolates the pin
-would have to survive `repair_design`; this request cannot ask for that. It
-needs a post-route edit (`klt place-and-route --eco`) or an RTL change that
-separates the pin from the internal enable.
+The route before this one (netlist `cbed5bc5…`, seed 2, klt's default clock
+buffer) released in 4.651 ns (-0.151) and missed `data_oe` hold by 0.017 ns.
+The two checks pull against each other: delay or drive that helps one costs
+the other. [Later `data_oe` trials](data-oe-trials.md) lists what was tried
+and the lead not yet followed up.
 
-Trial routes of the same netlist that led to this request (extracted timing,
-worst slack in ns; "rest" is every other reading). Only the committed row is
-recorded evidence.
+Trial routes that led to the request's I/O delays, on that earlier netlist
+(extracted timing, worst slack in ns; "rest" is every other reading). None of
+these rows is recorded evidence.
 
 | Repair corner | `data_oe` `max_ns` | seed, utilization | `data_oe` release | rest |
 | --- | ---: | --- | ---: | --- |
@@ -656,7 +681,7 @@ recorded evidence.
 | `tt_025C_5v00` | 97.8 | 1, 70 % | -0.08 | `prog_data` hold -0.04 |
 | `tt_025C_5v00` | 98.3 | 1, 70 % | -0.03 | `data_oe` hold -0.03 |
 | `tt_025C_5v00` | 98.3 | 1, 68 % (core 0.054527 mm²) | -0.01 | `prog_data` hold -0.12 |
-| `tt_025C_5v00` | 98.3 | 2, 70 % (committed) | -0.15 | `data_oe` hold -0.017 |
+| `tt_025C_5v00` | 98.3 | 2, 70 % | -0.15 | `data_oe` hold -0.017 |
 
 The margins that did close are placement-specific: several are tight, and a
 change to the netlist or request needs a fresh reading.
@@ -698,7 +723,7 @@ a pass. The script hashes the exact bytes it measures and holds the flow's
 build lock. It first runs the shared pin check: any other klt is BLOCKED and
 the record stands. `evidence/cpu-tap-distance.json` records the klt version
 that measured it and, against the
-15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.775 um
+15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.765 um
 for NMOS**, with **0 um2 of PMOS diffusion outside the well-clipped reach**.
 Its control removes the 360 `filltie` cells and fails. The
 pitch in one row overstates the distance because the taps of neighbouring
@@ -773,6 +798,10 @@ typical Liberty view, the hold repair's views, the structural check's
 findings, the suite results, each view's fmax, setup and hold paths and
 slack, power estimate and basis; then the workloads and the deltas) and
 `measurements/adder-ref-comparison.md`, the table generated from it.
+The hold step's `data_oe` stage was chosen for the product core. On the
+baseline, the current estimates miss the OUT release by up to 3.113 ns
+(`sta-max` and `sta-min`, the two slow views), so the baseline's pin timing
+is a recorded miss and not a like-for-like timing result.
 [measurements/README.md](../measurements/README.md) reads them. The
 baseline's own structural-check record is a summary (findings, witnesses,
 cone classes); the product's full cone inventory stays in

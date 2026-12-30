@@ -4,6 +4,7 @@
   "netlist": "build/cpu/hold/adderless_core_hold.v",
   "hdl_toplevel": "adderless_core",
   "pdk": { "cell_library": "gf180mcu_fd_sc_mcu7t5v0", "corner": "tt_025C_5v00" },
+  "library": { "cts_buffer": "gf180mcu_fd_sc_mcu7t5v0__buf_8" },
   "floorplan": {
     "method": "utilization",
     "utilization_pct": 70,
@@ -94,7 +95,7 @@
       "halt": {"min_ns": -1.0, "max_ns": 75.0}
     }
   },
-  "seed": 2,
+  "seed": 3,
   "target_stage": "route",
   "outputs": { "dir": "build/par-cpu" },
   "portable_paths": true

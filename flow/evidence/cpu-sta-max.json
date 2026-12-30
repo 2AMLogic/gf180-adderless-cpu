@@ -66,10 +66,10 @@
    },
    "corner": "ss_n40C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 3.302,
+    "arrival_ns": 3.261,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 1.198,
+    "slack_ns": 1.239,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -88,9 +88,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -111,8 +111,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -206,7 +206,7 @@
      },
      "combinational": {
       "internal": 0.382,
-      "leakage": 0.000108,
+      "leakage": 0.000109,
       "switching": 0.269,
       "total": 0.651
      },
@@ -229,10 +229,10 @@
       "total": 1.3
      }
     },
-    "internal": 1.60393,
-    "leakage": 0.000184085,
+    "internal": 1.60394,
+    "leakage": 0.00018492,
     "switching": 0.347415,
-    "total": 1.95153
+    "total": 1.95154
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -379,10 +379,10 @@
    },
    "corner": "ss_125C_4v50",
    "data_oe_release_path": {
-    "arrival_ns": 4.496,
+    "arrival_ns": 4.424,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 0.004174,
+    "slack_ns": 0.07599,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -401,9 +401,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -424,8 +424,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -518,8 +518,8 @@
       "total": 0.00389
      },
      "combinational": {
-      "internal": 0.42,
-      "leakage": 0.000655,
+      "internal": 0.421,
+      "leakage": 0.000661,
       "switching": 0.271,
       "total": 0.692
      },
@@ -542,10 +542,10 @@
       "total": 1.34
      }
     },
-    "internal": 1.68615,
-    "leakage": 0.000937358,
+    "internal": 1.68616,
+    "leakage": 0.00094354,
     "switching": 0.350194,
-    "total": 2.03728
+    "total": 2.0373
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -692,10 +692,10 @@
    },
    "corner": "tt_025C_5v00",
    "data_oe_release_path": {
-    "arrival_ns": 2.546,
+    "arrival_ns": 2.514,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 1.954,
+    "slack_ns": 1.986,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -714,9 +714,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -737,8 +737,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -832,7 +832,7 @@
      },
      "combinational": {
       "internal": 0.535,
-      "leakage": 0.000136,
+      "leakage": 0.000137,
       "switching": 0.329,
       "total": 0.864
      },
@@ -855,10 +855,10 @@
       "total": 1.62
      }
     },
-    "internal": 2.06605,
-    "leakage": 0.000235628,
+    "internal": 2.06606,
+    "leakage": 0.000236684,
     "switching": 0.425144,
-    "total": 2.49143
+    "total": 2.49144
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -1005,10 +1005,10 @@
    },
    "corner": "ff_n40C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 1.665,
+    "arrival_ns": 1.651,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.835,
+    "slack_ns": 2.849,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -1027,9 +1027,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -1050,8 +1050,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -1144,8 +1144,8 @@
       "total": 0.00568
      },
      "combinational": {
-      "internal": 0.688,
-      "leakage": 0.000164,
+      "internal": 0.689,
+      "leakage": 0.000165,
       "switching": 0.397,
       "total": 1.09
      },
@@ -1168,10 +1168,10 @@
       "total": 1.99
      }
     },
-    "internal": 2.56465,
-    "leakage": 0.000285099,
+    "internal": 2.56469,
+    "leakage": 0.000286354,
     "switching": 0.511956,
-    "total": 3.07689
+    "total": 3.07693
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -1318,10 +1318,10 @@
    },
    "corner": "ff_125C_5v50",
    "data_oe_release_path": {
-    "arrival_ns": 2.249,
+    "arrival_ns": 2.202,
     "endpoint": "data_oe",
     "required_ns": 4.5,
-    "slack_ns": 2.251,
+    "slack_ns": 2.298,
     "startpoint": "_2043_/Q",
     "status": "ok",
     "transition": "fall"
@@ -1340,9 +1340,9 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 1230,
-      "population": 4519,
-      "skipped_count": 3271,
+      "limited_count": 1238,
+      "population": 4535,
+      "skipped_count": 3279,
       "unlimited_count": 18,
       "unlimited_sample": [
        "irq",
@@ -1363,8 +1363,8 @@
      "coverage": "checked",
      "limit_census": {
       "count_unit": "pins",
-      "limited_count": 4220,
-      "population": 4519,
+      "limited_count": 4236,
+      "population": 4535,
       "skipped_count": 243,
       "unlimited_count": 56,
       "unlimited_sample": [
@@ -1458,7 +1458,7 @@
      },
      "combinational": {
       "internal": 0.75,
-      "leakage": 0.00617,
+      "leakage": 0.00621,
       "switching": 0.396,
       "total": 1.15
      },
@@ -1481,10 +1481,10 @@
       "total": 2.06
      }
     },
-    "internal": 2.6962,
-    "leakage": 0.0113506,
+    "internal": 2.69623,
+    "leakage": 0.0113922,
     "switching": 0.511304,
-    "total": 3.21885
+    "total": 3.21893
    },
    "sdf": null,
    "setup_violation_count": 0,
@@ -1618,7 +1618,7 @@
   "geometry_source": "netlist_estimate",
   "input_transition_ns": 1.0,
   "load_pf": 0.05,
-  "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+  "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
   "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
  },
  "geometry_source": "netlist_estimate",

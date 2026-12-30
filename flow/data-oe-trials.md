@@ -108,3 +108,40 @@ and the estimates then miss release by more than 2 ns, so it was not routed.
 3. The equivalence proof (`make flow-equiv`, added since these trials
    began) on a netlist with a duplicated flip-flop. It was not run.
 4. Regenerating every record from the hold step on.
+
+## A pin stage without a copy, and the clock-tree buffer (adopted in part)
+
+The sections above are kept as written; where they say the committed netlist
+and route are unchanged, that was true when they were recorded. This attempt
+changed both. The hold step now puts `clkbuf_1 -> buf_20 -> inv_1 -> inv_8`
+between the enable flip-flop and the `data_oe` port, with the internal loads
+left on the flip-flop, and the request sets `library.cts_buffer` to `buf_8`
+(klt's default is `buf_4`) and `seed` 3. The recorded result is in
+[the physical flow notes](README.md#what-the-committed-evidence-says): hold
+closes and the OUT release still misses. The proof of equivalence passes on
+this netlist. It could not be run on the copy-flip-flop netlist above:
+`flow/flow_equiv.py` stops as BLOCKED because the repaired netlist's
+sequential cells are not the synthesized ones.
+
+Screening routes (hand-run, OpenROAD with the clock slew applied on extracted
+SPEF, not signoff evidence; `clock` is `library.cts_buffer`). Release is at
+`ss_125C_4v50`, 50 fF / 1.0 ns, budget 4.5 ns; hold is the `data_oe` or
+worst slack at `ff_n40C_5v50`, 10 fF, the lower of the two slews.
+
+| Pin path | clock | seed | other request change | release | hold |
+| --- | --- | ---: | --- | ---: | ---: |
+| committed netlist before this change | `buf_4` | 2 | none | 4.651 | +0.001 |
+| same | `clkbuf_8` | 2 | none | 4.360 | **-0.121** |
+| same | `clkbuf_16` | 2 | none | 4.277 | **-0.154** |
+| copy flip-flop, `inv_1 -> inv_16` | `buf_8` | 3 | none | 4.017 | **-0.141** |
+| no copy, `inv_1 -> inv_8` | `buf_8` | 2 | none | **4.705** | +0.026 |
+| same (recorded) | `buf_8` | 3 | none | **4.602** | +0.039 |
+| same | `buf_8` | 4 | none | **4.637** | +0.032 |
+| same | `clkbuf_8` | 2 | none | **4.774** | +0.024 |
+| same | `buf_8` | 3 | `max_fanout` 16 | 4.232 | **-0.086** |
+| same | `buf_8` | 3 | `max_transition_ns` 1.5 | 4.418 | **-0.035**, and `select[3]` setup **-1.087** |
+| no copy, `inv_1 -> inv_16` | `buf_8` | 2 | none | **5.037** | +0.022 |
+
+`max_fanout` 16 is the lead not yet followed up: it meets the release with
+0.27 ns to spare and needs 0.09 ns of hold on `data_oe`. Lowering the
+request's `data_oe` `min_ns` did not change a pre-route hold estimate.

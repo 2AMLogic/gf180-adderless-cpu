@@ -18,7 +18,7 @@
    {
     "path": null,
     "scope": "external",
-    "sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+    "sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28"
    },
    {
     "path": "rtl/adderless_cpu.v",
@@ -54,7 +54,7 @@
   "claim": "the mapped CPU core passes the directed tests of verification/test_cpu.py under Icarus at zero delay with the PDK's functional cell models, inside the RTL tri-state wrapper",
   "defines": {},
   "klt_version": "klt 0.10.15.dev589+g1d6a1014936f",
-  "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
+  "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
   "request_sha256": "4792f4129f109cb0478268a3cf916af38abe782d6b3152c491ef8dc19950d165",
   "state_map_derived_from_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
   "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba"
