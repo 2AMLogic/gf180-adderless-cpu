@@ -16,6 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from check_signoff import klt_json, klt_path
+
 ROOT = Path(__file__).resolve().parent.parent
 CHECK = ROOT / "signoff" / "check_signoff.py"
 REPORT = "signoff/tier-report.json"
@@ -46,6 +48,20 @@ def set_status(item: int, status: str):
     return edit
 
 
+def drop_delay(path: Path) -> None:
+    report = json.loads(path.read_text())
+    report["environment"]["sdf"]["dropped"]["iopath_bus_bit_modpath"] = {"count": 1}
+    path.write_text(json.dumps(report))
+
+
+def substitute_sdf(path: Path) -> None:
+    report = json.loads(path.read_text())
+    other = "0" * 64
+    report["provenance"]["sdf_sha256"] = other
+    report["environment"]["sdf"]["file"]["sha256"] = "sha256:" + other
+    path.write_text(json.dumps(report, indent=2) + "\n")
+
+
 # (name, file to change, change, text the failure must contain)
 CASES = [
     ("RTL, one byte", "rtl/adderless_core.v", one_byte, "rtl/adderless_core.v"),
@@ -55,6 +71,14 @@ CASES = [
      "verification/test_cpu.py"),
     ("bench dependency, one byte", "verification/cpu_bench.py", one_byte,
      "verification/cpu_bench.py"),
+    ("mismatched SDF", "verification/evidence/cpu-routed.json",
+     replace('"sdf_sha256": "', '"sdf_sha256": "0'), "annotated SDF differs"),
+    ("SDF cell delay dropped", "verification/evidence/cpu-routed.json",
+     drop_delay, "items.6.status"),
+    ("different SDF, same source set", "verification/evidence/cpu-routed.json",
+     substitute_sdf, "cpu-routed.json: differs from its physical record pin"),
+    ("route replaced", "flow/evidence/cpu-par.json",
+     replace('"adderless_core.def": "', '"adderless_core.def": "0'), "different routes"),
     ("license, one byte", "LICENSE", one_byte, "LICENSE"),
     ("stale klt pin", "signoff/item9-inventory.json",
      replace('"klt": "', '"klt": "stale-'), "check failed: tool_version"),
@@ -106,6 +130,20 @@ def main() -> int:
         check=True, capture_output=True, text=True).stdout.split("\0")
     files = [f for f in files if f and (ROOT / f).is_file()
              and not (ROOT / f).is_symlink()]
+    # Grade the passing mapped suite in place of the routed one. Remove the
+    # positive report's pin so the negative result specifically tests SDF.
+    with tempfile.TemporaryDirectory(dir=ROOT / "signoff") as tmp:
+        manifest = json.loads((ROOT / "signoff/block-manifest.json").read_text())
+        manifest["evidence"]["7"] = {"file": "verification/evidence/cpu-mapped.json",
+                                     "require_sdf_delay_complete": True}
+        path = Path(tmp) / "zero-delay.json"
+        path.write_text(json.dumps(manifest))
+        _, report = klt_json(klt_path(), ROOT, ["--manifest", str(path)])
+        row = next(row for row in report["items"] if row["id"] == 7)
+        if (row["status"], row["reason"]) != ("unmet", "not_post_layout"):
+            print(f"FAIL: zero-delay substitution: {row['status']}, {row['reason']}")
+            return 1
+        print("ok: zero-delay substitution grades unmet / not_post_layout")
     failures = 0
     code, out = run_case(files, None, None)
     ok = code == 0

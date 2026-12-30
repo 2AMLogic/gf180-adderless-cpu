@@ -176,6 +176,11 @@ def cell_only_sdf(sdf, instances):
     sdf = sdf[:root.start()] + sdf[root.end():]
     if "(INTERCONNECT" in sdf:
         raise ValueError("expected cell-only SDF after stripping zero-delay wires")
+    return cell_delay_envelopes(sdf, instances)
+
+
+def cell_delay_envelopes(sdf, instances):
+    """Match and normalize cell paths after the caller handles the root wires."""
     merged = 0
     remaining = instances.copy()
 

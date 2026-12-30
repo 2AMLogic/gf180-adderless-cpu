@@ -3,7 +3,7 @@
 The block manifest for the CPU and the tier report `klt signoff` grades from
 it, with the `klt` pinned to commit `1d6a1014936f` in `layout/toolchain.json`.
 
-**The report says `tier: null`, with 5 of 11 T1 items met. No tier is claimed.**
+**The report says `tier: null`, with 6 of 11 T1 items met. No tier is claimed.**
 The spec is ratified; the manifest lists its eleven rows. A ratified row is a
 target, not a result.
 
@@ -26,6 +26,7 @@ make signoff-check signoff-tests   # the drift check and its failing cases
 | 1 Design sources | `rtl/adderless_core.v`, `rtl/adderless_cpu.v`, the synthesis request and the two netlists in `flow/netlists/` (as synthesized, and hold-repaired), by the digests `flow/evidence/cpu-synth.json` and `cpu-hold.json` recorded | Synthesis is not re-run. Equivalence of netlist and RTL is not proved (#109) |
 | 3 DRC clean | Zero violations in the 84 rules the curated gf180mcu deck evaluated. See [DRC coverage](#drc-coverage) for the gaps | Full foundry DRC |
 | 4 LVS clean | KLayout gate-level LVS matches the routed Verilog. The VDD/VSS pin-to-net check also matches across 3,469 instances | Transistor-level cell internals, IR drop and electromigration |
+| 7 Post-layout verification | All 35 directed CPU tests pass with extracted max-RC SDF at 10 MHz. [Report](../verification/evidence/cpu-routed.json), [reproduction](../verification/README.md#routed-cpu-suite-digital-t1-item-7) | Other PVT views and extracted setup/hold closure (#107) |
 | 9 Testbenches shipped | The CPU benches in `item9-inventory.json`, the files they use, and each bench's `make` cold start | `make select-bench` needs the PDK and OpenROAD, and `make adder-ref-rtl` the PDK cell models. The mapped-netlist suites run only inside `make flow-cpu` and `make compare`, which exit 1 on the recorded `sta-min` hold miss (-0.002 ns), so no mapped run is a listed cold start. The cold starts ran at attestation; the check does not re-run them |
 | 10 Repo hygiene | `LICENSE`, `README.md`, the target table, the verification and flow pages and the CI workflow, by raw bytes; the pin check and its failing cases | What the pages say |
 
@@ -66,7 +67,7 @@ Removing all 360 tap cells makes the control fail.
 
 ## Unmet items
 
-Items 5 through 8 grade `no_evidence`. Items 2 and 11 cite the routed CPU
+Items 5, 6 and 8 grade `no_evidence`. Items 2 and 11 cite the routed CPU
 and have the specific grading reasons below.
 
 | Item | Why it is unmet | Closes with |
@@ -74,7 +75,6 @@ and have the specific grading reasons below.
 | 2 Layout | `partial_coverage`. The route finished with zero unrouted nets and zero detailed-route violations. OpenROAD skipped `LEF58_EOLENCLOSURE` on Via1–Via4, so the P&R report is `ok_partial`. The repository stores the GDS digest only | A committed, reproducible routed stream and its item-2 attestation |
 | 5 Corner verification vs a ratified spec | `cpu-sta-extracted.json` records hold, setup and `data_oe` release misses. The functional suite passes (`verification/evidence/cpu.json`) and covers the functional part of this item | #107, then #114 |
 | 6 Monte Carlo | No report, and no statement that no spec row is statistical | #114 |
-| 7 Post-layout verification | No SDF-annotated run on a routed netlist | #113 |
 | 8 Characterization report | No report | #115 |
 | 11 Power delivery | `supply_spec_incomplete`. The ERC record retains the spec digest and the flow command, but drops the top-level `spec` path the grader uses to open the supply declaration. The P&R part also reports `ok_partial` | A gradeable ERC envelope naming the hashed spec and a passing P&R citation |
 
@@ -100,9 +100,14 @@ It fails when:
   its GDS, placement DEF or LVS reference digest disagrees with the route;
 - a credited physical item relies on a failed flow verdict or unchecked LVS supplies;
 - a netlist digest in the item-1 inventory differs from the flow record;
+- the item-7 simulation names a different routed DEF, netlist, extraction or directed bench;
 - `klt` itself fails.
 
-`test_check_signoff.py` shows these failing on temporary copies.
+`test_check_signoff.py` exercises these failures on temporary copies. It
+also grades the passing zero-delay mapped report as an item-7 citation.
+That control must return `unmet / not_post_layout`. The routed citation
+requires `require_sdf_delay_complete`, so dropping a cell delay fails the
+signoff check.
 
 The item-10 inventory binds hygiene files by raw bytes, so **any edit to
 `README.md`, the CI workflow or another item-10 file turns the job red**
@@ -129,8 +134,11 @@ git add signoff flow/netlists      # klt binds tracked files only
 For a new route, review the flow verdicts and the controls together. Take the
 physical citations' `content_hash` values from the inputs the tools checked,
 copy item 3's three disclosed lists from `cpu-drc.json`, and use `sha256sum`
-on the six physical JSON files for `physical_record_sha256`. Then regenerate
-the tier report and run `make signoff-check signoff-tests`.
+on the six physical JSON files for `physical_record_sha256`. Re-run
+`make cpu-routed-write` and include the SHA-256 of the new
+`verification/evidence/cpu-routed.json` in that map. This binds the SDF
+and test results as well as the HDL source set. Then regenerate the tier
+report and run `make signoff-check signoff-tests`.
 
 When the netlists change, copy them from `flow/build/` after `make flow-cpu`
 (`synth-cpu/adderless_core_synth.v`, `cpu/hold/adderless_core_hold.v`) and take

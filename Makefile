@@ -2,7 +2,7 @@
 	flow-smoke-write flow-tests check-rtl cpu cpu-control sim-tests asm-tests \
 	agreement agreement-control agreement-tests no-adder-tests \
 	no-adder-netlists flow-cpu flow-cpu-write flow-cpu-par flow-cpu-par-write flow-cpu-tap \
-	tap-distance-tests \
+	tap-distance-tests cpu-routed cpu-routed-write \
 	adder-ref-tests compare compare-write random random-write random-control \
 	random-ci random-seed select-bench adder-ref-rtl signoff-check signoff-tests clean
 
@@ -71,6 +71,7 @@ flow-tests:
 	python3 -I tools/test_flow_exits.py
 	python3 -I -B tools/test_flow_cpu.py
 	python3 -I -B tools/test_flow_physical.py
+	python3 -I -B tools/test_routed_sim.py
 
 # Instruction-level simulator (issue #65): the DR-0005 expected traces,
 # conformance, interrupt timing and the negative controls.  Standard
@@ -194,6 +195,10 @@ flow-cpu-par: $(FV_VENV)/bin/klt
 
 flow-cpu-par-write: $(FV_VENV)/bin/klt
 	"$(FV_VENV)/bin/python" flow/flow_physical.py --venv "$(FV_VENV)" --write
+
+# Item 7. Reuse a saved route with ROUTED_FLAGS=--from-par.
+cpu-routed cpu-routed-write: $(FV_VENV)/bin/klt
+	"$(FV_VENV)/bin/python" flow/routed_sim.py --venv "$(FV_VENV)" $(ROUTED_FLAGS) $(if $(filter cpu-routed-write,$@),--write)
 
 # DF.13_MV / DF.14_MV on the routed DEF flow-cpu-par leaves behind, which
 # the DRC deck only approximates.  Check mode against
