@@ -178,9 +178,14 @@
       "file": "flow/evidence/cpu-lvs.json",
       "content_hash": "sha256:b60ecfe4a85d1e72aba5edfc83b81a15f18bd54530faa9c2885224ba03c73240"
     },
+    "7": {
+      "file": "verification/evidence/cpu-routed.json",
+      "require_sdf_delay_complete": true,
+      "content_hash": "sha256:a50246a1301c37640bf15ccbd77f0c6d54f0270c2ed8e18c560a9ba567add5d6"
+    },
     "9": {
       "file": "signoff/envelopes/item9.json",
-      "content_hash": "sha256:a6c6e81fd755c66cc097328cfc0e2e9b0252a68a49fb00fca43e04ac44a257c5"
+      "content_hash": "sha256:72ac2a6193f1feee6824c30c8709a2fe885bf1ce5888e8c4354a95eb78132e06"
     },
     "10": {
       "file": "signoff/envelopes/item10.json",
@@ -208,6 +213,7 @@
     "flow/evidence/cpu-tap-distance.json": "d0179fa2e61662a310cdf3e95393ec45401c3c257535add0ec93501a017fb5b2",
     "flow/evidence/cpu-lvs.json": "436d6813e1db986378cfb9bbfc4a3ce30bba1cb0d22cf46593adf934d155325a",
     "flow/evidence/cpu-erc.json": "e3a53c59875f4900e07ec522f0f347bb0b57c155b3b02f3b454ba59e63ce3c6d",
-    "flow/evidence/cpu-supply-control.json": "5f1ea941df922dac7a852402a08edf11d4bd58480bc28eb0f3f0c22bd7b55f82"
+    "flow/evidence/cpu-supply-control.json": "5f1ea941df922dac7a852402a08edf11d4bd58480bc28eb0f3f0c22bd7b55f82",
+    "verification/evidence/cpu-routed.json": "68edd6f8293f5b0202a5b3e3147b3cf9ca879aa90c1a90472db7db7721aecccc"
   }
 }

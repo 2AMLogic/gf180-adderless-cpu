@@ -396,8 +396,14 @@ so `flow/routed_checks.py` (run by `make flow-cpu-par`) repeats the structural
 no-adder check, the 35 directed tests and the agreement suite on the as-built
 `flow/build/par-cpu/adderless_core.v`, whose digest must be the one
 `cpu-par.json` records, and writes or checks `evidence/cpu-routed.json`. The
-simulations are zero delay. The no-adder checker treats non-inverting buffer
-copies of a latch enable as one enable.
+simulations use zero delay. The structural record archives the compact cone
+inventory for closed and transparent latches, the operand classifications and
+the reason for each excluded carry signature. The no-adder checker treats
+non-inverting buffer copies of a latch enable as one enable.
+
+For signoff item 7, `make cpu-routed ROUTED_FLAGS=--from-par` runs the
+directed tests with max-RC SDF from the same route.
+[Item 7 reproduction and evidence](../verification/README.md#routed-cpu-suite-digital-t1-item-7)
 
 ### Power geometry: a decision about the real block
 

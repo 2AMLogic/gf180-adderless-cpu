@@ -69,6 +69,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import flow_cpu as cpu  # noqa: E402
+from flow_cpu import pdk_libs  # noqa: E402
 import flow_smoke as smoke  # noqa: E402
 
 REPO = smoke.REPO
@@ -346,20 +347,6 @@ def prepare_netlist(klt: Path, env: dict) -> dict:
     return {"netlist": hr["netlist"], "sha": hr["sha"],
             "synth_sha": hr["synth_sha"], "cells_added": hr["cells_added"],
             "why": ""}
-
-
-def pdk_libs(klt: Path, env: dict) -> Path:
-    """The PDK's standard-cell directory; ValueError with klt's diagnostic."""
-    proc = subprocess.run(
-        [str(klt), "pdk", "find", "--format", "json", "--pdk", PDK_VARIANT],
-        capture_output=True, text=True, env=env)
-    try:
-        if proc.returncode:
-            raise ValueError
-        return Path(json.loads(proc.stdout)["root"]) / PDK_VARIANT / "libs.ref" / LIB
-    except (ValueError, KeyError, TypeError):
-        raise ValueError(f"klt pdk find exit {proc.returncode}: "
-                         f"{smoke.tail((proc.stderr or proc.stdout)[-600:])}") from None
 
 
 def identity_reasons(net: dict) -> list:
@@ -1156,11 +1143,14 @@ def route_run(request: str, net: dict, cmd: list, env: dict, versions: dict, rep
     return run
 
 
-def main() -> int:
+def main(after_route=None) -> int:
+    """Run through signoff, or hand a verified route to another consumer
+    while the physical build lock is still held (the routed CPU simulation)."""
     global KLT, ISSUE, PDK_LIBS
     for sig in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, terminate)
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(description=after_route.__doc__ if after_route else __doc__,
+                                 formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true",
                     help="write the committed evidence from this run")
     ap.add_argument("--venv", default=str(REPO / ".venv-fv"))
@@ -1180,9 +1170,10 @@ def main() -> int:
 
     pin = cpu.load_module("toolchain_pin", REPO / "layout/toolchain_pin.py")
     try:
-        problems = pin.check_pin(KLT, pin.load_pin(str(REPO)),
-                                 needed=[s.command for s in STEPS if s.command in smoke.SCRUB]
-                                 + ["synthesize"])
+        needed = [s.command for s in STEPS if s.command in smoke.SCRUB] + ["synthesize"]
+        if after_route:
+            needed.append("functional-verification")
+        problems = pin.check_pin(KLT, pin.load_pin(str(REPO)), needed=needed)
     except pin.PinError as exc:
         problems = [str(exc)]
     if problems:
@@ -1204,18 +1195,19 @@ def main() -> int:
     # flow_cpu clears the synthesis and hold-repair directories this run
     # writes and routes from: both runners hold the same lock.
     with cpu.build_lock():
-        return run_flow(args, env, versions)
+        return run_flow(args, env, versions, after_route)
 
 
-def run_flow(args, env: dict, versions: dict) -> int:
+def run_flow(args, env: dict, versions: dict, after_route=None) -> int:
     if not args.from_par:
         (REPO / BUILD_REL / "par-report.json").unlink(missing_ok=True)  # legacy cache
     if not args.from_par and (REPO / PAR_DIR).exists():
         # Invalidate the previous attempt even if synthesis or the router fails.
         shutil.rmtree(REPO / PAR_DIR)
     over = {"utilization_pct": args.utilization} if args.utilization is not None else {}
-    shutil.rmtree(REPO / WORK, ignore_errors=True)
-    (REPO / WORK).mkdir(parents=True)
+    if after_route is None:
+        shutil.rmtree(REPO / WORK, ignore_errors=True)
+        (REPO / WORK).mkdir(parents=True)
 
     net = prepare_netlist(KLT, env)
     extra = {"synth_netlist_sha256": net.get("synth_sha"),
@@ -1236,6 +1228,9 @@ def run_flow(args, env: dict, versions: dict) -> int:
                 if records[n]["flow"]["verdict"] == "BLOCKED"]
 
     if net["netlist"] is None:
+        if after_route:
+            print(f"BLOCKED: no hold-repaired netlist ({net['why']})")
+            return EXIT["BLOCKED"]
         for step in STEPS:
             keep(step.name, blocked(fresh(step.name),
                                     [f"not reached: no hold-repaired netlist ({net['why']})"]))
@@ -1274,6 +1269,11 @@ def run_flow(args, env: dict, versions: dict) -> int:
         else:
             verdict, gates, reasons = judge_par(par_report, net)
             keep("par", record(flow, verdict, gates, par_report, reasons))
+
+        if after_route:
+            if records["par"]["flow"]["verdict"] != "PASS":
+                return worst(records)
+            return after_route(records["par"], env, args.write)
 
         # drc, lvs, erc, in the smoke flow's order
         for name in ("drc", "lvs", "erc"):

@@ -14,8 +14,10 @@ Timing inside a cycle, from the rising edge that opens it:
   99 ns   the same pins must not have moved
   100 ns  rising edge
 
-These are RTL (zero delay) checks of ownership and capture.  They say
-nothing about routed setup, hold or release (DR-0003 step 4).
+The directed suite samples ownership and capture. With ADDERLESS_ROUTED
+it observes the routed pins. Its architectural probes wait for the clock
+tree and clock-to-Q delays. The next cycle's pin events are scheduled
+from the actual clock edge, including time already spent reading state.
 
 Mapped view (issue #81).  With ADDERLESS_STATE_MAP set, u_cpu.u_core is
 the synthesized core and this module is the adaptation layer: the
@@ -39,6 +41,8 @@ from cocotb.types import LogicArray
 
 NOP = 0xE3
 ROM_SIZE = 2048
+# Observe the routed state after clock-to-Q and before the T/8 ACK sample.
+POST_EDGE_NS = 8
 
 # adderless_core's state encoding; keep the two lists together.
 (FETCH, OPND, JUMP, OUT, IN, RET, REI2, REI3, WAIT, ACK, VEC,
@@ -82,6 +86,7 @@ class Monitor:
 
     def __init__(self, dut):
         self.dut = dut
+        self.enabled = True
         self.violations = []
         self.select_changes = []   # (time ns, value)
 
@@ -91,6 +96,8 @@ class Monitor:
             await First(ValueChange(d.drv_en), ValueChange(d.strobe),
                         ValueChange(d.select))
             await ReadOnly()
+            if not self.enabled:
+                continue
             now = cocotb.utils.get_sim_time(unit="ns")
             drv, strobe, select = (int(d.drv_en.value), int(d.strobe.value),
                                    int(d.select.value))
@@ -149,14 +156,20 @@ class Stack:
 
 class Bench:
     def __init__(self, dut):
+        self.routed = os.environ.get("ADDERLESS_ROUTED") == "1"
+        if self.routed:
+            dut = dut.klt_sdf_dut.bench
         self.dut = dut
         self.core = dut.u_cpu.u_core
+        if self.routed:
+            self.core = self.core.scalar
         self.pending = {}
         state_map = os.environ.get("ADDERLESS_STATE_MAP")
         if state_map:
             self._map_registers(json.load(open(state_map)))
         self._rom = None
         self.monitor = Monitor(dut)
+        self.monitor.enabled = not self.routed
         cocotb.start_soon(self.monitor.run())
 
     def _map_registers(self, state_map):
@@ -195,15 +208,22 @@ class Bench:
             value = Force(bit if bit is not None else
                           flop[self.q_pin[i]].value)
             flop[self.d_pin[i]].value = value
-        await Timer(1, unit="ns")
+        if self.routed and clk_was:
+            await self._until(50)
+        else:
+            await Timer(1, unit="ns")
         d.clk.value = 0
-        await Timer(1, unit="ns")
+        await Timer(50 if self.routed else 1, unit="ns")
         d.clk.value = 1
-        await Timer(1, unit="ns")
+        if self.routed:
+            self.edge_ps = cocotb.utils.get_sim_time(unit="ps")
+        await Timer(POST_EDGE_NS if self.routed else 1, unit="ns")
         for i, flop in enumerate(self.flops):
             flop[self.d_pin[i]].value = Release()
         self.pending = {}
         if not clk_was:
+            if self.routed:
+                await self._until(50)
             d.clk.value = 0
         await Timer(1, unit="ns")
 
@@ -229,6 +249,8 @@ class Bench:
         start of cycle 1.  R0-R6 have no reset, so `scrub` returns them to
         unknown: a value left by an earlier program cannot be read back."""
         d = self.dut
+        if self.routed:
+            self.monitor.enabled = False
         if image is not None or self._rom is None:
             self.load(image or {})
         d.rst_n.value = 0
@@ -250,7 +272,9 @@ class Bench:
         d.clk.value = 0
         await Timer(20, unit="ns")
         d.clk.value = 1
-        await Timer(1, unit="ns")
+        if self.routed:
+            self.edge_ps = cocotb.utils.get_sim_time(unit="ps")
+        await Timer(POST_EDGE_NS if self.routed else 1, unit="ns")
         d.rst_n.value = 1
         self.n = 0
         self.irq = False
@@ -261,6 +285,7 @@ class Bench:
         self.written = {0}                         # register fields defined
         self._drive_port = None
         self._last_fetch = None
+        self.monitor.enabled = True
         self.monitor.violations.clear()
         self.monitor.select_changes.clear()
 
@@ -333,10 +358,13 @@ class Bench:
         d = self.dut
         await self._flush()
         self.n += 1
-        await Timer(1, unit="ns")                  # t = 1
-        d.irqc_oe.value = 0
-        d.per_oe.value = 0
-        await Timer(11.5, unit="ns")               # t = 12.5 = T/8
+        if self.routed:
+            await self._until(12.5)
+        else:
+            await Timer(1, unit="ns")              # t = 1
+            d.irqc_oe.value = 0
+            d.per_oe.value = 0
+            await Timer(11.5, unit="ns")           # t = 12.5 = T/8
         ack_early = int(d.ack.value)
         vector = None
         if ack_early:
@@ -380,7 +408,22 @@ class Bench:
         d.clk.value = 1
         if self.auto_check:
             self.check_invariants(snap)
+        if self.routed:
+            self.edge_ps = cocotb.utils.get_sim_time(unit="ps")
+            await Timer(1, unit="ns")
+            d.irqc_oe.value = 0
+            d.per_oe.value = 0
+            await self._until(POST_EDGE_NS)
         return snap
+
+    async def _until(self, ns):
+        """Wait to an offset from the last physical rising edge, including
+        time already spent waiting for clock-tree and clock-to-Q delays."""
+        deadline = self.edge_ps + int(ns * 1000)
+        left = deadline - cocotb.utils.get_sim_time(unit="ps")
+        assert left >= 0, "bench missed a scheduled pin event"
+        if left:
+            await Timer(left, unit="ps")
 
     def _sample(self):
         d = self.dut
@@ -429,6 +472,10 @@ class Bench:
             await Timer(1, unit="ps")
             assert len(out) < limit
         return out
+
+    async def settle_pins(self):
+        """Wait for combinational pins while the reset test holds the clock."""
+        await Timer(25_000 if self.routed else 1, unit="ps")
 
     async def settle(self):
         """Let the last closing edge's updates land before reading state."""

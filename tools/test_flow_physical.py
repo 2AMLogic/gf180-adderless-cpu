@@ -163,7 +163,8 @@ with open(os.environ["FLOW_TEST_LOG"], "a") as fh:
 if cmd == "pdk":
     if scenario == "pdk_fails":
         sys.stderr.write(json.dumps({"schema_version": 1, "error": {"command": cmd, "message": "no PDK installed"}})); sys.exit(2)
-    emit({"root": os.environ["FLOW_TEST_TMP"]})
+    variant = os.path.join(os.environ["FLOW_TEST_TMP"], "gf180mcuC")
+    emit({"root": variant, "assets": {"libs_ref": os.path.join(variant, "libs.ref")}})
 report = json.loads(json.dumps(__REPORTS__[cmd]))
 repo = os.environ["FLOW_TEST_REPO"]
 def write(rel, text):
@@ -1048,9 +1049,86 @@ def venv_dir(tmp):
     return tmp / "venv"
 
 
-class RepairTargets(unittest.TestCase):
-    """request-par.json's repair targets against the DR-0006 budgets the
-    sign-off STA grades (flow_cpu.sdc)."""
+class RoutedEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
+            import routed_checks
+        self.routed = routed_checks
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.evidence = root / "evidence.json"
+        self.lock = root / routed_checks.cpu.LOCK_REL
+        self.enterContext(patch.multiple(routed_checks, REPO=root, EVIDENCE=self.evidence))
+        self.enterContext(patch.object(routed_checks.cpu, "REPO", root))
+        self.record = {"verdict": "PASS", "reasons": []}
+        self.enterContext(patch.object(routed_checks, "observe", side_effect=self.observe))
+
+    def require_lock(self):
+        with self.lock.open("a") as contender, self.assertRaises(BlockingIOError):
+            fcntl.flock(contender, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def observe(self, klt, env):
+        self.require_lock()
+        return self.record
+
+    def run_checks(self, *flags):
+        with patch.object(sys, "argv", ["routed_checks.py", *flags]):
+            return self.routed.main()
+
+    def test_lock_spans_atomic_replace_and_evidence_comparison(self):
+        replace = os.replace
+
+        def publish(src, dst):
+            self.require_lock()
+            self.assertEqual(Path(dst), self.evidence)
+            self.assertEqual(json.loads(Path(src).read_text()), self.record)
+            replace(src, dst)
+
+        with patch.object(os, "replace", side_effect=publish) as writer:
+            self.assertEqual(self.run_checks("--write"), 0)
+            writer.assert_called_once()
+
+        diff_paths = self.routed.cpu.diff_paths
+
+        def compare(*args):
+            self.require_lock()
+            return diff_paths(*args)
+
+        with patch.object(self.routed.cpu, "diff_paths", side_effect=compare):
+            self.assertEqual(self.run_checks(), 0)
+            self.record["netlist_sha256"] = "another route"
+            self.assertEqual(self.run_checks(), 1)
+
+    def test_failed_publication_preserves_previous_evidence(self):
+        self.evidence.write_text("previous record")
+        with patch.object(os, "replace", side_effect=OSError("write failed")):
+            self.assertEqual(self.run_checks("--write"), 2)
+        self.assertEqual(self.evidence.read_text(), "previous record")
+
+
+class RoutedRecords(unittest.TestCase):
+    """The routed design records against the DR-0001 and DR-0006 requirements."""
+
+    def test_routed_noadder_record_keeps_cones_and_operand_classifications(self):
+        evidence = REPO / "flow/evidence"
+        par = json.loads((evidence / "cpu-par.json").read_text())["flow"]
+        routed = json.loads((evidence / "cpu-routed.json").read_text())
+        mapped = json.loads((evidence / "cpu-noadder.json").read_text())
+        inventory = routed["noadder"]
+        self.assertEqual(inventory["inputs"]["netlist"]["sha256"],
+                         par["route_artifacts"]["adderless_core.v"])
+        outputs = {c["output"] for c in mapped["cones"] if c["output"].startswith("output ")}
+        for view in (inventory, inventory["transparent_latches"]):
+            cones = view["cones"]
+            self.assertEqual({c["output"] for c in cones if c["output"].startswith("output ")},
+                             outputs)
+            self.assertTrue(all(c["class"] for c in cones))
+            self.assertTrue(any(c.get("register") for c in cones))
+            for witness in view["carry_signatures"]:
+                self.assertTrue(witness["sources"])
+                if witness["verdict"] == "excluded":
+                    self.assertTrue(witness["reason"])
+        self.assertEqual(sum(w["verdict"] == "excluded" for w in inventory["carry_signatures"]),
+                         inventory["excluded_signatures"])
 
     def test_repair_targets_follow_the_dr0006_budgets(self):
         with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
