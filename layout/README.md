@@ -5,7 +5,7 @@ and `make flow-cpu-par` write their route artifacts, GDS included, under
 `flow/build/`.
 
 The CPU core routes, and its committed DRC, LVS and ERC records under
-`flow/evidence/` (`cpu-*.json`) pass. Extracted timing fails
+`flow/evidence/` (`cpu-*.json`) pass. Extracted timing fails on `data_oe`
 ([#107](https://github.com/2AMLogic/gf180-adderless-cpu/issues/107)).
 [Physical flow results](../flow/README.md#cpu-physical-flow-issue-86)
 

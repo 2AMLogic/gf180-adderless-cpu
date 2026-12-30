@@ -1597,11 +1597,14 @@
       "name": "gf180mcuC",
       "source": "search root: ~/.ciel",
       "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "ambiguous_sources": [
+        "search root: ~/.volare"
+      ],
       "install": {
         "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
         "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
         "via": "artifact-broker",
-        "synced": "2026-11-23T07:17:56Z"
+        "synced": "2026-11-23T06:50:25Z"
       },
       "store_layout": "manager_family"
     },
@@ -1611,7 +1614,7 @@
       "released": false
     },
     "input": {
-      "content_hash": "sha256:86b83eb1592d08a25c802c124fe2b207e8027111290f8a614011fec076d5839c",
+      "content_hash": "sha256:b60ecfe4a85d1e72aba5edfc83b81a15f18bd54530faa9c2885224ba03c73240",
       "role": "layout"
     },
     "klayout_version_mismatch": false
@@ -1639,8 +1642,8 @@
       "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
       "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
     },
-    "generated_at": "2026-12-29T04:01:25+00:00",
-    "elapsed_s": 52.0,
+    "generated_at": "2026-12-30T02:49:44+00:00",
+    "elapsed_s": 60.419,
     "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
     "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
     "hold_cells_added": {

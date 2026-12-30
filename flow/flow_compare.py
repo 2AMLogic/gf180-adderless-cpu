@@ -125,16 +125,7 @@ def area_of(counts: dict, areas: dict) -> float:
 
 
 def pdk_library(klt: Path, env: dict) -> Path:
-    """Use the asset path resolved by KLT for either PDK_ROOT layout."""
-    cmd = [str(klt), "pdk", "find", "--pdk", fc.PDK_VARIANT, "--format", "json"]
-    found, code, why = fc.run(cmd, env)
-    if found is None or code != 0:
-        raise ValueError(why or f"PDK lookup exited with status {code}")
-    assets = found.get("assets")
-    libs_ref = assets.get("libs_ref") if isinstance(assets, dict) else None
-    if not isinstance(libs_ref, str) or not libs_ref:
-        raise ValueError("KLT did not resolve the libs_ref asset")
-    library = Path(libs_ref) / fc.LIB
+    library = fc.pdk_libs(klt, env)
     required = [
         *(library / "lib" / f"{fc.LIB}__{corner}.lib" for corner in fc.CORNERS),
         library / "lef" / f"{fc.LIB}.lef",

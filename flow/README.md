@@ -363,11 +363,53 @@ one `flow/evidence/cpu-synth.json` and `cpu-hold.json` name: the
 committed functional, structural and timing evidence covers exactly that
 netlist, and a route of anything else is not evidence about it.
 
+### Repair targets (issue #107)
+
+The route used to see only the clock, so every input and output path was
+repaired (or not) on the netlist, with an ideal clock and no wires.
+`request-par.json` now gives place-and-route the DR-0006 I/O delays
+(`constraints.input_delays`/`output_delays`), so `repair_design` and
+`repair_timing` work on the placed design and, after clock-tree synthesis,
+with the propagated clock. These are **repair targets, not budgets**: the
+`sta` step still grades `flow_cpu.sdc` unchanged, and no value in `spec/`
+moved. `klt place-and-route` repairs at one Liberty view (`tt_025C_5v00`) and
+takes no clock uncertainty, output load, input transition or falling-edge
+deadline, so the request differs from `sdc()` as follows:
+
+| Field | Value | Stands in for |
+| --- | --- | --- |
+| `hold_margin_ns` | 0.7 | the 0.5 ns hold uncertainty plus 0.2 ns for wires and the other views |
+| `setup_margin_ns` | 0.3 | the gap between the placement estimate and extraction |
+| `select[*]` `max_ns` | 16.0 (budget 12.5) | the 50 fF load, 1 ns slew and slow view |
+| `data_oe` | `min_ns` 0.0, `max_ns` 98.3 | the falling release deadline; hold buffers on this output only delay the release, since the clock tree's latency already holds it |
+| `irq` | omitted | the excepted asynchronous input |
+
+`tools/test_flow_physical.py` checks the request against `sdc()`.
+
+`repair_design` also removes the netlist's four-cell `data_oe` buffer chain
+and drives the pin from the flip-flop. `seed` is 2: see the miss below.
+
+### Checks on the routed netlist
+
+The clock tree and repair cells are not in the netlist `flow_cpu.py` checks,
+so `flow/routed_checks.py` (run by `make flow-cpu-par`) repeats the structural
+no-adder check, the 35 directed tests and the agreement suite on the as-built
+`flow/build/par-cpu/adderless_core.v`, whose digest must be the one
+`cpu-par.json` records, and writes or checks `evidence/cpu-routed.json`. The
+simulations use zero delay. The structural record archives the compact cone
+inventory for closed and transparent latches, the operand classifications and
+the reason for each excluded carry signature. The no-adder checker treats
+non-inverting buffer copies of a latch enable as one enable.
+
+For signoff item 7, `make cpu-routed ROUTED_FLAGS=--from-par` runs the
+directed tests with max-RC SDF from the same route.
+[Item 7 reproduction and evidence](../verification/README.md#routed-cpu-suite-digital-t1-item-7)
+
 ### Power geometry: a decision about the real block
 
 `request-par.json` is the starter filled in: `adderless_core`, the
 `hold` netlist under `flow/build/`, 7-track library and site, gf180mcuC,
-`Metal3`/`Metal4` pin layers, `clk` at 100 ns, seed 1. Its power block
+`Metal3`/`Metal4` pin layers, `clk` at 100 ns, seed 2. Its power block
 keeps the starter's 7-track PDN straps (ORFS's
 `pdn_grid_strategy_7t_6M.cfg`: a 0.60 µm Metal1 followpin on the 3.92 µm
 row pitch, Metal4 straps at 44.8 µm with 0.56 µm spacing, Metal5 straps
@@ -497,31 +539,58 @@ and the number of repeated trailing samples can vary with host speed.
 
 On this toolchain (klt `1d6a1014936f`, Yosys 0.67+post `b8e7da6f`, OpenROAD
 26Q3-1510, open_pdks `f6eeac7d` gf180mcuC) **the core routes** (issue
-#103). Timing on the routed layout and the row-10 area target are missed.
+#103). Extracted timing is missed on one pin, `data_oe`, and the row-10 area
+target is missed (issue #107).
 
 | Step | Verdict | Reading |
 | --- | --- | --- |
-| `par` | PASS | 0 detailed-route violations (667, 332, 269, 17, 0), no unrouted net, 0 antenna violations, `power.pdn: true`; netlist `cbed5bc5…` (1,231 cells), 360 `filltie`, 116 endcaps. `status` is `ok_partial` for the skipped `LEF58_EOLENCLOSURE` rules on Via1-Via4 only |
+| `par` | PASS | 0 detailed-route violations, no unrouted net, `power.pdn: true`; input netlist `cbed5bc5…` (1,231 cells), as-built netlist `bd0f35c7…` (1,239 cells), 360 `filltie`, utilization 78.8 %. `status` is `ok_partial` for the skipped `LEF58_EOLENCLOSURE` rules on Via1-Via4 only |
 | `drc` | PASS | clean |
 | `lvs` | PASS | signal and power connectivity both `match` |
 | `erc` | PASS | one island per supply, zero `missing_tie` |
 | `control` | PASS | with the VDD Metal4 stripes deleted, LVS reports `power.inconsistent_pin_net` on VDD |
 | `area` | FAIL | placement core 232.40 x 227.36 um, **0.052838 mm2**, from a DRC-clean, LVS-matched layout: misses the 0.05 mm2 target, within the 0.08 mm2 fallback, not the stretch |
-| `sta` | FAIL | extracted min/max RC, propagated clock; misses below |
+| `sta` | FAIL | extracted min/max RC, propagated clock; the two `data_oe` misses below |
+| routed checks | PASS | `evidence/cpu-routed.json`: no adder cell or two-word carry, 35 directed and 26 agreement tests pass |
 
-The extracted-timing misses, worst over the 20 views:
+The extracted-timing misses, both on `_2043_/Q` to `data_oe`, worst over the
+20 views:
 
-- **Hold, `prog_data[7]` to `_1997_/D`:** -1.399 ns (`ss_125C_4v50`,
-  clock-slew reading).
-- **Hold, inside the `irq` synchronizer (`_2065_/Q` to `_2066_/D`):**
-  -0.160 ns at `ff_n40C_5v50`.
-- **OUT release:** `data_oe` falls 5.188 ns after the edge at
-  `ss_125C_4v50`, 50 fF / 1.0 ns, against 4.5 ns.
-- **Setup, `_2049_/Q` to `select[3]`:** -0.113 ns in the same view.
+- **OUT release:** `data_oe` falls 4.651 ns after the edge at
+  `ss_125C_4v50`, 50 fF / 1.0 ns, against 4.5 ns (**-0.151 ns**; 4.535 ns at
+  50 fF / 0.1 ns).
+- **Hold:** **-0.017 ns** at `ff_n40C_5v50`, 10 fF, in the `klt sta` reading
+  (no clock input slew). The OpenROAD reading with the clock slew applied is
+  +0.001 ns.
 
-The netlist estimates above model zero wire delay and no clock tree, so
-none of these appears there. Hold repair runs before placement; repairing
-on the routed design is follow-up work.
+Every other setup and hold reading is nonnegative, including `prog_data`
+(-1.399 ns before), the `irq` second stage (-0.160 ns before, +0.872 ns now)
+and `select` (-0.113 ns before).
+
+The two misses pull against each other: one flip-flop drives the pin and its
+eight internal loads, so a stronger drive or less delay helps the release at
+the slow view and costs hold at the fast one. A buffer that isolates the pin
+would have to survive `repair_design`; this request cannot ask for that. It
+needs a post-route edit (`klt place-and-route --eco`) or an RTL change that
+separates the pin from the internal enable.
+
+Trial routes of the same netlist that led to this request (extracted timing,
+worst slack in ns; "rest" is every other reading). Only the committed row is
+recorded evidence.
+
+| Repair corner | `data_oe` `max_ns` | seed, utilization | `data_oe` release | rest |
+| --- | ---: | --- | ---: | --- |
+| `ss_125C_4v50` | 95.0 | 1, 70 % | -0.28 | `irq` -0.16, `select` -2.00 |
+| `tt_025C_5v00` | 95.0 | 1, 70 % | -4.00 | `select` -0.85 |
+| `ss_125C_4v50` | 95.5 | 1, 70 % | +0.04 | `irq` -0.17, `select` -0.52 |
+| `tt_025C_5v00` | 97.3 | 1, 70 % | -0.40 | met |
+| `tt_025C_5v00` | 97.8 | 1, 70 % | -0.08 | `prog_data` hold -0.04 |
+| `tt_025C_5v00` | 98.3 | 1, 70 % | -0.03 | `data_oe` hold -0.03 |
+| `tt_025C_5v00` | 98.3 | 1, 68 % (core 0.054527 mm²) | -0.01 | `prog_data` hold -0.12 |
+| `tt_025C_5v00` | 98.3 | 2, 70 % (committed) | -0.15 | `data_oe` hold -0.017 |
+
+The margins that did close are placement-specific: several are tight, and a
+change to the netlist or request needs a fresh reading.
 
 ### Why it did not route before (issue #103)
 
@@ -560,7 +629,7 @@ a pass. The script hashes the exact bytes it measures and holds the flow's
 build lock. It first runs the shared pin check: any other klt is BLOCKED and
 the record stands. `evidence/cpu-tap-distance.json` records the klt version
 that measured it and, against the
-15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.765 um
+15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.775 um
 for NMOS**, with **0 um2 of PMOS diffusion outside the well-clipped reach**.
 Its control removes the 360 `filltie` cells and fails. The
 pitch in one row overstates the distance because the taps of neighbouring
@@ -580,7 +649,7 @@ Every routing setting tried on the pinned klt, on netlist `cbed5bc5…`,
 | 18 | on | 20 | off (0) | 667, 332, 269, 17, **0** |
 | 20 | off | 20 | off (0) | 739, 263, 233, 12, **0** |
 | 20 | on | 20 | off (0) | 739, 263, 233, 12, **0** |
-| 18 (committed) | off | unset | default | 667, 332, 269, 17, **0** |
+| 18 (the clock-only request of #103) | off | unset | default | 667, 332, 269, 17, **0** |
 
 `route_disable_via_gen` changed no count. The 18 um and 20 um probes with
 antenna repair off were both DRC-clean and LVS-matched.

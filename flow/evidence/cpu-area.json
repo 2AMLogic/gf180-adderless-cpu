@@ -22,8 +22,8 @@
   "source": "adderless_core.def",
   "routed": true,
   "requested_utilization_pct": 70,
-  "utilization_pct": 73.7349,
-  "instance_count": 3469,
+  "utilization_pct": 78.8326,
+  "instance_count": 3223,
   "tapcells": 360,
   "flow": {
     "step": "area",
@@ -36,12 +36,12 @@
       "klt": "klt 0.10.15.dev589+g1d6a1014936f"
     },
     "request": "flow/request-par.json",
-    "request_sha256": "69d4cbaf04e0d13b37a78eeefd32192898e0b8cd6a970853cc39d541aa7bd83c",
+    "request_sha256": "291a6fdc54c3bb1f75afd29a424420bd7bc4bd438c7583200f8f480b1bc4ef50",
     "rtl_sha256": {
       "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
       "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
     },
-    "generated_at": "2026-12-29T04:01:46+00:00",
+    "generated_at": "2026-12-30T02:50:26+00:00",
     "elapsed_s": 0.0,
     "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
     "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
@@ -66,6 +66,6 @@
     "reasons": [
       "row 10 target missed: 0.052838 mm\u00b2 > 0.05 mm\u00b2 (within fallback: True)"
     ],
-    "measurement": "measurements/cpu-core-area-2026-12-29-33454ee7f28be1ab3bbbfccc870e74431890a60fd1923cf8df5043791ca040a5.json"
+    "measurement": "measurements/cpu-core-area-2026-12-30-1c8da806f1864e5d8e847c614fdd33f6999543df966b7bf88a2b362d7b87d4fc.json"
   }
 }

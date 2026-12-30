@@ -44,9 +44,12 @@ no unrouted nets. DRC is clean, LVS matches for signals and supplies, and
 the supply ERC is clean. The DRC deck does not settle the 15 µm tap-distance
 rules; a [separate measurement](flow/README.md#tap-distance) does.
 The core placement area is **0.052838 mm²**, which misses the 0.05 mm²
-target and is within the 0.08 mm² fallback. Extracted timing **fails** hold,
-`data_oe` release and setup
-([#107](https://github.com/2AMLogic/gf180-adderless-cpu/issues/107)).
+target and is within the 0.08 mm² fallback. Extracted timing **fails** on one
+pin: `data_oe` releases 0.151 ns late at the slow view and misses hold by
+0.017 ns at a fast one
+([#107](https://github.com/2AMLogic/gf180-adderless-cpu/issues/107)). The
+routed netlist passes the no-adder check, the directed tests and the agreement
+suite at zero delay.
 [Physical flow results](flow/README.md#cpu-physical-flow-issue-86)
 
 The with-adder comparison (DR-0006 row 11) is recorded, as pre-layout
