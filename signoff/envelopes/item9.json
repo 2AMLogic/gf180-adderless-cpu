@@ -3,21 +3,21 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 437/437 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 445/445 attestation checks passed (klt signoff --attest)",
   "source": "signoff/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 437,
-    "passed_count": 437,
+    "check_count": 445,
+    "passed_count": 445,
     "checks": [
       {
         "check": "present",
         "role": "testbench",
         "path": "Makefile",
         "passed": true,
-        "content_hash": "sha256:edc947064b9a8fb7e47f9c6a2051dda65033d8920bc7465f1a0390e43e3764b4"
+        "content_hash": "sha256:d3283f70cf0b00387933a3c2551483d4ab930f6412a9c44c5e6f773f9a2187e8"
       },
       {
         "check": "present",
@@ -46,6 +46,13 @@
         "path": "flow/flow_cpu.py",
         "passed": true,
         "content_hash": "sha256:ce38db3dc1dc00e5775c259a8d19a38cd040f0b16b9c291830585b0f9b025b55"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/flow_equiv.py",
+        "passed": true,
+        "content_hash": "sha256:bba40ec2c02c7d56264e56896cc6d2eef0e6bb0f5bbda8a37a0f39022d6439ec"
       },
       {
         "check": "present",
@@ -207,6 +214,13 @@
         "path": "tools/cpu.py",
         "passed": true,
         "content_hash": "sha256:2c836202ccdd10c4fa977233ae41e2d2ccc373c967b8c1db0b76e4bf77c10b2e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/equiv.py",
+        "passed": true,
+        "content_hash": "sha256:5e964bb3ac93acbbd7a879808a6b3d288eadd7c65349eccb08c6e76e280e3832"
       },
       {
         "check": "present",
@@ -613,6 +627,13 @@
         "path": "tools/test_check_rtl.py",
         "passed": true,
         "content_hash": "sha256:3a64842834ac6bd5e83d69f4ee537e36e6a97ec8bb60c6f61e3eb164b31e59e2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/test_equiv.py",
+        "passed": true,
+        "content_hash": "sha256:10faeec5a7dd7f93a049953663cc5812f2d8c6c2633f05465a1b2d047591ff24"
       },
       {
         "check": "present",
@@ -1502,6 +1523,19 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "flow/flow_equiv.py",
+        "argv": [
+          "make",
+          "flow-equiv"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/test_conformance.py",
         "argv": [
           "make",
@@ -1571,6 +1605,19 @@
         "argv": [
           "make",
           "check-rtl"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "tools/test_equiv.py",
+        "argv": [
+          "make",
+          "equiv-tests"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -1713,6 +1760,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "flow/flow_cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/flow_equiv.py",
         "declared": 0,
         "passed": true
       },
@@ -1874,6 +1928,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "tools/cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/equiv.py",
         "declared": 0,
         "passed": true
       },
@@ -2280,6 +2341,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "tools/test_check_rtl.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/test_equiv.py",
         "declared": 0,
         "passed": true
       },
@@ -3187,7 +3255,7 @@
         "path": "signoff/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:1069d6ba31713638443808b216f245dfe767ef4d84b2c8ebe14d0587e827e934"
+      "content_hash": "sha256:ce2fcd75ddd2afda247d2dbd335298b87fed8d7a46e5185259e47591e50fa43f"
     }
   }
 }

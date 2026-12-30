@@ -169,6 +169,28 @@
         "timeout_s": 3600
       }
     },
+    {
+      "path": "flow/flow_equiv.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "flow-equiv"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "tools/test_equiv.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "equiv-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
     "Makefile",
     "asm/adderless_asm.py",
     "flow/flow_compare.py",
@@ -192,6 +214,7 @@
     "tools/check_pins.py",
     "tools/check_rtl.py",
     "tools/cpu.py",
+    "tools/equiv.py",
     "tools/no_adder/cells.json",
     "tools/no_adder/circuits/borrow_only.v",
     "tools/no_adder/circuits/borrow_only_pruned.v",

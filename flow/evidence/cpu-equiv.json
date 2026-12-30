@@ -122,67 +122,67 @@
       },
       "rst_n": "1"
      },
-     "point": "saved_c[0] (_1904_)",
+     "point": "saved_c[0] (_1901_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "saved_z[0] (_1975_)",
+     "point": "saved_z[0] (_1972_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[0] (_1976_)",
+     "point": "pc[0] (_1973_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[1] (_1977_)",
+     "point": "pc[1] (_1974_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[2] (_1978_)",
+     "point": "pc[2] (_1975_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[3] (_1979_)",
+     "point": "pc[3] (_1976_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[4] (_1980_)",
+     "point": "pc[4] (_1977_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[5] (_1981_)",
+     "point": "pc[5] (_1978_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[6] (_1982_)",
+     "point": "pc[6] (_1979_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[7] (_1983_)",
+     "point": "pc[7] (_1980_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[8] (_1984_)",
+     "point": "pc[8] (_1981_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[9] (_1985_)",
+     "point": "pc[9] (_1982_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "pc[10] (_1986_)",
+     "point": "pc[10] (_1983_)",
      "result": "mismatch"
     },
     {
@@ -228,41 +228,41 @@
       },
       "rst_n": "1"
      },
-     "point": "state.onehot[0] (_2019_)",
+     "point": "state.onehot[0] (_2016_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.onehot[2] (_2022_)",
+     "point": "state.onehot[2] (_2019_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.onehot[9] (_2026_)",
+     "point": "state.onehot[9] (_2023_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "ie[0] (_2049_)",
+     "point": "ie[0] (_2046_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.binary[0] (_2052_)",
+     "point": "state.binary[0] (_2049_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.binary[1] (_2053_)",
+     "point": "state.binary[1] (_2050_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.binary[3] (_2055_)",
+     "point": "state.binary[3] (_2052_)",
      "result": "mismatch"
     }
    ],
-   "netlist_sha256": "aa3ad91f84676ea0235efb2059ebd6d0c7ba4d0a8fb8a43440a03e97b0dd4605",
+   "netlist_sha256": "3d6b5c4cfb9cd721c81506905a2461c1f78421a003ebd7a0537e6bb2bceaa768",
    "proof_verdict": "FAIL",
    "reasons": [],
    "verdict": "PASS"
@@ -458,162 +458,162 @@
       },
       "rst_n": "1"
      },
-     "point": "a[0] (_1922_)",
+     "point": "a[0] (_1919_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "a[1] (_1923_)",
+     "point": "a[1] (_1920_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "a[3] (_1925_)",
+     "point": "a[3] (_1922_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "a[7] (_1929_)",
+     "point": "a[7] (_1926_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r2[0] (_1941_)",
+     "point": "r2[0] (_1938_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r2[1] (_1942_)",
+     "point": "r2[1] (_1939_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r2[3] (_1944_)",
+     "point": "r2[3] (_1941_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r2[7] (_1948_)",
+     "point": "r2[7] (_1945_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r4[0] (_1949_)",
+     "point": "r4[0] (_1946_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r4[1] (_1950_)",
+     "point": "r4[1] (_1947_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r4[3] (_1952_)",
+     "point": "r4[3] (_1949_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r4[7] (_1956_)",
+     "point": "r4[7] (_1953_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r0[0] (_1965_)",
+     "point": "r0[0] (_1962_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r0[1] (_1966_)",
+     "point": "r0[1] (_1963_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r0[3] (_1968_)",
+     "point": "r0[3] (_1965_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r0[7] (_1972_)",
+     "point": "r0[7] (_1969_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r3[0] (_1985_)",
+     "point": "r3[0] (_1982_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r3[1] (_1986_)",
+     "point": "r3[1] (_1983_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r3[3] (_1988_)",
+     "point": "r3[3] (_1985_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r3[7] (_1992_)",
+     "point": "r3[7] (_1989_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r1[0] (_2004_)",
+     "point": "r1[0] (_2001_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r1[1] (_2005_)",
+     "point": "r1[1] (_2002_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r1[3] (_2007_)",
+     "point": "r1[3] (_2004_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r1[7] (_2011_)",
+     "point": "r1[7] (_2008_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r6[0] (_2021_)",
+     "point": "r6[0] (_2018_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r6[1] (_2022_)",
+     "point": "r6[1] (_2019_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r6[3] (_2024_)",
+     "point": "r6[3] (_2021_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r6[7] (_2028_)",
+     "point": "r6[7] (_2025_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r5[0] (_2029_)",
+     "point": "r5[0] (_2026_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r5[1] (_2030_)",
+     "point": "r5[1] (_2027_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r5[3] (_2032_)",
+     "point": "r5[3] (_2029_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "r5[7] (_2036_)",
+     "point": "r5[7] (_2033_)",
      "result": "mismatch"
     },
     {
@@ -659,12 +659,12 @@
       },
       "rst_n": "1"
      },
-     "point": "state.onehot[4] (_2039_)",
+     "point": "state.onehot[4] (_2036_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.onehot[3] (_2046_)",
+     "point": "state.onehot[3] (_2043_)",
      "result": "mismatch"
     },
     {
@@ -710,92 +710,92 @@
       },
       "rst_n": "1"
      },
-     "point": "select_latched[0] (_2049_)",
+     "point": "select_latched[0] (_2046_)",
      "result": "mismatch"
     },
     {
      "category": "latch_next",
-     "point": "select_latched[1] (_2050_)",
+     "point": "select_latched[1] (_2047_)",
      "result": "mismatch"
     },
     {
      "category": "latch_next",
-     "point": "select_latched[2] (_2051_)",
+     "point": "select_latched[2] (_2048_)",
      "result": "mismatch"
     },
     {
      "category": "latch_next",
-     "point": "select_latched[3] (_2052_)",
+     "point": "select_latched[3] (_2049_)",
      "result": "mismatch"
     },
     {
      "category": "latch_next",
-     "point": "select_latched[4] (_2053_)",
+     "point": "select_latched[4] (_2050_)",
      "result": "mismatch"
     },
     {
      "category": "latch_next",
-     "point": "select_latched[5] (_2054_)",
+     "point": "select_latched[5] (_2051_)",
      "result": "mismatch"
     },
     {
      "category": "latch_next",
-     "point": "select_latched[6] (_2055_)",
+     "point": "select_latched[6] (_2052_)",
      "result": "mismatch"
     },
     {
      "category": "latch_next",
-     "point": "select_latched[7] (_2056_)",
+     "point": "select_latched[7] (_2053_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[0] (_2057_)",
+     "point": "select_keep[0] (_2054_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[1] (_2058_)",
+     "point": "select_keep[1] (_2055_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[2] (_2059_)",
+     "point": "select_keep[2] (_2056_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[3] (_2060_)",
+     "point": "select_keep[3] (_2057_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[4] (_2061_)",
+     "point": "select_keep[4] (_2058_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[5] (_2062_)",
+     "point": "select_keep[5] (_2059_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[6] (_2063_)",
+     "point": "select_keep[6] (_2060_)",
      "result": "mismatch"
     },
     {
      "category": "next_state",
-     "point": "select_keep[7] (_2064_)",
+     "point": "select_keep[7] (_2061_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.binary[1] (_2071_)",
+     "point": "state.binary[1] (_2068_)",
      "result": "mismatch"
     },
     {
      "category": "fsm_next",
-     "point": "state.binary[2] (_2072_)",
+     "point": "state.binary[2] (_2069_)",
      "result": "mismatch"
     },
     {
@@ -846,8 +846,8 @@
     }
    ],
    "from": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
-   "instance": "_0908_",
-   "netlist_sha256": "8dcab19691159f62a3e084736ce8d315348dc4551fd7dc241514ffa373158d71",
+   "instance": "_0905_",
+   "netlist_sha256": "3fdf557e6628b96135bd13bc8c859cba4cbf62dcc555bdb1e15925b8979d675e",
    "proof_verdict": "FAIL",
    "reasons": [],
    "to": "gf180mcu_fd_sc_mcu7t5v0__nor2_1",
@@ -859,15 +859,15 @@
    "gf180mcu_fd_sc_mcu7t5v0.v": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b",
    "primitives.v": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
   },
-  "netlist_sha256": "4c46d59a007215f49ad08277f5a1c6584d065d32ae6eac0052f4ce0d1a61f30d",
+  "netlist_sha256": "cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b",
   "prover_sha256": {
    "flow/flow_equiv.py": "bba40ec2c02c7d56264e56896cc6d2eef0e6bb0f5bbda8a37a0f39022d6439ec",
    "tools/equiv.py": "5e964bb3ac93acbbd7a879808a6b3d288eadd7c65349eccb08c6e76e280e3832"
   },
   "rtl_sha256": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
-  "synth_netlist_sha256": "06e43afb3a72fdee3e242de64e55d7bc5de414fcd52f10720a834538c0637823"
+  "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
  },
- "generated_at": "2026-12-29T19:21:57+00:00",
+ "generated_at": "2026-12-30T01:59:01+00:00",
  "product": {
   "counts": {
    "async_control": {
@@ -936,963 +936,963 @@
   },
   "failing": [],
   "mapping": {
-   "_1834_": [
+   "_1831_": [
     "reg",
     "stack[7][0]"
    ],
-   "_1835_": [
+   "_1832_": [
     "reg",
     "stack[7][1]"
    ],
-   "_1836_": [
+   "_1833_": [
     "reg",
     "stack[7][2]"
    ],
-   "_1837_": [
+   "_1834_": [
     "reg",
     "stack[7][3]"
    ],
-   "_1838_": [
+   "_1835_": [
     "reg",
     "stack[7][4]"
    ],
-   "_1839_": [
+   "_1836_": [
     "reg",
     "stack[7][5]"
    ],
-   "_1840_": [
+   "_1837_": [
     "reg",
     "stack[7][6]"
    ],
-   "_1841_": [
+   "_1838_": [
     "reg",
     "stack[7][7]"
    ],
-   "_1842_": [
+   "_1839_": [
     "reg",
     "stack[7][8]"
    ],
-   "_1843_": [
+   "_1840_": [
     "reg",
     "stack[7][9]"
    ],
-   "_1844_": [
+   "_1841_": [
     "reg",
     "stack[7][10]"
    ],
-   "_1845_": [
+   "_1842_": [
     "reg",
     "stack[6][0]"
    ],
-   "_1846_": [
+   "_1843_": [
     "reg",
     "stack[6][1]"
    ],
-   "_1847_": [
+   "_1844_": [
     "reg",
     "stack[6][2]"
    ],
-   "_1848_": [
+   "_1845_": [
     "reg",
     "stack[6][3]"
    ],
-   "_1849_": [
+   "_1846_": [
     "reg",
     "stack[6][4]"
    ],
-   "_1850_": [
+   "_1847_": [
     "reg",
     "stack[6][5]"
    ],
-   "_1851_": [
+   "_1848_": [
     "reg",
     "stack[6][6]"
    ],
-   "_1852_": [
+   "_1849_": [
     "reg",
     "stack[6][7]"
    ],
-   "_1853_": [
+   "_1850_": [
     "reg",
     "stack[6][8]"
    ],
-   "_1854_": [
+   "_1851_": [
     "reg",
     "stack[6][9]"
    ],
-   "_1855_": [
+   "_1852_": [
     "reg",
     "stack[6][10]"
    ],
-   "_1856_": [
+   "_1853_": [
     "reg",
     "stack[5][0]"
    ],
-   "_1857_": [
+   "_1854_": [
     "reg",
     "stack[5][1]"
    ],
-   "_1858_": [
+   "_1855_": [
     "reg",
     "stack[5][2]"
    ],
-   "_1859_": [
+   "_1856_": [
     "reg",
     "stack[5][3]"
    ],
-   "_1860_": [
+   "_1857_": [
     "reg",
     "stack[5][4]"
    ],
-   "_1861_": [
+   "_1858_": [
     "reg",
     "stack[5][5]"
    ],
-   "_1862_": [
+   "_1859_": [
     "reg",
     "stack[5][6]"
    ],
-   "_1863_": [
+   "_1860_": [
     "reg",
     "stack[5][7]"
    ],
-   "_1864_": [
+   "_1861_": [
     "reg",
     "stack[5][8]"
    ],
-   "_1865_": [
+   "_1862_": [
     "reg",
     "stack[5][9]"
    ],
-   "_1866_": [
+   "_1863_": [
     "reg",
     "stack[5][10]"
    ],
-   "_1867_": [
+   "_1864_": [
     "reg",
     "stack[4][0]"
    ],
-   "_1868_": [
+   "_1865_": [
     "reg",
     "stack[4][1]"
    ],
-   "_1869_": [
+   "_1866_": [
     "reg",
     "stack[4][2]"
    ],
-   "_1870_": [
+   "_1867_": [
     "reg",
     "stack[4][3]"
    ],
-   "_1871_": [
+   "_1868_": [
     "reg",
     "stack[4][4]"
    ],
-   "_1872_": [
+   "_1869_": [
     "reg",
     "stack[4][5]"
    ],
-   "_1873_": [
+   "_1870_": [
     "reg",
     "stack[4][6]"
    ],
-   "_1874_": [
+   "_1871_": [
     "reg",
     "stack[4][7]"
    ],
-   "_1875_": [
+   "_1872_": [
     "reg",
     "stack[4][8]"
    ],
-   "_1876_": [
+   "_1873_": [
     "reg",
     "stack[4][9]"
    ],
-   "_1877_": [
+   "_1874_": [
     "reg",
     "stack[4][10]"
    ],
-   "_1878_": [
+   "_1875_": [
     "reg",
     "stack[3][0]"
    ],
-   "_1879_": [
+   "_1876_": [
     "reg",
     "stack[3][1]"
    ],
-   "_1880_": [
+   "_1877_": [
     "reg",
     "stack[3][2]"
    ],
-   "_1881_": [
+   "_1878_": [
     "reg",
     "stack[3][3]"
    ],
-   "_1882_": [
+   "_1879_": [
     "reg",
     "stack[3][4]"
    ],
-   "_1883_": [
+   "_1880_": [
     "reg",
     "stack[3][5]"
    ],
-   "_1884_": [
+   "_1881_": [
     "reg",
     "stack[3][6]"
    ],
-   "_1885_": [
+   "_1882_": [
     "reg",
     "stack[3][7]"
    ],
-   "_1886_": [
+   "_1883_": [
     "reg",
     "stack[3][8]"
    ],
-   "_1887_": [
+   "_1884_": [
     "reg",
     "stack[3][9]"
    ],
-   "_1888_": [
+   "_1885_": [
     "reg",
     "stack[3][10]"
    ],
-   "_1889_": [
+   "_1886_": [
     "reg",
     "stack[2][0]"
    ],
-   "_1890_": [
+   "_1887_": [
     "reg",
     "stack[2][1]"
    ],
-   "_1891_": [
+   "_1888_": [
     "reg",
     "stack[2][2]"
    ],
-   "_1892_": [
+   "_1889_": [
     "reg",
     "stack[2][3]"
    ],
-   "_1893_": [
+   "_1890_": [
     "reg",
     "stack[2][4]"
    ],
-   "_1894_": [
+   "_1891_": [
     "reg",
     "stack[2][5]"
    ],
-   "_1895_": [
+   "_1892_": [
     "reg",
     "stack[2][6]"
    ],
-   "_1896_": [
+   "_1893_": [
     "reg",
     "stack[2][7]"
    ],
-   "_1897_": [
+   "_1894_": [
     "reg",
     "stack[2][8]"
    ],
-   "_1898_": [
+   "_1895_": [
     "reg",
     "stack[2][9]"
    ],
-   "_1899_": [
+   "_1896_": [
     "reg",
     "stack[2][10]"
    ],
-   "_1900_": [
+   "_1897_": [
     "reg",
     "stack[1][0]"
    ],
-   "_1901_": [
+   "_1898_": [
     "reg",
     "stack[1][1]"
    ],
-   "_1902_": [
+   "_1899_": [
     "reg",
     "stack[1][2]"
    ],
-   "_1903_": [
+   "_1900_": [
     "reg",
     "stack[1][3]"
    ],
-   "_1904_": [
+   "_1901_": [
     "reg",
     "stack[1][4]"
    ],
-   "_1905_": [
+   "_1902_": [
     "reg",
     "stack[1][5]"
    ],
-   "_1906_": [
+   "_1903_": [
     "reg",
     "stack[1][6]"
    ],
-   "_1907_": [
+   "_1904_": [
     "reg",
     "stack[1][7]"
    ],
-   "_1908_": [
+   "_1905_": [
     "reg",
     "stack[1][8]"
    ],
-   "_1909_": [
+   "_1906_": [
     "reg",
     "stack[1][9]"
    ],
-   "_1910_": [
+   "_1907_": [
     "reg",
     "stack[1][10]"
    ],
-   "_1911_": [
+   "_1908_": [
     "reg",
     "stack[0][0]"
    ],
-   "_1912_": [
+   "_1909_": [
     "reg",
     "stack[0][1]"
    ],
-   "_1913_": [
+   "_1910_": [
     "reg",
     "stack[0][2]"
    ],
-   "_1914_": [
+   "_1911_": [
     "reg",
     "stack[0][3]"
    ],
-   "_1915_": [
+   "_1912_": [
     "reg",
     "stack[0][4]"
    ],
-   "_1916_": [
+   "_1913_": [
     "reg",
     "stack[0][5]"
    ],
-   "_1917_": [
+   "_1914_": [
     "reg",
     "stack[0][6]"
    ],
-   "_1918_": [
+   "_1915_": [
     "reg",
     "stack[0][7]"
    ],
-   "_1919_": [
+   "_1916_": [
     "reg",
     "stack[0][8]"
    ],
-   "_1920_": [
+   "_1917_": [
     "reg",
     "stack[0][9]"
    ],
-   "_1921_": [
+   "_1918_": [
     "reg",
     "stack[0][10]"
    ],
-   "_1922_": [
+   "_1919_": [
     "reg",
     "a[0]"
    ],
-   "_1923_": [
+   "_1920_": [
     "reg",
     "a[1]"
    ],
-   "_1924_": [
+   "_1921_": [
     "reg",
     "a[2]"
    ],
-   "_1925_": [
+   "_1922_": [
     "reg",
     "a[3]"
    ],
-   "_1926_": [
+   "_1923_": [
     "reg",
     "a[4]"
    ],
-   "_1927_": [
+   "_1924_": [
     "reg",
     "a[5]"
    ],
-   "_1928_": [
+   "_1925_": [
     "reg",
     "a[6]"
    ],
-   "_1929_": [
+   "_1926_": [
     "reg",
     "a[7]"
    ],
-   "_1930_": [
+   "_1927_": [
     "reg",
     "target[0]"
    ],
-   "_1931_": [
+   "_1928_": [
     "reg",
     "target[1]"
    ],
-   "_1932_": [
+   "_1929_": [
     "reg",
     "target[2]"
    ],
-   "_1933_": [
+   "_1930_": [
     "reg",
     "target[3]"
    ],
-   "_1934_": [
+   "_1931_": [
     "reg",
     "target[4]"
    ],
-   "_1935_": [
+   "_1932_": [
     "reg",
     "target[5]"
    ],
-   "_1936_": [
+   "_1933_": [
     "reg",
     "target[6]"
    ],
-   "_1937_": [
+   "_1934_": [
     "reg",
     "target[7]"
    ],
-   "_1938_": [
+   "_1935_": [
     "reg",
     "target[8]"
    ],
-   "_1939_": [
+   "_1936_": [
     "reg",
     "target[9]"
    ],
-   "_1940_": [
+   "_1937_": [
     "reg",
     "target[10]"
    ],
-   "_1941_": [
+   "_1938_": [
     "reg",
     "r2[0]"
    ],
-   "_1942_": [
+   "_1939_": [
     "reg",
     "r2[1]"
    ],
-   "_1943_": [
+   "_1940_": [
     "reg",
     "r2[2]"
    ],
-   "_1944_": [
+   "_1941_": [
     "reg",
     "r2[3]"
    ],
-   "_1945_": [
+   "_1942_": [
     "reg",
     "r2[4]"
    ],
-   "_1946_": [
+   "_1943_": [
     "reg",
     "r2[5]"
    ],
-   "_1947_": [
+   "_1944_": [
     "reg",
     "r2[6]"
    ],
-   "_1948_": [
+   "_1945_": [
     "reg",
     "r2[7]"
    ],
-   "_1949_": [
+   "_1946_": [
     "reg",
     "r4[0]"
    ],
-   "_1950_": [
+   "_1947_": [
     "reg",
     "r4[1]"
    ],
-   "_1951_": [
+   "_1948_": [
     "reg",
     "r4[2]"
    ],
-   "_1952_": [
+   "_1949_": [
     "reg",
     "r4[3]"
    ],
-   "_1953_": [
+   "_1950_": [
     "reg",
     "r4[4]"
    ],
-   "_1954_": [
+   "_1951_": [
     "reg",
     "r4[5]"
    ],
-   "_1955_": [
+   "_1952_": [
     "reg",
     "r4[6]"
    ],
-   "_1956_": [
+   "_1953_": [
     "reg",
     "r4[7]"
    ],
-   "_1957_": [
+   "_1954_": [
     "reg",
     "port_oh[0]"
    ],
-   "_1958_": [
+   "_1955_": [
     "reg",
     "port_oh[1]"
    ],
-   "_1959_": [
+   "_1956_": [
     "reg",
     "port_oh[2]"
    ],
-   "_1960_": [
+   "_1957_": [
     "reg",
     "port_oh[3]"
    ],
-   "_1961_": [
+   "_1958_": [
     "reg",
     "port_oh[4]"
    ],
-   "_1962_": [
+   "_1959_": [
     "reg",
     "port_oh[5]"
    ],
-   "_1963_": [
+   "_1960_": [
     "reg",
     "port_oh[6]"
    ],
-   "_1964_": [
+   "_1961_": [
     "reg",
     "port_oh[7]"
    ],
-   "_1965_": [
+   "_1962_": [
     "reg",
     "r0[0]"
    ],
-   "_1966_": [
+   "_1963_": [
     "reg",
     "r0[1]"
    ],
-   "_1967_": [
+   "_1964_": [
     "reg",
     "r0[2]"
    ],
-   "_1968_": [
+   "_1965_": [
     "reg",
     "r0[3]"
    ],
-   "_1969_": [
+   "_1966_": [
     "reg",
     "r0[4]"
    ],
-   "_1970_": [
+   "_1967_": [
     "reg",
     "r0[5]"
    ],
-   "_1971_": [
+   "_1968_": [
     "reg",
     "r0[6]"
    ],
-   "_1972_": [
+   "_1969_": [
     "reg",
     "r0[7]"
    ],
-   "_1973_": [
+   "_1970_": [
     "reg",
     "sp[0]"
    ],
-   "_1974_": [
+   "_1971_": [
     "reg",
     "sp[1]"
    ],
-   "_1975_": [
+   "_1972_": [
     "reg",
     "sp[2]"
    ],
-   "_1976_": [
+   "_1973_": [
     "reg",
     "ir[0]"
    ],
-   "_1977_": [
+   "_1974_": [
     "reg",
     "ir[1]"
    ],
-   "_1978_": [
+   "_1975_": [
     "reg",
     "ir[2]"
    ],
-   "_1979_": [
+   "_1976_": [
     "reg",
     "ir[3]"
    ],
-   "_1980_": [
+   "_1977_": [
     "reg",
     "ir[4]"
    ],
-   "_1981_": [
+   "_1978_": [
     "reg",
     "ir[5]"
    ],
-   "_1982_": [
+   "_1979_": [
     "reg",
     "ir[6]"
    ],
-   "_1983_": [
+   "_1980_": [
     "reg",
     "ir[7]"
    ],
-   "_1984_": [
+   "_1981_": [
     "reg",
     "saved_c[0]"
    ],
-   "_1985_": [
+   "_1982_": [
     "reg",
     "r3[0]"
    ],
-   "_1986_": [
+   "_1983_": [
     "reg",
     "r3[1]"
    ],
-   "_1987_": [
+   "_1984_": [
     "reg",
     "r3[2]"
    ],
-   "_1988_": [
+   "_1985_": [
     "reg",
     "r3[3]"
    ],
-   "_1989_": [
+   "_1986_": [
     "reg",
     "r3[4]"
    ],
-   "_1990_": [
+   "_1987_": [
     "reg",
     "r3[5]"
    ],
-   "_1991_": [
+   "_1988_": [
     "reg",
     "r3[6]"
    ],
-   "_1992_": [
+   "_1989_": [
     "reg",
     "r3[7]"
    ],
-   "_1993_": [
+   "_1990_": [
     "reg",
     "pc[0]"
    ],
-   "_1994_": [
+   "_1991_": [
     "reg",
     "pc[1]"
    ],
-   "_1995_": [
+   "_1992_": [
     "reg",
     "pc[2]"
    ],
-   "_1996_": [
+   "_1993_": [
     "reg",
     "pc[3]"
    ],
-   "_1997_": [
+   "_1994_": [
     "reg",
     "pc[4]"
    ],
-   "_1998_": [
+   "_1995_": [
     "reg",
     "pc[5]"
    ],
-   "_1999_": [
+   "_1996_": [
     "reg",
     "pc[6]"
    ],
-   "_2000_": [
+   "_1997_": [
     "reg",
     "pc[7]"
    ],
-   "_2001_": [
+   "_1998_": [
     "reg",
     "pc[8]"
    ],
-   "_2002_": [
+   "_1999_": [
     "reg",
     "pc[9]"
    ],
-   "_2003_": [
+   "_2000_": [
     "reg",
     "pc[10]"
    ],
-   "_2004_": [
+   "_2001_": [
     "reg",
     "r1[0]"
    ],
-   "_2005_": [
+   "_2002_": [
     "reg",
     "r1[1]"
    ],
-   "_2006_": [
+   "_2003_": [
     "reg",
     "r1[2]"
    ],
-   "_2007_": [
+   "_2004_": [
     "reg",
     "r1[3]"
    ],
-   "_2008_": [
+   "_2005_": [
     "reg",
     "r1[4]"
    ],
-   "_2009_": [
+   "_2006_": [
     "reg",
     "r1[5]"
    ],
-   "_2010_": [
+   "_2007_": [
     "reg",
     "r1[6]"
    ],
-   "_2011_": [
+   "_2008_": [
     "reg",
     "r1[7]"
    ],
-   "_2012_": [
+   "_2009_": [
     "reg",
     "saved_z[0]"
    ],
-   "_2013_": [
+   "_2010_": [
     "reg",
     "valid[0]"
    ],
-   "_2014_": [
+   "_2011_": [
     "reg",
     "valid[1]"
    ],
-   "_2015_": [
+   "_2012_": [
     "reg",
     "valid[2]"
    ],
-   "_2016_": [
+   "_2013_": [
     "reg",
     "valid[3]"
    ],
-   "_2017_": [
+   "_2014_": [
     "reg",
     "valid[4]"
    ],
-   "_2018_": [
+   "_2015_": [
     "reg",
     "valid[5]"
    ],
-   "_2019_": [
+   "_2016_": [
     "reg",
     "valid[6]"
    ],
-   "_2020_": [
+   "_2017_": [
     "reg",
     "valid[7]"
    ],
-   "_2021_": [
+   "_2018_": [
     "reg",
     "r6[0]"
    ],
-   "_2022_": [
+   "_2019_": [
     "reg",
     "r6[1]"
    ],
-   "_2023_": [
+   "_2020_": [
     "reg",
     "r6[2]"
    ],
-   "_2024_": [
+   "_2021_": [
     "reg",
     "r6[3]"
    ],
-   "_2025_": [
+   "_2022_": [
     "reg",
     "r6[4]"
    ],
-   "_2026_": [
+   "_2023_": [
     "reg",
     "r6[5]"
    ],
-   "_2027_": [
+   "_2024_": [
     "reg",
     "r6[6]"
    ],
-   "_2028_": [
+   "_2025_": [
     "reg",
     "r6[7]"
    ],
-   "_2029_": [
+   "_2026_": [
     "reg",
     "r5[0]"
    ],
-   "_2030_": [
+   "_2027_": [
     "reg",
     "r5[1]"
    ],
-   "_2031_": [
+   "_2028_": [
     "reg",
     "r5[2]"
    ],
-   "_2032_": [
+   "_2029_": [
     "reg",
     "r5[3]"
    ],
-   "_2033_": [
+   "_2030_": [
     "reg",
     "r5[4]"
    ],
-   "_2034_": [
+   "_2031_": [
     "reg",
     "r5[5]"
    ],
-   "_2035_": [
+   "_2032_": [
     "reg",
     "r5[6]"
    ],
-   "_2036_": [
+   "_2033_": [
     "reg",
     "r5[7]"
    ],
-   "_2037_": [
+   "_2034_": [
     "onehot",
     0
    ],
-   "_2038_": [
+   "_2035_": [
     "onehot",
     8
    ],
-   "_2039_": [
+   "_2036_": [
     "onehot",
     4
    ],
-   "_2040_": [
+   "_2037_": [
     "onehot",
     2
    ],
-   "_2041_": [
+   "_2038_": [
     "onehot",
     10
    ],
-   "_2042_": [
+   "_2039_": [
     "onehot",
     6
    ],
-   "_2043_": [
+   "_2040_": [
     "onehot",
     1
    ],
-   "_2044_": [
+   "_2041_": [
     "onehot",
     9
    ],
-   "_2045_": [
+   "_2042_": [
     "onehot",
     5
    ],
-   "_2046_": [
+   "_2043_": [
     "onehot",
     3
    ],
-   "_2047_": [
+   "_2044_": [
     "onehot",
     11
    ],
-   "_2048_": [
+   "_2045_": [
     "onehot",
     7
    ],
-   "_2049_": [
+   "_2046_": [
     "reg",
     "select_latched[0]"
    ],
-   "_2050_": [
+   "_2047_": [
     "reg",
     "select_latched[1]"
    ],
-   "_2051_": [
+   "_2048_": [
     "reg",
     "select_latched[2]"
    ],
-   "_2052_": [
+   "_2049_": [
     "reg",
     "select_latched[3]"
    ],
-   "_2053_": [
+   "_2050_": [
     "reg",
     "select_latched[4]"
    ],
-   "_2054_": [
+   "_2051_": [
     "reg",
     "select_latched[5]"
    ],
-   "_2055_": [
+   "_2052_": [
     "reg",
     "select_latched[6]"
    ],
-   "_2056_": [
+   "_2053_": [
     "reg",
     "select_latched[7]"
    ],
-   "_2057_": [
+   "_2054_": [
     "reg",
     "select_keep[0]"
    ],
-   "_2058_": [
+   "_2055_": [
     "reg",
     "select_keep[1]"
    ],
-   "_2059_": [
+   "_2056_": [
     "reg",
     "select_keep[2]"
    ],
-   "_2060_": [
+   "_2057_": [
     "reg",
     "select_keep[3]"
    ],
-   "_2061_": [
+   "_2058_": [
     "reg",
     "select_keep[4]"
    ],
-   "_2062_": [
+   "_2059_": [
     "reg",
     "select_keep[5]"
    ],
-   "_2063_": [
+   "_2060_": [
     "reg",
     "select_keep[6]"
    ],
-   "_2064_": [
+   "_2061_": [
     "reg",
     "select_keep[7]"
    ],
-   "_2065_": [
+   "_2062_": [
     "reg",
     "c[0]"
    ],
-   "_2066_": [
+   "_2063_": [
     "reg",
     "z[0]"
    ],
-   "_2067_": [
+   "_2064_": [
     "reg",
     "ie[0]"
    ],
-   "_2068_": [
+   "_2065_": [
     "reg",
     "irq_s1[0]"
    ],
-   "_2069_": [
+   "_2066_": [
     "reg",
     "irq_s2[0]"
    ],
-   "_2070_": [
+   "_2067_": [
     "bin",
     0
    ],
-   "_2071_": [
+   "_2068_": [
     "bin",
     1
    ],
-   "_2072_": [
+   "_2069_": [
     "bin",
     2
    ],
-   "_2073_": [
+   "_2070_": [
     "bin",
     3
    ]
@@ -1903,9 +1903,9 @@
  },
  "reasons": [],
  "schema": "adderless.equivalence/1",
- "state_map_sha256": "bded21879a7e58966b98b8cf4c2646b4be9152b9bb5c9e52330af0319ad6b28a",
+ "state_map_sha256": "4692d42fe87a7297cb578f6c1c5a6fdf46da6e8c6f80b759de9adb7acc8a01a3",
  "tool_versions": {
-  "klt": "klt 0.9.2",
+  "klt": "klt 0.10.15.dev589+g1d6a1014936f",
   "openroad": "26Q3-1510-g6cb3f2b704",
   "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)"
  },
