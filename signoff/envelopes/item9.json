@@ -220,7 +220,7 @@
         "role": "testbench",
         "path": "tools/check_no_adder.py",
         "passed": true,
-        "content_hash": "sha256:f64767fdc2278c939f36a5267150f5c46618a374c6d68cf1513237d656eaa935"
+        "content_hash": "sha256:1bf1fd896a69d49765a1d943fd175aadc20243a15867ce37cfe1b55b7171122d"
       },
       {
         "check": "present",
