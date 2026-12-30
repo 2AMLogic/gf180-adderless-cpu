@@ -16,7 +16,6 @@ from pathlib import Path
 from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO / "flow"))
 
 
 def load(name, rel):
@@ -42,6 +41,15 @@ def load_bench():
             mock.patch.object(sys, "path",
                               [str(REPO / "verification"), *sys.path]):
         return load("cpu_bench", "verification/cpu_bench.py")
+
+
+class RunnerCLI(unittest.TestCase):
+    def test_help_with_isolated_python(self):
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "flow/flow_cpu.py", "--help"],
+            cwd=REPO, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--venv", result.stdout)
 
 
 class Control(unittest.TestCase):

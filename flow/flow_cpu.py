@@ -95,9 +95,11 @@ import threading
 import time
 from pathlib import Path
 
-from flow_smoke import diff_paths
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from flow_smoke import diff_paths  # noqa: E402
 
-REPO = Path(__file__).resolve().parent.parent
+REPO = HERE.parent
 # `verification` must come first: it holds the `agreement` package, which
 # tools/agreement.py would otherwise shadow.
 sys.path.insert(0, str(REPO / "tools"))
