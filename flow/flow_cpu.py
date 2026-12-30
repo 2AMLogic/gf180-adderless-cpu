@@ -116,6 +116,9 @@ OUT_RELEASE_NS = 5.0  # DR-0003: release after the OUT capture edge
 # The data_oe pin's own stage, from its flip-flop to the port
 # (oe_pin_stage): two buffers, then two inverters.
 OE_BUFFERS = ("clkbuf_1", "buf_20", "inv_1", "inv_8")
+# Cells of that stage resized after the last hold repair, so that the resize
+# changes no repair decision.
+OE_RESIZE = {"data_oe_stage3": "clkinv_8", "data_oe_stage4": "clkinv_20"}
 # Hold is worst at the fastest launch: the fast views first, then the
 # typical and slow ones (their flip-flops need longer hold times).
 HOLD_ORDER = ["ff_n40C_5v50", "ff_125C_5v50", "tt_025C_5v00",
@@ -968,7 +971,11 @@ def hold_script(path: Path, corner: str, liberty: Path, libs: Path,
     # Give the pin its own stage once, before the first repair.
     if corner == HOLD_ORDER[0]:
         L += oe_pin_stage()
-    L += ["repair_timing -hold -hold_margin 0.0",
+    L += ["repair_timing -hold -hold_margin 0.0"]
+    if corner == HOLD_ORDER[-1]:
+        L += [f"replace_cell {inst} {LIB}__{cell}"
+              for inst, cell in OE_RESIZE.items()]
+    L += [
           'puts "=== HOLD AFTER ==="',
           "report_check_types -min_delay -violators -format end -digits 4",
           "report_checks -path_delay min -format full_clock_expanded "

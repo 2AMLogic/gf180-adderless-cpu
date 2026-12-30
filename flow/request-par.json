@@ -7,7 +7,7 @@
   "library": { "cts_buffer": "gf180mcu_fd_sc_mcu7t5v0__buf_8" },
   "floorplan": {
     "method": "utilization",
-    "utilization_pct": 70,
+    "utilization_pct": 65,
     "aspect_ratio": 1,
     "core_margin_um": 4,
     "site": "GF018hv5v_mcu_sc7"

@@ -639,7 +639,7 @@ Path Type: min
             cons = json.loads(req.read_text())["constraints"]
             later = flow.hold_script(tmp / "later.tcl", "ss_125C_4v50",
                                      tmp / "x.lib", tmp, tmp / "n.v", tmp / "out.v")
-            self.assertNotIn("data_oe_stage", later.read_text())
+            self.assertNotIn("dbInst_create", later.read_text())
         self.assertEqual(cons, flow.sdc(flow.HOLD_LOAD_PF, flow.HOLD_SLEW_NS))
 
 
