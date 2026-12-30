@@ -258,20 +258,23 @@ after the fetch edge.
 
 #### OUT release
 
-At `46703b9`, the generic hold repair on netlist `17193928…` inserted
-one `dlyc_1` on `data_oe`. At `ss_125C_4v50` the enable fell 5.380 ns
-after capture at maximum load and 4.917 ns at minimum load. A four-buffer
-chain, `clkbuf_1 → buf_20 → buf_1 → buf_20`, replaced it, and issue #107
-replaced that chain with `clkbuf_1 → buf_20 → inv_1 → inv_8`. The weaker
-stages give hold delay and the strong final stage drives the pin and
-strobe fanout. The same falling-edge check measures this slack against the
-5 ns release deadline with 0.5 ns uncertainty.
+The tables give slack in ns for falling `data_oe`. The 5 ns release
+deadline includes 0.5 ns of clock uncertainty, leaving 4.5 ns from
+capture to release. The two historical column pairs use different
+pin drivers and clock conditions.
 
-Historical readings, four-buffer chain (netlist `cbed5bc5…`, as of
-`bb03c2c`). The `before` columns have no clock slew; the `after` columns
-do.
+- **Single delay cell** (netlist `17193928…` at `46703b9`). One `dlyc_1`
+  drove `data_oe`. Both columns use zero clock slew. The 1.0 ns and
+  0.1 ns in their headings apply to the non-clock inputs. At
+  `ss_125C_4v50` the pin fell 5.380 ns after capture at 50 fF and
+  4.917 ns at 10 fF. [Original release measurements](https://github.com/2AMLogic/gf180-adderless-cpu/blob/f9eb7868fb37b9466015627b18aa0b315b01e92d/flow/README.md#L271-L290)
+- **Four buffers** (netlist `cbed5bc5…` at `bb03c2c`). The final
+  `buf_20` in `clkbuf_1 → buf_20 → buf_1 → buf_20` drove both the pin
+  and the strobe gates. Each column applies its listed input slew to the
+  clock as well. In the same corner the pin fell at 4.496 ns and
+  4.289 ns, respectively. [50 fF record](https://github.com/2AMLogic/gf180-adderless-cpu/blob/bb03c2cf49261a83dc235b006efc88bc58b20e67/flow/evidence/cpu-sta-max.json) · [10 fF record](https://github.com/2AMLogic/gf180-adderless-cpu/blob/bb03c2cf49261a83dc235b006efc88bc58b20e67/flow/evidence/cpu-sta-min.json)
 
-| View | 50 fF / 1.0 ns before | 10 fF / 0.1 ns before | 50 fF / 1.0 ns after | 10 fF / 0.1 ns after |
+| View | Single delay cell, 50 fF / 1.0 ns | Single delay cell, 10 fF / 0.1 ns | Four buffers, 50 fF / 1.0 ns | Four buffers, 10 fF / 0.1 ns |
 | --- | ---: | ---: | ---: | ---: |
 | `ss_n40C_4v50` | +0.771 | +1.109 | +1.198 | +1.388 |
 | `ss_125C_4v50` | −0.880 | −0.417 | +0.004 | +0.211 |
@@ -279,8 +282,11 @@ do.
 | `ff_n40C_5v50` | +2.773 | +2.946 | +2.835 | +2.950 |
 | `ff_125C_5v50` | +2.041 | +2.284 | +2.251 | +2.378 |
 
-Current readings (netlist `d9815ec5…`, `evidence/cpu-sta-max.json` and
-`cpu-sta-min.json`), with the specified clock slew:
+In the current hold-repaired netlist (`d9815ec5…`), flip-flop
+`_2043_/Q` drives `data_oe_int`, which feeds the strobe gates and the
+input of `clkbuf_1 → buf_20 → inv_1 → inv_8`. The final `inv_8` drives
+only the `data_oe` port. The table uses 1.0 ns clock slew at 50 fF and
+0.1 ns at 10 fF. [Hold-repaired netlist](netlists/adderless_core_hold.v) · [50 fF record](evidence/cpu-sta-max.json) · [10 fF record](evidence/cpu-sta-min.json)
 
 | View | 50 fF / 1.0 ns | 10 fF / 0.1 ns |
 | --- | ---: | ---: |

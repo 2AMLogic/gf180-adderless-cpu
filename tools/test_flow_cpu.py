@@ -610,6 +610,24 @@ Path Type: min
         self.assertIn("write_verilog /l/out.v", text)
         self.assertNotIn("set_input_delay", text.split("set_false_path")[1])
 
+    def test_hold_netlist_keeps_internal_enable_loads_on_the_flip_flop(self):
+        checker = load("check_no_adder", "tools/check_no_adder.py")
+        netlists = REPO / "flow/netlists"
+
+        def read_core(stage):
+            path = netlists / f"adderless_core_{stage}.v"
+            return checker.Parser(path.read_text()).modules()["adderless_core"]
+
+        def pins_on(core, net):
+            return {(inst, pin) for _, inst, pins in core.instances
+                    for pin, bits in pins.items() if (net, None) in bits}
+
+        original = pins_on(read_core("synth"), "data_oe")
+        repaired = read_core("hold")
+        self.assertEqual(pins_on(repaired, "data_oe_int"),
+                         original | {("data_oe_stage1", "I")})
+        self.assertEqual(pins_on(repaired, "data_oe"), {("data_oe_stage4", "ZN")})
+
     def test_hold_repair_reads_the_same_constraints_as_sta(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
