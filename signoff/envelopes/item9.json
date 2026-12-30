@@ -3,21 +3,21 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 439/439 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 455/455 attestation checks passed (klt signoff --attest)",
   "source": "signoff/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 439,
-    "passed_count": 439,
+    "check_count": 455,
+    "passed_count": 455,
     "checks": [
       {
         "check": "present",
         "role": "testbench",
         "path": "Makefile",
         "passed": true,
-        "content_hash": "sha256:fba3008d62c57ec1adb85fe7dba7df55e83c49f76efbf32cd8f1aaae2443513f"
+        "content_hash": "sha256:edc76a66a0d1f007b668d44ca8c3fd940c8b791a33c888f63f2aa7acae25ec8f"
       },
       {
         "check": "present",
@@ -36,6 +36,20 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "flow/evidence/cpu-equiv.json",
+        "passed": true,
+        "content_hash": "sha256:a14e84ba5de7ae92ae2e7afd11b28e69463fe885885d960c1e5b99beb8e43128"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/evidence/cpu-hold.json",
+        "passed": true,
+        "content_hash": "sha256:74f0a601cc94fb983fd7d4232220d867c78c50d3ec693b5d92982ed3cee1cd8e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "flow/flow_compare.py",
         "passed": true,
         "content_hash": "sha256:d97ca69082214fe812bcd11b08a8b835377d1da1664c9fb7bd1aaf86e154f9b1"
@@ -46,6 +60,13 @@
         "path": "flow/flow_cpu.py",
         "passed": true,
         "content_hash": "sha256:12caa9952df74bad250aade23774516772221bb701befcc9419729275246e82c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/flow_equiv.py",
+        "passed": true,
+        "content_hash": "sha256:fb6183217f235f43fb212a13bf2f773d48c9bc581d59fc54faea7f88bb85792f"
       },
       {
         "check": "present",
@@ -67,6 +88,13 @@
         "path": "flow/netlists/adderless_core_hold.v",
         "passed": true,
         "content_hash": "sha256:cbed5bc53c5fac4b0cd514e38ce7666eaf93be57860ec347f41c14c4f661788b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/netlists/adderless_core_synth.v",
+        "passed": true,
+        "content_hash": "sha256:d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371"
       },
       {
         "check": "present",
@@ -214,6 +242,13 @@
         "path": "tools/cpu.py",
         "passed": true,
         "content_hash": "sha256:2c836202ccdd10c4fa977233ae41e2d2ccc373c967b8c1db0b76e4bf77c10b2e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/equiv.py",
+        "passed": true,
+        "content_hash": "sha256:1baca556eba1e1ee8eb9b9af6880048646bc9db87ed06a239c17d30afcb0bd76"
       },
       {
         "check": "present",
@@ -620,6 +655,13 @@
         "path": "tools/test_check_rtl.py",
         "passed": true,
         "content_hash": "sha256:3a64842834ac6bd5e83d69f4ee537e36e6a97ec8bb60c6f61e3eb164b31e59e2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "tools/test_equiv.py",
+        "passed": true,
+        "content_hash": "sha256:11e34265f1425341b55d2539d30c98b662e199261b564aab5022a1530c5e5201"
       },
       {
         "check": "present",
@@ -1422,6 +1464,13 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "verification/evidence/cpu-mapped.json",
+        "passed": true,
+        "content_hash": "sha256:c4f847ce64c47990904d8398418b2f6f4c481b7b538fe64d78a2da86fe8b9114"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "verification/evidence/cpu-request.json",
         "passed": true,
         "content_hash": "sha256:9536443a4ad630cc511196dc82f7257db5641737b2868d307049aebe861bae6a"
@@ -1509,6 +1558,19 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "flow/flow_equiv.py",
+        "argv": [
+          "make",
+          "flow-equiv"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/test_conformance.py",
         "argv": [
           "make",
@@ -1578,6 +1640,19 @@
         "argv": [
           "make",
           "check-rtl"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "tools/test_equiv.py",
+        "argv": [
+          "make",
+          "equiv-tests"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -1712,6 +1787,20 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "flow/evidence/cpu-equiv.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/evidence/cpu-hold.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "flow/flow_compare.py",
         "declared": 0,
         "passed": true
@@ -1720,6 +1809,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "flow/flow_cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/flow_equiv.py",
         "declared": 0,
         "passed": true
       },
@@ -1741,6 +1837,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "flow/netlists/adderless_core_hold.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/netlists/adderless_core_synth.v",
         "declared": 0,
         "passed": true
       },
@@ -1888,6 +1991,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "tools/cpu.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/equiv.py",
         "declared": 0,
         "passed": true
       },
@@ -2294,6 +2404,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "tools/test_check_rtl.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "tools/test_equiv.py",
         "declared": 0,
         "passed": true
       },
@@ -3098,6 +3215,13 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "verification/evidence/cpu-mapped.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "verification/evidence/cpu-request.json",
         "declared": 0,
         "passed": true
@@ -3201,7 +3325,7 @@
         "path": "signoff/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:72ac2a6193f1feee6824c30c8709a2fe885bf1ce5888e8c4354a95eb78132e06"
+      "content_hash": "sha256:8b705bff2171195b17d1731c3fc8dad6b7992fcb2902d930c41934d40817c4bd"
     }
   }
 }

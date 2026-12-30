@@ -169,13 +169,38 @@
         "timeout_s": 3600
       }
     },
+    {
+      "path": "flow/flow_equiv.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "flow-equiv"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
+    {
+      "path": "tools/test_equiv.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "equiv-tests"
+        ],
+        "local_only": true,
+        "timeout_s": 3600
+      }
+    },
     "Makefile",
     "asm/adderless_asm.py",
+    "flow/evidence/cpu-equiv.json",
+    "flow/evidence/cpu-hold.json",
     "flow/flow_compare.py",
     "flow/flow_cpu.py",
     "flow/flow_physical.py",
     "flow/flow_smoke.py",
     "flow/netlists/adderless_core_hold.v",
+    "flow/netlists/adderless_core_synth.v",
     "flow/request-synth-adder-ref.json",
     "flow/request-synth-cpu.json",
     "flow/routed_checks.py",
@@ -193,6 +218,7 @@
     "tools/check_pins.py",
     "tools/check_rtl.py",
     "tools/cpu.py",
+    "tools/equiv.py",
     "tools/no_adder/cells.json",
     "tools/no_adder/circuits/borrow_only.v",
     "tools/no_adder/circuits/borrow_only_pruned.v",
@@ -361,6 +387,7 @@
     "verification/agreement/traces/wrapping_call_ret.sim.json",
     "verification/cpu_bench.py",
     "verification/evidence/agreement-request.json",
+    "verification/evidence/cpu-mapped.json",
     "verification/evidence/cpu-request.json",
     "verification/evidence/random-request.json",
     "verification/tb_cpu.v"

@@ -61,6 +61,12 @@ jobs:
       # Standard library only.
       - name: Agreement-suite tool tests (fast lane)
         run: make agreement-tests
+      # RTL-to-netlist equivalence (issue #109): the prover's verdict tests,
+      # and the committed proof must still cover the RTL, netlist digests,
+      # cell models and prover in the tree.  The proof itself needs a PDK
+      # and runs with `make flow-equiv`.
+      - name: Equivalence verdict tests and stale-evidence check (fast lane)
+        run: make equiv-tests equiv-current
       - name: Pin-consistency check (fast lane)
         run: make check-pins
       # No-adder source gate and top-level port check for the CPU RTL,
