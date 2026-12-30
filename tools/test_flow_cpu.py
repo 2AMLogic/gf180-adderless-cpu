@@ -43,6 +43,15 @@ def load_bench():
         return load("cpu_bench", "verification/cpu_bench.py")
 
 
+class RunnerCLI(unittest.TestCase):
+    def test_help_with_isolated_python(self):
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "flow/flow_cpu.py", "--help"],
+            cwd=REPO, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--venv", result.stdout)
+
+
 class Control(unittest.TestCase):
     """The control gate reads the checker's own two-word verdicts: a
     carry of A and one register for every register and sum bit 1 to 7 (issue #84)."""
@@ -712,6 +721,21 @@ class Evidence(unittest.TestCase):
         self.assertEqual(self.check(records, published), 0)
         flow.dump(path, {"provenance": {"netlist_sha256": "b"}})
         self.assertEqual(self.check(records, published), 1)
+
+    def test_check_reports_the_first_eight_drift_paths_in_order(self):
+        path = self.root / "cpu-mapped.json"
+        flow.dump(path, {"views": [0] * 10, "cells": []})
+        fresh = {"views": [1] * 10, "cells": ["buf"]}
+        records = {"sim": flow.finish({}, "PASS")}
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            flow.write_evidence(records)
+            status = flow.check(records, {"mapped": (path, fresh)})
+
+        expected = ["/cells", *(f"/views/{i}" for i in range(7))]
+        self.assertEqual(status, 1)
+        self.assertIn("mapped: committed evidence FAILS to reproduce at "
+                      + ", ".join(expected), output.getvalue().splitlines())
 
     def test_reinstall_time_is_not_drift_but_the_pdk_revision_is(self):
         def synth(synced, version):

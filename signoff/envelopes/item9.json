@@ -59,7 +59,7 @@
         "role": "testbench",
         "path": "flow/flow_cpu.py",
         "passed": true,
-        "content_hash": "sha256:598609d602cb375900b48a48238186c9130109cbd9fbbcf7693ccd641eeca5d2"
+        "content_hash": "sha256:e945f713ffd2d64817717b8f02f710d0a91a0d33fa1cbec0fbb919ece155878b"
       },
       {
         "check": "present",
