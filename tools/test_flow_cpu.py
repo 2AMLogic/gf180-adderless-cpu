@@ -17,6 +17,7 @@ from pathlib import Path
 from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "flow"))
 
 
 def load(name, rel):
