@@ -158,7 +158,7 @@ from, its state map and the PDK cell models by SHA-256.
   ties may be absent. For each timed instance it checks the input, output,
   condition and number of occurrences of every IOPATH against the original
   PDK `specify` paths. A missing instance or arc makes the view `BLOCKED`.
-  The repaired core has 1,231 timed instances and no tie cells
+  The repaired core has 1,239 timed instances and no tie cells
   (under klt 0.9.2 it also had three ties, the whole of the change in cell
   count at the pin move).
 
@@ -196,15 +196,16 @@ the baseline, without clock slew. Slack is in ns.
 | `ss_n40C_4v50` | −6.31 / −0.21 | −4.69 / −0.52 | 0.000 / +0.585 | 0.000 / +0.570 |
 | `ss_125C_4v50` | −9.18 / +0.28 | −6.66 / −0.12 | 0.000 / +0.850 | 0.000 / +0.765 |
 | `tt_025C_5v00` | −5.26 / −0.51 | −3.82 / −0.76 | 0.000 / +0.332 | 0.000 / +0.316 |
-| `ff_n40C_5v50` | −3.51 / −0.87 | −2.58 / −1.03 | 0.000 / +0.024 | 0.000 / +0.002 |
+| `ff_n40C_5v50` | −3.51 / −0.87 | −2.58 / −1.03 | 0.000 / +0.024 | 0.000 / +0.000 |
 | `ff_125C_5v50` | −4.81 / −0.62 | −3.48 / −0.85 | 0.000 / +0.212 | 0.000 / +0.200 |
 
 **One recorded miss.** With zero clock slew (`klt sta`), the 10 fF view at
-`ff_n40C_5v50` misses hold by **0.002 ns** on `_2002_/Q -> prog_addr[9]`,
-so `sta-min` is recorded as `FAIL`. Cause: hold repair now runs with the
-specified 0.1 ns clock slew and `-hold_margin 0.0`, so it leaves no slack
-for the zero-slew case, which is outside DR-0006's 0.10-1.00 ns range.
-Every reading with the specified slew meets setup and hold.
+`ff_n40C_5v50` misses hold by **0.017 ns** on `_2043_/Q -> data_oe`,
+so `sta-min` is recorded as `FAIL`. The same path reads +0.000 ns with the
+specified 0.1 ns clock slew; zero slew is outside DR-0006's 0.10-1.00 ns
+range. Every reading with the specified slew meets setup and hold. Before
+the pin stage changed (netlist `cbed5bc5…`, as of `bb03c2c`) the miss was
+0.002 ns on `prog_addr[9]`.
 
 The baseline failed setup at all eight `strobe` endpoints. DR-0006
 allows the ROM until 75 ns after launch and requires the strobe by 75 ns
@@ -239,7 +240,7 @@ through the output path and checks it against the 87.5 ns setup
 deadline and 1 ns hold, with uncertainty. Worst select setup slack is
 **+4.526 ns** at `ss_125C_4v50`, 50 fF / 1.0 ns. Worst select hold slack
 is **+0.128 ns** at `ff_n40C_5v50`, 10 fF / 0.1 ns. The limiting hold
-path overall is the `_1940_` register feedback at +0.002 ns.
+path overall is `_2043_/Q -> data_oe` at +0.000 ns, in the same view.
 
 The mapped bench watches every pin transition from 12.5 ns before the
 fetch edge to 1 ns after the read edge. It keeps watching between
@@ -257,18 +258,18 @@ after the fetch edge.
 
 #### OUT release
 
-The paragraph and table below are the readings of the four-buffer chain at
-`46703b9`. Issue #107 replaced that chain with the two-buffer, two-inverter
-stage described above; current readings are in `evidence/cpu-sta-max.json`
-and `cpu-sta-min.json`.
-
 At `46703b9`, the generic hold repair on netlist `17193928…` inserted
 one `dlyc_1` on `data_oe`. At `ss_125C_4v50` the enable fell 5.380 ns
-after capture at maximum load and 4.917 ns at minimum load. The four
-stages now driving it are `clkbuf_1 → buf_20 → buf_1 → buf_20`. The
-weaker stages give hold delay and the strong final stage drives the pin
-and strobe fanout. The same falling-edge check measures this slack
-against the 5 ns release deadline with 0.5 ns uncertainty.
+after capture at maximum load and 4.917 ns at minimum load. A four-buffer
+chain, `clkbuf_1 → buf_20 → buf_1 → buf_20`, replaced it, and issue #107
+replaced that chain with `clkbuf_1 → buf_20 → inv_1 → inv_8`. The weaker
+stages give hold delay and the strong final stage drives the pin and
+strobe fanout. The same falling-edge check measures this slack against the
+5 ns release deadline with 0.5 ns uncertainty.
+
+Historical readings, four-buffer chain (netlist `cbed5bc5…`, as of
+`bb03c2c`). The `before` columns have no clock slew; the `after` columns
+do.
 
 | View | 50 fF / 1.0 ns before | 10 fF / 0.1 ns before | 50 fF / 1.0 ns after | 10 fF / 0.1 ns after |
 | --- | ---: | ---: | ---: | ---: |
@@ -278,7 +279,16 @@ against the 5 ns release deadline with 0.5 ns uncertainty.
 | `ff_n40C_5v50` | +2.773 | +2.946 | +2.835 | +2.950 |
 | `ff_125C_5v50` | +2.041 | +2.284 | +2.251 | +2.378 |
 
-The `before` columns have no clock slew; the `after` columns do.
+Current readings (netlist `d9815ec5…`, `evidence/cpu-sta-max.json` and
+`cpu-sta-min.json`), with the specified clock slew:
+
+| View | 50 fF / 1.0 ns | 10 fF / 0.1 ns |
+| --- | ---: | ---: |
+| `ss_n40C_4v50` | +1.239 | +1.495 |
+| `ss_125C_4v50` | +0.076 | +0.376 |
+| `tt_025C_5v00` | +1.986 | +2.188 |
+| `ff_n40C_5v50` | +2.849 | +3.000 |
+| `ff_125C_5v50` | +2.298 | +2.472 |
 
 #### Area, structure and functional evidence
 
@@ -334,8 +344,11 @@ request and cell-model hashes included. The comparison leaves out the PDK's
 installation time (`pdk.install.synced`); its revision and hashes stay. klt's
 per-reading STA `engine_version` is optional: missing and matching compare
 alike, and one naming another engine than the run's OpenROAD is BLOCKED (the
-same holds for the extracted views and the with-adder comparison). `make flow-cpu` currently
-returns 1 for the `sta-min` hold miss recorded above (`data_oe`, -0.017 ns).
+same holds for the extracted views and the with-adder comparison). The runner currently
+exits 1 for the `sta-min` hold miss recorded above (`data_oe`, -0.017 ns).
+GNU Make reports that as `Error 1` and `make flow-cpu` itself returns **2**,
+so a caller branching on `$?` sees 2 for a measured FAIL as well as for
+BLOCKED; read the runner's status line or evidence to tell them apart.
 
 ## Equivalence of the mapped core and the RTL (issue #109)
 
@@ -704,7 +717,7 @@ a pass. The script hashes the exact bytes it measures and holds the flow's
 build lock. It first runs the shared pin check: any other klt is BLOCKED and
 the record stands. `evidence/cpu-tap-distance.json` records the klt version
 that measured it and, against the
-15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.775 um
+15 um limit, **8.89 um for PMOS (29 N-wells, none untapped) and 8.765 um
 for NMOS**, with **0 um2 of PMOS diffusion outside the well-clipped reach**.
 Its control removes the 360 `filltie` cells and fails. The
 pitch in one row overstates the distance because the taps of neighbouring
