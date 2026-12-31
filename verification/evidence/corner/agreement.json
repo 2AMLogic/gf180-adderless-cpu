@@ -1,0 +1,342 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "tb_cpu",
+  "testbench": "test_agreement",
+  "status": "pass",
+  "test_count": 26,
+  "passed_count": 26,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "agree_taken_jz",
+      "status": "passed",
+      "sim_time_ns": 865.0,
+      "real_time_s": 0.059
+    },
+    {
+      "name": "agree_wrapping_call_ret",
+      "status": "passed",
+      "sim_time_ns": 1165.0,
+      "real_time_s": 0.011
+    },
+    {
+      "name": "agree_rei",
+      "status": "passed",
+      "sim_time_ns": 765.0,
+      "real_time_s": 0.008
+    },
+    {
+      "name": "agree_helper_ret",
+      "status": "passed",
+      "sim_time_ns": 2964.9999999999995,
+      "real_time_s": 0.017
+    },
+    {
+      "name": "agree_helper_early_rei",
+      "status": "passed",
+      "sim_time_ns": 2965.000000000001,
+      "real_time_s": 0.018
+    },
+    {
+      "name": "agree_out_in",
+      "status": "passed",
+      "sim_time_ns": 765.0,
+      "real_time_s": 0.01
+    },
+    {
+      "name": "agree_reserved_f8",
+      "status": "passed",
+      "sim_time_ns": 665.0,
+      "real_time_s": 0.007
+    },
+    {
+      "name": "agree_reserved_halt",
+      "status": "passed",
+      "sim_time_ns": 33250.0,
+      "real_time_s": 0.183
+    },
+    {
+      "name": "agree_reserved_wrap",
+      "status": "passed",
+      "sim_time_ns": 38250.0,
+      "real_time_s": 0.231
+    },
+    {
+      "name": "agree_shift_alias",
+      "status": "passed",
+      "sim_time_ns": 10710.0,
+      "real_time_s": 0.064
+    },
+    {
+      "name": "agree_halt_vs_irq",
+      "status": "passed",
+      "sim_time_ns": 4530.0,
+      "real_time_s": 0.021
+    },
+    {
+      "name": "agree_legal_nop_counterpart",
+      "status": "passed",
+      "sim_time_ns": 1165.0,
+      "real_time_s": 0.009
+    },
+    {
+      "name": "agree_unwritten_read",
+      "status": "passed",
+      "sim_time_ns": 164.0,
+      "real_time_s": 0.006
+    },
+    {
+      "name": "agree_unwritten_read_alu",
+      "status": "passed",
+      "sim_time_ns": 164.0,
+      "real_time_s": 0.005
+    },
+    {
+      "name": "agree_first_write",
+      "status": "passed",
+      "sim_time_ns": 1265.0,
+      "real_time_s": 0.013
+    },
+    {
+      "name": "agree_opcodes",
+      "status": "passed",
+      "sim_time_ns": 35665.000000000015,
+      "real_time_s": 0.187
+    },
+    {
+      "name": "agree_control_flow",
+      "status": "passed",
+      "sim_time_ns": 6165.0,
+      "real_time_s": 0.03
+    },
+    {
+      "name": "agree_stack",
+      "status": "passed",
+      "sim_time_ns": 10530.0,
+      "real_time_s": 0.054
+    },
+    {
+      "name": "agree_wrap_fetch",
+      "status": "passed",
+      "sim_time_ns": 34055.0,
+      "real_time_s": 0.134
+    },
+    {
+      "name": "agree_ports",
+      "status": "passed",
+      "sim_time_ns": 5365.0,
+      "real_time_s": 0.033
+    },
+    {
+      "name": "agree_reserved_operand",
+      "status": "passed",
+      "sim_time_ns": 13065.0,
+      "real_time_s": 0.074
+    },
+    {
+      "name": "agree_cmp_branch_irq",
+      "status": "passed",
+      "sim_time_ns": 3165.0,
+      "real_time_s": 0.019
+    },
+    {
+      "name": "agree_wai",
+      "status": "passed",
+      "sim_time_ns": 4665.0,
+      "real_time_s": 0.022
+    },
+    {
+      "name": "agree_wai_masked",
+      "status": "passed",
+      "sim_time_ns": 2530.0,
+      "real_time_s": 0.014
+    },
+    {
+      "name": "comparator_rejects_altered_traces",
+      "status": "passed",
+      "sim_time_ns": 8060.0,
+      "real_time_s": 0.081
+    },
+    {
+      "name": "suite_covers_every_opcode",
+      "status": "passed",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.006
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:f0a1d2b161d3457ae252007b383b8d7a3860ad4577eedfdcc649d81a44ca45ad",
+      "request_dir_path": "run/results_icarus.xml"
+    },
+    "test_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:df712705c2ef40622f6ff6dcd12dc9767604be6fceb9baf8f775c910857e6c69",
+      "request_dir_path": "run/test_icarus.log"
+    },
+    "build_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "request_dir_path": "run/build_icarus.log"
+    },
+    "random_seed": 1,
+    "source_defines": [],
+    "env": {
+      "ADDERLESS_STATE_MAP": "../state-map.json",
+      "ADDERLESS_TRACE_DIR": "../traces"
+    },
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "b4d7ce55b38ed2847a4e80f3a71697ef7cfb8cbb49beb3555d9630148ef9ed46"
+      },
+      {
+        "path": "rtl/adderless_cpu.v",
+        "scope": "repo",
+        "sha256": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
+      },
+      {
+        "path": "verification/tb_cpu.v",
+        "scope": "repo",
+        "sha256": "f8a9d0cab59a621e02dbdc8a8efda9b41ad4cf51651ea44fd15b37e0dec7c234"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f",
+    "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:b293221f84913bfdfc9bca89b012cf79745d3470a18f5b844834791696922dbd"
+    },
+    "request_sha256": "663f7f11daaa3e22b2e8e78a17476bc1a06e70ec5f293b4f7918dc04b6314484"
+  },
+  "corner_evidence": {
+    "netlist_sha256": "b4d7ce55b38ed2847a4e80f3a71697ef7cfb8cbb49beb3555d9630148ef9ed46",
+    "delay_model": "zero delay: PDK functional cell models (FUNCTIONAL), no SDF",
+    "clock_period_ns": 100.0,
+    "trace_rows_compared": 2053,
+    "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba",
+    "bench_sha256": {
+      "asm/adderless_asm.py": "e20bf5870a759fcf994fd748b2164566234d1447903efbf3d38ff3c8048f0b3e",
+      "sim/adderless_sim.py": "a82edfa906ff499d327f2048d93de3c9fdd9ff51855cff494fae36aa8e3be351",
+      "sim/bench.py": "a40289da3452a95fb1117c756448eadf4284725128f68f2c6178f9412043f161",
+      "sim/run.py": "2a33ab34cd26b8f4a367330980e6ea6f4aa7dbe7573fe6601b2e5ae63b3769a4",
+      "sim/simtest.py": "2142f0d0504d00ce32628d32bc33801aaa29e9414a30f794b62cdb0da269887b",
+      "verification/agreement/__init__.py": "bbf4bd86d760ca6fe8a722260b17e3ee16926bbc5bab84cd23ac56bb472a20ce",
+      "verification/agreement/compare.py": "5407744244f6afdc8873ed39444c8b77806cd361b470f172ad1cc934950954c6",
+      "verification/agreement/control.py": "459b367761a3ae06bf3a8a6c4b99064e93443408d794d447df4d305e4618af02",
+      "verification/agreement/coverage.py": "79e0239ecf0d34d88758149ab69bb6a91086e3818398f0f8321fda589dc72103",
+      "verification/agreement/programs/cmp_branch_irq.asm": "661a8b0afdc189698c164876d898f46add54f6d341edc3eb35d00e61479bc122",
+      "verification/agreement/programs/control_flow.asm": "8809400735e14e632830ad68191308d79c9f656f8e965c6ab7b7419fca200a34",
+      "verification/agreement/programs/first_write.asm": "7802160752b204244293836929387a7adb84f27f1b6c4af6bac17c84cc922242",
+      "verification/agreement/programs/halt_vs_irq.asm": "dea14c2b7bc0fbf692c270f540d85ca756bf393d6cd6249466180858396fa0ab",
+      "verification/agreement/programs/helper_early_rei.asm": "2176989e5ae31aac9cffd7f7f8986daea64cc42f4873397c3311b04c46e4ad02",
+      "verification/agreement/programs/helper_ret.asm": "060c004ff7767806fbbe6444140563d3e03d396761605f8660f0cce0a121917a",
+      "verification/agreement/programs/legal_nop_counterpart.asm": "dea14c2b7bc0fbf692c270f540d85ca756bf393d6cd6249466180858396fa0ab",
+      "verification/agreement/programs/opcodes.asm": "fde1b242d38db4937245943cd71134c31e80ffacecc274dce9dbe449f365a981",
+      "verification/agreement/programs/out_in.asm": "9f6546db2b6bf789389223a3dadca85ce0bed5f93145e35d6e0976ef0149a8e3",
+      "verification/agreement/programs/ports.asm": "7245f8cd074d75a0e8cca65978b594f33aab217270b23187e70e1d1902629eb8",
+      "verification/agreement/programs/rei.asm": "dcc401cb71154863e94347aa9ef2695769c5bb980f640f29e30f08ee031523bf",
+      "verification/agreement/programs/reserved_f8.asm": "b898ae05611d63cd97b266559ec8e9ab3b5bef9442e5885f5ff86899852fb49a",
+      "verification/agreement/programs/reserved_halt.asm": "aea8d4a8d567af08f211a6cc1fb14da463e0f233e90b1435b94c178218dcc122",
+      "verification/agreement/programs/reserved_operand.asm": "92661f471041f5b4cbb6a51796df643521869612eb50f4ce922199f953e624b1",
+      "verification/agreement/programs/reserved_wrap.asm": "f629f2bf160fdf02480373da141510761eccf016c5837063f182fafb3e20a367",
+      "verification/agreement/programs/shift_alias.asm": "8f84a735ad8e1e35a637d0fc7021c7f4719c386d06ac4048fbd550383cd1f11b",
+      "verification/agreement/programs/stack.asm": "aa99989454f17c18894ed5604cdfb490fdde04d20a312268a17d01dd656026b0",
+      "verification/agreement/programs/taken_jz.asm": "aab9fef9632bfba19868f53f973a0562b40a2c7df097fe44f6e3901fd2f7488d",
+      "verification/agreement/programs/unwritten_read.asm": "2ec5b56d52fdf9e79b0857bb5e73cb449b37f3055e0a725c02319675a929e274",
+      "verification/agreement/programs/unwritten_read_alu.asm": "e696c426d717052c3dc66c0b7f413d1ee2af559162c5823f64a118b326713234",
+      "verification/agreement/programs/wai.asm": "cad46064fb0f02d3c138d2384d31f3be60d7194b68f84ecb6a8d29577d1b16d7",
+      "verification/agreement/programs/wai_masked.asm": "33d2272b943351b22b8ddba9cc41f25fe3049c649f6ab20431f7ade0e00b5a71",
+      "verification/agreement/programs/wrap_fetch.asm": "2eeecf1d4ff59d78d6936c34f1163a289bd6cc262d863a5d5586aa924b4b73c8",
+      "verification/agreement/programs/wrapping_call_ret.asm": "66fbfcca9216941e2882dbf38c3442b56f99fb2334f1e9df31067aa842bd3d89",
+      "verification/agreement/randprog.py": "0afc63e8b6b0699f5475faa32a56cd9fea5f53c13b6ed99f4505766cef08d2e4",
+      "verification/agreement/rtl_bench.py": "51aee7936841aebe63195bc9bc1b3e694ac3d6956ce13be4abc79e11c133c5d2",
+      "verification/agreement/suite.json": "08cf4281bdda04ec990052f6f72bb5ac25f81aa6098c0edf58fa65bbadc2fd47",
+      "verification/agreement/suite.py": "b7a68c16e416399e55663ba6632710cc09771093e981c2505e81926d80a34ce8",
+      "verification/agreement/traces/cmp_branch_irq.rtl.json": "4a8cdb53c1fb3b9bb146460f3849dbbed37a1e7d87a187207f35b61716231bf6",
+      "verification/agreement/traces/cmp_branch_irq.sim.json": "4a8cdb53c1fb3b9bb146460f3849dbbed37a1e7d87a187207f35b61716231bf6",
+      "verification/agreement/traces/control_flow.rtl.json": "b91a3ca901b0bcf16265dbd845f03e46e0a40e04407322cc70342e5f9a1a08b9",
+      "verification/agreement/traces/control_flow.sim.json": "b91a3ca901b0bcf16265dbd845f03e46e0a40e04407322cc70342e5f9a1a08b9",
+      "verification/agreement/traces/first_write.rtl.json": "f9863d9a469038106c898bf0629ec50fe1062d5b53cebe6b178f73f67e9d2175",
+      "verification/agreement/traces/first_write.sim.json": "f9863d9a469038106c898bf0629ec50fe1062d5b53cebe6b178f73f67e9d2175",
+      "verification/agreement/traces/halt_vs_irq.rtl.json": "943c5fcf5d6dbb124d9d593616a2e9ae68dd72c1b0c62bdc7da8e04d690ca8c7",
+      "verification/agreement/traces/halt_vs_irq.sim.json": "943c5fcf5d6dbb124d9d593616a2e9ae68dd72c1b0c62bdc7da8e04d690ca8c7",
+      "verification/agreement/traces/helper_early_rei.rtl.json": "560d939da584be64c45265e2eba7ad01cc839cbbd9f21ba2aa051b6757048809",
+      "verification/agreement/traces/helper_early_rei.sim.json": "560d939da584be64c45265e2eba7ad01cc839cbbd9f21ba2aa051b6757048809",
+      "verification/agreement/traces/helper_ret.rtl.json": "ba37200bc4e9e478b2079d84a720763f99d9ff615d2ce3016c8b7e87c10b7bcf",
+      "verification/agreement/traces/helper_ret.sim.json": "ba37200bc4e9e478b2079d84a720763f99d9ff615d2ce3016c8b7e87c10b7bcf",
+      "verification/agreement/traces/legal_nop_counterpart.rtl.json": "75d2198116918efb0d01504e7e4b507e8daaf5655d0d9aba4aa6c70204b01c1a",
+      "verification/agreement/traces/legal_nop_counterpart.sim.json": "75d2198116918efb0d01504e7e4b507e8daaf5655d0d9aba4aa6c70204b01c1a",
+      "verification/agreement/traces/opcodes.rtl.json": "f026583531a3d577ae3c58c0128016352c34ebdac6eb08f726b320b0945fa1d7",
+      "verification/agreement/traces/opcodes.sim.json": "f026583531a3d577ae3c58c0128016352c34ebdac6eb08f726b320b0945fa1d7",
+      "verification/agreement/traces/out_in.rtl.json": "9659fcff3e3a8079a15b45576e5f74f319334792a54664b70118739e0804352e",
+      "verification/agreement/traces/out_in.sim.json": "9659fcff3e3a8079a15b45576e5f74f319334792a54664b70118739e0804352e",
+      "verification/agreement/traces/ports.rtl.json": "2249e5c6a6b21fa71925d1db29c8e48746affd19e59fd9c3baab0160591a14e9",
+      "verification/agreement/traces/ports.sim.json": "2249e5c6a6b21fa71925d1db29c8e48746affd19e59fd9c3baab0160591a14e9",
+      "verification/agreement/traces/rei.rtl.json": "265bb9d941bfa042322ddfd092635b4077eb618ccd17363a184a1a9e68f548c5",
+      "verification/agreement/traces/rei.sim.json": "265bb9d941bfa042322ddfd092635b4077eb618ccd17363a184a1a9e68f548c5",
+      "verification/agreement/traces/reserved_f8.rtl.json": "1ec007af82003eb4f8b87539f2b225c27f27eca95729060f1b5c107fb410de6f",
+      "verification/agreement/traces/reserved_f8.sim.json": "1ec007af82003eb4f8b87539f2b225c27f27eca95729060f1b5c107fb410de6f",
+      "verification/agreement/traces/reserved_halt.rtl.json": "619d6c18cb105ff0a1985ded00e8e62b7ec90306023aa2f4cea41fe12f73d5bd",
+      "verification/agreement/traces/reserved_halt.sim.json": "619d6c18cb105ff0a1985ded00e8e62b7ec90306023aa2f4cea41fe12f73d5bd",
+      "verification/agreement/traces/reserved_operand.rtl.json": "0ad31da73648ffdf88c7b27dab72ebed207b6d4572fcefc2a03f0d4e6f0c316e",
+      "verification/agreement/traces/reserved_operand.sim.json": "0ad31da73648ffdf88c7b27dab72ebed207b6d4572fcefc2a03f0d4e6f0c316e",
+      "verification/agreement/traces/reserved_wrap.rtl.json": "9d362f7a3fb43395c66088b51a625362fab0d68c60bb516f9b9e06bc5dda288c",
+      "verification/agreement/traces/reserved_wrap.sim.json": "9d362f7a3fb43395c66088b51a625362fab0d68c60bb516f9b9e06bc5dda288c",
+      "verification/agreement/traces/shift_alias.rtl.json": "0dc547e61a55a661de24e9ba49552866b62d4c5a6763e473ee481bf62044375a",
+      "verification/agreement/traces/shift_alias.sim.json": "0dc547e61a55a661de24e9ba49552866b62d4c5a6763e473ee481bf62044375a",
+      "verification/agreement/traces/stack.rtl.json": "75bb8d3237f36bb78be404b69f9b8042c5e306589b31d57d4b35130093634e0e",
+      "verification/agreement/traces/stack.sim.json": "75bb8d3237f36bb78be404b69f9b8042c5e306589b31d57d4b35130093634e0e",
+      "verification/agreement/traces/taken_jz.rtl.json": "08b11c6ae84a4065eb875cc71837fa0c9bbca827d81e6e6fb4ead037ffc8c90c",
+      "verification/agreement/traces/taken_jz.sim.json": "08b11c6ae84a4065eb875cc71837fa0c9bbca827d81e6e6fb4ead037ffc8c90c",
+      "verification/agreement/traces/unwritten_read.rtl.json": "d1ef2c867f742c8789f2024748266d6f518e72dd6c8ed3b363c4b0f3b03015f8",
+      "verification/agreement/traces/unwritten_read.sim.json": "5e032e40b75c869e70751571479182f04969e782ca9f812fa19dde9eb98e761e",
+      "verification/agreement/traces/unwritten_read_alu.rtl.json": "540fa05c3ad307964720cae6391ac2d869bb3e1b92ee583992fd36c3a092a1a7",
+      "verification/agreement/traces/unwritten_read_alu.sim.json": "71198b0b1d998cac114ed39a1fb737979226929e6ebfb3032b43195240bbc189",
+      "verification/agreement/traces/wai.rtl.json": "75ac537dae81491f77b9808c271ade0a0b7c6940ee6d68a3ff57d4d5ae5f2441",
+      "verification/agreement/traces/wai.sim.json": "75ac537dae81491f77b9808c271ade0a0b7c6940ee6d68a3ff57d4d5ae5f2441",
+      "verification/agreement/traces/wai_masked.rtl.json": "295969461723436fac47207326cdfb32dd87ca2f0bf05d0d740aba04d33b8410",
+      "verification/agreement/traces/wai_masked.sim.json": "295969461723436fac47207326cdfb32dd87ca2f0bf05d0d740aba04d33b8410",
+      "verification/agreement/traces/wrap_fetch.rtl.json": "9dc5724bce77d98f4c53ed8c23bd763f24ed202ccce368db9febd5aa74fe4560",
+      "verification/agreement/traces/wrap_fetch.sim.json": "9dc5724bce77d98f4c53ed8c23bd763f24ed202ccce368db9febd5aa74fe4560",
+      "verification/agreement/traces/wrapping_call_ret.rtl.json": "d5f4d677cc017ffca15bbf0b0ce23738516a80fa24a7cc947d85c8d4e42dcafe",
+      "verification/agreement/traces/wrapping_call_ret.sim.json": "d5f4d677cc017ffca15bbf0b0ce23738516a80fa24a7cc947d85c8d4e42dcafe",
+      "verification/agreement/traces.py": "e2c16e7cefc88c46027bde6532f61bd38f524c406df507c07ad63601990ee39e",
+      "verification/cpu_bench.py": "66aeab16791d5a0ea0355c98fa5c86ceb986008bbf82a25d668ef1ba29832c0c",
+      "verification/test_agreement.py": "f0c4b1366c19c7b9f04792b58ca40f3e83af77fce280d39cd54a8789fdfb6221"
+    }
+  }
+}

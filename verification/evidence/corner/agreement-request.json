@@ -1,0 +1,25 @@
+{
+  "engine": "icarus",
+  "env": {
+    "ADDERLESS_STATE_MAP": "../state-map.json",
+    "ADDERLESS_TRACE_DIR": "../traces"
+  },
+  "hdl_toplevel": "tb_cpu",
+  "options": {
+    "defines": {
+      "FUNCTIONAL": null
+    },
+    "random_seed": 1
+  },
+  "sources": [
+    "../par-cpu/adderless_core.v",
+    "../../../rtl/adderless_cpu.v",
+    "../../../verification/tb_cpu.v",
+    "primitives.v",
+    "gf180mcu_fd_sc_mcu7t5v0.v"
+  ],
+  "testbench": {
+    "module": "test_agreement",
+    "search_path": "../../../verification"
+  }
+}

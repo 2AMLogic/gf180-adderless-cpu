@@ -62,6 +62,60 @@ def substitute_sdf(path: Path) -> None:
     path.write_text(json.dumps(report, indent=2) + "\n")
 
 
+def edit_json(change):
+    def edit(path: Path) -> None:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        change(doc)
+        path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+
+    return edit
+
+
+def uncite(match: str):
+    """Drop item 5's citations whose file name contains `match`."""
+    def change(doc):
+        kept = [e for e in doc["evidence"]["5"] if match not in e["file"]]
+        assert len(kept) < len(doc["evidence"]["5"])
+        doc["evidence"]["5"] = kept
+
+    return edit_json(change)
+
+
+def setup_miss(doc):
+    doc["corners"][0]["worst_setup_path"]["slack_ns"] = -0.1
+
+
+def hold_miss(doc):
+    doc["corners"][0]["worst_hold_path"]["slack_ns"] = -0.1
+
+
+def late_release(doc):
+    view = doc["rc_conditions"]["max"]["views"][0]["clock_slew_pass"]
+    view["ss_125C_4v50"]["data_oe_release"]["arrival_ns"] = 4.6
+
+
+def unconstrained(doc):
+    ends = doc["corners"][0]["constraint_completeness"]["unconstrained_endpoints"]
+    ends.update(count=2, sample=["_2065_/D", "_1_/D"])
+
+
+def partial_spef(doc):
+    doc["corners"][0]["spef_annotation"]["annotation_complete"] = False
+
+
+def other_def(doc):
+    doc["provenance"]["input"]["content_hash"] = "sha256:" + "0" * 64
+
+
+def other_netlist(doc):
+    doc["environment"]["sources"][0]["sha256"] = "0" * 64
+
+
+STA_MAX = "verification/evidence/corner/sta-max-0.01-0.1.json"
+STA_MIN = "verification/evidence/corner/sta-min-0.05-1.0.json"
+AGREEMENT = "verification/evidence/corner/agreement.json"
+MANIFEST = "signoff/block-manifest.json"
+
 # (name, file to change, change, text the failure must contain)
 CASES = [
     ("RTL, one byte", "rtl/adderless_core.v", one_byte, "rtl/adderless_core.v"),
@@ -103,7 +157,58 @@ CASES = [
     ("spec status changed", "spec/target-table.md",
      replace("**Status: RATIFIED**", "**Status: proposed**"),
      "spec/target-table.md"),
+    ("item 5: no STA cited", MANIFEST, uncite("/sta-"),
+     "sta-max-0.01-0.1.json is not cited"),
+    ("item 5: no functional run cited", MANIFEST, uncite("agreement"),
+     "agreement.json is not cited"),
+    ("item 5: one RC/load/slew missing", MANIFEST, uncite("sta-min-0.05-1.0"),
+     "sta-min-0.05-1.0.json is not cited"),
+    ("item 5: one corner missing", STA_MAX,
+     edit_json(lambda d: d["corners"].pop()), "timing BLOCKED: views returned"),
+    ("item 5: max-RC setup miss", STA_MAX, edit_json(setup_miss),
+     "timing FAIL: ss_n40C_4v50: worst_setup_path"),
+    ("item 5: min-RC hold miss", STA_MIN, edit_json(hold_miss),
+     "timing FAIL: ss_n40C_4v50: worst_hold_path"),
+    ("item 5: late max-RC OUT release", "flow/evidence/cpu-sta-extracted.json",
+     edit_json(late_release), "data_oe released 4.6 ns"),
+    ("item 5: another unconstrained endpoint", STA_MAX,
+     edit_json(unconstrained), "constraint completeness incomplete"),
+    ("item 5: partial SPEF annotation", STA_MAX, edit_json(partial_spef),
+     "SPEF annotation incomplete"),
+    ("item 5: STA of another route", STA_MAX, edit_json(other_def),
+     "times a different routed DEF"),
+    ("item 5: simulation of another route", AGREEMENT, edit_json(other_netlist),
+     "simulates a different routed netlist"),
+    ("item 5: agreement program changed", "verification/agreement/suite.json",
+     one_byte, "the bench, programs or traces have changed"),
+    ("item 6: target table edited", "spec/target-table.md", one_byte,
+     "items.5.reason: committed None, fresh 'stale_evidence'"),
+    ("item 6: statement edited", "signoff/item6-statement.json", one_byte,
+     "items.5.reason: committed None, fresh 'stale_evidence'"),
 ]
+
+
+def grade(change) -> dict:
+    """Grade a changed copy of the manifest against the unchanged tree."""
+    with tempfile.TemporaryDirectory(dir=ROOT / "signoff") as tmp:
+        path = Path(tmp) / "manifest.json"
+        path.write_text((ROOT / MANIFEST).read_text(encoding="utf-8"), encoding="utf-8")
+        change(path)
+        _, report = klt_json(klt_path(), ROOT, ["--manifest", str(path)])
+        return {row["id"]: row for row in report["items"]}
+
+
+def grader_controls() -> int:
+    """What the grader refuses by itself, without check_signoff.py."""
+    failures = 0
+    for name, change in [("no STA", uncite("/sta-")),
+                         ("no functional run", uncite("agreement"))]:
+        row = grade(change)[5]
+        ok = row["status"] == "unmet"
+        print(f"{'ok' if ok else 'FAIL'}: grader, item 5 with {name}: "
+              f"{row['status']}, {row['reason']}")
+        failures += not ok
+    return failures
 
 
 def run_case(files: list[str], target: str | None, change) -> tuple[int, str]:
@@ -146,7 +251,7 @@ def main() -> int:
             print(f"FAIL: zero-delay substitution: {row['status']}, {row['reason']}")
             return 1
         print("ok: zero-delay substitution grades unmet / not_post_layout")
-    failures = 0
+    failures = grader_controls()
     code, out = run_case(files, None, None)
     ok = code == 0
     print(f"{'ok' if ok else 'FAIL'}: unchanged copy passes")
