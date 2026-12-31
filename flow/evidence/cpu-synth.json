@@ -119,9 +119,12 @@
  "instance_count": 1173,
  "netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
  "pdk": {
+  "ambiguous_sources": [
+   "search root: ~/.volare"
+  ],
   "install": {
    "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
-   "synced": "2026-12-04T04:01:26Z",
+   "synced": "2026-12-11T08:37:50Z",
    "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
    "via": "artifact-broker"
   },

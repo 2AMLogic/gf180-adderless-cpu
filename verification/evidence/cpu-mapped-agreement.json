@@ -19,7 +19,7 @@
    {
     "path": null,
     "scope": "external",
-    "sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28"
+    "sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5"
    },
    {
     "path": "rtl/adderless_cpu.v",
@@ -55,7 +55,7 @@
   "claim": "the DR-0005 agreement suite on the hold-repaired mapped CPU core: the assembler, the simulator and the mapped core agree cycle for cycle on every program of verification/agreement/suite.json, and the core's traces reproduce the committed RTL traces (verification/agreement/traces/)",
   "defines": {},
   "klt_version": "klt 0.10.15.dev589+g1d6a1014936f",
-  "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
+  "netlist_sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5",
   "request_sha256": "3ea0af0689d2ec6c683c02b3f5c622d595b2d16b4e8b4f4907538e26e7e36ef3",
   "state_map_derived_from_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
   "state_map_sha256": "79b68e828f090b35d3d18e2cf03a754aee3cb97bc929a79907e352351e5176ba"

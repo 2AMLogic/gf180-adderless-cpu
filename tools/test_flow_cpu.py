@@ -648,9 +648,15 @@ Path Type: min
             req = flow.sta_request(tmp / "r.json", tmp / "src" / "n.v",
                                    0.01, 0.1)
             cons = json.loads(req.read_text())["constraints"]
-            later = flow.hold_script(tmp / "later.tcl", "ss_125C_4v50",
+            later = flow.hold_script(tmp / "later.tcl", flow.HOLD_ORDER[1],
                                      tmp / "x.lib", tmp, tmp / "n.v", tmp / "out.v")
-            self.assertNotIn("data_oe_stage", later.read_text())
+            self.assertNotIn("dbInst_create", later.read_text())
+            self.assertNotIn("replace_cell", later.read_text())
+            final = flow.hold_script(tmp / "final.tcl", flow.HOLD_ORDER[-1],
+                                     tmp / "x.lib", tmp, tmp / "n.v", tmp / "out.v")
+            tcl = final.read_text()
+            self.assertLess(tcl.index("repair_timing"), tcl.index("replace_cell"))
+            self.assertLess(tcl.index("replace_cell"), tcl.index("HOLD AFTER"))
         self.assertEqual(cons, flow.sdc(flow.HOLD_LOAD_PF, flow.HOLD_SLEW_NS))
 
 

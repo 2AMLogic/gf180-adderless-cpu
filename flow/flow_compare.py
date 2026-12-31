@@ -239,6 +239,7 @@ def hold_record(hr: dict, areas: dict) -> dict:
     return {
         "synth_netlist_sha256": hr["synth_sha"], "netlist_sha256": hr["sha"],
         "cells_added": hr["cells_added"], "data_oe_buffers": fc.OE_BUFFERS,
+        "data_oe_resize": fc.OE_RESIZE,
         "data_oe_release_deadline_ns": fc.OUT_RELEASE_NS,
         "views": hr["views"], "constraints": fc.sdc(fc.HOLD_LOAD_PF, fc.HOLD_SLEW_NS),
         "placement": "none", "wire_parasitics": "none",

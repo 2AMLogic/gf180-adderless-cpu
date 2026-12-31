@@ -4,13 +4,13 @@
   },
   "verdict": "PASS",
   "limit_um": 15.0,
-  "def_sha256": "17cdd236256ec4816bb348774426f123ccf830eef0f317c891dae99e2a55ee02",
+  "def_sha256": "e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
   "cell_gds_sha256": "1c2ee263c15c175ed8ed823659c2b9a588aa21c3e4193936b8ee242544260d55",
   "reading": {
     "pmos": {
       "status": "pass",
       "reason": null,
-      "wells": 29,
+      "wells": 31,
       "untapped": 0,
       "max_um": 8.89,
       "uncovered_um2": 0.0
@@ -24,22 +24,22 @@
     }
   },
   "control": {
-    "tap_instances_removed": 360,
+    "tap_instances_removed": 409,
     "reading": {
       "pmos": {
         "status": "fail",
         "reason": null,
-        "wells": 41,
-        "untapped": 10,
-        "max_um": 116.042,
-        "uncovered_um2": 6872.692
+        "wells": 48,
+        "untapped": 16,
+        "max_um": 120.522,
+        "uncovered_um2": 6888.74315
       },
       "nmos": {
         "status": "fail",
         "reason": null,
         "wells": 1,
         "untapped": 0,
-        "max_um": 115.961
+        "max_um": 120.441
       }
     }
   }

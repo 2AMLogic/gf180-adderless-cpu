@@ -19,7 +19,7 @@ meeting setup and hold; DR-0006 measures row 10 on the routed outline.
 | Cells, as synthesized | 1173 | 1188 | -15 | -1.3 |
 | Cells, after hold repair | 1239 | 1253 | -14 | -1.1 |
 | Summed cell area as synthesized (um2) | 34848.8 | 35733.5 | -884.7 | -2.5 |
-| Summed cell area after hold repair (um2) | 38448.9 | 39278.7 | -829.8 | -2.1 |
+| Summed cell area after hold repair (um2) | 38532.3 | 39362.1 | -829.8 | -2.1 |
 
 Both cores: same library, mapping boundary, constraints and hold
 repair; only the product's `addf`/`addh` exclusion is lifted for the
@@ -30,7 +30,7 @@ DR-0006 lets synthesis collapse it onto the adder where it chooses.
 
 | Build | Lowest fmax estimate (MHz) | View | Worst hold slack (ns) | Power at tt, 50 fF (mW) |
 |---|---:|---|---:|---:|
-| adderless | 10.6757 | ss_125C_4v50 (sta-max) | -0.0168 | 2.4914 |
+| adderless | 10.6757 | ss_125C_4v50 (sta-max) | -0.16128 | 2.4914 |
 | adder-ref | 10.6752 | ss_125C_4v50 (sta-max) | -0.00191 | 2.6465 |
 
 Lowest fmax estimate: 10.6757 MHz vs 10.6752 MHz: +0.0005 MHz (+0.0%).
@@ -40,9 +40,10 @@ ABC's own critical-path estimate at synthesis (no constraints, before hold repai
 Power at the nominal view, maximum-load endpoint: 2.4914 mW vs 2.6465 mW: -0.1551 mW (-5.9%).
 Recorded timing misses
 
-- adderless sta-min: ff_n40C_5v50: worst_hold_path slack -0.017 ns
-- adder-ref sta-max: ss_n40C_4v50: data_oe_release_path slack -0.916 ns; ss_125C_4v50: data_oe_release_path slack -3.113 ns
-- adder-ref sta-min: ss_n40C_4v50: data_oe_release_path slack -0.659 ns; ss_125C_4v50: data_oe_release_path slack -2.813 ns; ff_n40C_5v50: worst_hold_path slack -0.002 ns
+- adderless sta-max: ff_n40C_5v50: worst_hold_path slack -0.144 ns; ff_n40C_5v50: clock_slew_hold_path slack -0.023 ns
+- adderless sta-min: ff_n40C_5v50: worst_hold_path slack -0.161 ns; ff_n40C_5v50: clock_slew_hold_path slack -0.144 ns
+- adder-ref sta-max: ss_n40C_4v50: data_oe_release_path slack -0.581 ns; ss_125C_4v50: data_oe_release_path slack -2.665 ns
+- adder-ref sta-min: ss_n40C_4v50: data_oe_release_path slack -0.378 ns; ss_125C_4v50: data_oe_release_path slack -2.440 ns; ff_n40C_5v50: worst_hold_path slack -0.002 ns
 
 Per view:
 
@@ -51,12 +52,12 @@ Per view:
 | adderless | sta-max | ss_n40C_4v50 | 10.8839 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.56721) | 1.9515 |
 | adderless | sta-max | ss_125C_4v50 | 10.6757 | prog_data[4] -> _2049_/D (0.0) | prog_data[7] -> _1997_/D (1.0352) | 2.0373 |
 | adderless | sta-max | tt_025C_5v00 | 10.9908 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.3196) | 2.4914 |
-| adderless | sta-max | ff_n40C_5v50 | 11.1342 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.00848) | 3.0769 |
-| adderless | sta-max | ff_125C_5v50 | 11.0394 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.19617) | 3.2189 |
+| adderless | sta-max | ff_n40C_5v50 | 11.1342 | prog_data[4] -> _2049_/D (0.0) | _2043_/Q -> data_oe (-0.144) | 3.0769 |
+| adderless | sta-max | ff_125C_5v50 | 11.0394 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.19617) | 3.219 |
 | adderless | sta-min | ss_n40C_4v50 | 10.9382 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.56721) | 1.9226 |
 | adderless | sta-min | ss_125C_4v50 | 10.748 | prog_data[4] -> _2049_/D (0.0) | prog_data[7] -> _1997_/D (0.77958) | 2.0097 |
 | adderless | sta-min | tt_025C_5v00 | 11.0357 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.3196) | 2.4502 |
-| adderless | sta-min | ff_n40C_5v50 | 11.1651 | prog_data[4] -> _2049_/D (0.0) | _2043_/Q -> data_oe (-0.0168) | 3.0096 |
+| adderless | sta-min | ff_n40C_5v50 | 11.1651 | prog_data[4] -> _2049_/D (0.0) | _2043_/Q -> data_oe (-0.16128) | 3.0096 |
 | adderless | sta-min | ff_125C_5v50 | 11.078 | prog_data[4] -> _2049_/D (0.0) | _1937_/Q -> _1937_/D (0.19617) | 3.1595 |
 | adder-ref | sta-max | ss_n40C_4v50 | 10.8835 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (0.59533) | 2.0751 |
 | adder-ref | sta-max | ss_125C_4v50 | 10.6752 | prog_data[4] -> _2083_/D (0.0) | _1993_/Q -> _1993_/D (1.07742) | 2.1643 |
@@ -142,7 +143,7 @@ Shared workload inputs, outputs and final A and Z
 ## Provenance
 
 - Source revision: product core `e62f33f73cb4`, baseline core (derived by `variants/adder_ref/generate.py`) `374e2e388b30`
-- Netlists, as synthesized / hold-repaired: adderless `d4bb517686dd` / `d9815ec501bc`; adder-ref `1a12562f414c` / `e1067605760e`
+- Netlists, as synthesized / hold-repaired: adderless `d4bb517686dd` / `e24fa80838a7`; adder-ref `1a12562f414c` / `178b3c8aed80`
 - Requests: `flow/request-synth-cpu.json` (`586441c23df4`), `flow/request-synth-adder-ref.json` (`ff740deab854`)
 - Library `gf180mcu_fd_sc_mcu7t5v0`, PDK {'name': 'gf180mcuC', 'version': 'open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7'}; tools: iverilog Icarus Verilog version 13.0 (stable) (v13_0), klt klt 0.10.15.dev589+g1d6a1014936f, openroad 26Q3-1510-g6cb3f2b704, yosys Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
-- Step verdicts: adder-ref/control PASS, adder-ref/hold PASS, adder-ref/noadder PASS, adder-ref/sim PASS, adder-ref/sim-rtl PASS, adder-ref/sta-max FAIL, adder-ref/sta-min FAIL, adder-ref/synth PASS, adderless/hold PASS, adderless/noadder PASS, adderless/sim PASS, adderless/sim-rtl PASS, adderless/sta-max PASS, adderless/sta-min FAIL, adderless/synth PASS, workloads PASS
+- Step verdicts: adder-ref/control PASS, adder-ref/hold PASS, adder-ref/noadder PASS, adder-ref/sim PASS, adder-ref/sim-rtl PASS, adder-ref/sta-max FAIL, adder-ref/sta-min FAIL, adder-ref/synth PASS, adderless/hold PASS, adderless/noadder PASS, adderless/sim PASS, adderless/sim-rtl PASS, adderless/sta-max FAIL, adderless/sta-min FAIL, adderless/synth PASS, workloads PASS

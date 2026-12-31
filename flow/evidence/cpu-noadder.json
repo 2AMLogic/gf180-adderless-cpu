@@ -162,8 +162,8 @@
    "cells": {
     "gf180mcu_fd_sc_mcu7t5v0__buf_20": 1,
     "gf180mcu_fd_sc_mcu7t5v0__clkbuf_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_1": 1,
-    "gf180mcu_fd_sc_mcu7t5v0__inv_8": 1
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_20": 1,
+    "gf180mcu_fd_sc_mcu7t5v0__clkinv_8": 1
    },
    "class": "wire",
    "gates": 4,
@@ -16790,10 +16790,10 @@
   },
   "netlist": {
    "file": "adderless_core_hold.v",
-   "sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28"
+   "sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5"
   }
  },
- "netlist_sha256": "d9815ec501bcc69c7471dc2ad3e861e9885af842fd85a28049a0c7ad8d384c28",
+ "netlist_sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5",
  "premapping": {
   "failures": [],
   "word_cells": {
