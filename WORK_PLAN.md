@@ -7,7 +7,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T18:26:18Z (snapshot; compare against live labels)_
+_Generated: 2026-12-31T20:46:16Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -18,14 +18,13 @@ _None._
 
 `loom:very-important` (one counts per workspace); every stage takes these first.
 
-- **#107**: Close the extracted-timing misses on the routed CPU core
+_None._
 
 ## Important
 
 `loom:important`; taken before unlabelled work.
 
-- **#114**: Grade corner verification and the statistical item in the signoff manifest *(held)*
-- **#115**: Write the CPU characterization report *(held)*
+_None._
 
 ## Ready
 
@@ -43,13 +42,13 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#107**: Close the extracted-timing misses on the routed CPU core
+_None._
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#128**: Close the data_oe hold miss and narrow the release miss on the routed CPU
+_None._
 
 ## Approved (Awaiting Merge)
 
@@ -61,15 +60,13 @@ _None._
 
 Issues carrying `loom:curated`.
 
-- **#107**: Close the extracted-timing misses on the routed CPU core
-- **#115**: Write the CPU characterization report *(held)*
+_None._
 
 ## Proposed (Architect / Hermit)
 
-- **#121**: Reuse the smoke JSON reader in the CPU physical flow
-- **#122**: Share the evidence drift comparator between the CPU and smoke flows
-- **#126**: Remove the RTL agreement CLI import from mapped and routed checks
-- **#129**: Drop the unused names argument from the no-adder carry search
+- **#136**: Share the identical trace helpers between the two agreement test modules *(hermit)*
+- **#139**: Pass RTL verification settings to the shared runner explicitly *(hermit)*
+- **#141**: Share the klt report parser between the smoke and CPU physical flows *(hermit)*
 
 ## Epics
 
@@ -80,14 +77,14 @@ _None._
 | Bucket | Count |
 |------|-------|
 | Operator merge-risk holds | 0 |
-| Very important | 1 |
-| Important | 2 |
+| Very important | 0 |
+| Important | 0 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 2 |
-| PRs awaiting review | 1 |
+| PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 2 |
-| Architect / Hermit proposals | 4 |
+| Curated | 0 |
+| Architect / Hermit proposals | 3 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
