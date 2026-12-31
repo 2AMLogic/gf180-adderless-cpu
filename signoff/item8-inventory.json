@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 8,
+  "description": "Eleven ratified rows, including misses and incomplete checks. Five routed STA frequency and power estimates and the measured core outline. Freshness checks bind the reviewed record bytes.",
+  "report": "signoff/characterization.json",
+  "spec_rows": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+  ],
+  "citations": {
+    "1": [
+      "verification/evidence/cpu.json",
+      "verification/evidence/agreement.json"
+    ],
+    "2": [
+      "verification/evidence/cpu.json",
+      "verification/evidence/agreement.json",
+      "signoff/envelopes/item9.json"
+    ],
+    "3": [
+      "verification/evidence/cpu.json"
+    ],
+    "4": [
+      "verification/evidence/agreement.json",
+      "flow/evidence/cpu-routed.json",
+      "flow/evidence/cpu-control.json",
+      "signoff/envelopes/item9.json"
+    ],
+    "5": [
+      "verification/evidence/cpu.json",
+      "flow/evidence/cpu-select-timing.json",
+      "flow/evidence/cpu-sta-extracted.json",
+      "verification/evidence/cpu-routed.json"
+    ],
+    "6": [
+      "verification/evidence/cpu.json",
+      "verification/evidence/agreement.json"
+    ],
+    "7": [
+      "flow/evidence/cpu-par.json",
+      "flow/evidence/cpu-lvs.json",
+      "flow/evidence/cpu-erc.json",
+      "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+      "verification/evidence/corner/sta-characterization.json"
+    ],
+    "8": [
+      "flow/evidence/cpu-sta-extracted.json",
+      "verification/evidence/corner/sta-characterization.json",
+      "verification/evidence/corner/agreement.json",
+      "verification/evidence/cpu-routed.json"
+    ],
+    "9": [
+      "verification/evidence/agreement.json",
+      "verification/evidence/agreement-control.json",
+      "verification/evidence/random.json"
+    ],
+    "10": [
+      "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+      "flow/evidence/cpu-par.json"
+    ],
+    "11": [
+      "measurements/adder-ref-comparison.json"
+    ]
+  },
+  "envelope_checks": {
+    "verification/evidence/cpu.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "rtl"
+      ]
+    },
+    "verification/evidence/agreement.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "agreement"
+      ]
+    },
+    "signoff/envelopes/item9.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "bench_attestation"
+      ]
+    },
+    "flow/evidence/cpu-routed.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "routed_checks"
+      ]
+    },
+    "flow/evidence/cpu-control.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "adder_control"
+      ]
+    },
+    "flow/evidence/cpu-select-timing.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "mapped_select"
+      ]
+    },
+    "flow/evidence/cpu-sta-extracted.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "extracted_sta"
+      ]
+    },
+    "verification/evidence/cpu-routed.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "routed_suite"
+      ]
+    },
+    "flow/evidence/cpu-par.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "route"
+      ]
+    },
+    "flow/evidence/cpu-lvs.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "lvs"
+      ]
+    },
+    "flow/evidence/cpu-erc.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "erc"
+      ]
+    },
+    "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "area_measurement"
+      ]
+    },
+    "verification/evidence/corner/sta-characterization.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "characterization_sta"
+      ]
+    },
+    "verification/evidence/corner/agreement.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "routed_agreement"
+      ]
+    },
+    "verification/evidence/agreement-control.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "agreement_control"
+      ]
+    },
+    "verification/evidence/random.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "random"
+      ]
+    },
+    "measurements/adder-ref-comparison.json": {
+      "argv": [
+        "python3",
+        "signoff/characterization.py",
+        "--check-record",
+        "comparison"
+      ]
+    }
+  },
+  "external_records": [
+    "flow/evidence/cpu-routed.json",
+    "flow/evidence/cpu-control.json",
+    "flow/evidence/cpu-select-timing.json",
+    "flow/evidence/cpu-sta-extracted.json",
+    "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+    "measurements/adder-ref-comparison.json"
+  ],
+  "corners": [
+    "ss_n40C_4v50",
+    "ss_125C_4v50",
+    "tt_025C_5v00",
+    "ff_n40C_5v50",
+    "ff_125C_5v50"
+  ],
+  "metrics": {
+    "ss_n40C_4v50": {
+      "fmax": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.0.fmax_mhz"
+      },
+      "area": {
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2"
+      },
+      "power": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.0.estimated_power_mw"
+      }
+    },
+    "ss_125C_4v50": {
+      "fmax": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.1.fmax_mhz"
+      },
+      "area": {
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2"
+      },
+      "power": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.1.estimated_power_mw"
+      }
+    },
+    "tt_025C_5v00": {
+      "fmax": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.2.fmax_mhz"
+      },
+      "area": {
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2"
+      },
+      "power": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.2.estimated_power_mw"
+      }
+    },
+    "ff_n40C_5v50": {
+      "fmax": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.3.fmax_mhz"
+      },
+      "area": {
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2"
+      },
+      "power": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.3.estimated_power_mw"
+      }
+    },
+    "ff_125C_5v50": {
+      "fmax": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.4.fmax_mhz"
+      },
+      "area": {
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2"
+      },
+      "power": {
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.4.estimated_power_mw"
+      }
+    }
+  }
+}

@@ -12,6 +12,10 @@ functional cell models, 100 ns clock).
 Run after `make flow-cpu-par`:
 
     python3 flow/corner_evidence.py [--write]
+    python3 flow/corner_evidence.py --characterization [--write]
+
+The characterization run adds the ACK output path query to the max-RC,
+50 fF, 1 ns request for the five-view frequency and power report (item 8).
 
 Both modes require the build to be the recorded route and the timing to
 equal the committed extracted record.  --write publishes
@@ -74,21 +78,31 @@ def timing_values(report: dict) -> list:
              c["timing_status"]) for c in report["corners"]]
 
 
-def sta_reports(klt: Path, env: dict, route: dict) -> dict:
+def sta_reports(klt: Path, env: dict, route: dict, *, characterization: bool = False) -> dict:
     record = physical.load_json(cpu.EVID / "cpu-sta-extracted.json")
     require(record["flow"]["verdict"] == "PASS", "extracted timing record is not PASS")
     out = {}
-    for rc, load, slew in VIEWS:
+    # Item 8 needs the setup path behind the frequency estimate. Request the
+    # limiting output in the same STA session as the frequency and power.
+    views = (("max", 0.05, 1.0),) if characterization else VIEWS
+    for rc, load, slew in views:
         condition = record["rc_conditions"][rc]
         view, = (v for v in condition["views"]
                  if (v["load_pf"], v["input_transition_ns"]) == (load, slew))
         work = REPO / physical.WORK / rc
         req, spef = work / f"sta-{load}-{slew}" / "request.json", work / f"{TOP}.spef"
         require(req.is_file() and spef.is_file(), "missing build: run flow-cpu-par first")
-        require(physical.load_json(req)["constraints"] == view["constraints"],
+        doc = physical.load_json(req)
+        require(doc["constraints"] == view["constraints"],
                 f"{rc}-{load}-{slew}: request constraints differ from the record")
         require(physical.spef_digest(spef) == condition["spef_content_sha256"],
                 f"{rc}: SPEF differs from the recorded extraction")
+        name = sta_name(rc, load, slew)
+        if characterization:
+            doc["constraints"]["report_ports"] = ["ack"]
+            req = req.with_name("request-characterization.json")
+            physical.dump(req, doc)
+            name = "sta-characterization.json"
         report, _, why = cpu.run(
             [str(klt), "sta", str(req.relative_to(REPO)), "--pdk",
              physical.PDK_VARIANT, "--format", "json"], env)
@@ -106,7 +120,7 @@ def sta_reports(klt: Path, env: dict, route: dict) -> dict:
             "spef_sha256": cpu.sha256(spef),
             "spef_content_sha256": condition["spef_content_sha256"],
             "rc_rules_sha256": condition["rules_sha256"]}
-        out[sta_name(rc, load, slew)] = report
+        out[name] = report
     return out
 
 
@@ -180,6 +194,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--characterization", action="store_true",
+                    help="reproduce the item-8 max-RC, 50 fF, 1 ns report with ACK paths")
     ap.add_argument("--venv", default=str(REPO / ".venv-fv"))
     args = ap.parse_args()
     env = dict(os.environ, PDK=cpu.PDK_VARIANT)
@@ -187,8 +203,9 @@ def main() -> int:
     try:
         with cpu.build_lock():
             route = physical.load_json(cpu.EVID / "cpu-par.json")["flow"]["route_artifacts"]
-            reports = sta_reports(klt, env, route)
-            reports.update(agreement_reports(klt, env, route))
+            reports = sta_reports(klt, env, route, characterization=args.characterization)
+            if not args.characterization:
+                reports.update(agreement_reports(klt, env, route))
         drift = []
         for name, report in reports.items():
             if args.write:

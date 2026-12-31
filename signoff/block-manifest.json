@@ -260,6 +260,10 @@
       "require_sdf_delay_complete": true,
       "content_hash": "sha256:5e1c4b48d492044280471b619c9609f526907ed601d50f01bda18ee048f83412"
     },
+    "8": {
+      "file": "signoff/envelopes/item8.json",
+      "content_hash": "sha256:edd8725825f3895c6554dfe64cedbb505e17d8dfa7f39e3c6e000fbc39592334"
+    },
     "9": {
       "file": "signoff/envelopes/item9.json",
       "content_hash": "sha256:1e4d12b58e1ffc6a1390f061b364e32cdd34d0e666c61758c8621bf6fb87d0db"
