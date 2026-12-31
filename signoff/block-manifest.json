@@ -178,6 +178,83 @@
       "file": "flow/evidence/cpu-lvs.json",
       "content_hash": "sha256:88330de83f9a8d48bb0cdd86bb698baa48f3092080882f9011e05b032a421aa0"
     },
+    "5": [
+      {
+        "file": "verification/evidence/corner/sta-max-0.01-0.1.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/sta-max-0.01-1.0.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/sta-max-0.05-0.1.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/sta-max-0.05-1.0.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/sta-min-0.01-0.1.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/sta-min-0.01-1.0.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/sta-min-0.05-0.1.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/sta-min-0.05-1.0.json",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "require_routed_geometry": true,
+        "require_annotation_complete": true,
+        "require_measured_hold_slack": true
+      },
+      {
+        "file": "verification/evidence/corner/agreement.json",
+        "content_hash": "sha256:b293221f84913bfdfc9bca89b012cf79745d3470a18f5b844834791696922dbd",
+        "request": "verification/evidence/corner/agreement-request.json"
+      }
+    ],
+    "6": {
+      "not_applicable": {
+        "spec": {
+          "file": "spec/target-table.md",
+          "content_hash": "sha256:7c3ed26bce78886dcc14afd63dcf17a50c732991c3a5d3eac0a71a1187b5c998",
+          "format": "markdown-table",
+          "id_column": "#"
+        },
+        "statement": {
+          "file": "signoff/item6-statement.json",
+          "content_hash": "sha256:33d59e7bb3c7cb3031c5e633f37b0b4062997b17014b56e697ba3b24c4b74232"
+        }
+      }
+    },
     "7": {
       "file": "verification/evidence/cpu-routed.json",
       "require_sdf_delay_complete": true,
@@ -214,6 +291,17 @@
     "flow/evidence/cpu-lvs.json": "768eea8e5b79132d3206007d6fcf655d9e990edd2704b8d560e2a91f6a2fdc0b",
     "flow/evidence/cpu-erc.json": "2f36f1b148c90c7d278741acc90ff5ace120c72407bbe2832c79f45b34c4b80c",
     "flow/evidence/cpu-supply-control.json": "9eafca1ebc93e264ddd5c80b0efa7cad1e48caa28f3f78fd3b585ac346ebde0c",
-    "verification/evidence/cpu-routed.json": "99fddeb79031439e04599d5162dcd65e20fc5d8ae8abee5e88a0f0057a992c6a"
+    "verification/evidence/cpu-routed.json": "99fddeb79031439e04599d5162dcd65e20fc5d8ae8abee5e88a0f0057a992c6a",
+    "verification/evidence/corner/sta-max-0.01-0.1.json": "744c91b155e034a173d549d63d65edd2c8a498c5b4f118451c180cce3a53f641",
+    "verification/evidence/corner/sta-max-0.01-1.0.json": "ef37eecdf020c6037b745b5172e564c88cc5cf26e76c6a7a6f5d77b8aa370f6b",
+    "verification/evidence/corner/sta-max-0.05-0.1.json": "ae7910c45e7074e4184d1b83ac7d0f1173ad656114745ff587d6b8672abc028a",
+    "verification/evidence/corner/sta-max-0.05-1.0.json": "96fc4b60d002623cae9a6b99dc0d2d58fad2c8adec91e28acc9685c6fe8b4c59",
+    "verification/evidence/corner/sta-min-0.01-0.1.json": "ff1c70144fd2ec9ef8984fb8cadc76d5a5d840c6fbbee8a0ed6be5beeee59d13",
+    "verification/evidence/corner/sta-min-0.01-1.0.json": "f32c054a868e5e222a4e8f5b86c3b09a187ad510728c780cc5938206f771ab42",
+    "verification/evidence/corner/sta-min-0.05-0.1.json": "b8dd3501094ec9504088664e5c349e40152493ced0ea86dff208c2c55f1e4682",
+    "verification/evidence/corner/sta-min-0.05-1.0.json": "96be65719cb962be6617d3d216dbbe62b98561efcee3c96996783c6b2fb071d6",
+    "verification/evidence/corner/agreement.json": "6c8ffcd158c770a5c425719c4929f1f2b423bfac6cc727364c521cec4496124a",
+    "verification/evidence/corner/agreement-request.json": "7d324e3d8149cb28e5fe7d46f47c0b7f3d49a0a2b10825ed67378060ecc9df48",
+    "flow/evidence/cpu-sta-extracted.json": "1ac905e237afc81d1f2009491c5bbfd08d87e1e1a56c603b19ca3766a470feae"
   }
 }

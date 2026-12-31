@@ -5,9 +5,10 @@
   "tier": null,
   "t1_item_count": 11,
   "build_t1_item_count": 11,
-  "t1_met_count": 6,
+  "t1_met_count": 7,
+  "t1_not_applicable_count": 1,
   "unmet_reason_counts": {
-    "no_evidence": 3,
+    "no_evidence": 1,
     "partial_coverage": 1,
     "supply_spec_incomplete": 1
   },
@@ -309,10 +310,274 @@
       "notes": [
         "Both require the spec table itself to be ratified \u2014 verdicts against a draft spec are provisional by construction."
       ],
-      "status": "unmet",
-      "reason": "no_evidence",
+      "status": "met",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": {
+        "file": "verification/evidence/corner/sta-max-0.01-0.1.json",
+        "command": null,
+        "kind": "sta",
+        "check_status": "ok",
+        "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+        "input_verified": null,
+        "exit_status": 0,
+        "detail": {
+          "geometry_source": "routed",
+          "clock_targets": {
+            "clocks": [
+              {
+                "port": "clk",
+                "period_ns": 100.0
+              }
+            ],
+            "clock_groups": []
+          }
+        }
+      },
+      "citations_graded": [
+        {
+          "citation": "verification/evidence/corner/sta-max-0.01-0.1.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/sta-max-0.01-1.0.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/sta-max-0.05-0.1.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/sta-max-0.05-1.0.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/sta-min-0.01-0.1.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/sta-min-0.01-1.0.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/sta-min-0.05-0.1.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/sta-min-0.05-1.0.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null
+        },
+        {
+          "citation": "verification/evidence/corner/agreement.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:b293221f84913bfdfc9bca89b012cf79745d3470a18f5b844834791696922dbd",
+          "input_verified": null
+        }
+      ],
+      "citations": [
+        {
+          "file": "verification/evidence/corner/sta-max-0.01-0.1.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/sta-max-0.01-1.0.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/sta-max-0.05-0.1.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/sta-max-0.05-1.0.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/sta-min-0.01-0.1.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/sta-min-0.01-1.0.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/sta-min-0.05-0.1.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/sta-min-0.05-1.0.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:e9eeee86b4d912833ec29147c0496d2c55b282ffdf9b824985c6291891c94195",
+          "input_verified": null,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        {
+          "file": "verification/evidence/corner/agreement.json",
+          "command": null,
+          "kind": "functional-verification",
+          "check_status": "pass",
+          "content_hash": "sha256:b293221f84913bfdfc9bca89b012cf79745d3470a18f5b844834791696922dbd",
+          "input_verified": null,
+          "exit_status": 0
+        }
+      ]
     },
     {
       "tier": "T1",
@@ -324,10 +589,82 @@
         "**Add the missing statistical row(s)** to the block's spec through a decision record the operator ratifies, then supply Monte Carlo evidence (`klt yield`) for them. Where the PDK has no mismatch models, assumed mismatch is acceptable, labelled as such in the evidence.",
         "**Declare item 6 a gap** for the analog partition. The digital partition of the same block may still use `not_applicable`. **Declared gaps keep blocking T1** (issue #5858, operator ruling 2026-11-17): a settled, hash-justified gap does *not* satisfy the roll-up, on any item or partition. `_T1_SATISFIED_STATUSES` is not widened and ruling #4183 above is untouched, so `tier: \"T1\"` still means every *applicable* row is evidenced. A gap is not a permanent state: a row that cannot be evidenced today is a statement about today's tools and inputs, and a request to build what is missing, either a klayout-tools feature or a new EDA project. A declared gap therefore names the open issue that would close it, and a gap with no such link is a signoff finding. A row that is unevidenceable for a reason no tool could ever fix is a different case, closer to `not_applicable`, and goes back to the operator rather than being declared a gap. The hash-justified declaration and the separate count and listing of declared gaps belong to #5599. **Several statistical rows, only some evidenced** (issue #2908): item 6 is a claim about *every* statistical row, so a manifest may declare the row set under `spec_rows.\"6\"` and cite one `klt yield` report per row set (`rows` on each citation). Item 6 grades `met` only when every declared row is covered by a passing citation against a ratified target. A row with no citation (`uncovered_rows`), a row declared a `gap` (`declared_gaps` \u2014 pending work that a named issue should close, never a permanent pass; issue #5599 adds a justified form carrying a hash-bound rationale artifact and the issue that would close the gap, and an operator ruling on #5858, 2026-11-17 settled that a gap keeps blocking T1), or a row declared `ratified: false` (`unratified_rows`, evidence against a proposed limit is provisional) grades `unmet` / `partial_coverage`, never `met`. Without a declaration the item grades as before; a `not_applicable` entry contradicts a declared row set and is `invalid_evidence`."
       ],
-      "status": "unmet",
-      "reason": "no_evidence",
+      "status": "not_applicable",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": null,
+      "not_applicable": {
+        "spec": {
+          "file": "spec/target-table.md",
+          "content_hash": "sha256:7c3ed26bce78886dcc14afd63dcf17a50c732991c3a5d3eac0a71a1187b5c998",
+          "status": "ratified",
+          "row_count": 11,
+          "format": "markdown-table",
+          "id_column": "#"
+        },
+        "statement": {
+          "file": "signoff/item6-statement.json",
+          "content_hash": "sha256:33d59e7bb3c7cb3031c5e633f37b0b4062997b17014b56e697ba3b24c4b74232",
+          "rows": [
+            {
+              "id": "1",
+              "class": "deterministic functional check",
+              "reason": "DR-0001 checks fixed results and flags for INC 0xFF and DEC 0x00 in the simulator and RTL. Each case passes or fails; no population or distribution is sampled."
+            },
+            {
+              "id": "2",
+              "class": "deterministic functional check",
+              "reason": "DR-0001/0002 check same-cycle byte fetch, a CALL straddling the end of program space, its return address and a rejected out-of-range target. Each is an exact pass/fail result."
+            },
+            {
+              "id": "3",
+              "class": "deterministic functional check",
+              "reason": "DR-0002 checks every register index, interleaved CALL/IRQ, the ninth push, pop order and underflow as exact state sequences."
+            },
+            {
+              "id": "4",
+              "class": "structural and functional check",
+              "reason": "DR-0001 checks ISA results, forbidden cells and mapped logic cones, with a gate-built adder control that must fail. These are properties of the netlist and of fixed programs."
+            },
+            {
+              "id": "5",
+              "class": "functional and bounded timing check",
+              "reason": "DR-0003 checks captures, bus ownership and setup/hold at RTL and gate level over every select and driver-enable transition, with routed min/max delays. Each bound holds or fails at the specified views; no failure fraction is claimed."
+            },
+            {
+              "id": "6",
+              "class": "bounded cycle and time check",
+              "reason": "DR-0004 states maximum cycle counts and pin-to-fetch periods, measured across request phases against a hard upper bound under a stated sampling condition. No latency distribution or probability is claimed."
+            },
+            {
+              "id": "7",
+              "class": "configuration and structural check",
+              "reason": "DR-0006 records the resolved PDK, library, site and corner views and verifies mapped masters and supply connectivity."
+            },
+            {
+              "id": "8",
+              "class": "corner-bounded timing check",
+              "reason": "DR-0006 requires extracted setup and hold STA at all five 5 V Liberty views with ROM and peripheral delays. The limit is met at named deterministic corners, not over a sampled population."
+            },
+            {
+              "id": "9",
+              "class": "deterministic trace comparison",
+              "reason": "DR-0005 compares paired simulator and RTL traces and fails on the first mismatch, with a one-cycle error as a negative control. In that row, mismatch means one trace row differing from another, an exact comparison; it is not device mismatch and carries no statistical limit.",
+              "reviewed_not_statistical": true
+            },
+            {
+              "id": "10",
+              "class": "physical measurement",
+              "reason": "DR-0006 measures the core outline of the DRC-clean, LVS-matched layout and compares one area with a fixed limit."
+            },
+            {
+              "id": "11",
+              "class": "physical measurement and comparison",
+              "reason": "DR-0006 reviews the shared constraints and variant tests and measures both cores with one physical boundary and timing matrix. The row reports defined deltas and sets no statistical limit."
+            }
+          ]
+        }
+      }
     },
     {
       "tier": "T1",

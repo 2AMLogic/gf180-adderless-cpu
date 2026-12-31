@@ -3,7 +3,8 @@
 The block manifest for the CPU and the tier report `klt signoff` grades from
 it, with the `klt` pinned to commit `1d6a1014936f` in `layout/toolchain.json`.
 
-**The report says `tier: null`, with 6 of 11 T1 items met. No tier is claimed.**
+**The report says `tier: null`, with 7 of 11 T1 items met
+and item 6 not applicable. No tier is claimed.**
 The spec is ratified; the manifest lists its eleven rows. A ratified row is a
 target, not a result.
 
@@ -11,6 +12,7 @@ target, not a result.
 |---|---|
 | `block-manifest.json` | What the block is, the spec rows and their status, and the evidence cited per item |
 | `item{1,9,10}-inventory.json` | What each attestation checks |
+| `item6-statement.json` | Why no row of the target table is statistical |
 | `envelopes/item{1,9,10}.json` | What `klt signoff --attest` wrote from the inventory |
 | `tier-report.json` | The graded report |
 
@@ -26,6 +28,7 @@ make signoff-check signoff-tests   # the drift check and its failing cases
 | 1 Design sources | `rtl/adderless_core.v`, `rtl/adderless_cpu.v`, the synthesis request and the two netlists in `flow/netlists/` (as synthesized, and hold-repaired), by the digests `flow/evidence/cpu-synth.json` and `cpu-hold.json` recorded | Synthesis is not re-run. This item does not check equivalence of netlist and RTL; that is a separate [proof record](../flow/evidence/cpu-equiv.json) (`make flow-equiv`), with its own stale gate, `make equiv-current` |
 | 3 DRC clean | Zero violations in the 84 rules the curated gf180mcu deck evaluated. See [DRC coverage](#drc-coverage) for the gaps | Full foundry DRC |
 | 4 LVS clean | KLayout gate-level LVS matches the routed Verilog. The VDD/VSS pin-to-net check also matches across 3,714 instances | Transistor-level cell internals, IR drop and electromigration |
+| 5 Corner verification | Eight native `klt sta` reports of the routed DEF with extracted SPEF (min and max RC, 10/50 fF load, 0.1/1.0 ns slew, five 5 V views each, propagated 100 ns clock), and the 26 [DR-0005 agreement tests](../verification/evidence/corner/agreement.json) on the routed netlist. See [Corner verification](#corner-verification-item-5) | The agreement run is zero delay. No timing is simulated in it; item 7 runs the directed suite with max-RC SDF |
 | 7 Post-layout verification | All 35 directed CPU tests pass with extracted max-RC SDF at 10 MHz. [Report](../verification/evidence/cpu-routed.json), [reproduction](../verification/README.md#routed-cpu-suite-digital-t1-item-7) | Other PVT views and extracted setup/hold, which [the flow record](../flow/evidence/cpu-sta-extracted.json) grades |
 | 9 Testbenches shipped | The CPU benches in `item9-inventory.json`, the files they use, and each bench's `make` cold start | `make select-bench` needs the PDK and OpenROAD, `make flow-equiv` also needs Yosys, and `make adder-ref-rtl` the PDK cell models. The mapped-netlist suites run only inside `make flow-cpu` and `make compare`, whose runners exit 1 on recorded timing misses (`make` itself then returns 2), so no mapped run is a listed cold start. The cold starts ran at attestation; the check does not re-run them |
 | 10 Repo hygiene | `LICENSE`, `README.md`, the target table, the verification and flow pages and the CI workflow, by raw bytes; the pin check and its failing cases | What the pages say |
@@ -65,16 +68,61 @@ distances at 8.89 µm for PMOS and 8.765 µm for NMOS against the 15 µm limit.
 Removing all 409 tap cells makes the control fail.
 [Tap-distance record](../flow/evidence/cpu-tap-distance.json)
 
+## Corner verification (item 5)
+
+`flow/evidence/cpu-sta-extracted.json` removes the provenance from the STA
+reports it nests, so those do not say which DEF they timed.
+[`flow/corner_evidence.py`](../flow/corner_evidence.py) re-runs the same
+requests on the reproduced route and keeps the native reports under
+`verification/evidence/corner/`, with the native agreement report and its
+request.
+
+```bash
+make flow-cpu           # PDK, Yosys, OpenROAD, iverilog
+make flow-cpu-par       # make exits 2 on the recorded row-10 area miss
+python3 flow/corner_evidence.py          # reproduce; add --write to publish
+```
+
+Run `flow-cpu-par` after `flow-cpu` even though `flow-cpu` exits non-zero on
+its recorded pre-layout timing misses. The agreement run's delay model is
+zero delay with the PDK functional cell models (`FUNCTIONAL`), no SDF, at a
+100 ns clock.
+
+The grader checks each report's own status and slack, SPEF annotation and
+routed geometry. It does not know which views are required, so
+`check_signoff.py` adds:
+
+- all eight RC, load and slew reports and the agreement run are cited;
+- each STA request is DR-0006's (five corners, budgets, load, slew), by its
+  digest, and the report names the DEF in `cpu-par.json` and the recorded
+  SPEF;
+- the flow's own `judge_sta` passes: setup, hold, OUT release and interface
+  paths by RC condition, complete annotation and propagated clocks;
+- the only unconstrained endpoint is the first-stage IRQ flip-flop
+  (`_2065_/D`), the DR-0006 exception;
+- the agreement run names the same netlist, all tests pass, and the bench,
+  programs, traces, simulator and assembler are unchanged.
+
+The clock-slew readings, OUT release among them, are OpenSTA's and are read
+from `cpu-sta-extracted.json`, which the manifest pins.
+
+## Item 6: not applicable
+
+[`item6-statement.json`](item6-statement.json) accounts for rows 1 to 11 of
+the target table. The manifest binds it and the table by SHA-256, so editing
+either makes item 6 unmet until both are reviewed again. Row 9 carries
+`reviewed_not_statistical`: the grader's text scan reads "first mismatch" as
+a statistical term, and there it means a differing trace row. A ratified row
+with a statistical limit needs `klt yield` evidence instead.
+
 ## Unmet items
 
-Items 5, 6 and 8 grade `no_evidence`. Items 2 and 11 cite the routed CPU
+Item 8 grades `no_evidence`. Items 2 and 11 cite the routed CPU
 and have the specific grading reasons below.
 
 | Item | Why it is unmet | Closes with |
 |---|---|---|
 | 2 Layout | `partial_coverage`. The route finished with zero unrouted nets and zero detailed-route violations. OpenROAD skipped `LEF58_EOLENCLOSURE` on Via1–Via4, so the P&R report is `ok_partial`. The repository stores the GDS digest only | A committed, reproducible routed stream and its item-2 attestation |
-| 5 Corner verification vs a ratified spec | `cpu-sta-extracted.json` passes and the functional suite passes (`verification/evidence/cpu.json`), but the manifest cites no corner-verification evidence for this item yet | #114 |
-| 6 Monte Carlo | No report, and no statement that no spec row is statistical | #114 |
 | 8 Characterization report | No report | #115 |
 | 11 Power delivery | `supply_spec_incomplete`. The ERC record retains the spec digest and the flow command, but drops the top-level `spec` path the grader uses to open the supply declaration. The P&R part also reports `ok_partial` | A gradeable ERC envelope naming the hashed spec and a passing P&R citation |
 
@@ -101,6 +149,7 @@ It fails when:
 - a credited physical item relies on a failed flow verdict or unchecked LVS supplies;
 - a netlist digest in the item-1 inventory differs from the flow record;
 - the item-7 simulation names a different routed DEF, netlist, extraction or directed bench;
+- item 5's evidence is incomplete, fails or names another route (see above);
 - `klt` itself fails.
 
 `test_check_signoff.py` exercises these failures on temporary copies. It
@@ -139,6 +188,12 @@ on the six physical JSON files for `physical_record_sha256`. Re-run
 `verification/evidence/cpu-routed.json` in that map. This binds the SDF
 and test results as well as the HDL source set. Then regenerate the tier
 report and run `make signoff-check signoff-tests`.
+
+Item 5 follows the route too: run `python3 flow/corner_evidence.py --write`,
+then set the STA citations' `content_hash` to the DEF digest, the agreement
+citation's to the report's `provenance.input.content_hash`, and re-pin the
+files in `physical_record_sha256`. For item 6, review the statement against
+the changed table and update both hashes.
 
 When the netlists change, copy them from `flow/build/` after `make flow-cpu`
 (`synth-cpu/adderless_core_synth.v`, `cpu/hold/adderless_core_hold.v`) and take

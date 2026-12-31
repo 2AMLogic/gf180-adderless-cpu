@@ -14,7 +14,11 @@ The following have to hold:
   DEF and LVS reference digests agree with the route that produced them;
 - the netlist digests in the item-1 inventory are the ones the CPU flow
   recorded in `flow/evidence/`;
-- the item-7 run matches the recorded route, extraction and directed suite.
+- the item-7 run matches the recorded route, extraction and directed suite;
+- item 5 cites a `klt sta` report for every RC condition, load and slew and
+  the agreement run, all naming the recorded route, and the applicable
+  timing checks pass in every one;
+- item 6 binds its statement to the target table itself.
 
 No PDK and no simulator: the testbench cold starts are `local_only`, so
 `--check` carries their committed outcome. The pinned `klt` comes from
@@ -33,12 +37,22 @@ import subprocess
 import sys
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent.parent
+# The timing rules are the flow's own; importing it needs the standard
+# library only.
+sys.path.insert(0, str(HERE / "flow"))
+import corner_evidence as corner  # noqa: E402
+import flow_cpu as cpu  # noqa: E402
+import flow_physical as physical  # noqa: E402
+
 ITEMS = (1, 9, 10)
 MANIFEST = "signoff/block-manifest.json"
 REPORT = "signoff/tier-report.json"
 ROUTED_SIM = "verification/evidence/cpu-routed.json"
 SPEC = "spec/target-table.md"
-HERE = Path(__file__).resolve().parent.parent
+CORNER_DIR = "verification/evidence/corner"
+STA_RECORD = "flow/evidence/cpu-sta-extracted.json"
+STATEMENT = "signoff/item6-statement.json"
 # Item-1 netlist -> the flow record that holds its digest.
 NETLISTS = {
     "flow/netlists/adderless_core_synth.v": "flow/evidence/cpu-synth.json",
@@ -229,12 +243,148 @@ def routed_simulation_problems(root: Path) -> list[str]:
     return problems
 
 
+def request_digest(doc: dict) -> str:
+    """klt's `request_sha256`: compact JSON with sorted keys."""
+    return hashlib.sha256(json.dumps(
+        doc, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def corner_sta_request(load: float, slew: float) -> dict:
+    """The request flow_physical.sta_request writes, at DR-0006's budgets."""
+    constraints = cpu.sdc(load, slew)
+    constraints["propagated_clock"] = True
+    return {"schema": "klt.sta.request/1", "def": "../../../par-cpu/adderless_core.def",
+            "hdl_toplevel": physical.TOP,
+            "pdk": {"cell_library": physical.LIB, "corners": list(physical.CORNERS)},
+            "constraints": constraints, "geometry_source": "routed",
+            "spef": "../adderless_core.spef"}
+
+
+def corner_sta_problems(root: Path, route: dict) -> list[str]:
+    """Each RC, load and slew report times the recorded route and passes the
+    checks its RC condition grades."""
+    record = load(root, STA_RECORD)
+    if record["flow"]["verdict"] != "PASS":
+        return [f"item 5: {STA_RECORD} is not PASS"]
+    problems = []
+    for rc, load_pf, slew in corner.VIEWS:
+        name = f"{CORNER_DIR}/{corner.sta_name(rc, load_pf, slew)}"
+        report = load(root, name)
+        condition = record["rc_conditions"][rc]
+        views = [v for v in condition["views"]
+                 if (v["load_pf"], v["input_transition_ns"]) == (load_pf, slew)]
+        if len(views) != 1:
+            problems.append(f"item 5: {STA_RECORD} lacks {rc} {load_pf} pF {slew} ns")
+            continue
+        block = report["corner_evidence"]
+        expected = {"rc_condition": rc, "load_pf": load_pf, "input_transition_ns": slew,
+                    "spef_content_sha256": condition["spef_content_sha256"],
+                    "rc_rules_sha256": condition["rules_sha256"],
+                    "spef_sha256": block["spef_sha256"]}
+        if block != expected or report["spef_content_hash"] != "sha256:" + block["spef_sha256"]:
+            problems.append(f"item 5: {name}: RC condition or extraction differs")
+        if report["provenance"]["input"]["content_hash"] != "sha256:" + route["adderless_core.def"]:
+            problems.append(f"item 5: {name}: times a different routed DEF")
+        if report["provenance"]["request_sha256"] != request_digest(
+                corner_sta_request(load_pf, slew)):
+            problems.append(f"item 5: {name}: request differs from DR-0006's "
+                            "corners, load, slew or budgets")
+        for reason in cpu.sta_version_reasons(
+                report, record["flow"]["engine_versions"]["openroad"]):
+            problems.append(f"item 5: {name}: {reason}")
+        # judge_sta applies setup or hold, OUT release and the interface paths
+        # by RC condition, complete SPEF annotation, propagated clocks and the
+        # first-stage IRQ as the only unconstrained endpoint.
+        verdict, reasons = physical.judge_sta(
+            report, views[0]["clock_slew_pass"], rc, True, record["design_endpoints"])
+        if verdict != "PASS":
+            problems.append(f"item 5: {name}: timing {verdict}: " + "; ".join(reasons[:3]))
+        if corner.timing_values(report) != corner.timing_values(views[0]["klt_sta"]):
+            problems.append(f"item 5: {name}: timing differs from {STA_RECORD}")
+    return problems
+
+
+def corner_fv_problems(root: Path, route: dict) -> list[str]:
+    """The agreement run passes every program on the recorded netlist."""
+    name = f"{CORNER_DIR}/{corner.AGREEMENT}"
+    report = load(root, name)
+    block = report["corner_evidence"]
+    netlist = route["adderless_core.v"]
+    problems = []
+    if (block["netlist_sha256"] != netlist
+            or report["environment"]["sources"][0]["sha256"] != netlist):
+        problems.append(f"item 5: {name}: simulates a different routed netlist")
+    if (block["delay_model"], block["clock_period_ns"]) != (corner.DELAY_MODEL, 100.0) \
+            or report["environment"]["sdf"] is not None:
+        problems.append(f"item 5: {name}: delay model or clock differs")
+    if report["provenance"]["request_sha256"] != request_digest(
+            load(root, f"{CORNER_DIR}/{corner.REQUEST}")):
+        problems.append(f"item 5: {name}: not the committed request's run")
+    expected = load(root, "flow/evidence/cpu-routed.json")["agreement_tests"]
+    programs = load(root, "verification/agreement/suite.json")["programs"]
+    results = {t["name"]: t["status"] for t in report["tests"]}
+    missing = [p["name"] for p in programs
+               if f"{cpu.AGREEMENT_MODULE}.agree_{p['name']}" not in results
+               and f"agree_{p['name']}" not in results]
+    if (set(results) != set(expected) or missing
+            or len(report["tests"]) != len(expected)
+            or set(results.values()) != {"passed"}
+            or not block["trace_rows_compared"] > 0):
+        problems.append(f"item 5: {name}: agreement results are missing or not passing")
+    if block["bench_sha256"] != corner.bench_digests(root):
+        problems.append(f"item 5: {name}: the bench, programs or traces have changed")
+    for path in ("rtl/adderless_cpu.v", "verification/tb_cpu.v"):
+        recorded = [s["sha256"] for s in report["environment"]["sources"]
+                    if s["path"] == path]
+        if recorded != [hashlib.sha256((root / path).read_bytes()).hexdigest()]:
+            problems.append(f"item 5: {path} differs from the agreement run")
+    return problems
+
+
+def corner_problems(root: Path) -> list[str]:
+    manifest = load(root, MANIFEST)
+    entries = manifest["evidence"].get("5", [])
+    cited = {e["file"]: e for e in (entries if isinstance(entries, list) else [entries])}
+    wanted = [f"{CORNER_DIR}/{corner.sta_name(*view)}" for view in corner.VIEWS]
+    wanted.append(f"{CORNER_DIR}/{corner.AGREEMENT}")
+    problems = [f"item 5: {name} is not cited" for name in wanted if name not in cited]
+    problems += [f"item 5: unexpected citation {name}" for name in cited if name not in wanted]
+    fv = cited.get(wanted[-1], {})
+    if fv and fv.get("request") != f"{CORNER_DIR}/{corner.REQUEST}":
+        problems.append("item 5: the agreement citation does not name its request")
+    for name in wanted[:-1]:
+        opts = ("require_routed_geometry", "require_annotation_complete",
+                "require_measured_hold_slack")
+        if name in cited and not all(cited[name].get(o) is True for o in opts):
+            problems.append(f"item 5: {name}: a grader requirement is off")
+    pins = manifest["physical_record_sha256"]
+    for name in [*wanted, f"{CORNER_DIR}/{corner.REQUEST}", STA_RECORD]:
+        if hashlib.sha256((root / name).read_bytes()).hexdigest() != pins.get(name):
+            problems.append(f"{name}: differs from its physical record pin in {MANIFEST}")
+    par = load(root, "flow/evidence/cpu-par.json")["flow"]
+    if par["verdict"] != "PASS":
+        problems.append("item 5: the route record is not PASS")
+    problems += corner_sta_problems(root, par["route_artifacts"])
+    problems += corner_fv_problems(root, par["route_artifacts"])
+    statuses = {row["id"]: row["status"] for row in load(root, REPORT)["items"]}
+    if statuses[5] != "met":
+        problems.append("item 5: the grader must accept the corner evidence")
+    entry = manifest["evidence"].get("6", {}).get("not_applicable")
+    if entry is not None:
+        if (entry["spec"]["file"], entry["statement"]["file"]) != (SPEC, STATEMENT):
+            problems.append("item 6: not bound to the target table and its statement")
+        if statuses[6] != "not_applicable":
+            problems.append("item 6: the grader must accept the statement")
+    return problems
+
+
 def check(klt: str, root: Path) -> list[str]:
     problems = []
     try:
         problems += manifest_problems(root)
         problems += netlist_problems(root)
         problems += routed_simulation_problems(root)
+        problems += corner_problems(root)
         for item in ITEMS:
             problems += attestation_problems(klt, root, item)
         problems += report_problems(klt, root)

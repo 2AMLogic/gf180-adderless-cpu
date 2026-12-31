@@ -1,0 +1,62 @@
+{
+  "spec": "spec/target-table.md",
+  "claim": "No row of the ratified target table states a statistical limit, so T1 item 6 does not apply.",
+  "rows": [
+    {
+      "id": "1",
+      "class": "deterministic functional check",
+      "reason": "DR-0001 checks fixed results and flags for INC 0xFF and DEC 0x00 in the simulator and RTL. Each case passes or fails; no population or distribution is sampled."
+    },
+    {
+      "id": "2",
+      "class": "deterministic functional check",
+      "reason": "DR-0001/0002 check same-cycle byte fetch, a CALL straddling the end of program space, its return address and a rejected out-of-range target. Each is an exact pass/fail result."
+    },
+    {
+      "id": "3",
+      "class": "deterministic functional check",
+      "reason": "DR-0002 checks every register index, interleaved CALL/IRQ, the ninth push, pop order and underflow as exact state sequences."
+    },
+    {
+      "id": "4",
+      "class": "structural and functional check",
+      "reason": "DR-0001 checks ISA results, forbidden cells and mapped logic cones, with a gate-built adder control that must fail. These are properties of the netlist and of fixed programs."
+    },
+    {
+      "id": "5",
+      "class": "functional and bounded timing check",
+      "reason": "DR-0003 checks captures, bus ownership and setup/hold at RTL and gate level over every select and driver-enable transition, with routed min/max delays. Each bound holds or fails at the specified views; no failure fraction is claimed."
+    },
+    {
+      "id": "6",
+      "class": "bounded cycle and time check",
+      "reason": "DR-0004 states maximum cycle counts and pin-to-fetch periods, measured across request phases against a hard upper bound under a stated sampling condition. No latency distribution or probability is claimed."
+    },
+    {
+      "id": "7",
+      "class": "configuration and structural check",
+      "reason": "DR-0006 records the resolved PDK, library, site and corner views and verifies mapped masters and supply connectivity."
+    },
+    {
+      "id": "8",
+      "class": "corner-bounded timing check",
+      "reason": "DR-0006 requires extracted setup and hold STA at all five 5 V Liberty views with ROM and peripheral delays. The limit is met at named deterministic corners, not over a sampled population."
+    },
+    {
+      "id": "9",
+      "class": "deterministic trace comparison",
+      "reason": "DR-0005 compares paired simulator and RTL traces and fails on the first mismatch, with a one-cycle error as a negative control. In that row, mismatch means one trace row differing from another, an exact comparison; it is not device mismatch and carries no statistical limit.",
+      "reviewed_not_statistical": true
+    },
+    {
+      "id": "10",
+      "class": "physical measurement",
+      "reason": "DR-0006 measures the core outline of the DRC-clean, LVS-matched layout and compares one area with a fixed limit."
+    },
+    {
+      "id": "11",
+      "class": "physical measurement and comparison",
+      "reason": "DR-0006 reviews the shared constraints and variant tests and measures both cores with one physical boundary and timing matrix. The row reports defined deltas and sets no statistical limit."
+    }
+  ]
+}
