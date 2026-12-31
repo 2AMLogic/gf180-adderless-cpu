@@ -3,7 +3,7 @@
 The block manifest for the CPU and the tier report `klt signoff` grades from
 it, with the `klt` pinned to commit `1d6a1014936f` in `layout/toolchain.json`.
 
-**The report says `tier: null`, with 7 of 11 T1 items met
+**The report says `tier: null`, with 8 of 11 T1 items met
 and item 6 not applicable. No tier is claimed.**
 The spec is ratified; the manifest lists its eleven rows. A ratified row is a
 target, not a result.
@@ -11,9 +11,10 @@ target, not a result.
 | File | What it is |
 |---|---|
 | `block-manifest.json` | What the block is, the spec rows and their status, and the evidence cited per item |
-| `item{1,9,10}-inventory.json` | What each attestation checks |
+| `item{1,8,9,10}-inventory.json` | What each attestation checks |
+| [`characterization.json`](characterization.json) | Measured results and outstanding checks for all 11 target rows, plus frequency, area and power for each 5 V view |
 | `item6-statement.json` | Why no row of the target table is statistical |
-| `envelopes/item{1,9,10}.json` | What `klt signoff --attest` wrote from the inventory |
+| `envelopes/item{1,8,9,10}.json` | What `klt signoff --attest` wrote from the inventory |
 | `tier-report.json` | The graded report |
 
 ```bash
@@ -30,6 +31,7 @@ make signoff-check signoff-tests   # the drift check and its failing cases
 | 4 LVS clean | KLayout gate-level LVS matches the routed Verilog. The VDD/VSS pin-to-net check also matches across 3,714 instances | Transistor-level cell internals, IR drop and electromigration |
 | 5 Corner verification | Eight native `klt sta` reports of the routed DEF with extracted SPEF (min and max RC, 10/50 fF load, 0.1/1.0 ns slew, five 5 V views each, propagated 100 ns clock), and the 26 [DR-0005 agreement tests](../verification/evidence/corner/agreement.json) on the routed netlist. See [Corner verification](#corner-verification-item-5) | The agreement run is zero delay. No timing is simulated in it; item 7 runs the directed suite with max-RC SDF |
 | 7 Post-layout verification | All 35 directed CPU tests pass with extracted max-RC SDF at 10 MHz. [Report](../verification/evidence/cpu-routed.json), [reproduction](../verification/README.md#routed-cpu-suite-digital-t1-item-7) | Other PVT views and extracted setup/hold, which [the flow record](../flow/evidence/cpu-sta-extracted.json) grades |
+| 8 Characterization | Each ratified row has a verdict and cited records. All five DR-0006 views have routed frequency, area and power bindings. [CPU characterization](characterization.json) | Operation above the verified 10 MHz or power under a specific workload |
 | 9 Testbenches shipped | The CPU benches in `item9-inventory.json`, the files they use, and each bench's `make` cold start | `make select-bench` needs the PDK and OpenROAD, `make flow-equiv` also needs Yosys, and `make adder-ref-rtl` the PDK cell models. The mapped-netlist suites run only inside `make flow-cpu` and `make compare`, whose runners exit 1 on recorded timing misses (`make` itself then returns 2), so no mapped run is a listed cold start. The cold starts ran at attestation; the check does not re-run them |
 | 10 Repo hygiene | `LICENSE`, `README.md`, the target table, the verification and flow pages and the CI workflow, by raw bytes; the pin check and its failing cases | What the pages say |
 
@@ -115,15 +117,31 @@ either makes item 6 unmet until both are reviewed again. Row 9 carries
 a statistical term, and there it means a differing trace row. A ratified row
 with a statistical limit needs `klt yield` evidence instead.
 
-## Unmet items
+## Characterization (item 8)
 
-Item 8 grades `no_evidence`. Items 2 and 11 cite the routed CPU
-and have the specific grading reasons below.
+The [report](characterization.json) gives a finding and evidence for each
+spec row. Row 10 misses the 0.05 mm² area target. Rows 3, 5, 6 and 11 identify
+the outstanding register-pattern, I/O, interrupt and routed-comparison checks.
+
+The lowest routed Fmax estimate is 10.2731 MHz at `ss_125C_4v50`. Requesting
+the ACK output path alongside the frequency gives the slack that reproduces
+each corner's estimate. The select latch sets the aggregate worst setup
+slack at the tested 100 ns period. Power uses engine-default switching
+activity and the max-RC SPEF at that period.
+[Five-view STA with paths](../verification/evidence/corner/sta-characterization.json)
+
+After the physical flow above, reproduce that STA report with
+`python3 flow/corner_evidence.py --characterization`. Add `--write` to
+publish a reviewed run. When evidence changes, review the row verdicts,
+figures and record digests in `characterization.json`, then regenerate its
+field bindings with `python3 signoff/characterization.py --write-inventory`
+and re-attest item 8 as described below.
+
+## Unmet items
 
 | Item | Why it is unmet | Closes with |
 |---|---|---|
 | 2 Layout | `partial_coverage`. The route finished with zero unrouted nets and zero detailed-route violations. OpenROAD skipped `LEF58_EOLENCLOSURE` on Via1–Via4, so the P&R report is `ok_partial`. The repository stores the GDS digest only | A committed, reproducible routed stream and its item-2 attestation |
-| 8 Characterization report | No report | #115 |
 | 11 Power delivery | `supply_spec_incomplete`. The ERC record retains the spec digest and the flow command, but drops the top-level `spec` path the grader uses to open the supply declaration. The P&R part also reports `ok_partial` | A gradeable ERC envelope naming the hashed spec and a passing P&R citation |
 
 The power grid has Metal1 rails, Metal4/Metal5 straps and a named `filltie`
@@ -150,6 +168,8 @@ It fails when:
 - a netlist digest in the item-1 inventory differs from the flow record;
 - the item-7 simulation names a different routed DEF, netlist, extraction or directed bench;
 - item 5's evidence is incomplete, fails or names another route (see above);
+- item 8 omits a row, a cited record changes, or a corner figure or limiting
+  path differs from the routed evidence;
 - `klt` itself fails.
 
 `test_check_signoff.py` exercises these failures on temporary copies. It

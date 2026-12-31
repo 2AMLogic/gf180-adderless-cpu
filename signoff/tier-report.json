@@ -5,10 +5,9 @@
   "tier": null,
   "t1_item_count": 11,
   "build_t1_item_count": 11,
-  "t1_met_count": 7,
+  "t1_met_count": 8,
   "t1_not_applicable_count": 1,
   "unmet_reason_counts": {
-    "no_evidence": 1,
     "partial_coverage": 1,
     "supply_spec_incomplete": 1
   },
@@ -696,10 +695,25 @@
       "partition": null,
       "text": "one aggregated, current artifact summarizing per-spec-row performance across conditions, with the evidence record each verdict rests on (#309 tracks the aggregation tool). For a digital or mixed-signal digital partition this includes Fmax, area, and power across the corner set, not just functional pass/fail. Unlike every other T1 item, this one names no specific `klt` verb for its evidence, which may be a hand-assembled record (e.g. a committed Markdown characterization report) rather than one `klt` verb's own JSON output. `klt signoff --attest 8 --inventory FILE` (issue #4311) produces the generic envelope mechanically \u2014 report present, each spec row cited, each cited envelope present and passing its own `--check`, and for a digital partition Fmax/area/power bound per corner \u2014 and a met citation discloses whether the tool produced it; a bare hand-written envelope still grades. `klt signoff --manifest` grades it via an opt-in **generic evidence envelope** (`\"kind\": \"generic\"`, issue #1152) \u2014 a minimal, hand-rolled JSON wrapper asserting `status: \"pass\"|\"fail\"` for whatever record backs it. Item 8 is the only T1 item that accepts a *bare* generic envelope. Items 1, 2, 9 and 10 accept only the artifact-anchored form (issue #2718), and items 3\u20137 and 11 reject the generic kind entirely: see `docs/cli/signoff.md`'s \"Generic evidence (opt-in, non-`klt`-native)\" section for the envelope shape. The full opt-in kind -> item mapping (including kinds whose scope is currently empty) is published by `klt signoff --describe-grader` and the `klt signoff --help` epilog.",
       "notes": [],
-      "status": "unmet",
-      "reason": "no_evidence",
+      "status": "met",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": {
+        "file": "signoff/envelopes/item8.json",
+        "command": null,
+        "kind": "generic",
+        "check_status": "pass",
+        "content_hash": "sha256:edd8725825f3895c6554dfe64cedbb505e17d8dfa7f39e3c6e000fbc39592334",
+        "input_verified": true,
+        "exit_status": 0,
+        "attestation": {
+          "tool_produced": true,
+          "producer": "klt signoff --attest",
+          "check_count": 78,
+          "passed_count": 78,
+          "description": "Eleven ratified rows, including misses and incomplete checks. Five routed STA frequency and power estimates and the measured core outline. Freshness checks bind the reviewed record bytes."
+        }
+      }
     },
     {
       "tier": "T1",

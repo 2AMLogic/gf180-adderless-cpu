@@ -18,7 +18,9 @@ The following have to hold:
 - item 5 cites a `klt sta` report for every RC condition, load and slew and
   the agreement run, all naming the recorded route, and the applicable
   timing checks pass in every one;
-- item 6 binds its statement to the target table itself.
+- item 6 binds its statement to the target table itself;
+- item 8 reports every row and binds its corner figures and limiting paths
+  to the same routed build.
 
 No PDK and no simulator: the testbench cold starts are `local_only`, so
 `--check` carries their committed outcome. The pinned `klt` comes from
@@ -37,6 +39,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import characterization
+
 HERE = Path(__file__).resolve().parent.parent
 # The timing rules are the flow's own; importing it needs the standard
 # library only.
@@ -45,7 +49,7 @@ import corner_evidence as corner  # noqa: E402
 import flow_cpu as cpu  # noqa: E402
 import flow_physical as physical  # noqa: E402
 
-ITEMS = (1, 9, 10)
+ITEMS = (1, 8, 9, 10)
 MANIFEST = "signoff/block-manifest.json"
 REPORT = "signoff/tier-report.json"
 ROUTED_SIM = "verification/evidence/cpu-routed.json"
@@ -118,7 +122,7 @@ def spec_rows(text: str) -> tuple[str, dict]:
     for line in text.splitlines():
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if line.startswith("|") and len(cells) == 6 and cells[0].isdigit():
-            rows[cells[0]] = {"parameter": cells[1], "status": status}
+            rows[cells[0]] = {"parameter": cells[1], "target": cells[2]}
     if not rows:
         raise ValueError(f"{SPEC}: no table rows found")
     return status, rows
@@ -129,9 +133,70 @@ def manifest_problems(root: Path) -> list[str]:
     declared = manifest["specification"]
     status, rows = spec_rows((root / SPEC).read_text(encoding="utf-8"))
     problems = []
-    if (declared["status"], declared["rows"]) != (status, rows):
+    declared_rows = {i: {"parameter": row["parameter"], "status": status} for i, row in rows.items()}
+    if (declared["status"], declared["rows"]) != (status, declared_rows):
         problems.append(f"{MANIFEST}: `specification` disagrees with {SPEC}")
     problems += physical_record_problems(root, manifest)
+    problems += characterization_problems(root, rows)
+    return problems
+
+
+def characterization_problems(root: Path, spec: dict) -> list[str]:
+    """Check the content of the report. klt binds its bytes and metric fields."""
+    report = load(root, characterization.REPORT)
+    rows = report["spec_rows"]
+    problems = []
+    reported_rows = {row["row"]: {k: row[k] for k in ("parameter", "target")} for row in rows}
+    if report["specification"] != SPEC or len(rows) != len(spec) or reported_rows != spec:
+        problems.append("item 8: characterization rows differ from the ratified table")
+    for row in rows:
+        if (not row["evidence"] or not row["finding"] or
+                row["verdict"] not in ("met", "unmet", "not_verified") or
+                (row["verdict"] != "met" and not (row.get("gap") and row.get("tracking_issue")))):
+            problems.append(f"item 8: row {row['row']} lacks a verdict, evidence or owned gap")
+    if load(root, characterization.INVENTORY) != characterization.inventory(report):
+        problems.append("item 8: inventory differs from the report's citations or metric bindings")
+    grade = next(r for r in load(root, REPORT)["items"] if r["id"] == 8)
+    citation = grade["citation"] or {}
+    if (grade["status"] != "met" or citation.get("file") != "signoff/envelopes/item8.json"
+            or not citation.get("attestation", {}).get("tool_produced")):
+        problems.append("item 8: the grader must accept the characterization attestation")
+    return problems + characterization_metric_problems(root, report)
+
+
+def characterization_metric_problems(root: Path, report: dict) -> list[str]:
+    """Bind the corner readings to the route, measurement and limiting path."""
+    problems = []
+    records = report["records"]
+    route = load(root, "flow/evidence/cpu-par.json")["flow"]["route_artifacts"]
+    build = report["build"]
+    if (build["routed_def_sha256"] != route["adderless_core.def"] or
+            build["routed_netlist_sha256"] != route["adderless_core.v"]):
+        problems.append("item 8: characterization identifies a different build")
+    area_path = records["area_measurement"]["file"]
+    area = load(root, area_path)
+    if (area_path != load(root, "flow/evidence/cpu-area.json")["flow"]["measurement"]
+            or area["evidence"]["par"]["flow"]["route_artifacts"] != route
+            or not (area["establishes_achieved_area"] and area["drc_lvs_clean"])):
+        problems.append("item 8: area must come from the current DRC-clean, LVS-matched route")
+
+    sta = load(root, records["characterization_sta"]["file"])
+    req = corner_sta_request(0.05, 1.0)
+    req["constraints"]["report_ports"] = ["ack"]
+    reference = load(root, f"{CORNER_DIR}/{corner.sta_name('max', 0.05, 1.0)}")
+    metadata = sta["corner_evidence"]
+    if (sta["provenance"]["input"]["content_hash"] != "sha256:" + route["adderless_core.def"]
+            or sta["provenance"]["request_sha256"] != request_digest(req)
+            or sta["provenance"]["klt_git_commit"] != reference["provenance"]["klt_git_commit"]
+            or sta["engine_version"] != reference["engine_version"]
+            or sta["spef_content_hash"] != "sha256:" + metadata["spef_sha256"]
+            or any(metadata[k] != v for k, v in reference["corner_evidence"].items()
+                   if k != "spef_sha256")):
+        problems.append("item 8: STA must use the recorded DEF, max-RC extraction and budgets")
+
+    matrix = [load(root, f"{CORNER_DIR}/{corner.sta_name(*v)}")["corners"] for v in corner.VIEWS]
+    problems += characterization.view_problems(report, sta, area["core_area_mm2"],
+                                              matrix, physical.CORNERS)
     return problems
 
 

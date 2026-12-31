@@ -1,0 +1,785 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 8,
+  "summary": "T1 item 8 (Characterization report): 78/78 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item8-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 78,
+    "passed_count": 78,
+    "checks": [
+      {
+        "check": "present",
+        "role": "report",
+        "path": "signoff/characterization.json",
+        "passed": true,
+        "content_hash": "sha256:7c8aa677c2e7ec46e2bf88f71a28b8629fad391096035ae80a8bb6a046029ff2"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-control.json",
+        "passed": true,
+        "content_hash": "sha256:26d2fded7362a3add338877c42d2f2566e2f99c7ec4cabc186628a47c6ed4462"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-erc.json",
+        "passed": true,
+        "content_hash": "sha256:2f36f1b148c90c7d278741acc90ff5ace120c72407bbe2832c79f45b34c4b80c"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-lvs.json",
+        "passed": true,
+        "content_hash": "sha256:768eea8e5b79132d3206007d6fcf655d9e990edd2704b8d560e2a91f6a2fdc0b"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-par.json",
+        "passed": true,
+        "content_hash": "sha256:90bb18018490413e61c88d2e72d400f19596cf8f2db50cb4aa7909f19aef22bc"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-routed.json",
+        "passed": true,
+        "content_hash": "sha256:affe34e983a7042792af04d62e6e79b580ea34567ceca793a0de0e7393d6176c"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-select-timing.json",
+        "passed": true,
+        "content_hash": "sha256:e41c3760861c3a3875c3a353b44815ecdb2c9db251e6e05cb406865f682cf96b"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-sta-extracted.json",
+        "passed": true,
+        "content_hash": "sha256:1ac905e237afc81d1f2009491c5bbfd08d87e1e1a56c603b19ca3766a470feae"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "measurements/adder-ref-comparison.json",
+        "passed": true,
+        "content_hash": "sha256:fbff90b22b2e3a144fe41bd4706712b8583ab68d3e07fa7cda6d3bfa47b3d0e6"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "passed": true,
+        "content_hash": "sha256:84692478b0e10a7d825618657960cf58c7c655f41a8ef84960dc80558d20d87b"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "signoff/envelopes/item9.json",
+        "passed": true,
+        "content_hash": "sha256:43af450850e00f69f02282b68f65fe08c84ef15fbf89d385fe6e00a013a640ac"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/evidence/agreement-control.json",
+        "passed": true,
+        "content_hash": "sha256:2ad177f0be95ecb5e20464c570bc84af888ed1e20b0fe75d8312cef956310e5c"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/evidence/agreement.json",
+        "passed": true,
+        "content_hash": "sha256:60d5a580c7b16a4f62822b5f69908f0e3ae2ccc4cfa2826f4f5873219118ea70"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/evidence/corner/agreement.json",
+        "passed": true,
+        "content_hash": "sha256:6c8ffcd158c770a5c425719c4929f1f2b423bfac6cc727364c521cec4496124a"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/evidence/corner/sta-characterization.json",
+        "passed": true,
+        "content_hash": "sha256:3be198d280ba946c99a35f9535eebcf57219256e0de05f02ea0f0a5f667e04ff"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/evidence/cpu-routed.json",
+        "passed": true,
+        "content_hash": "sha256:99fddeb79031439e04599d5162dcd65e20fc5d8ae8abee5e88a0f0057a992c6a"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/evidence/cpu.json",
+        "passed": true,
+        "content_hash": "sha256:f16bbabb31c899d62ccefe3d9ea9eaf668764977e8868b8021205353396379fe"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/evidence/random.json",
+        "passed": true,
+        "content_hash": "sha256:6a256d9674e4e982ec70bcda75daaa69dd83bbde9f8672503703d0d3f776f36c"
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-control.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-erc.json",
+        "kind": "erc",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-lvs.json",
+        "kind": "lvs",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-par.json",
+        "kind": "place-and-route",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-routed.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-select-timing.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "flow/evidence/cpu-sta-extracted.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "measurements/adder-ref-comparison.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "signoff/envelopes/item9.json",
+        "kind": "generic",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/evidence/agreement-control.json",
+        "kind": "functional-verification",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/evidence/agreement.json",
+        "kind": "functional-verification",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/evidence/corner/agreement.json",
+        "kind": "functional-verification",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/evidence/corner/sta-characterization.json",
+        "kind": "sta",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/evidence/cpu-routed.json",
+        "kind": "functional-verification",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/evidence/cpu.json",
+        "kind": "functional-verification",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/evidence/random.json",
+        "kind": "functional-verification",
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "1",
+        "envelopes": [
+          "verification/evidence/agreement.json",
+          "verification/evidence/cpu.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "10",
+        "envelopes": [
+          "flow/evidence/cpu-par.json",
+          "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "11",
+        "envelopes": [
+          "measurements/adder-ref-comparison.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "2",
+        "envelopes": [
+          "signoff/envelopes/item9.json",
+          "verification/evidence/agreement.json",
+          "verification/evidence/cpu.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "3",
+        "envelopes": [
+          "verification/evidence/cpu.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "4",
+        "envelopes": [
+          "flow/evidence/cpu-control.json",
+          "flow/evidence/cpu-routed.json",
+          "signoff/envelopes/item9.json",
+          "verification/evidence/agreement.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "5",
+        "envelopes": [
+          "flow/evidence/cpu-select-timing.json",
+          "flow/evidence/cpu-sta-extracted.json",
+          "verification/evidence/cpu-routed.json",
+          "verification/evidence/cpu.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "6",
+        "envelopes": [
+          "verification/evidence/agreement.json",
+          "verification/evidence/cpu.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "7",
+        "envelopes": [
+          "flow/evidence/cpu-erc.json",
+          "flow/evidence/cpu-lvs.json",
+          "flow/evidence/cpu-par.json",
+          "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+          "verification/evidence/corner/sta-characterization.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "8",
+        "envelopes": [
+          "flow/evidence/cpu-sta-extracted.json",
+          "verification/evidence/corner/agreement.json",
+          "verification/evidence/corner/sta-characterization.json",
+          "verification/evidence/cpu-routed.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "9",
+        "envelopes": [
+          "verification/evidence/agreement-control.json",
+          "verification/evidence/agreement.json",
+          "verification/evidence/random.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "flow/evidence/cpu-control.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "adder_control"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "flow/evidence/cpu-erc.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "erc"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "flow/evidence/cpu-lvs.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "lvs"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "flow/evidence/cpu-par.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "route"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "flow/evidence/cpu-routed.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "routed_checks"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "flow/evidence/cpu-select-timing.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "mapped_select"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "flow/evidence/cpu-sta-extracted.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "extracted_sta"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "measurements/adder-ref-comparison.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "comparison"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "area_measurement"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "signoff/envelopes/item9.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "bench_attestation"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/evidence/agreement-control.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "agreement_control"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/evidence/agreement.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "agreement"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/evidence/corner/agreement.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "routed_agreement"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/evidence/corner/sta-characterization.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "characterization_sta"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/evidence/cpu-routed.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "routed_suite"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/evidence/cpu.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "rtl"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/evidence/random.json",
+        "argv": [
+          "python3",
+          "signoff/characterization.py",
+          "--check-record",
+          "random"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_125C_5v50",
+        "metric": "area",
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2",
+        "value": 0.057982,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_125C_5v50",
+        "metric": "fmax",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.4.fmax_mhz",
+        "value": 10.825,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_125C_5v50",
+        "metric": "power",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.4.estimated_power_mw",
+        "value": 5.2071,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_n40C_5v50",
+        "metric": "area",
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2",
+        "value": 0.057982,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_n40C_5v50",
+        "metric": "fmax",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.3.fmax_mhz",
+        "value": 10.9649,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_n40C_5v50",
+        "metric": "power",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.3.estimated_power_mw",
+        "value": 4.9752,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_125C_4v50",
+        "metric": "area",
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2",
+        "value": 0.057982,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_125C_4v50",
+        "metric": "fmax",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.1.fmax_mhz",
+        "value": 10.2731,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_125C_4v50",
+        "metric": "power",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.1.estimated_power_mw",
+        "value": 3.1767,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_n40C_4v50",
+        "metric": "area",
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2",
+        "value": 0.057982,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_n40C_4v50",
+        "metric": "fmax",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.0.fmax_mhz",
+        "value": 10.5745,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_n40C_4v50",
+        "metric": "power",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.0.estimated_power_mw",
+        "value": 3.0362,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "tt_025C_5v00",
+        "metric": "area",
+        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "field": "core_area_mm2",
+        "value": 0.057982,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "tt_025C_5v00",
+        "metric": "fmax",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.2.fmax_mhz",
+        "value": 10.7428,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "tt_025C_5v00",
+        "metric": "power",
+        "envelope": "verification/evidence/corner/sta-characterization.json",
+        "field": "corners.2.estimated_power_mw",
+        "value": 3.9601,
+        "passed": true
+      }
+    ],
+    "description": "Eleven ratified rows, including misses and incomplete checks. Five routed STA frequency and power estimates and the measured core outline. Freshness checks bind the reviewed record bytes."
+  },
+  "provenance": {
+    "klt_version": "0.10.15.dev589+g1d6a1014936f",
+    "klt_git_commit": "1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klt_reinstall_spec": "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@1d6a1014936fddbfec7eaa828c49dd3ea37963bc",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "signoff/item8-inventory.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:edd8725825f3895c6554dfe64cedbb505e17d8dfa7f39e3c6e000fbc39592334"
+    }
+  }
+}
