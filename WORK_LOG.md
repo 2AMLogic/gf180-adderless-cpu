@@ -10,8 +10,27 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-31
+
+- **PR #140**: Characterize the routed CPU across all five signoff views
+- **Issue #115** (closed): Write the CPU characterization report
+- **PR #138**: Grade signoff items 5 and 6 (corner verification, statistical n/a)
+- **Issue #114** (closed): Grade corner verification and the statistical item in the signoff manifest
+- **PR #137**: Adopt the data_oe route that passes extracted timing
+- **Issue #107** (closed): Close the extracted-timing misses on the routed CPU core
+
 ### 2026-12-30
 
+- **PR #134**: refactor: drop the unused names argument from carry search
+- **Issue #129** (closed): Drop the unused names argument from the no-adder carry search
+- **PR #131**: Share the evidence drift comparator between the CPU and smoke flows
+- **Issue #122** (closed): Share the evidence drift comparator between the CPU and smoke flows
+- **PR #135**: Decouple mapped and routed agreement checks from the RTL CLI
+- **Issue #126** (closed): Remove the RTL agreement CLI import from mapped and routed checks
+- **PR #133**: Record a data_oe route that passes extracted timing
+- **PR #132**: Reuse the smoke JSON reader in the CPU physical flow
+- **Issue #121** (closed): Reuse the smoke JSON reader in the CPU physical flow
+- **PR #128**: Close the data_oe hold miss and narrow the release miss on the routed CPU
 - **PR #127**: Record an inverter-stage data_oe attempt on the routed CPU
 - **PR #117**: Prove the mapped processor netlist equivalent to its RTL
 - **Issue #109** (closed): Prove the mapped processor netlist equivalent to its RTL
