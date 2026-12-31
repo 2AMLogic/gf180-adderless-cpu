@@ -548,7 +548,7 @@ def judge(witness, info, names):
     return results[0]
 
 
-def chain_search(bdd, f, info, names):
+def chain_search(bdd, f, info):
     """-> a carry signature of f that the two-word rule does not set
     aside, or None.  Exhaustive over the quadruples the rule can accept:
     for each pair of operands it admits, every pair of sources that can
@@ -1300,7 +1300,7 @@ def check_boundaries(text, cells, top_name=None, words=None):
                         info = {v: words.look(n, *synonyms.get(n, []))
                                 for v, n in enumerate(names)}
                     if not (found and judge(found, info, names)[0]):
-                        other = chain_search(bdd, f, info, names)
+                        other = chain_search(bdd, f, info)
                         if other:
                             aside, found = found, other
             except Budget as exc:

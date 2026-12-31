@@ -98,7 +98,11 @@ import threading
 import time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from flow_smoke import diff_paths  # noqa: E402
+
+REPO = HERE.parent
 # `verification` must come first: it holds the `agreement` package, which
 # tools/agreement.py would otherwise shadow.
 sys.path.insert(0, str(REPO / "tools"))
@@ -1511,23 +1515,6 @@ def check(records: dict, published: dict) -> int:
                   + ", ".join(diffs[:8]))
     print("flow-cpu: " + ["PASS", "FAIL", "BLOCKED"][rank])
     return rank
-
-
-def diff_paths(a, b, prefix="") -> list:
-    if isinstance(a, dict) and isinstance(b, dict):
-        out = []
-        for key in sorted(set(a) | set(b)):
-            if key not in a or key not in b:
-                out.append(f"{prefix}/{key}")
-            else:
-                out.extend(diff_paths(a[key], b[key], f"{prefix}/{key}"))
-        return out
-    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
-        out = []
-        for i, (x, y) in enumerate(zip(a, b)):
-            out.extend(diff_paths(x, y, f"{prefix}/{i}"))
-        return out
-    return [] if a == b else [prefix or "/"]
 
 
 if __name__ == "__main__":
