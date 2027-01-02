@@ -22,13 +22,19 @@ failure in par with its downstream steps recorded as not reached; and a
 pin that names a command the install lacks (BLOCKED before any step).
 KltResultTests holds this runner and flow_smoke.py's to one reading of a
 finished klt invocation.
+CornerEvidenceTests replays the committed corner reports through
+flow/corner_evidence.py: the PDK's installation time is not drift, and its
+revision, its install digest and the timing are (issue #151).
 
 Run: python3 tools/test_flow_physical.py
 """
 
+import contextlib
+import copy
 import fcntl
 import hashlib
 import importlib.util
+import io
 import json
 import os
 import shutil
@@ -1189,6 +1195,136 @@ class RoutedEvidenceTests(unittest.TestCase):
         with patch.object(os, "replace", side_effect=OSError("write failed")):
             self.assertEqual(self.run_checks("--write"), 2)
         self.assertEqual(self.evidence.read_text(), "previous record")
+
+
+class CornerEvidenceTests(unittest.TestCase):
+    """Check mode of flow/corner_evidence.py (issue #151).  The committed
+    item-5 and item-8 reports stand in for the tool runs, so main() only
+    compares.  A reinstall of the same PDK files changes the time the
+    reports give for the install, and nothing else."""
+
+    CHARACTERIZATION = "sta-characterization.json"
+    MODES = (((), 10), (("--characterization",), 1))  # flags, files compared
+    STA_DRIFT = ((("provenance", "pdk", "install", "sha256"), "another install"),
+                 (("provenance", "pdk", "install", "version"), "another revision"),
+                 (("provenance", "pdk", "version"), "open_pdks another revision"),
+                 (("corners", 0, "worst_slack_ns"), -999.0))
+
+    def setUp(self):
+        with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
+            import corner_evidence
+        self.corner = corner_evidence
+        self.committed = corner_evidence.OUT
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        # main() takes the build lock under the flow's REPO.
+        self.enterContext(patch.object(corner_evidence.cpu, "REPO", self.root))
+        self.enterContext(patch.multiple(
+            corner_evidence, sta_reports=self.sta_reports,
+            agreement_reports=self.agreement_reports))
+
+    def fresh(self, *names):
+        """What the tools would report: the committed reports, edited."""
+        reports = {name: json.loads((self.committed / name).read_text()) for name in names}
+        for name, report in reports.items():
+            if self.edit:
+                self.edit(name, report)
+        self.reported.update(reports)
+        self.native.update(copy.deepcopy(reports))
+        return reports
+
+    def sta_reports(self, klt, env, route, *, characterization=False):
+        if characterization:
+            return self.fresh(self.CHARACTERIZATION)
+        return self.fresh(*(self.corner.sta_name(*view) for view in self.corner.VIEWS))
+
+    def agreement_reports(self, klt, env, route):
+        return self.fresh(self.corner.AGREEMENT, self.corner.REQUEST)
+
+    def run_main(self, *flags, edit=None):
+        """-> (exit, output).  `reported` are the reports main() was handed
+        and `native` is what they said before it saw them."""
+        self.edit, self.reported, self.native = edit, {}, {}
+        out = io.StringIO()
+        with patch.object(sys, "argv", ["corner_evidence.py", *flags]), \
+                contextlib.redirect_stdout(out):
+            status = self.corner.main()
+        return status, out.getvalue().strip()
+
+    @staticmethod
+    def install_times(reports):
+        return {report["provenance"]["pdk"]["install"].get("synced")
+                for report in reports.values() if (report.get("provenance") or {}).get("pdk")}
+
+    def reinstalled(self, synced="2027-01-01T00:00:00Z", change=None):
+        """Every report that names a PDK install gives it this time, or none.
+        `change` is one (report, path, value) that differs as well."""
+        def edit(name, report):
+            if (report.get("provenance") or {}).get("pdk"):
+                install = report["provenance"]["pdk"]["install"]
+                install.pop("synced")
+                if synced is not None:
+                    install["synced"] = synced
+            if change and change[0] == name:
+                *parents, last = change[1]
+                for key in parents:
+                    report = report[key]
+                report[last] = change[2]
+        return edit
+
+    def test_the_pdk_install_time_is_not_drift(self):
+        edits = {"as committed": None, "another time": self.reinstalled(),
+                 "no time": self.reinstalled(None)}
+        for flags, files in self.MODES:
+            for install, edit in edits.items():
+                with self.subTest(flags=flags, install=install):
+                    self.assertEqual(self.run_main(*flags, edit=edit),
+                                     (0, f"corner-evidence: PASS ({files} files reproduce)"))
+
+    def test_pdk_identity_timing_and_the_agreement_run_are_still_drift(self):
+        corner = self.corner
+        # The last timing report: eight install times ahead of it would use
+        # up the drift message.
+        cases = [(flags, (name, path, value))
+                 for flags, name in (((), corner.sta_name(*corner.VIEWS[-1])),
+                                     (("--characterization",), self.CHARACTERIZATION))
+                 for path, value in self.STA_DRIFT]
+        cases += [((), (corner.AGREEMENT, ("passed_count",), 0)),
+                  ((), (corner.REQUEST, ("hdl_toplevel",), "another_core"))]
+        for flags, change in cases:
+            where = change[0] + "".join(f"/{key}" for key in change[1])
+            with self.subTest(drift=where):
+                self.assertEqual(self.run_main(*flags, edit=self.reinstalled(change=change)),
+                                 (1, f"corner-evidence: FAIL: drift at {where}"))
+
+    def test_only_the_install_time_leaves_the_comparison(self):
+        for report in ({}, {"provenance": {}}, {"provenance": {"pdk": None}},
+                       {"provenance": {"pdk": {"version": "a"}}},
+                       {"provenance": {"pdk": {"install": None}}}):
+            self.assertEqual(self.corner.comparable(report), report)
+        install = {"sha256": "a", "version": "b", "via": "c"}
+        pdk = {"name": "d", "source": "e", "version": "f", "install": install}
+        report = {"provenance": {"pdk": {**pdk, "install": {**install, "synced": "g"}}}}
+        self.assertEqual(self.corner.comparable(report), {"provenance": {"pdk": pdk}})
+
+    def test_comparison_keeps_the_reports_and_write_publishes_the_install_time(self):
+        for flags, files in self.MODES:
+            out = self.root / f"corner-{files}"
+
+            def published():
+                return {path.name: json.loads(path.read_text()) for path in out.iterdir()}
+            with self.subTest(flags=flags), patch.object(self.corner, "OUT", out):
+                self.assertEqual(
+                    self.run_main("--write", *flags, edit=self.reinstalled("now")),
+                    (0, f"corner-evidence: PASS ({files} files written)"))
+                written = published()
+                self.assertEqual(written, self.native)
+                self.assertEqual(self.install_times(written), {"now"})
+                # A later reinstall reproduces that evidence, and the
+                # comparison changes neither side.
+                self.assertEqual(self.run_main(*flags, edit=self.reinstalled("later"))[0], 0)
+                self.assertEqual(self.reported, self.native)
+                self.assertEqual(self.install_times(self.reported), {"later"})
+                self.assertEqual(published(), written)
 
 
 class RoutedRecords(unittest.TestCase):

@@ -175,8 +175,11 @@ def openroad_version() -> str:
 
 def comparable(report: dict) -> dict:
     """Drop what differs between two runs of the same inputs: run times,
-    logs, and the date-bearing SPEF file hash."""
+    logs, the date-bearing SPEF file hash and the PDK's installation time.
+    A reinstall of the same files changes that time; the PDK's revision and
+    hashes stay."""
     out = copy.deepcopy(report)
+    cpu.drop(out, ["provenance", "pdk", "install", "synced"])
     out.pop("spef_content_hash", None)
     if out.get("engine") == "openroad":
         cpu.drop_sta_version(out, openroad_version())
