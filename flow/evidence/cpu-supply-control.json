@@ -2630,14 +2630,11 @@
       "name": "gf180mcuC",
       "source": "search root: ~/.ciel",
       "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
-      "ambiguous_sources": [
-        "search root: ~/.volare"
-      ],
       "install": {
         "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
         "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
         "via": "artifact-broker",
-        "synced": "2026-12-11T08:37:50Z"
+        "synced": "2026-12-04T04:01:26Z"
       },
       "store_layout": "manager_family"
     },
@@ -38670,30 +38667,30 @@
   "device_correspondence": [],
   "timing": {
     "stages": {
-      "reference_conversion": 0.095,
-      "extract_layout": 1.516,
-      "reference_preparation": 0.055,
+      "reference_conversion": 0.128,
+      "extract_layout": 1.942,
+      "reference_preparation": 0.071,
       "netlist_preparation": 0.001,
-      "compare": 0.047
+      "compare": 0.07
     },
-    "total_seconds": 1.77,
-    "unattributed_seconds": 0.057,
+    "total_seconds": 2.283,
+    "unattributed_seconds": 0.072,
     "extract_layout": {
       "stages": {
-        "read_layout": 0.017,
-        "l2n_extract_netlist": 0.304,
-        "region_preparation": 0.223,
-        "abstract_cell_pin_joins": 0.33,
-        "abstract_cell_tied_pin_check": 0.01,
-        "abstract_cell_wiring": 0.364,
-        "netlist_postprocess": 0.069,
+        "read_layout": 0.025,
+        "l2n_extract_netlist": 0.404,
+        "region_preparation": 0.214,
+        "abstract_cell_pin_joins": 0.41,
+        "abstract_cell_tied_pin_check": 0.009,
+        "abstract_cell_wiring": 0.526,
+        "netlist_postprocess": 0.083,
         "device_extraction": 0.0,
         "diagnostics": 0.0,
-        "unsupported_devices": 0.008,
+        "unsupported_devices": 0.009,
         "unmodeled_marker_diagnostic": 0.0,
-        "extract_layout": 0.192
+        "extract_layout": 0.261
       },
-      "total_seconds": 1.516,
+      "total_seconds": 1.942,
       "unattributed_seconds": 0.0
     }
   },
@@ -38719,8 +38716,8 @@
       "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
       "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
     },
-    "generated_at": "2026-12-30T21:41:30+00:00",
-    "elapsed_s": 2.5,
+    "generated_at": "2027-01-02T15:09:40+00:00",
+    "elapsed_s": 3.144,
     "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
     "netlist_sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5",
     "hold_cells_added": {

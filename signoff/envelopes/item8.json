@@ -17,7 +17,7 @@
         "role": "report",
         "path": "signoff/characterization.json",
         "passed": true,
-        "content_hash": "sha256:fc05114838857bf801f7796e22c09dd865ed9f838825215c8358e1353c7feaa7"
+        "content_hash": "sha256:6cfd44c94b1938bf8c08a30b2a5195aaad2ea2c713c4f0c237838c049d4a66f7"
       },
       {
         "check": "present",
@@ -31,21 +31,21 @@
         "role": "evidence",
         "path": "flow/evidence/cpu-erc.json",
         "passed": true,
-        "content_hash": "sha256:2f36f1b148c90c7d278741acc90ff5ace120c72407bbe2832c79f45b34c4b80c"
+        "content_hash": "sha256:56b4794adc39a1a23f4b2509a5ece0cb9f6b90eaf546acf65669300d5e7a344d"
       },
       {
         "check": "present",
         "role": "evidence",
         "path": "flow/evidence/cpu-lvs.json",
         "passed": true,
-        "content_hash": "sha256:768eea8e5b79132d3206007d6fcf655d9e990edd2704b8d560e2a91f6a2fdc0b"
+        "content_hash": "sha256:275252750878bd5ca09f5848999affcbc5809289a8fc6ec7b84a977e8d1ba43f"
       },
       {
         "check": "present",
         "role": "evidence",
         "path": "flow/evidence/cpu-par.json",
         "passed": true,
-        "content_hash": "sha256:90bb18018490413e61c88d2e72d400f19596cf8f2db50cb4aa7909f19aef22bc"
+        "content_hash": "sha256:ea34d9b5c45d717dadc64fdceb61db75210b5593d493bd6da1b87638051e7f86"
       },
       {
         "check": "present",
@@ -66,7 +66,7 @@
         "role": "evidence",
         "path": "flow/evidence/cpu-sta-extracted.json",
         "passed": true,
-        "content_hash": "sha256:1ac905e237afc81d1f2009491c5bbfd08d87e1e1a56c603b19ca3766a470feae"
+        "content_hash": "sha256:4065dfc35ef433b1a8f6780b67316912181a905377454c5a95575d0b0a850188"
       },
       {
         "check": "present",
@@ -78,16 +78,16 @@
       {
         "check": "present",
         "role": "evidence",
-        "path": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "path": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "passed": true,
-        "content_hash": "sha256:84692478b0e10a7d825618657960cf58c7c655f41a8ef84960dc80558d20d87b"
+        "content_hash": "sha256:a74868bf5e2e6d3285c192e5a49a9d2b00ea5d8c694de9426a2458c1682c0426"
       },
       {
         "check": "present",
         "role": "evidence",
         "path": "signoff/envelopes/item9.json",
         "passed": true,
-        "content_hash": "sha256:e716e8122f8ea50c89781d84ef0af594fb47d5adb0c2fdc9a5b8bf05852cb288"
+        "content_hash": "sha256:90e639d18c2b264e646d17128243fbc0dccb2462c749d949243f1f6320c35397"
       },
       {
         "check": "present",
@@ -197,7 +197,7 @@
       {
         "check": "envelope",
         "role": "evidence",
-        "path": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "path": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "kind": "external",
         "passed": true
       },
@@ -273,7 +273,7 @@
         "row": "10",
         "envelopes": [
           "flow/evidence/cpu-par.json",
-          "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json"
+          "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json"
         ],
         "passed": true
       },
@@ -348,7 +348,7 @@
           "flow/evidence/cpu-erc.json",
           "flow/evidence/cpu-lvs.json",
           "flow/evidence/cpu-par.json",
-          "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+          "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
           "verification/evidence/corner/sta-characterization.json"
         ],
         "passed": true
@@ -491,7 +491,7 @@
       {
         "check": "command",
         "role": "freshness",
-        "target": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "target": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "argv": [
           "python3",
           "signoff/characterization.py",
@@ -619,7 +619,7 @@
         "role": "digital",
         "corner": "ff_125C_5v50",
         "metric": "area",
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2",
         "value": 0.057982,
         "passed": true
@@ -649,7 +649,7 @@
         "role": "digital",
         "corner": "ff_n40C_5v50",
         "metric": "area",
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2",
         "value": 0.057982,
         "passed": true
@@ -679,7 +679,7 @@
         "role": "digital",
         "corner": "ss_125C_4v50",
         "metric": "area",
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2",
         "value": 0.057982,
         "passed": true
@@ -709,7 +709,7 @@
         "role": "digital",
         "corner": "ss_n40C_4v50",
         "metric": "area",
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2",
         "value": 0.057982,
         "passed": true
@@ -739,7 +739,7 @@
         "role": "digital",
         "corner": "tt_025C_5v00",
         "metric": "area",
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2",
         "value": 0.057982,
         "passed": true
@@ -779,7 +779,7 @@
         "path": "signoff/item8-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:edd8725825f3895c6554dfe64cedbb505e17d8dfa7f39e3c6e000fbc39592334"
+      "content_hash": "sha256:12ef1aeed6d3a1ee4574aafaa338dc9845607bc2fa768ae0c49f9663137d7194"
     }
   }
 }

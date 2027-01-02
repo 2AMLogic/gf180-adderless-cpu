@@ -8,6 +8,7 @@ what changed. Needs the pinned `klt` (`$KLT`, else `.venv-fv/bin/klt`).
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -111,6 +112,20 @@ def other_netlist(doc):
     doc["environment"]["sources"][0]["sha256"] = "0" * 64
 
 
+def edit_erc(change):
+    """Edit the ERC record and re-pin it, so that only the supply-spec check
+    can object to the edit."""
+    def edit(path: Path) -> None:
+        edit_json(change)(path)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        edit_json(lambda d: d["physical_record_sha256"].update({ERC: digest}))(
+            path.parents[2] / MANIFEST)
+
+    return edit
+
+
+ROUTE = "flow/evidence/cpu-par.json"
+ERC = "flow/evidence/cpu-erc.json"
 STA_MAX = "verification/evidence/corner/sta-max-0.01-0.1.json"
 STA_MIN = "verification/evidence/corner/sta-min-0.05-1.0.json"
 AGREEMENT = "verification/evidence/corner/agreement.json"
@@ -146,6 +161,16 @@ CASES = [
      replace('"netlist_sha256": "', '"netlist_sha256": "0'), "cpu-hold.json"),
     ("supply control, one byte", "flow/evidence/cpu-supply-control.json", one_byte,
      "differs from its physical record pin"),
+    ("ERC spec path removed", ERC, edit_erc(lambda d: d.pop("spec")),
+     "cpu-erc.json: names no supply spec"),
+    ("ERC spec file missing", ERC,
+     edit_erc(lambda d: d.update(spec="flow/request-erc-absent.json")),
+     "supply spec flow/request-erc-absent.json is not a file in the repository"),
+    ("ERC spec outside the repository", ERC,
+     edit_erc(lambda d: d.update(spec=str(ROOT / "flow/request-erc-cpu.json"))),
+     "flow/request-erc-cpu.json is not a file in the repository"),
+    ("ERC spec, one byte", "flow/request-erc-cpu.json", one_byte,
+     "supply spec flow/request-erc-cpu.json differs from the one ERC read"),
     ("LVS supplies unchecked", "flow/evidence/cpu-lvs.json",
      replace('"power_connectivity": {\n    "status": "match"',
              '"power_connectivity": {\n    "status": "unchecked"'),
@@ -218,6 +243,20 @@ def grade(change) -> dict:
         return {row["id"]: row for row in report["items"]}
 
 
+def complete_route(path: Path) -> None:
+    """Cite, for item 11 only, a copy of the P&R record with status `ok`."""
+    record = json.loads((ROOT / ROUTE).read_text(encoding="utf-8"))
+    record["status"] = "ok"
+    copy = path.with_name("cpu-par-ok.json")
+    copy.write_text(json.dumps(record), encoding="utf-8")
+
+    def cite(doc):
+        part, = (e for e in doc["evidence"]["11"] if e["file"] == ROUTE)
+        part["file"] = str(copy.relative_to(ROOT))
+
+    edit_json(cite)(path)
+
+
 def grader_controls() -> int:
     """What the grader refuses by itself, without check_signoff.py."""
     failures = 0
@@ -228,7 +267,13 @@ def grader_controls() -> int:
         print(f"{'ok' if ok else 'FAIL'}: grader, item 5 with {name}: "
               f"{row['status']}, {row['reason']}")
         failures += not ok
-    return failures
+    # The route's `ok_partial` is all that keeps item 11 unmet: with the same
+    # ERC and LVS records and a route status of `ok`, the grader accepts it.
+    row = grade(complete_route)[11]
+    ok = row["status"] == "met"
+    print(f"{'ok' if ok else 'FAIL'}: grader, item 11 with a complete route: "
+          f"{row['status']}, {row['reason']}")
+    return failures + (not ok)
 
 
 def run_case(files: list[str], target: str | None, change) -> tuple[int, str]:

@@ -2215,7 +2215,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:e10189fbcfd05a1c201a976e87489b733955abdf4fbbe9459f2f56dc65508c77"
+            "spef_content_hash": "sha256:37c5ec978ff0c13700c8e6fd4a367f5f12b09075969a10f86ee3b8bde7437388"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -4703,7 +4703,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:e10189fbcfd05a1c201a976e87489b733955abdf4fbbe9459f2f56dc65508c77"
+            "spef_content_hash": "sha256:37c5ec978ff0c13700c8e6fd4a367f5f12b09075969a10f86ee3b8bde7437388"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -7191,7 +7191,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:e10189fbcfd05a1c201a976e87489b733955abdf4fbbe9459f2f56dc65508c77"
+            "spef_content_hash": "sha256:37c5ec978ff0c13700c8e6fd4a367f5f12b09075969a10f86ee3b8bde7437388"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -9679,7 +9679,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:e10189fbcfd05a1c201a976e87489b733955abdf4fbbe9459f2f56dc65508c77"
+            "spef_content_hash": "sha256:37c5ec978ff0c13700c8e6fd4a367f5f12b09075969a10f86ee3b8bde7437388"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -9983,7 +9983,7 @@
       "rules": "rules.openrcx.gf180mcuC.min",
       "rules_sha256": "6776cd301e639901b1faa8e6d448fee61b5b75bcd54cb298cfd2b87d53f36b65",
       "model_index": 0,
-      "spef_sha256": "e10189fbcfd05a1c201a976e87489b733955abdf4fbbe9459f2f56dc65508c77",
+      "spef_sha256": "37c5ec978ff0c13700c8e6fd4a367f5f12b09075969a10f86ee3b8bde7437388",
       "spef_content_sha256": "c172f906f08ea5506afd92b46f436e6b1824f985d5b1f25e03a91155e5857cec",
       "parasitics": "extracted"
     },
@@ -12185,7 +12185,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:c751f0587673d90f0e2a45f9bed18caa70cddf4909e414a7091442affca9cae7"
+            "spef_content_hash": "sha256:e981a6ca55424dab39152447b94d8017d46e85943ad4ac12c0c5fb7a6dd8d1eb"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -14673,7 +14673,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:c751f0587673d90f0e2a45f9bed18caa70cddf4909e414a7091442affca9cae7"
+            "spef_content_hash": "sha256:e981a6ca55424dab39152447b94d8017d46e85943ad4ac12c0c5fb7a6dd8d1eb"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -17161,7 +17161,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:c751f0587673d90f0e2a45f9bed18caa70cddf4909e414a7091442affca9cae7"
+            "spef_content_hash": "sha256:e981a6ca55424dab39152447b94d8017d46e85943ad4ac12c0c5fb7a6dd8d1eb"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -19649,7 +19649,7 @@
             "false_path_from": [
               "irq"
             ],
-            "spef_content_hash": "sha256:c751f0587673d90f0e2a45f9bed18caa70cddf4909e414a7091442affca9cae7"
+            "spef_content_hash": "sha256:e981a6ca55424dab39152447b94d8017d46e85943ad4ac12c0c5fb7a6dd8d1eb"
           },
           "clock_slew_pass": {
             "ss_n40C_4v50": {
@@ -19953,7 +19953,7 @@
       "rules": "rules.openrcx.gf180mcuC.max",
       "rules_sha256": "072d051c1cd879c9de267d2d05c754ab335fa01dab7fe6474deff50c8acf348f",
       "model_index": 0,
-      "spef_sha256": "c751f0587673d90f0e2a45f9bed18caa70cddf4909e414a7091442affca9cae7",
+      "spef_sha256": "e981a6ca55424dab39152447b94d8017d46e85943ad4ac12c0c5fb7a6dd8d1eb",
       "spef_content_sha256": "8524fb6c05ebaeaaa3ceee58110eec22123644b281960f5d82c9dff5ef2a49df",
       "parasitics": "extracted"
     }
@@ -19974,7 +19974,7 @@
       "rtl/adderless_core.v": "e62f33f73cb4b37271ccf083e1e2e23fe18f4d3a4fdfe2d866230cbcb0a69019",
       "rtl/adderless_cpu.v": "4bf567978d7156a41aa2134d1df839faa9b8f40f8cd7b7781f76cfd0cfbfb683"
     },
-    "generated_at": "2026-12-30T21:41:30+00:00",
+    "generated_at": "2027-01-02T15:09:40+00:00",
     "elapsed_s": 0.0,
     "synth_netlist_sha256": "d4bb517686dd706b44a4040907b2f59931e8b965292487e31af9e040b0680371",
     "netlist_sha256": "e24fa80838a7f2d731cca9b1d34f9f783f451cdaee7c804807849bd1f134a2b5",

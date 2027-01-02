@@ -147,7 +147,11 @@ and re-attest item 8 as described below.
 | Item | Why it is unmet | Closes with |
 |---|---|---|
 | 2 Layout | `partial_coverage`. The route finished with zero unrouted nets and zero detailed-route violations. OpenROAD skipped `LEF58_EOLENCLOSURE` on Via1–Via4, so the P&R report is `ok_partial`. The repository stores the GDS digest only | A committed, reproducible routed stream and its item-2 attestation |
-| 11 Power delivery | `supply_spec_incomplete`. The ERC record retains the spec digest and the flow command, but drops the top-level `spec` path the grader uses to open the supply declaration. The P&R part also reports `ok_partial` | A gradeable ERC envelope naming the hashed spec and a passing P&R citation |
+| 11 Power delivery | `check_failed`. The one outstanding part is the P&R record, which reports `ok_partial` for the same skipped Via1–Via4 rules as item 2. The ERC and LVS parts are accepted: the same manifest with a P&R status of `ok` grades item 11 met, a control in `test_check_signoff.py` | P&R evidence the grader accepts ([#155](https://github.com/2AMLogic/gf180-adderless-cpu/issues/155)) |
+
+The ERC record names its supply spec,
+[`flow/request-erc-cpu.json`](../flow/request-erc-cpu.json), in `spec`. The
+grader opens that file and compares it with the digest ERC recorded.
 
 The power grid has Metal1 rails, Metal4/Metal5 straps and a named `filltie`
 master. ERC reports one labelled island per supply and zero missing ties.
@@ -169,6 +173,8 @@ It fails when:
 - the manifest disagrees with the target table's status or rows;
 - a physical record differs from its `physical_record_sha256` file digest, or
   its GDS, placement DEF or LVS reference digest disagrees with the route;
+- the ERC record names no supply spec, or one that is missing, outside the
+  repository or different from the file ERC read, even while item 11 is unmet;
 - a credited physical item relies on a failed flow verdict or unchecked LVS supplies;
 - a netlist digest in the item-1 inventory differs from the flow record;
 - the item-7 simulation names a different routed DEF, netlist, extraction or directed bench;
