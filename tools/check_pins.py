@@ -77,7 +77,7 @@ class CouldNotRun(Exception):
     """The check itself could not run (bad Makefile, unreadable file)."""
 
 
-def parse_fv_pins(repo_root):
+def parse_fv_pins(repo_root, pin_mod):
     """-> {distribution: version} from Makefile's FV_PINS assignment.
 
     Only quoted `distribution==version` pins (or, for klayout-tools, a
@@ -110,7 +110,6 @@ def parse_fv_pins(repo_root):
         raise CouldNotRun(
             f"no FV_PINS assignment found in {MAKEFILE}; cannot check "
             "the smoke evidence pins")
-    commit_re = load_pin_module().COMMIT_INSTALL_RE
     pins = {}
     for line in assignments:
         tokens = re.findall(r'"([^"]+)"', line)
@@ -125,7 +124,7 @@ def parse_fv_pins(repo_root):
                 '"distribution==version" pin found')
         for tok in tokens:
             m = PIN_RE.fullmatch(tok)
-            if commit_re.fullmatch(tok):
+            if pin_mod.COMMIT_INSTALL_RE.fullmatch(tok):
                 dist, version = KLT_DIST, tok
             elif m:
                 dist, version = m.groups()
@@ -146,7 +145,7 @@ def pin_spec(dist, version):
     return version if "@" in version else f"{dist}=={version}"
 
 
-def check_report(label, report, pins, rules):
+def check_report(label, report, pins, rules, pin_mod):
     """-> [reasons] for one committed report dict. Every FV_PINS pin that
     has a rule in `rules` is compared; a malformed or missing recorded
     version is a stated failure, never a silent pass."""
@@ -178,7 +177,7 @@ def check_report(label, report, pins, rules):
                     f"{spec} (regenerate: {REMEDY})")
                 continue
             token = m.group(1)
-            if not load_pin_module().version_matches(spec, token):
+            if not pin_mod.version_matches(spec, token):
                 reasons.append(
                     f"{label}: provenance.klt_version records klt "
                     f"{token}, but FV_PINS pins {spec}; "
@@ -210,26 +209,11 @@ def check_report(label, report, pins, rules):
     return reasons
 
 
-def load_pin_module():
-    """-> layout/toolchain_pin.py, the one shared check of the pin's
-    shape, loaded by path: the fast lane runs before any venv exists, so
-    it cannot rely on an importable package."""
-    spec = importlib.util.spec_from_file_location(
-        "toolchain_pin", os.path.join(REPO_ROOT, PIN_MODULE))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def check_toolchain(repo_root, pins, flow_reports):
+def check_toolchain(repo_root, pins, flow_reports, pin_mod):
     """-> [reasons] for layout/toolchain.json: the shared check's findings
     on the pin's shape, then klt_install against FV_PINS and
     klt_last_verified_commit against the flow evidence's recorded klt
     commit.  A pin the shared check cannot read at all is CouldNotRun."""
-    try:
-        pin_mod = load_pin_module()
-    except (OSError, ImportError, SyntaxError) as exc:
-        raise CouldNotRun(f"cannot load {PIN_MODULE}: {exc}") from exc
     try:
         pin = pin_mod.read_pin(repo_root)
     except pin_mod.PinError as exc:
@@ -258,7 +242,17 @@ def check_toolchain(repo_root, pins, flow_reports):
 
 
 def run_check(repo_root):
-    pins = parse_fv_pins(repo_root)
+    # The fast lane runs before any venv exists. Load the checker's own
+    # validator by path, even when --repo-root points at another tree.
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "toolchain_pin", os.path.join(REPO_ROOT, PIN_MODULE))
+        pin_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pin_mod)
+    except (OSError, ImportError, SyntaxError) as exc:
+        raise CouldNotRun(f"cannot load {PIN_MODULE}: {exc}") from exc
+
+    pins = parse_fv_pins(repo_root, pin_mod)
     unknown = sorted(set(pins) - set(PIN_RULES))
     if unknown:
         raise CouldNotRun(
@@ -285,10 +279,10 @@ def run_check(repo_root):
                 skipped.append(label)
                 continue
             checked.append(label)
-            reasons.extend(check_report(label, report, pins, rules))
+            reasons.extend(check_report(label, report, pins, rules, pin_mod))
             if rel == os.path.join("flow", "evidence"):
                 flow_reports.append((label, report))
-    reasons.extend(check_toolchain(repo_root, pins, flow_reports))
+    reasons.extend(check_toolchain(repo_root, pins, flow_reports, pin_mod))
     if not checked:
         raise CouldNotRun(
             f"no committed evidence report with a provenance block found "

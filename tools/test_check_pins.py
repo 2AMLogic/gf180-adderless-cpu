@@ -67,12 +67,24 @@ class CheckPinsExitCodeTests(unittest.TestCase):
     def write_pin(self, doc):
         return self.write(PIN_FILE, json.dumps(doc, indent=2))
 
-    def run_check(self):
+    def run_check(self, checker=CHECK):
         """Run the real checker on the fixture from an unrelated cwd; ->
         the CompletedProcess."""
         return subprocess.run(
-            [sys.executable, "-I", str(CHECK), "--repo-root", str(self.tmp)],
+            [sys.executable, "-I", str(checker), "--repo-root", str(self.tmp)],
             cwd=str(self.tmp.parent), capture_output=True, text=True)
+
+    def run_with_validator(self, source):
+        """Give a copy of the checker its own validator, or none if missing."""
+        with tempfile.TemporaryDirectory() as root:
+            checker = Path(root) / "tools/check_pins.py"
+            checker.parent.mkdir()
+            shutil.copyfile(CHECK, checker)
+            if source is not None:
+                validator = Path(root) / "layout/toolchain_pin.py"
+                validator.parent.mkdir()
+                validator.write_text(source, encoding="utf-8")
+            return self.run_check(checker)
 
     def mismatches(self, p):
         """Assert a stated failure (exit 1, no traceback); -> the
@@ -91,6 +103,19 @@ class CheckPinsExitCodeTests(unittest.TestCase):
         p = self.run_check()
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertIn("checked 2 evidence report(s): PASS", p.stdout)
+
+    def test_validator_loaded_once_per_check(self):
+        source = (REPO / "layout/toolchain_pin.py").read_text(encoding="utf-8")
+        p = self.run_with_validator(source + '\nprint("validator loaded")\n')
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertEqual(p.stdout.splitlines().count("validator loaded"), 1)
+
+    def test_validator_load_failure_is_could_not_run(self):
+        for source in (None, "def broken(", 'raise ImportError("broken")'):
+            with self.subTest(source=source):
+                self.assert_could_not_run(
+                    self.run_with_validator(source),
+                    "cannot load layout/toolchain_pin.py: ")
 
     def commit_tree(self, version, commit="0123456789ab" + "c" * 28):
         spec = f"klayout-tools @ git+https://example.org/klt@{commit}"
