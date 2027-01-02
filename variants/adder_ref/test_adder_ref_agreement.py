@@ -8,6 +8,9 @@ core from the same image, reset, IRQ schedule and bus drivers; the two
 traces must agree on every field of every cycle and hold the rows their
 manifest gives.  One cocotb test per program, then the comparator's
 negative controls on real traces and the suite's opcode coverage.
+The trace checks themselves (taking a trace from the bench, recognizing
+a refusal, judging a rejected trace) are shared with the product module:
+both import them from verification/agreement/rtl_checks.py.
 
 With ADDERLESS_TRACE_DIR set, agreement_ref.sim_records() supplies the
 simulator's trace files (the flow writes them) and this module writes
@@ -18,7 +21,6 @@ against variants/adder_ref/traces/.
 
 import copy
 import os
-import re
 import sys
 
 import cocotb
@@ -29,30 +31,12 @@ sys.path.insert(0, HERE)
 
 import agreement_ref  # noqa: E402
 from agreement import compare, suite, traces  # noqa: E402
+from agreement.rtl_checks import (both_hold_the_record, first_change,  # noqa: E402
+                                  rejects, renumber, rtl_trace)
 from ref_bench import RefTraceBench  # noqa: E402
 
 LOADED = agreement_ref.LOADED
 TRACE_DIR = os.environ.get("ADDERLESS_TRACE_DIR")
-UNWRITTEN = re.compile(r"reads R\d before writing it")
-
-
-async def rtl_trace(bench, run):
-    await bench.boot(run.image(), run.schedule.env())
-    rows = []
-    try:
-        for _ in range(run.cycles):
-            rows.append(await bench.cycle())
-    except AssertionError as error:
-        if not UNWRITTEN.search(str(error)):
-            raise
-        return rows, (bench.n, str(error).splitlines()[0])
-    return rows, None
-
-
-def both_hold_the_record(sim_rows, rtl_rows, run):
-    for side, rows in (("simulator", sim_rows), ("RTL", rtl_rows)):
-        problem = compare.check_rows(rows, run.rows, f"{run} {side} trace")
-        assert problem is None, problem
 
 
 async def check_program(dut, program):
@@ -99,34 +83,6 @@ def _program_test(program):
 
 for _program in LOADED.programs.values():
     globals()[f"agree_{_program.name}"] = _program_test(_program)
-
-
-def renumber(rows):
-    for i, row in enumerate(rows):
-        row["cycle"] = i + 1
-    return rows
-
-
-def without_cycle(row):
-    return {k: v for k, v in row.items() if k != "cycle"}
-
-
-def first_change(rows):
-    for i in range(1, len(rows) - 1):
-        if without_cycle(rows[i]) != without_cycle(rows[i - 1]):
-            return i
-    raise AssertionError("no row differs from the one before it")
-
-
-def rejects(sim, altered, kind, cycle, field=None, what=""):
-    verdict = compare.compare(sim, altered, what)
-    assert not verdict.ok, f"{what}: the comparator accepted an altered trace"
-    assert verdict.kind == kind, f"{what}: {verdict.reason}"
-    assert verdict.cycle == cycle, f"{what}: {verdict.reason}"
-    if field is not None:
-        assert verdict.field == field, f"{what}: {verdict.reason}"
-        assert f"field {field}" in verdict.reason, verdict.reason
-    return verdict
 
 
 @cocotb.test()

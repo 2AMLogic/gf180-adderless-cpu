@@ -88,6 +88,13 @@ verdict.
   report naming the cycle. A mutant that passes one, or fails for another
   reason, is CONTROL_DEFECT; a run that compared no row is CONTROL_BLOCKED.
 
+The cocotb module's trace checks are in [`rtl_checks.py`](rtl_checks.py):
+taking a trace from a bench, recognizing a refusal, holding both traces to
+the record's rows, and requiring a rejection to name its kind, cycle and
+field. The adder-ref baseline's module
+([`test_adder_ref_agreement.py`](../../variants/adder_ref/test_adder_ref_agreement.py))
+imports the same functions, so both cores are judged by one copy.
+
 ## What is committed
 
 - `suite.json` and `programs/*.asm`: the sources, the run lengths, the
