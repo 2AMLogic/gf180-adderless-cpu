@@ -21,9 +21,16 @@ mutant, and at least one ran.  A run that executed no tests
 not a control record, so the committed file must be left
 byte-identical.
 
+The shared-process cases (issue #139) cover the runner's four entry
+points together: tools/smoke.py, tools/cpu.py, tools/agreement.py and
+tools/random_agreement.py each hand the runner their own settings, so
+importing them into one process, in any order, must leave tools/smoke.py
+as it was and every entry point running exactly what it runs alone.
+
 Run: python3 tools/test_smoke_exits.py
 """
 
+import itertools
 import json
 import os
 import shlex
@@ -35,9 +42,81 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SMOKE = Path(__file__).resolve().parent / "smoke.py"
+TOOLS = Path(__file__).resolve().parent
+SMOKE = TOOLS / "smoke.py"
 TREE_DIRS = ("rtl", "tools", "verification")
 CONTROL_REL = Path("verification") / "evidence" / "smoke-control.json"
+
+# The runner's entry points: name -> (the cocotb module of its request,
+# the define of its mutant, its extra flags, and its --control verdict on
+# a report whose one test, "smoke", failed).  The four verdicts differ
+# because each entry point judges the report its own way.
+ENTRY_POINTS = {
+    "smoke": ("test_smoke", "SMOKE_MUTATE", (),
+              (0, "CONTROL_OK mutant fails the smoke test")),
+    "cpu": ("test_cpu", "ADDERLESS_MUTATE", (),
+            (1, "CONTROL_DEFECT mutant did NOT fail: "
+                "{'dr0005_taken_jz_table': None")),
+    "agreement": ("test_agreement", "ADDERLESS_MUTATE", (),
+                  (2, "CONTROL_BLOCKED no trace row was compared")),
+    "random_agreement": ("test_random_programs", "ADDERLESS_MUTATE",
+                         ("--seeds", "0"),
+                         (2, "CONTROL_BLOCKED incomplete comparison: "
+                             "{0: 'no test ran'}")),
+}
+WRAPPERS = tuple(name for name in ENTRY_POINTS if name != "smoke")
+RUNS = [[name, *mode, *ENTRY_POINTS[name][2]]
+        for name in ENTRY_POINTS for mode in ((), ("--control",))]
+
+# One interpreter: import the wrappers named on the command line in that
+# order, then run every entry point (stdin: RUNS) and print, as JSON, which
+# names of tools/smoke.py the imports changed and what each run did.
+SHARED_PROCESS = r'''
+import contextlib
+import importlib
+import importlib.util
+import io
+import json
+import sys
+from pathlib import Path
+
+tools, venv, log, order = (Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]),
+                           sys.argv[4:])
+sys.path.insert(0, str(tools))
+sys.path.insert(0, str(tools.parent / "verification"))
+import smoke
+
+
+def load(name):
+    if name != "agreement":
+        return importlib.import_module(name)
+    # By file: on this path the name is the verification/agreement package.
+    spec = importlib.util.spec_from_file_location("agreement_cli",
+                                                  tools / "agreement.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+before = dict(vars(smoke))
+entry = {"smoke": smoke}
+for name in order:
+    entry[name] = load(name)
+after = vars(smoke)
+out = {"smoke_changed": sorted(
+           name for name in before.keys() | after.keys()
+           if name not in before or name not in after
+           or before[name] is not after[name]),
+       "runs": {}}
+for name, *flags in json.load(sys.stdin):
+    log.write_text("")
+    stdout = io.StringIO()
+    with contextlib.redirect_stdout(stdout):
+        code = entry[name].main(["--venv", venv, *flags])
+    out["runs"][" ".join([name, *flags])] = [code, stdout.getvalue(),
+                                             log.read_text()]
+print(json.dumps(out))
+'''
 
 
 def fake_venv(root: Path) -> Path:
@@ -133,6 +212,77 @@ class SmokeExitCodeTests(unittest.TestCase):
         p = self.run_smoke(report, "--control")
         self.assertEqual(p.returncode, 0)
         self.assertIn("CONTROL_OK", p.stdout)
+
+
+class SharedProcessTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="smoke-shared-"))
+        self.klt = fake_venv(self.tmp)
+        self.simbin = sim_stubs(self.tmp)
+        self.log = self.tmp / "requests.log"
+        # A fake klt that logs the lines of its request naming the cocotb
+        # module and the mutant define (shell builtins only), then reports
+        # one failed test.
+        report = json.dumps({"status": "fail", "tests": [
+            {"name": "smoke", "status": "failed"}]})
+        self.klt.write_text(
+            "#!/bin/sh\n"
+            "case \"$1\" in --version) printf 'klt fake\\n'; exit 0;; esac\n"
+            "while IFS= read -r line; do\n"
+            "  case \"$line\" in *'\"module\"'*|*_MUTATE*)"
+            f" printf '%s\\n' \"$line\" >> {shlex.quote(str(self.log))};;"
+            " esac\n"
+            "done < \"$2\"\n"
+            f"printf '%s\\n' {shlex.quote(report)}\n")
+        self.klt.chmod(0o755)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def alone(self):
+        """{run: [exit code, stdout, the fake klt's log]} with every run
+        in a process of its own, as the make targets start them."""
+        out = {}
+        for name, *flags in RUNS:
+            self.log.write_text("")
+            proc = subprocess.run(
+                [sys.executable, "-B", str(TOOLS / f"{name}.py"), "--venv",
+                 str(self.tmp / "venv"), *flags], capture_output=True,
+                text=True, env=stub_env(self.simbin))
+            self.assertEqual(proc.stderr, "", name)
+            out[" ".join([name, *flags])] = [proc.returncode, proc.stdout,
+                                             self.log.read_text()]
+        return out
+
+    def together(self, order):
+        """The same runs from one process that imported ``order``."""
+        proc = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", SHARED_PROCESS, str(TOOLS),
+             str(self.tmp / "venv"), str(self.log), *order],
+            input=json.dumps(RUNS), capture_output=True, text=True,
+            env=stub_env(self.simbin))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_each_entry_point_runs_its_own_request_and_verdict(self):
+        alone = self.alone()
+        for name, (module, define, flags, control) in ENTRY_POINTS.items():
+            check = " ".join([name, *flags])
+            code, stdout, log = alone[" ".join([name, "--control", *flags])]
+            self.assertEqual(code, control[0], stdout)
+            self.assertIn(control[1], stdout)
+            # the committed request, then its mutant copy
+            self.assertEqual(alone[check][2].split(),
+                             ['"module":', f'"{module}",'])
+            self.assertEqual(log.split(), ['"module":', f'"{module}",',
+                                           f'"{define}":', 'null'])
+
+    def test_importing_the_entry_points_together_changes_none(self):
+        alone = self.alone()
+        for order in itertools.permutations(WRAPPERS):
+            got = self.together(order)
+            self.assertEqual(got["smoke_changed"], [], order)
+            self.assertEqual(got["runs"], alone, order)
 
 
 class ControlWriteGuardTests(unittest.TestCase):

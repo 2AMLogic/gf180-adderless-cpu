@@ -39,6 +39,7 @@ installed or changed.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import os
@@ -48,30 +49,11 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Callable
 
 REPO = Path(__file__).resolve().parent.parent
 
 EVID = REPO / "verification" / "evidence"
-REQUEST = EVID / "smoke-request.json"
-REPORT = EVID / "smoke.json"
-CONTROL = EVID / "smoke-control.json"
-
-RTL_ALL = ["rtl/smoke_reg.v"]
-
-# The negative control: this define compiles the mutant (inverted
-# capture) into the smoke design; the same smoke test must fail under it.
-# Matched against smoke-request.json's sources by path suffix.
-MUTANT_SOURCE_SUFFIX = "rtl/smoke_reg.v"
-MUTANT_DEFINE = {"SMOKE_MUTATE": None}
-
-# What the recorded evidence claims.  tools/cpu.py replaces these (and the
-# paths above) to run another suite through the same statuses and guards.
-CLAIM = ("smoke design resets to 0 and follows d on each "
-         "rising edge under Icarus; not the CPU, the ISA, or "
-         "any spec content")
-CONTROL_CLAIM = ("negative control: the SMOKE_MUTATE build (inverted "
-                 "capture) fails the same smoke test the committed "
-                 "report passes")
 
 COPIED_FROM = ("2AMLogic/gf180-dx7 @ "
                "69f0464147172f3d4a5506fc2a0c555008d3f36e")
@@ -87,8 +69,8 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def rtl_hashes() -> dict:
-    return {rel: sha256_file(REPO / rel) for rel in RTL_ALL}
+def rtl_hashes(rtl) -> dict:
+    return {rel: sha256_file(REPO / rel) for rel in rtl}
 
 
 def normalize(report: dict) -> dict:
@@ -187,22 +169,24 @@ def klt_version(klt: Path) -> str:
                           text=True).stdout.strip()
 
 
-def provenance(klt: Path, defines: dict, claim: str) -> dict:
+def provenance(settings: "Settings", klt: Path, defines: dict,
+               claim: str) -> dict:
     return {
         "claim": claim,
-        "rtl_sha256": rtl_hashes(),
-        "request_sha256": sha256_file(REQUEST),
+        "rtl_sha256": rtl_hashes(settings.rtl),
+        "request_sha256": sha256_file(settings.request),
         "klt_version": klt_version(klt),
         "copied_from": COPIED_FROM,
         "defines": defines,
     }
 
 
-def scrub(report: dict) -> dict:
+def scrub(report: dict, request: Path) -> dict:
     """Drop machine-local noise from the committed copy: artifact path
-    records, the absolute source_defines keys klt records, and absolute
-    path prefixes inside test error messages (wall-clock fields stay as
-    informational evidence; compare() ignores them)."""
+    records, the absolute source_defines keys klt records (rewritten
+    relative to ``request``'s directory), and absolute path prefixes inside
+    test error messages (wall-clock fields stay as informational evidence;
+    compare() ignores them)."""
     out = json.loads(json.dumps(report))
     env = out.get("environment", {})
     for k in ("results_xml", "test_log", "build_log"):
@@ -210,7 +194,7 @@ def scrub(report: dict) -> dict:
     sd = env.get("source_defines")
     if isinstance(sd, dict):
         env["source_defines"] = {
-            os.path.relpath(k, REQUEST.parent): v for k, v in sd.items()
+            os.path.relpath(k, request.parent): v for k, v in sd.items()
         }
     repo_prefix = str(REPO) + "/"
     scratch_re = re.compile(r"/tmp/fv-smoke-[A-Za-z0-9_]+")
@@ -222,8 +206,56 @@ def scrub(report: dict) -> dict:
     return out
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__,
+@dataclasses.dataclass(frozen=True)
+class Settings:
+    """Everything that makes a run through this runner one suite's run: the
+    committed request and records, the RTL the evidence names, the mutant
+    build, the two claims, and the steps a suite does its own way.
+
+    Each entry point (this file, tools/cpu.py, tools/agreement.py,
+    tools/random_agreement.py) builds its own and hands it to run().
+    Nothing here is read from, or written to, this module's globals, so
+    importing one entry point cannot change what another one runs."""
+    request: Path
+    report: Path
+    control: Path
+    # repo-relative RTL files whose hashes the evidence names
+    rtl: tuple
+    # The negative control: mutant_define is compiled into every source of
+    # the request whose path ends with mutant_source_suffix, and the same
+    # suite must fail under it.
+    mutant_source_suffix: str
+    mutant_define: dict
+    # what the recorded evidence claims
+    claim: str
+    control_claim: str
+    # A suite passes its own function where its step differs; provenance
+    # is called with these settings first.
+    run_klt: Callable = run_klt
+    provenance: Callable = provenance
+    compare: Callable = compare
+    control_verdict: Callable = control_verdict
+
+
+SETTINGS = Settings(
+    request=EVID / "smoke-request.json",
+    report=EVID / "smoke.json",
+    control=EVID / "smoke-control.json",
+    rtl=("rtl/smoke_reg.v",),
+    # inverted capture in the smoke design
+    mutant_source_suffix="rtl/smoke_reg.v",
+    mutant_define={"SMOKE_MUTATE": None},
+    claim=("smoke design resets to 0 and follows d on each "
+           "rising edge under Icarus; not the CPU, the ISA, or "
+           "any spec content"),
+    control_claim=("negative control: the SMOKE_MUTATE build (inverted "
+                   "capture) fails the same smoke test the committed "
+                   "report passes"))
+
+
+def parser(description: str) -> argparse.ArgumentParser:
+    """The flags every entry point of this runner takes."""
+    ap = argparse.ArgumentParser(description=description,
                                  formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--write", action="store_true",
                     help="write the committed evidence from this run")
@@ -231,7 +263,18 @@ def main() -> int:
                     help="run the SMOKE_MUTATE build; the smoke test must "
                          "fail (negative control)")
     ap.add_argument("--venv", default=str(REPO / ".venv-fv"))
-    args = ap.parse_args()
+    return ap
+
+
+def run(settings: Settings, args: argparse.Namespace,
+        report: Path | None = None) -> int:
+    """Run ``settings``' suite in the mode ``args`` (write, control, venv)
+    selects; -> the exit code.  ``report`` is this run's report: the one a
+    check compares with and a write writes.  It defaults to the committed
+    ``settings.report``; a caller that must not touch the committed record
+    passes a scratch path."""
+    report = settings.report if report is None else report
+    request = settings.request
 
     klt, why = tooling(Path(args.venv))
     if klt is None:
@@ -246,14 +289,15 @@ def main() -> int:
             # paths must be rebased onto the scratch dir (dx7 does the same
             # for its scratch copy): sources, the matching source_defines
             # keys, and the testbench search_path.
-            req = json.loads(REQUEST.read_text(encoding="utf-8"))
-            base = REQUEST.parent.resolve()
+            req = json.loads(request.read_text(encoding="utf-8"))
+            base = request.parent.resolve()
             orig_sources = req.get("sources", [])
             mutant_sources = [s for s in orig_sources
-                              if s.endswith(MUTANT_SOURCE_SUFFIX)]
+                              if s.endswith(settings.mutant_source_suffix)]
             if not mutant_sources:
-                print(f"BLOCKED: no source ending {MUTANT_SOURCE_SUFFIX} "
-                      f"in {REQUEST.name} sources")
+                print(f"BLOCKED: no source ending "
+                      f"{settings.mutant_source_suffix} "
+                      f"in {request.name} sources")
                 return EXIT["BLOCKED"]
 
             def rebase(rel: str) -> str:
@@ -261,26 +305,29 @@ def main() -> int:
 
             req["sources"] = [rebase(s) for s in orig_sources]
             req.setdefault("options", {})["source_defines"] = {
-                rebase(s): dict(MUTANT_DEFINE) for s in mutant_sources}
+                rebase(s): dict(settings.mutant_define)
+                for s in mutant_sources}
             req["testbench"]["search_path"] = rebase(
                 req["testbench"]["search_path"])
             rq = outdir / "request-mutant.json"
             rq.write_text(json.dumps(req, indent=2) + "\n", encoding="utf-8")
             # recorded in the request's own (machine-independent) naming
-            defines = {s: dict(MUTANT_DEFINE) for s in mutant_sources}
-            claim = CONTROL_CLAIM
+            defines = {s: dict(settings.mutant_define)
+                       for s in mutant_sources}
+            claim = settings.control_claim
         else:
-            rq = REQUEST
+            rq = request
             defines = {}
-            claim = CLAIM
+            claim = settings.claim
 
-        fresh = run_klt(klt, rq, outdir / "run", env)
+        fresh = settings.run_klt(klt, rq, outdir / "run", env)
         if fresh is None:
             return EXIT["BLOCKED"]
-        fresh["provenance"] = provenance(klt, defines, claim)
+        fresh["provenance"] = settings.provenance(settings, klt, defines,
+                                                  claim)
 
         if args.control:
-            status, msg = control_verdict(fresh)
+            status, msg = settings.control_verdict(fresh)
             prefix = {"PASS": "CONTROL_OK", "FAIL": "CONTROL_DEFECT",
                       "BLOCKED": "CONTROL_BLOCKED"}[status]
             if args.write:
@@ -288,32 +335,38 @@ def main() -> int:
                 # executed no tests (BLOCKED) or whose mutant did not
                 # fail (FAIL) must not replace the committed evidence.
                 if status == "PASS":
-                    CONTROL.write_text(json.dumps(scrub(fresh), indent=1,
-                                                  sort_keys=True) + "\n",
-                                       encoding="utf-8")
+                    settings.control.write_text(
+                        json.dumps(scrub(fresh, request), indent=1,
+                                   sort_keys=True) + "\n", encoding="utf-8")
                 else:
-                    print(f"{prefix} evidence not written: {CONTROL} kept "
+                    print(f"{prefix} evidence not written: "
+                          f"{settings.control} kept "
                           f"(a {status} control is not a control record)")
             print(prefix + " " + msg)
             return EXIT[status]
 
         if args.write:
-            REPORT.write_text(json.dumps(scrub(fresh), indent=1,
+            report.write_text(json.dumps(scrub(fresh, request), indent=1,
                                          sort_keys=True) + "\n",
                               encoding="utf-8")
-            print(f"WROTE {REPORT} status={fresh.get('status')}")
+            print(f"WROTE {report} status={fresh.get('status')}")
             return 0 if fresh.get("status") == "pass" else 1
 
-        if not REPORT.exists():
-            print(f"NOT_RUN: no committed report at {REPORT}")
+        if not report.exists():
+            print(f"NOT_RUN: no committed report at {report}")
             return EXIT["NOT_RUN"]
-        committed = json.loads(REPORT.read_text(encoding="utf-8"))
-        status, reasons = compare(committed, fresh, rtl_hashes())
+        committed = json.loads(report.read_text(encoding="utf-8"))
+        status, reasons = settings.compare(committed, fresh,
+                                           rtl_hashes(settings.rtl))
         print(status + ("" if not reasons else ": " + "; ".join(reasons)))
         return EXIT[status]
     finally:
         if not os.environ.get("FV_KEEP"):
             shutil.rmtree(outdir, ignore_errors=True)
+
+
+def main(argv=None) -> int:
+    return run(SETTINGS, parser(__doc__).parse_args(argv))
 
 
 if __name__ == "__main__":

@@ -14,8 +14,9 @@ emitting no JSON (BLOCKED, 2), a run that produced no trace pair or
 compared no row (BLOCKED, 2, in check and in control mode: never a pass,
 whatever the named tests' messages), a mutant whose named tests fail for
 another reason or carry no comparator message, null included
-(CONTROL_DEFECT, 1), and the write guard: a BLOCKED control run leaves
-the committed control record byte-identical.
+(CONTROL_DEFECT, 1), and the write guards: a BLOCKED control run leaves
+the committed control record byte-identical, and only a passing `--write`
+that is not a control run installs the trace files.
 
 Run: python3 -I tools/test_agreement_exits.py
 """
@@ -160,15 +161,26 @@ class ControlWriteGuardTests(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def run_control_write(self, payload, copy_traces):
+    def run_write(self, payload, copy_traces, *flags):
         write_klt(self.klt, payload, copy_traces)
-        before = self.record.read_bytes()
-        proc = subprocess.run(
+        return subprocess.run(
             [sys.executable, "tools/agreement.py", "--venv",
-             str(self.tmp / "venv"), "--control", "--write"],
+             str(self.tmp / "venv"), *flags, "--write"],
             cwd=str(self.tmp), capture_output=True, text=True,
             env=stub_env(self.simbin))
+
+    def run_control_write(self, payload, copy_traces):
+        before = self.record.read_bytes()
+        proc = self.run_write(payload, copy_traces, "--control")
         return proc, before, self.record.read_bytes()
+
+    def drop_a_trace(self):
+        """Delete one committed trace file of the tree copy; -> its path
+        and the bytes a run that installs the traces must put back."""
+        path = sorted((self.tmp / TRACES.relative_to(REPO)).glob("*.json"))[0]
+        content = path.read_bytes()
+        path.unlink()
+        return path, content
 
     def test_blocked_run_keeps_committed_record(self):
         p, before, after = self.run_control_write(
@@ -187,6 +199,28 @@ class ControlWriteGuardTests(unittest.TestCase):
         self.assertIn("CONTROL_OK", p.stdout)
         self.assertNotEqual(after, before, "a passing control run did not "
                          "rewrite the committed control record")
+
+    def test_a_passing_write_installs_the_traces(self):
+        trace, content = self.drop_a_trace()
+        p = self.run_write(canned("agreement.json"), True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn(f"WROTE {trace.parent.resolve()}", p.stdout)
+        self.assertEqual(trace.read_bytes(), content)
+
+    def test_a_control_write_does_not_install_the_traces(self):
+        trace, _ = self.drop_a_trace()
+        p = self.run_write(canned("agreement-control.json"), True, "--control")
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        self.assertIn("CONTROL_OK", p.stdout)
+        self.assertFalse(trace.exists(), "a control run installed traces")
+
+    def test_a_failing_write_does_not_install_the_traces(self):
+        trace, _ = self.drop_a_trace()
+        report = canned("agreement.json")
+        report["status"] = "fail"
+        p = self.run_write(report, True)
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertFalse(trace.exists(), "a failing run installed traces")
 
 
 if __name__ == "__main__":

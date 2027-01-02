@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parent / "tools"))
 import random_agreement as tool  # noqa: E402
 from agreement import compare, coverage, randprog, suite  # noqa: E402
 
-RECORD = json.loads(tool.smoke.REPORT.read_text(encoding="utf-8"))
+RECORD = json.loads(tool.RECORD.read_text(encoding="utf-8"))
 RUNS = {seed: randprog.generate(seed) for seed in tool.ALL_SEEDS}
 RESULTS = {seed: suite.simulate(run) for seed, run in RUNS.items()}
 
@@ -170,13 +170,23 @@ class Runner(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.record = Path(tmp.name) / "random.json"
         self.table = Path(tmp.name) / "coverage.md"
-        self.record.write_bytes(tool.smoke.REPORT.read_bytes())
+        self.record.write_bytes(tool.RECORD.read_bytes())
         self.table.write_bytes(tool.TABLE.read_bytes())
+        # Every run below is pointed at the copies; the committed files
+        # must come through untouched.
+        committed = {path: path.read_bytes()
+                     for path in (tool.RECORD, tool.TABLE)}
+
+        def untouched():
+            for path, before in committed.items():
+                self.assertTrue(path.read_bytes() == before,
+                                f"{path} was rewritten")
+        self.addCleanup(untouched)
 
     def run_tool(self, ran, *flags, record=None):
         def klt(_klt, _request, _outdir, env):
             for seed in ran:
-                run = randprog.generate(seed)
+                run = RUNS.get(seed) or randprog.generate(seed)
                 Path(env["ADDERLESS_RANDOM_DIR"], f"seed_{seed}.json"
                      ).write_text(json.dumps(
                          {"sha256": run.digest(), "rows": run.cycles}))
@@ -189,18 +199,17 @@ class Runner(unittest.TestCase):
             return report
 
         out = io.StringIO()
-        with mock.patch.object(tool, "_run_klt", klt), \
+        with mock.patch.object(tool.smoke, "run_klt", klt), \
                 mock.patch.object(tool, "TABLE", self.table), \
-                mock.patch.object(tool.smoke, "REPORT", self.record), \
+                mock.patch.object(tool, "RECORD", self.record), \
                 mock.patch.object(tool.smoke, "tooling",
                                   lambda venv: (Path("klt"), "")), \
                 mock.patch.object(tool.smoke, "klt_version", lambda klt:
                                   RECORD["provenance"]["klt_version"]), \
                 mock.patch.dict(tool._fresh,
                                 {"seeds": tool.ALL_SEEDS, "programs": {}}), \
-                mock.patch.object(sys, "argv", ["random_agreement", *flags]), \
                 contextlib.redirect_stdout(out):
-            return tool.main(), out.getvalue()
+            return tool.main(flags), out.getvalue()
 
     def test_a_partial_run_leaves_both_files_intact(self):
         before = self.record.read_bytes(), self.table.read_bytes()
@@ -208,6 +217,18 @@ class Runner(unittest.TestCase):
         self.assertEqual(code, 2, out)
         self.assertEqual(
             (self.record.read_bytes(), self.table.read_bytes()), before)
+
+    def test_a_complete_run_installs_the_record_and_the_table(self):
+        self.record.write_text("{}")
+        self.table.write_text("")
+        code, out = self.run_tool(tool.ALL_SEEDS, "--write")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"WROTE {self.record} and {self.table}", out)
+        written = json.loads(self.record.read_text(encoding="utf-8"))
+        # this suite's request, RTL, claim and per-seed block
+        self.assertEqual(written["provenance"], RECORD["provenance"])
+        self.assertEqual(written["passed_count"], len(tool.ALL_SEEDS))
+        self.assertEqual(self.table.read_bytes(), tool.TABLE.read_bytes())
 
     def test_a_new_seed_does_not_disable_the_check_of_recorded_ones(self):
         code, out = self.run_tool([0, 200], "--seeds", "0,200")

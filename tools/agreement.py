@@ -38,22 +38,6 @@ import smoke  # noqa: E402
 from agreement import suite, traces  # noqa: E402
 from agreement.control import MUST_FAIL, missed_named_tests  # noqa: E402
 
-smoke.REQUEST = smoke.EVID / "agreement-request.json"
-smoke.REPORT = smoke.EVID / "agreement.json"
-smoke.CONTROL = smoke.EVID / "agreement-control.json"
-smoke.RTL_ALL = ["rtl/adderless_core.v", "rtl/adderless_cpu.v"]
-smoke.MUTANT_SOURCE_SUFFIX = "rtl/adderless_core.v"
-smoke.MUTANT_DEFINE = {"ADDERLESS_MUTATE": None}
-smoke.CLAIM = (
-    "the assembler, the simulator and the CPU RTL agree cycle for cycle "
-    "on every program of verification/agreement/suite.json under Icarus, "
-    "and the committed traces reproduce; zero-delay RTL only: no routed "
-    "timing, no synthesis or mapped-netlist adder check")
-smoke.CONTROL_CLAIM = (
-    "negative control: the ADDERLESS_MUTATE core (taken conditional branch "
-    "one cycle short) fails every agreement program that takes a "
-    "conditional branch, each on a comparator report naming the cycle")
-
 COMMITTED = suite.TRACES
 LOADED = suite.Suite()
 _fresh = {}          # this run's trace directory and the rows it compared
@@ -64,15 +48,12 @@ def _read_runs(directory, program, side):
     return traces.read(path)["runs"] if path.exists() else []
 
 
-_run_klt = smoke.run_klt
-
-
 def run_klt(klt, request, outdir, env):
     """Run klt with ADDERLESS_TRACE_DIR set, then write the simulator's
     trace files beside the RTL's from the same manifest."""
     directory = Path(tempfile.mkdtemp(prefix="agreement-traces-"))
     env["ADDERLESS_TRACE_DIR"] = str(directory)
-    report = _run_klt(klt, request, outdir, env)
+    report = smoke.run_klt(klt, request, outdir, env)
     if report is not None:
         for program in LOADED.programs.values():
             traces.write(directory, program.name, "sim",
@@ -86,13 +67,10 @@ def run_klt(klt, request, outdir, env):
     return report
 
 
-_compare = smoke.compare
-
-
 def compare(committed, fresh, current_hashes):
     """smoke.compare, plus the trace files: each fresh file must reproduce
     its committed one, and the fresh simulator and RTL traces must agree."""
-    status, reasons = _compare(committed, fresh, current_hashes)
+    status, reasons = smoke.compare(committed, fresh, current_hashes)
     if status == "STALE" or "dir" not in _fresh:
         return status, reasons
     tstatus, treasons, _ = traces.verify(_fresh["dir"], COMMITTED,
@@ -117,9 +95,25 @@ def control_verdict(report: dict) -> tuple:
                     f"{len(MUST_FAIL)} named tests on a comparator report")
 
 
-smoke.run_klt = run_klt
-smoke.compare = compare
-smoke.control_verdict = control_verdict
+SETTINGS = smoke.Settings(
+    request=smoke.EVID / "agreement-request.json",
+    report=smoke.EVID / "agreement.json",
+    control=smoke.EVID / "agreement-control.json",
+    rtl=("rtl/adderless_core.v", "rtl/adderless_cpu.v"),
+    mutant_source_suffix="rtl/adderless_core.v",
+    mutant_define={"ADDERLESS_MUTATE": None},
+    claim=(
+        "the assembler, the simulator and the CPU RTL agree cycle for cycle "
+        "on every program of verification/agreement/suite.json under "
+        "Icarus, and the committed traces reproduce; zero-delay RTL only: "
+        "no routed timing, no synthesis or mapped-netlist adder check"),
+    control_claim=(
+        "negative control: the ADDERLESS_MUTATE core (taken conditional "
+        "branch one cycle short) fails every agreement program that takes a "
+        "conditional branch, each on a comparator report naming the cycle"),
+    run_klt=run_klt,
+    compare=compare,
+    control_verdict=control_verdict)
 
 
 def _install():
@@ -137,11 +131,11 @@ def _install():
             stale.unlink()
 
 
-def main() -> int:
-    args = sys.argv[1:]
-    code = smoke.main()
+def main(argv=None) -> int:
+    args = smoke.parser(__doc__).parse_args(argv)
+    code = smoke.run(SETTINGS, args)
     try:
-        if code == 0 and "--write" in args and "--control" not in args:
+        if code == 0 and args.write and not args.control:
             # The live comparison passed; the files must agree too before
             # they become the committed evidence.
             status, reasons, _ = traces.verify(_fresh["dir"], _fresh["dir"],
@@ -158,5 +152,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    smoke.__doc__ = __doc__
     sys.exit(main())
