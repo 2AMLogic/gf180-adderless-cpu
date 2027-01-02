@@ -231,7 +231,7 @@
     },
     "bench_attestation": {
       "file": "signoff/envelopes/item9.json",
-      "sha256": "8d95f8ce43b40566dcc6e056dedd94f7fe56705487b044c991b6dc40c7e69336"
+      "sha256": "e716e8122f8ea50c89781d84ef0af594fb47d5adb0c2fdc9a5b8bf05852cb288"
     },
     "routed_checks": {
       "file": "flow/evidence/cpu-routed.json",

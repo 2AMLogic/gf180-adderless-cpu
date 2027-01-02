@@ -213,7 +213,7 @@
         "role": "testbench",
         "path": "tools/agreement.py",
         "passed": true,
-        "content_hash": "sha256:1bf891fad31bb5cecf57e3b33db66b65d95031f2d468b9ed1b176a1c7c82119d"
+        "content_hash": "sha256:e8169c69ca13943e822028434b096da4962d4956ac71ea7c921ed329a2760fd4"
       },
       {
         "check": "present",
@@ -241,7 +241,7 @@
         "role": "testbench",
         "path": "tools/cpu.py",
         "passed": true,
-        "content_hash": "sha256:2c836202ccdd10c4fa977233ae41e2d2ccc373c967b8c1db0b76e4bf77c10b2e"
+        "content_hash": "sha256:d3157beff3d299334f8793dab36e887627a087f59b17a164841c46e79d453d1d"
       },
       {
         "check": "present",
@@ -640,7 +640,7 @@
         "role": "testbench",
         "path": "tools/random_agreement.py",
         "passed": true,
-        "content_hash": "sha256:a4d80d943fba5beba0dfe73b2585bc0cf7bf3e7029acbe9d99c63140027521d6"
+        "content_hash": "sha256:e0492e59895b7e9dd7f8d78a59faf0da03fd83076bf46e4ceff4d06ba3d94982"
       },
       {
         "check": "present",
@@ -1522,7 +1522,7 @@
         "role": "testbench",
         "path": "verification/test_agreement_random.py",
         "passed": true,
-        "content_hash": "sha256:cbf38abf7219f9becfe234d116432352fb72f2aefabc7588be1f13907951d6b0"
+        "content_hash": "sha256:cee37f84c90d175672b6f306572f8ce8d4a1e20bb83f0b9eb175278e04dc948f"
       },
       {
         "check": "present",
