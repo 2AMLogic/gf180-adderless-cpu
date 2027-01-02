@@ -291,23 +291,7 @@ def run_klt(cmd: list, env: dict, timeout: int):
         return None, None, f"klt did not complete within {timeout}s"
     except OSError as exc:
         return None, None, f"cannot run klt: {exc}"
-    stdout, stderr = proc.stdout, proc.stderr
-    report = None
-    for stream in (stdout, stderr):
-        try:
-            report = json.loads(stream)
-            break
-        except json.JSONDecodeError:
-            continue
-    if not isinstance(report, dict):
-        return None, proc.returncode, (
-            f"klt exit {proc.returncode} with no JSON report: "
-            f"{smoke.tail(stdout[-600:] + stderr[-600:])}")
-    if "error" in report:
-        err = report["error"]
-        msg = err.get("message") if isinstance(err, dict) else err
-        return None, proc.returncode, f"klt error: {smoke.tail(str(msg))}"
-    return report, proc.returncode, ""
+    return smoke.klt_result(proc)
 
 
 def klt_command(name: str, request: str, gds: Path | None = None) -> list:
