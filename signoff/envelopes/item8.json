@@ -17,7 +17,7 @@
         "role": "report",
         "path": "signoff/characterization.json",
         "passed": true,
-        "content_hash": "sha256:50306856e07bc87f1650c14c8e3cc6453bebfc77bbfdb0722c05410bf334d171"
+        "content_hash": "sha256:0b00df2803b1133cbc01acaec2b203e0c52b3d85e8fa22207d9020a231a9b9c3"
       },
       {
         "check": "present",
@@ -87,7 +87,7 @@
         "role": "evidence",
         "path": "signoff/envelopes/item9.json",
         "passed": true,
-        "content_hash": "sha256:035587411c7b2f55e602155d5a51b511746dd0cb14f7049516123bad238f699c"
+        "content_hash": "sha256:314a397d2cb15f122d02d6f44a3b201d59eb76be0a2a4df7cbdf5d555282ecd4"
       },
       {
         "check": "present",

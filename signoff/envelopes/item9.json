@@ -227,7 +227,7 @@
         "role": "testbench",
         "path": "tools/check_pins.py",
         "passed": true,
-        "content_hash": "sha256:cd772efa1e9cd71e3aa9254976f9663d7b75741a4456a87432b5705774b57a7a"
+        "content_hash": "sha256:916b0c04028f1267522d5a7772c15ca25968664a5eb73df5f6ba5b12f74bc306"
       },
       {
         "check": "present",
