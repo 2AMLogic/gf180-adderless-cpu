@@ -90,6 +90,11 @@ its recorded pre-layout timing misses. The agreement run's delay model is
 zero delay with the PDK functional cell models (`FUNCTIONAL`), no SDF, at a
 100 ns clock.
 
+Without `--write`, the run has to reproduce the committed reports. In both
+modes the comparison leaves out the time the PDK was installed
+(`provenance.pdk.install.synced`), which a reinstall of the same files
+changes. The PDK revision and the install digest are still compared.
+
 The grader checks each report's own status and slack, SPEF annotation and
 routed geometry. It does not know which views are required, so
 `check_signoff.py` adds:
