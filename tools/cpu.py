@@ -19,20 +19,6 @@ import smoke
 
 MUST_FAIL = ("dr0005_taken_jz_table", "dr0005_conditional_branch_tables")
 
-smoke.REQUEST = smoke.EVID / "cpu-request.json"
-smoke.REPORT = smoke.EVID / "cpu.json"
-smoke.CONTROL = smoke.EVID / "cpu-control.json"
-smoke.RTL_ALL = ["rtl/adderless_core.v", "rtl/adderless_cpu.v"]
-smoke.MUTANT_SOURCE_SUFFIX = "rtl/adderless_core.v"
-smoke.MUTANT_DEFINE = {"ADDERLESS_MUTATE": None}
-smoke.CLAIM = (
-    "the CPU RTL passes the directed tests of verification/test_cpu.py "
-    "under Icarus: zero-delay RTL only; no simulator agreement, no routed "
-    "timing, no synthesis or mapped-netlist adder check")
-smoke.CONTROL_CLAIM = (
-    "negative control: the ADDERLESS_MUTATE core (taken conditional branch "
-    "one cycle short) fails the same suite the committed report passes")
-
 
 def control_verdict(report: dict) -> tuple:
     tests = {t["name"]: t["status"] for t in report.get("tests", [])}
@@ -46,8 +32,27 @@ def control_verdict(report: dict) -> tuple:
     return "PASS", f"mutant fails {failed} of {len(tests)} tests"
 
 
-smoke.control_verdict = control_verdict
+SETTINGS = smoke.Settings(
+    request=smoke.EVID / "cpu-request.json",
+    report=smoke.EVID / "cpu.json",
+    control=smoke.EVID / "cpu-control.json",
+    rtl=("rtl/adderless_core.v", "rtl/adderless_cpu.v"),
+    mutant_source_suffix="rtl/adderless_core.v",
+    mutant_define={"ADDERLESS_MUTATE": None},
+    claim=(
+        "the CPU RTL passes the directed tests of verification/test_cpu.py "
+        "under Icarus: zero-delay RTL only; no simulator agreement, no "
+        "routed timing, no synthesis or mapped-netlist adder check"),
+    control_claim=(
+        "negative control: the ADDERLESS_MUTATE core (taken conditional "
+        "branch one cycle short) fails the same suite the committed report "
+        "passes"),
+    control_verdict=control_verdict)
+
+
+def main(argv=None) -> int:
+    return smoke.run(SETTINGS, smoke.parser(__doc__).parse_args(argv))
+
 
 if __name__ == "__main__":
-    smoke.__doc__ = __doc__
-    sys.exit(smoke.main())
+    sys.exit(main())
