@@ -17,7 +17,7 @@
         "role": "report",
         "path": "signoff/characterization.json",
         "passed": true,
-        "content_hash": "sha256:711730b3a1b116965ff0646fa743d979adb1426a0df6d4598eb1d45d02bd2581"
+        "content_hash": "sha256:fc05114838857bf801f7796e22c09dd865ed9f838825215c8358e1353c7feaa7"
       },
       {
         "check": "present",
@@ -87,7 +87,7 @@
         "role": "evidence",
         "path": "signoff/envelopes/item9.json",
         "passed": true,
-        "content_hash": "sha256:41c6f4f1150f7f1d8d5204939d1af187d42c74e2835f32d34e7062e1b25e56e4"
+        "content_hash": "sha256:e716e8122f8ea50c89781d84ef0af594fb47d5adb0c2fdc9a5b8bf05852cb288"
       },
       {
         "check": "present",
@@ -108,7 +108,7 @@
         "role": "evidence",
         "path": "verification/evidence/corner/agreement.json",
         "passed": true,
-        "content_hash": "sha256:6c8ffcd158c770a5c425719c4929f1f2b423bfac6cc727364c521cec4496124a"
+        "content_hash": "sha256:74299dba6f1c250fd6e3955f89a93dabd38bc6ea922e8920d5eacd3bee9ad2dc"
       },
       {
         "check": "present",

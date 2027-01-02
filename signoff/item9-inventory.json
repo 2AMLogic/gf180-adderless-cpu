@@ -335,6 +335,7 @@
     "verification/agreement/programs/wrapping_call_ret.asm",
     "verification/agreement/randprog.py",
     "verification/agreement/rtl_bench.py",
+    "verification/agreement/rtl_checks.py",
     "verification/agreement/suite.json",
     "verification/agreement/suite.py",
     "verification/agreement/traces.py",

@@ -231,7 +231,7 @@
     },
     "bench_attestation": {
       "file": "signoff/envelopes/item9.json",
-      "sha256": "41c6f4f1150f7f1d8d5204939d1af187d42c74e2835f32d34e7062e1b25e56e4"
+      "sha256": "e716e8122f8ea50c89781d84ef0af594fb47d5adb0c2fdc9a5b8bf05852cb288"
     },
     "routed_checks": {
       "file": "flow/evidence/cpu-routed.json",
@@ -280,7 +280,7 @@
     },
     "routed_agreement": {
       "file": "verification/evidence/corner/agreement.json",
-      "sha256": "6c8ffcd158c770a5c425719c4929f1f2b423bfac6cc727364c521cec4496124a"
+      "sha256": "74299dba6f1c250fd6e3955f89a93dabd38bc6ea922e8920d5eacd3bee9ad2dc"
     },
     "agreement_control": {
       "file": "verification/evidence/agreement-control.json",
