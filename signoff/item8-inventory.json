@@ -50,7 +50,7 @@
       "flow/evidence/cpu-par.json",
       "flow/evidence/cpu-lvs.json",
       "flow/evidence/cpu-erc.json",
-      "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+      "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
       "verification/evidence/corner/sta-characterization.json"
     ],
     "8": [
@@ -65,7 +65,7 @@
       "verification/evidence/random.json"
     ],
     "10": [
-      "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+      "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
       "flow/evidence/cpu-par.json"
     ],
     "11": [
@@ -161,7 +161,7 @@
         "erc"
       ]
     },
-    "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json": {
+    "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json": {
       "argv": [
         "python3",
         "signoff/characterization.py",
@@ -215,7 +215,7 @@
     "flow/evidence/cpu-control.json",
     "flow/evidence/cpu-select-timing.json",
     "flow/evidence/cpu-sta-extracted.json",
-    "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+    "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
     "measurements/adder-ref-comparison.json"
   ],
   "corners": [
@@ -232,7 +232,7 @@
         "field": "corners.0.fmax_mhz"
       },
       "area": {
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2"
       },
       "power": {
@@ -246,7 +246,7 @@
         "field": "corners.1.fmax_mhz"
       },
       "area": {
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2"
       },
       "power": {
@@ -260,7 +260,7 @@
         "field": "corners.2.fmax_mhz"
       },
       "area": {
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2"
       },
       "power": {
@@ -274,7 +274,7 @@
         "field": "corners.3.fmax_mhz"
       },
       "area": {
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2"
       },
       "power": {
@@ -288,7 +288,7 @@
         "field": "corners.4.fmax_mhz"
       },
       "area": {
-        "envelope": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
+        "envelope": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
         "field": "core_area_mm2"
       },
       "power": {

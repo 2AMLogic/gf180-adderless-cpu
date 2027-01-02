@@ -172,9 +172,14 @@ def committed_sha(step: str):
 
 def scrub(command: str, record: dict) -> dict:
     """smoke.scrub for the shared commands; the same artifact-path drop
-    for this runner's own ones."""
+    for this runner's own ones.  An ERC record keeps its `spec`: klt echoes
+    the committed request's repository path, and `klt signoff` opens that
+    file to grade T1 item 11 (issue #156)."""
     if command in smoke.SCRUB:
-        return smoke.scrub(command, record)
+        out = smoke.scrub(command, record)
+        if command == "erc" and "spec" in record:
+            out["spec"] = record["spec"]
+        return out
     out = copy.deepcopy(record)
     for path in SCRUB[command]:
         if path[0] == "corners":

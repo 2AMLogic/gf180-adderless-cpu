@@ -231,7 +231,7 @@
     },
     "bench_attestation": {
       "file": "signoff/envelopes/item9.json",
-      "sha256": "e716e8122f8ea50c89781d84ef0af594fb47d5adb0c2fdc9a5b8bf05852cb288"
+      "sha256": "90e639d18c2b264e646d17128243fbc0dccb2462c749d949243f1f6320c35397"
     },
     "routed_checks": {
       "file": "flow/evidence/cpu-routed.json",
@@ -250,7 +250,7 @@
     },
     "extracted_sta": {
       "file": "flow/evidence/cpu-sta-extracted.json",
-      "sha256": "1ac905e237afc81d1f2009491c5bbfd08d87e1e1a56c603b19ca3766a470feae",
+      "sha256": "4065dfc35ef433b1a8f6780b67316912181a905377454c5a95575d0b0a850188",
       "external": true
     },
     "routed_suite": {
@@ -259,19 +259,19 @@
     },
     "route": {
       "file": "flow/evidence/cpu-par.json",
-      "sha256": "90bb18018490413e61c88d2e72d400f19596cf8f2db50cb4aa7909f19aef22bc"
+      "sha256": "ea34d9b5c45d717dadc64fdceb61db75210b5593d493bd6da1b87638051e7f86"
     },
     "lvs": {
       "file": "flow/evidence/cpu-lvs.json",
-      "sha256": "768eea8e5b79132d3206007d6fcf655d9e990edd2704b8d560e2a91f6a2fdc0b"
+      "sha256": "275252750878bd5ca09f5848999affcbc5809289a8fc6ec7b84a977e8d1ba43f"
     },
     "erc": {
       "file": "flow/evidence/cpu-erc.json",
-      "sha256": "2f36f1b148c90c7d278741acc90ff5ace120c72407bbe2832c79f45b34c4b80c"
+      "sha256": "56b4794adc39a1a23f4b2509a5ece0cb9f6b90eaf546acf65669300d5e7a344d"
     },
     "area_measurement": {
-      "file": "measurements/cpu-core-area-2026-12-30-175e2c6b55e976161e9181b58591bfeafb847ef7935ba054e7a0d12faeddede6.json",
-      "sha256": "84692478b0e10a7d825618657960cf58c7c655f41a8ef84960dc80558d20d87b",
+      "file": "measurements/cpu-core-area-2027-01-02-64a334f997b5ec9e75a8bc0f6fb71770ad74c458213e54973810781d5432b61a.json",
+      "sha256": "a74868bf5e2e6d3285c192e5a49a9d2b00ea5d8c694de9426a2458c1682c0426",
       "external": true
     },
     "characterization_sta": {

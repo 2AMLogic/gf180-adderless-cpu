@@ -12,6 +12,7 @@ The following have to hold:
   does;
 - the cited physical records match their file digests, and their layout,
   DEF and LVS reference digests agree with the route that produced them;
+- the ERC record names its supply spec, whose bytes are the ones it read;
 - the netlist digests in the item-1 inventory are the ones the CPU flow
   recorded in `flow/evidence/`;
 - the item-7 run matches the recorded route, extraction and directed suite;
@@ -200,12 +201,28 @@ def characterization_metric_problems(root: Path, report: dict) -> list[str]:
     return problems
 
 
+def supply_spec_problems(root: Path, name: str, record: dict) -> list[str]:
+    """The grader opens the ERC record's `spec` to read the supply
+    declaration. Require it whether or not item 11 is met."""
+    spec = record.get("spec")
+    if not isinstance(spec, str) or not spec:
+        return [f"{name}: names no supply spec (`spec`)"]
+    path = root / spec
+    if (Path(spec).is_absolute() or not path.resolve().is_relative_to(root.resolve())
+            or not path.is_file()):
+        return [f"{name}: supply spec {spec} is not a file in the repository"]
+    digest = "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+    if record["provenance"]["spec"]["content_hash"] != digest:
+        return [f"{name}: supply spec {spec} differs from the one ERC read"]
+    return []
+
+
 def physical_record_problems(root: Path, manifest: dict) -> list[str]:
     pins = manifest["physical_record_sha256"]
     route = "flow/evidence/cpu-par.json"
     taps = "flow/evidence/cpu-tap-distance.json"
     control = "flow/evidence/cpu-supply-control.json"
-    files = {route, taps, control, ROUTED_SIM}
+    files = {route, taps, control, "flow/evidence/cpu-erc.json", ROUTED_SIM}
     met = {str(row["id"]) for row in load(root, REPORT)["items"] if row["status"] == "met"}
     required = set()
     if "3" in met:
@@ -242,6 +259,8 @@ def physical_record_problems(root: Path, manifest: dict) -> list[str]:
             routed_gds_hash = "sha256:" + artifacts["adderless_core.gds"]
             if record["provenance"]["input"]["content_hash"] != routed_gds_hash:
                 problems.append(f"{name}: input differs from the routed GDS")
+        if flow.get("step") == "erc":
+            problems += supply_spec_problems(root, name, record)
         if name == taps and record["def_sha256"] != artifacts["adderless_core.def"]:
             problems.append(f"{name}: placement differs from the routed DEF")
         # The control uses a modified GDS but the same LVS reference.

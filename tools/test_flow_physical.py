@@ -447,6 +447,7 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
         self.assertEqual(self.evidence("par")["flow"]["gates"]["gate1_pdn"], True)
         self.assertEqual(self.evidence("lvs")["flow"]["gates"]["gate2_lvs"], True)
         self.assertEqual(self.evidence("erc")["flow"]["gates"]["gate3_erc"], True)
+        self.assertEqual(self.evidence("erc")["spec"], "flow/request-erc-cpu.json")
         control = self.evidence("control")
         self.assertEqual(control["flow"]["gates"]["power_connectivity"], "mismatch")
         self.assertEqual(control["flow"]["deleted"]["deleted_vdd_straps"], 1)
@@ -488,6 +489,16 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
             self.assertFalse(gates["establishes_achieved_area"], scenario)
             self.assertEqual(gates["core_area_mm2"], 0.000911)
             self.assertIn("does not confirm the DEF outline", p.stdout)
+
+    def test_an_erc_record_without_its_spec_path_is_drift(self):
+        self.assertEqual(self.run_flow("clean", "--write").returncode, 0)
+        path = self.tmp / "flow" / "evidence" / "cpu-erc.json"
+        record = self.evidence("erc")
+        del record["spec"]
+        path.write_text(json.dumps(record), encoding="utf-8")
+        p = self.run_flow()
+        self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+        self.assertIn("erc: committed evidence FAILS to reproduce at /spec", p.stdout)
 
     def test_a_supply_short_fails_the_erc_gate(self):
         p = self.run_flow("erc_supply_short", "--write")
