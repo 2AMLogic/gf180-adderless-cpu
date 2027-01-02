@@ -193,11 +193,24 @@ name the changed files in the pull request.
 # cold start (PDK, OpenROAD, iverilog, uv); about four minutes on an 8-vCPU host.
 .venv-fv/bin/klt signoff --attest 9 --inventory signoff/item9-inventory.json \
     -o signoff/envelopes/item9.json
+sha256sum signoff/envelopes/item9.json
+```
+
+Item 8 cites the item 9 envelope for rows 2 and 4. If the envelope changed,
+review those rows and set `records.bench_attestation.sha256` in
+`signoff/characterization.json` to the digest above. Re-attest item 8 before
+grading the manifest, even when both inventory files are unchanged.
+
+```bash
+python3 signoff/characterization.py --write-inventory
+.venv-fv/bin/klt signoff --attest 8 --inventory signoff/item8-inventory.json \
+    -o signoff/envelopes/item8.json
 git add signoff flow/netlists      # klt binds tracked files only
 # In block-manifest.json, set evidence.<n>.content_hash to the envelope's
 # provenance.input.content_hash.
 .venv-fv/bin/klt signoff --manifest signoff/block-manifest.json \
     --format json -o signoff/tier-report.json   # exit 3 is expected below T1
+make signoff-check signoff-tests
 ```
 
 For a new route, review the flow verdicts and the controls together. Take the

@@ -29,6 +29,7 @@ import os
 import shutil
 import sys
 import tempfile
+from functools import partial
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -40,7 +41,6 @@ from agreement.control import MUST_FAIL, missed_named_tests  # noqa: E402
 
 COMMITTED = suite.TRACES
 LOADED = suite.Suite()
-_fresh = {}          # this run's trace directory and the rows it compared
 
 
 def _read_runs(directory, program, side):
@@ -48,44 +48,39 @@ def _read_runs(directory, program, side):
     return traces.read(path)["runs"] if path.exists() else []
 
 
-def run_klt(klt, request, outdir, env):
+def run_klt(directory, klt, request, outdir, env):
     """Run klt with ADDERLESS_TRACE_DIR set, then write the simulator's
     trace files beside the RTL's from the same manifest."""
-    directory = Path(tempfile.mkdtemp(prefix="agreement-traces-"))
     env["ADDERLESS_TRACE_DIR"] = str(directory)
     report = smoke.run_klt(klt, request, outdir, env)
     if report is not None:
         for program in LOADED.programs.values():
             traces.write(directory, program.name, "sim",
                          traces.sim_records(program))
-        _fresh["dir"] = directory
-        _fresh["rows"] = sum(
-            traces.compared_rows(run) for program in LOADED.programs
-            for run in _read_runs(directory, program, "rtl"))
-    else:
-        shutil.rmtree(directory, ignore_errors=True)
     return report
 
 
-def compare(committed, fresh, current_hashes):
+def compare(directory, committed, fresh, current_hashes):
     """smoke.compare, plus the trace files: each fresh file must reproduce
     its committed one, and the fresh simulator and RTL traces must agree."""
     status, reasons = smoke.compare(committed, fresh, current_hashes)
-    if status == "STALE" or "dir" not in _fresh:
+    if status == "STALE":
         return status, reasons
-    tstatus, treasons, _ = traces.verify(_fresh["dir"], COMMITTED,
+    tstatus, treasons, _ = traces.verify(directory, COMMITTED,
                                          list(LOADED.programs))
     if tstatus != "PASS":
         return tstatus, reasons + treasons
     return status, reasons
 
 
-def control_verdict(report: dict) -> tuple:
+def control_verdict(directory: Path, report: dict) -> tuple:
     tests = {t["name"]: t for t in report.get("tests", [])}
     if not tests:
         return "BLOCKED", (f"no tests ran; report status "
                            f"{report.get('status')}")
-    if not _fresh.get("rows"):
+    rows = sum(traces.compared_rows(run) for program in LOADED.programs
+               for run in _read_runs(directory, program, "rtl"))
+    if not rows:
         return "BLOCKED", "no trace row was compared"
     missed = missed_named_tests(tests, repr)
     if missed:
@@ -95,35 +90,37 @@ def control_verdict(report: dict) -> tuple:
                     f"{len(MUST_FAIL)} named tests on a comparator report")
 
 
-SETTINGS = smoke.Settings(
-    request=smoke.EVID / "agreement-request.json",
-    report=smoke.EVID / "agreement.json",
-    control=smoke.EVID / "agreement-control.json",
-    rtl=("rtl/adderless_core.v", "rtl/adderless_cpu.v"),
-    mutant_source_suffix="rtl/adderless_core.v",
-    mutant_define={"ADDERLESS_MUTATE": None},
-    claim=(
-        "the assembler, the simulator and the CPU RTL agree cycle for cycle "
-        "on every program of verification/agreement/suite.json under "
-        "Icarus, and the committed traces reproduce; zero-delay RTL only: "
-        "no routed timing, no synthesis or mapped-netlist adder check"),
-    control_claim=(
-        "negative control: the ADDERLESS_MUTATE core (taken conditional "
-        "branch one cycle short) fails every agreement program that takes a "
-        "conditional branch, each on a comparator report naming the cycle"),
-    run_klt=run_klt,
-    compare=compare,
-    control_verdict=control_verdict)
+def settings(directory):
+    """Bind the runner steps to this invocation's trace directory."""
+    return smoke.Settings(
+        request=smoke.EVID / "agreement-request.json",
+        report=smoke.EVID / "agreement.json",
+        control=smoke.EVID / "agreement-control.json",
+        rtl=("rtl/adderless_core.v", "rtl/adderless_cpu.v"),
+        mutant_source_suffix="rtl/adderless_core.v",
+        mutant_define={"ADDERLESS_MUTATE": None},
+        claim=(
+            "the assembler, the simulator and the CPU RTL agree cycle for cycle "
+            "on every program of verification/agreement/suite.json under "
+            "Icarus, and the committed traces reproduce; zero-delay RTL only: "
+            "no routed timing, no synthesis or mapped-netlist adder check"),
+        control_claim=(
+            "negative control: the ADDERLESS_MUTATE core (taken conditional "
+            "branch one cycle short) fails every agreement program that takes a "
+            "conditional branch, each on a comparator report naming the cycle"),
+        run_klt=partial(run_klt, directory),
+        compare=partial(compare, directory),
+        control_verdict=partial(control_verdict, directory))
 
 
-def _install():
+def _install(directory):
     """Make the fresh trace files the committed ones; drop files of
     programs that are no longer in the suite."""
     COMMITTED.mkdir(parents=True, exist_ok=True)
     expected = set()
     for name in LOADED.programs:
         for side in traces.SIDES:
-            source = traces.path(_fresh["dir"], name, side)
+            source = traces.path(directory, name, side)
             shutil.copy(source, traces.path(COMMITTED, name, side))
             expected.add(source.name)
     for stale in COMMITTED.glob("*.json"):
@@ -133,22 +130,23 @@ def _install():
 
 def main(argv=None) -> int:
     args = smoke.parser(__doc__).parse_args(argv)
-    code = smoke.run(SETTINGS, args)
+    directory = Path(tempfile.mkdtemp(prefix="agreement-traces-"))
     try:
+        code = smoke.run(settings(directory), args)
         if code == 0 and args.write and not args.control:
             # The live comparison passed; the files must agree too before
             # they become the committed evidence.
-            status, reasons, _ = traces.verify(_fresh["dir"], _fresh["dir"],
+            status, reasons, _ = traces.verify(directory, directory,
                                                list(LOADED.programs))
             if status != "PASS":
                 print(status + ": " + "; ".join(reasons))
                 return smoke.EXIT[status]
-            _install()
+            _install(directory)
             print(f"WROTE {COMMITTED}")
+        return code
     finally:
-        if not os.environ.get("FV_KEEP") and "dir" in _fresh:
-            shutil.rmtree(_fresh["dir"], ignore_errors=True)
-    return code
+        if not os.environ.get("FV_KEEP"):
+            shutil.rmtree(directory, ignore_errors=True)
 
 
 if __name__ == "__main__":

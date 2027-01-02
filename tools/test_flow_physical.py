@@ -20,6 +20,8 @@ tie check (BLOCKED); the supply control whose severed GDS still matches
 (FAIL, recorded) and a view klt could not time (BLOCKED); a klt tool
 failure in par with its downstream steps recorded as not reached; and a
 pin that names a command the install lacks (BLOCKED before any step).
+KltResultTests holds this runner and flow_smoke.py's to one reading of a
+finished klt invocation.
 
 Run: python3 tools/test_flow_physical.py
 """
@@ -40,6 +42,7 @@ from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parent.parent
 with patch.object(sys, "path", [str(REPO / "flow"), *sys.path]):
+    import flow_smoke
     from flow_physical import measurement_doc, run_klt
 
 TREE_DIRS = ("flow", "layout", "rtl", "tools", "verification")
@@ -1047,6 +1050,89 @@ class FlowPhysicalExitCodeTests(unittest.TestCase):
 
 def venv_dir(tmp):
     return tmp / "venv"
+
+
+class KltResultTests(unittest.TestCase):
+    """flow_smoke.klt_result is the one reading of a finished klt
+    invocation, and both runners return it for the streams and exit code
+    their own subprocess produced."""
+
+    ERROR = json.dumps({"schema_version": 1, "error": {
+        "command": "drc", "message": "deck not found"}})
+    NO_REPORT = "klt exit {} with no JSON report: {}"
+    # (stdout, stderr, exit code) -> (report, why-not)
+    CASES = (
+        ('{"status": "ok"}', "", 0, ({"status": "ok"}, "")),
+        ('{"status": "violations"}', "engine log", 3, ({"status": "violations"}, "")),
+        ("engine log", '{"status": "ok"}', 0, ({"status": "ok"}, "")),
+        # stdout parsed, so stderr is not consulted.
+        ('{"status": "ok"}', ERROR, 0, ({"status": "ok"}, "")),
+        ("[1, 2]", '{"status": "ok"}', 0, (None, NO_REPORT.format(0, '[1, 2]{"status": "ok"}'))),
+        ("null", '{"status": "ok"}', 4, (None, NO_REPORT.format(4, 'null{"status": "ok"}'))),
+        ('"ok"', "", 0, (None, NO_REPORT.format(0, '"ok"'))),
+        ("engine log", "[]", 1, (None, NO_REPORT.format(1, "engine log[]"))),
+        ("", "", 0, (None, NO_REPORT.format(0, ""))),
+        ("\n out \n", " Traceback \n", 1, (None, NO_REPORT.format(1, "out \n Traceback"))),
+        ("o" * 700, "e" * 700, 2, (None, NO_REPORT.format(2, "e" * 600))),
+        ("o" * 700, "e" * 200 + "\n", 2, (None, NO_REPORT.format(2, "o" * 400 + "e" * 200))),
+        (ERROR, "", 2, (None, "klt error: deck not found")),
+        ("engine log", ERROR, 1, (None, "klt error: deck not found")),
+        ('{"error": "no deck"}', "", 2, (None, "klt error: no deck")),
+        ('{"error": {"command": "drc"}}', "", 2, (None, "klt error: None")),
+        ('{"error": null, "status": "ok"}', "", 0, (None, "klt error: None")),
+        (json.dumps({"error": {"message": "a" * 100 + "b" * 600 + " \n"}}), "", 2,
+         (None, "klt error: " + "b" * 600)),
+    )
+    EMIT = ("import sys; sys.stdout.write(sys.argv[1]); "
+            "sys.stderr.write(sys.argv[2]); sys.exit(int(sys.argv[3]))")
+
+    def runners(self):
+        env = dict(os.environ)
+        return (("smoke", lambda cmd: flow_smoke.run_klt(cmd, env)),
+                ("physical", lambda cmd: run_klt(cmd, env, 60)))
+
+    def test_completed_invocation_is_read_one_way(self):
+        for out, err, code, (report, why) in self.CASES:
+            proc = subprocess.CompletedProcess(["klt"], code, out, err)
+            self.assertEqual(flow_smoke.klt_result(proc), (report, code, why), (out, err))
+
+    def test_both_runners_return_the_shared_reading_of_their_own_run(self):
+        for out, err, code, (report, why) in self.CASES:
+            cmd = [sys.executable, "-c", self.EMIT, out, err, str(code)]
+            for name, run in self.runners():
+                self.assertEqual(run(cmd), (report, code, why), (name, out, err))
+
+    def test_both_runners_delegate_to_the_shared_parser(self):
+        seen = []
+
+        def reading(proc):
+            seen.append((proc.stdout, proc.stderr, proc.returncode))
+            return "report", "code", "why"
+
+        cmd = [sys.executable, "-c", self.EMIT, "out", "err", "5"]
+        with patch.object(flow_smoke, "klt_result", reading):
+            for name, run in self.runners():
+                self.assertEqual(run(cmd), ("report", "code", "why"), name)
+        self.assertEqual(seen, [("out", "err", 5)] * 2)
+
+    def test_a_run_that_did_not_finish_is_not_parsed(self):
+        def reading(proc):
+            self.fail("parsed a klt run that did not complete")
+
+        sleeper = [sys.executable, "-c", "import time; time.sleep(30)"]
+        env = dict(os.environ)
+        with tempfile.TemporaryDirectory(prefix="flow-klt-") as empty, \
+                patch.object(flow_smoke, "klt_result", reading), \
+                patch.object(flow_smoke, "KLT_TIMEOUT_S", 1):
+            missing = [str(Path(empty) / "klt")]
+            for name, run in self.runners():
+                report, code, why = run(missing)
+                self.assertEqual((report, code), (None, None), name)
+                self.assertTrue(why.startswith("cannot run klt: "), (name, why))
+            self.assertEqual(flow_smoke.run_klt(sleeper, env),
+                             (None, None, "klt did not complete within 1s"))
+            self.assertEqual(run_klt(sleeper, env, 1),
+                             (None, None, "klt did not complete within 1s"))
 
 
 class RoutedEvidenceTests(unittest.TestCase):

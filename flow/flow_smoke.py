@@ -363,6 +363,14 @@ def run_klt(cmd: list, env: dict):
         return None, None, f"klt did not complete within {KLT_TIMEOUT_S}s"
     except OSError as exc:
         return None, None, f"cannot run klt: {exc}"
+    return klt_result(proc)
+
+
+def klt_result(proc):
+    """-> (report | None, exit code, why-not) for a klt invocation that ran
+    to completion; flow_physical.run_klt reads its own runs through this
+    too.  The report is stdout's JSON, and stderr's only when stdout is not
+    JSON; a JSON value that is not an object is no report."""
     report = None
     for stream in (proc.stdout, proc.stderr):
         try:

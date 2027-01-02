@@ -300,8 +300,12 @@ def run(settings: Settings, args: argparse.Namespace,
                       f"in {request.name} sources")
                 return EXIT["BLOCKED"]
 
+            # relpath counts path components lexically. A symlinked TMPDIR
+            # can have a different depth from the directory klt reads.
+            rq = outdir.resolve() / "request-mutant.json"
+
             def rebase(rel: str) -> str:
-                return os.path.relpath((base / rel).resolve(), start=outdir)
+                return os.path.relpath((base / rel).resolve(), start=rq.parent)
 
             req["sources"] = [rebase(s) for s in orig_sources]
             req.setdefault("options", {})["source_defines"] = {
@@ -309,7 +313,6 @@ def run(settings: Settings, args: argparse.Namespace,
                 for s in mutant_sources}
             req["testbench"]["search_path"] = rebase(
                 req["testbench"]["search_path"])
-            rq = outdir / "request-mutant.json"
             rq.write_text(json.dumps(req, indent=2) + "\n", encoding="utf-8")
             # recorded in the request's own (machine-independent) naming
             defines = {s: dict(settings.mutant_define)

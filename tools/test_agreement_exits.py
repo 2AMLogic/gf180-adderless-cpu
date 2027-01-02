@@ -7,7 +7,8 @@ venv whose bin/klt prints a canned report, simulator binaries stubbed on
 PATH.  The fake klt can also copy the committed RTL trace files into the
 run's ADDERLESS_TRACE_DIR, which stands in for a cocotb run that produced
 traces; the simulator's files are always regenerated for real from the
-manifest (standard library only).
+manifest (standard library only). The cleanup test calls main twice in
+one process to check that a failed start cannot delete kept traces.
 
 Covers the tiers the live lane cannot hit on a healthy toolchain: klt
 emitting no JSON (BLOCKED, 2), a run that produced no trace pair or
@@ -21,13 +22,18 @@ that is not a control run installs the trace files.
 Run: python3 -I tools/test_agreement_exits.py
 """
 
+import contextlib
+import io
 import json
+import os
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
@@ -99,6 +105,26 @@ class AgreementExitCodeTests(unittest.TestCase):
 
     def test_check_mode_with_traces_passes(self):
         self.check(self.run_agreement(canned("agreement.json"), True), 0, "PASS")
+
+    def test_failed_start_preserves_kept_traces(self):
+        write_klt(self.klt, canned("agreement.json"), True)
+        with mock.patch.object(sys, "path", sys.path.copy()), \
+                mock.patch.object(tempfile, "tempdir", str(self.tmp)), \
+                mock.patch.dict(os.environ, stub_env(self.simbin)), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            main = runpy.run_path(str(RUNNER))["main"]
+            os.environ["FV_KEEP"] = "1"
+            self.assertEqual(main(["--venv", str(self.tmp / "venv")]), 0,
+                             out.getvalue())
+            kept, = self.tmp.glob("agreement-traces-*")
+            files = {p.name for p in kept.glob("*.json")}
+            self.assertEqual(files, {p.name for p in TRACES.glob("*.json")})
+
+            del os.environ["FV_KEEP"]
+            self.assertEqual(main(["--venv", str(self.tmp / "absent")]), 2)
+            self.assertIn("NOT_RUN", out.getvalue())
+            self.assertEqual(list(self.tmp.glob("agreement-traces-*")), [kept])
+            self.assertEqual({p.name for p in kept.glob("*.json")}, files)
 
     def test_control_with_no_tests_is_blocked(self):
         self.check(self.run_agreement({"status": "pass", "tests": []}, True,
